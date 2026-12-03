@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111820">
+<title>Luc Bénart — Mini-conférences de physique</title>
+<meta name="description" content="Mini-conférences de vulgarisation scientifique par Luc Bénart : physique du feu, énergie, modèle standard et physique quantique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   LUC BÉNART — MINI-CONFÉRENCES — QUANTUM EXPERIENCE — v14 (métiers à venir + bouton « Ça m'intéresse »)
+   ========================================================= */
+:root{
+  --bg:#070b14; --bg2:#0b1220; --panel:rgba(14,22,38,.72);
+  --line:rgba(120,190,255,.16);
+  --cyan:#3ee6ff; --orange:#ff8a3d; --violet:#8b5cff; --blue:#3d7bff;
+  --text:#e8f1ff; --muted:#9fb0c8;
+  --ff-title:"Space Grotesk",system-ui,sans-serif;
+  --ff-body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;background:var(--bg)}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+*{scrollbar-width:none}
+body{font-family:var(--ff-body);color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.no-scroll{overflow:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* ---------- PAGE D'ENTRÉE ---------- */
+#entree{position:fixed;inset:0;z-index:100;background:#03050a;overflow:hidden;transition:opacity 1.3s ease,transform 1.3s ease}
+#entree .kb{position:absolute;inset:0}
+.anim-on #entree .kb{animation:kenburns 30s ease-in-out infinite alternate}
+#entree .kb img{width:100%;height:100%;object-fit:cover}
+#entree .kb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.85}
+.entree-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,.35) 0%,rgba(3,5,10,0) 30%,rgba(3,5,10,.25) 55%,rgba(3,5,10,.92) 82%,#03050a 100%)}
+.entree-content{position:absolute;left:0;right:0;bottom:7vh;text-align:center;padding:0 5vw}
+.entree-content h1{font-family:var(--ff-title);font-weight:600;font-size:clamp(2rem,5.2vw,4.4rem);line-height:1.05;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.8);opacity:0;animation:entreeRise 1.4s .3s ease forwards}
+.entree-content h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.entree-sub{margin-top:14px;font-size:clamp(1rem,2vw,1.35rem);color:#ffd2a8;letter-spacing:.04em;text-shadow:0 2px 14px #000;opacity:0;animation:entreeRise 1.4s .9s ease forwards}
+.enter-wrap{margin-top:34px;opacity:0;animation:entreeRise 1.2s 1.5s ease forwards}
+@keyframes entreeRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.enter-btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:17px 48px;border-radius:60px;background:rgba(5,12,24,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:var(--ff-title);font-size:1.05rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#fff;transition:transform .3s,box-shadow .4s}
+.enter-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),var(--cyan),var(--violet),var(--orange),var(--cyan));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinang 3.5s linear infinite}
+.enter-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--cyan);animation:ping 2.4s ease-out infinite}
+@keyframes spinang{to{--ang:360deg}}
+@keyframes ping{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.7)}}
+.enter-btn:hover{transform:scale(1.06);box-shadow:0 0 40px rgba(62,230,255,.45)}
+.enter-btn i{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.6s ease-in-out infinite}
+.enter-note{display:block;margin-top:14px;font-size:.75rem;color:var(--muted);letter-spacing:.12em}
+#entree.out{opacity:0;transform:scale(1.12);pointer-events:none}
+
+/* ---------- HEADER ---------- */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.site-header.scrolled{background:rgba(7,11,20,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--ff-title);font-weight:600;letter-spacing:.08em;text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan),0 0 30px var(--cyan);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.7);opacity:.7}}
+.nav{display:flex;align-items:center;gap:26px;font-size:.9rem}
+.nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--text)}
+.tool-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .2s,background .2s}
+.tool-btn:hover{border-color:var(--cyan);background:rgba(62,230,255,.08)}
+.tool-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tool-btn[aria-pressed="false"]{opacity:.55}
+.menu-btn{display:none}
+@media (max-width:820px){
+  .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:rgba(7,11,20,.96);padding:26px 0 30px;gap:20px;transform:translateY(-130%);transition:transform .35s ease;border-bottom:1px solid var(--line)}
+  .nav.open{transform:none}
+  .menu-btn{display:grid}
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#03050a}
+.hero-layer{position:absolute;inset:0;opacity:0;transition:opacity 2.6s ease;z-index:0}
+.hero-layer.is-active{opacity:1;z-index:1}
+.kb{position:absolute;inset:0;transform-origin:50% 45%}
+.anim-on .hero-layer.is-active .kb{animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+.kb img{width:100%;height:100%;object-fit:cover}
+.kb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.78}
+.hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,5,10,.55) 0%,rgba(3,5,10,0) 18%,rgba(3,5,10,0) 52%,rgba(3,5,10,.82) 86%,var(--bg) 100%)}
+.hero-content::before{content:"";position:absolute;inset:-60px -80px -50px -90px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,5,10,.62),rgba(3,5,10,0))}
+.hero-content{position:absolute;z-index:3;bottom:13vh;left:var(--hx,5vw);width:min(560px,90vw);transition:left 1.6s cubic-bezier(.6,0,.2,1)}
+.hero[data-cover="0"]{--hx:35vw}
+.hero[data-cover="1"]{--hx:5vw}
+.kicker{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--cyan)}
+.hero h1{font-family:var(--ff-title);font-weight:600;font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.05;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:16px;color:#c9d6ea;max-width:470px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.cta-row{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:40px;font-weight:500;font-size:.92rem;text-decoration:none;transition:transform .2s,box-shadow .3s,background .3s}
+.btn-primary{background:var(--cyan);color:#04121a;box-shadow:0 0 0 rgba(62,230,255,0)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(62,230,255,.35)}
+.btn-ghost{border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.scroll-down{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.4);border-radius:14px}
+.scroll-down::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cyan);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media (max-width:820px){
+  .hero[data-cover="0"],.hero[data-cover="1"]{--hx:5vw}
+  .hero-content{bottom:15vh}
+  .hero-content::before{inset:-40px -20px -30px -20px}
+  .hero-shade{background:linear-gradient(180deg,rgba(3,5,10,.5) 0%,rgba(3,5,10,0) 16%,rgba(3,5,10,0) 30%,rgba(3,5,10,.88) 62%,var(--bg) 100%)}
+  }
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.sec{padding:110px 0}
+.sec-head{max-width:720px;margin-bottom:54px}
+.sec-head .num{font-family:var(--ff-title);color:var(--cyan);font-size:.82rem;letter-spacing:.3em}
+.sec-head h2{font-family:var(--ff-title);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.12;margin:10px 0 14px}
+.sec-head p{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.no-anim .reveal{opacity:1;transform:none}
+
+/* ---------- UNIVERS 3D ---------- */
+#univers{background:radial-gradient(ellipse at 70% 40%,rgba(61,123,255,.13),transparent 60%),var(--bg)}
+.atom-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center}
+.atom-stage{position:relative;aspect-ratio:1/1;width:min(100%,66vh,600px);margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#0d1a33 0%,#050810 70%)}
+.atom-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.atom-stage canvas:active{cursor:grabbing}
+.atom-hint{position:absolute;left:18px;bottom:14px;font-size:.75rem;color:var(--muted);letter-spacing:.06em;pointer-events:none}
+.atom-legend{position:absolute;right:16px;top:14px;font-size:.72rem;color:var(--muted);display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.atom-legend span{display:flex;align-items:center;gap:7px}
+.atom-legend i{width:9px;height:9px;border-radius:50%}
+.orb-btns{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 20px}
+.orb-btns button{padding:9px 18px;border-radius:30px;border:1px solid var(--line);font-family:var(--ff-title);font-weight:500;transition:all .25s}
+.orb-btns button:hover{border-color:var(--cyan)}
+.orb-btns button[aria-pressed="true"]{background:var(--cyan);color:#04121a;border-color:var(--cyan)}
+.orb-info{min-height:130px;color:#c9d6ea;transition:opacity .4s}
+.orb-info h3{font-family:var(--ff-title);font-weight:600;font-size:1.25rem;margin-bottom:8px}
+.note{margin-top:22px;padding:14px 18px;border-left:2px solid var(--orange);background:rgba(255,138,61,.06);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){.atom-grid{grid-template-columns:1fr}}
+
+/* ---------- CONFÉRENCES ---------- */
+#conferences{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+.filters button{padding:9px 18px;border-radius:30px;border:1px solid var(--line);font-size:.88rem;color:var(--muted);transition:all .25s}
+.filters button:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
+.filters button[aria-pressed="true"]{color:var(--text);border-color:var(--cyan);background:rgba(62,230,255,.1)}
+.conf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+@media (max-width:760px){.conf-grid{grid-template-columns:1fr}}
+.conf-card{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#050810;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .5s,opacity .5s}
+[hidden]{display:none !important}
+.soon-wrap{margin-top:60px}
+.soon-head h3{font-family:var(--ff-title);font-weight:600;font-size:1.5rem;margin-bottom:6px}
+.soon-head p{color:var(--muted);margin-bottom:26px;max-width:640px}
+.soon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:1000px){.soon-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.soon-grid{grid-template-columns:1fr}}
+.soon-note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 14px;border-left:3px solid var(--orange);background:rgba(255,138,61,.06);border-radius:0 10px 10px 0;font-size:.86rem;color:#e6d3c2}
+.soon-note span{color:var(--orange)}
+.soon-carte{margin-top:10px;font-size:.88rem;color:var(--muted)}
+.soon-carte b{color:#4fe0b0;font-weight:600}
+.photo-fin{position:relative;margin:0;overflow:hidden}
+.photo-fin img{display:block;width:100%;max-height:78vh;object-fit:cover;object-position:center 30%}
+.photo-fin::before,.photo-fin::after{content:"";position:absolute;left:0;right:0;height:22%;pointer-events:none;z-index:1}
+.photo-fin::before{top:0;background:linear-gradient(var(--bg,#0b0f17),transparent)}
+.photo-fin::after{bottom:0;background:linear-gradient(transparent,var(--bg,#0b0f17))}
+.photo-fin figcaption{position:absolute;left:0;right:0;bottom:7%;z-index:2;text-align:center;font-family:var(--ff-title);font-size:clamp(1rem,2.2vw,1.5rem);color:#f3e9de;text-shadow:0 2px 14px rgba(0,0,0,.8);padding:0 20px}
+.photo-fin figcaption small{display:block;margin-top:6px;font-family:inherit;font-size:.62em;letter-spacing:.2em;text-transform:uppercase;color:#ffb27a}
+.soon-card{position:relative;padding:22px 22px 18px;border-radius:18px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:6px;transition:border-color .3s,background .3s}
+.soon-card:hover{border-color:rgba(255,138,61,.5);background:rgba(255,138,61,.04)}
+.soon-card .s-ico{font-size:1.6rem;filter:grayscale(.6);opacity:.8}
+.soon-card .s-tag{position:absolute;top:18px;right:18px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#cfd6e0;border:1px dashed rgba(255,255,255,.3);padding:3px 10px;border-radius:20px}
+.soon-card h4{font-family:var(--ff-title);font-weight:600;font-size:1.12rem;color:#dfe6ef;margin-top:4px}
+.soon-card .s-pub{font-size:.8rem;font-style:italic;color:#c8b8a8}
+.soon-card .s-txt{font-size:.88rem;color:var(--muted);flex:1}
+.soon-card .s-vote{align-self:flex-start;margin-top:10px;padding:7px 14px;border-radius:24px;border:1px solid rgba(255,138,61,.5);color:#ffb27a;font-size:.82rem;transition:background .2s,color .2s}
+.soon-card .s-vote:hover{background:var(--orange);color:#1a0b02}
+.soon-card .s-vote[disabled]{border-color:rgba(79,224,176,.5);color:#4fe0b0;background:none;cursor:default}
+.conf-card.hidden{display:none}
+.c-type{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+.c-type.metier{background:rgba(255,138,61,.16);color:#ffb27a;border:1px solid rgba(255,138,61,.4)}
+.c-type.sujet{background:rgba(62,230,255,.12);color:#8ff0ff;border:1px solid rgba(62,230,255,.35)}
+.c-public{font-size:.82rem;color:#e6d7c8;margin:-2px 0 8px;font-style:italic}
+.conf-card.soon{cursor:default;filter:grayscale(1);opacity:.55}
+.conf-card.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.c-soon{display:inline-block;margin-top:12px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#cfd6e0;border:1px dashed rgba(255,255,255,.35);padding:4px 12px;border-radius:20px}
+.conf-card:hover,.conf-card:focus-visible{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 60px -20px var(--accent)}
+.conf-card .card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .5s,transform 1.2s}
+.conf-card:hover .card-img{opacity:.75;transform:scale(1.05)}
+.conf-card canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.conf-card .card-body{position:relative;z-index:2;padding:28px;background:linear-gradient(0deg,rgba(5,8,16,.96) 0%,rgba(5,8,16,.7) 55%,transparent)}
+.conf-card .c-num{font-family:var(--ff-title);font-size:.78rem;letter-spacing:.3em;color:var(--accent)}
+.conf-card h3{font-family:var(--ff-title);font-weight:600;font-size:1.6rem;margin:6px 0 6px}
+.conf-card p{color:var(--muted);font-size:.93rem}
+.conf-card .more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.85rem;color:var(--accent)}
+.conf-card .more::after{content:"→";transition:transform .3s}
+.conf-card:hover .more::after{transform:translateX(5px)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tags span{font-size:.72rem;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.15);color:#c9d6ea}
+
+/* ---------- MODALE ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(2,4,9,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fade .4s ease}
+.modal-box{position:relative;width:min(980px,100%);max-height:92vh;overflow-y:auto;border-radius:24px;border:1px solid var(--line);background:#060a14;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.modal-visual{position:relative;height:300px;overflow:hidden}
+.modal-visual canvas{position:absolute;inset:0;width:100%;height:100%}
+.modal-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.modal-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060a14,transparent 60%)}
+.modal-visual .m-title{position:absolute;left:36px;bottom:20px;z-index:2}
+.modal-visual .m-title small{font-family:var(--ff-title);color:var(--accent);letter-spacing:.3em;font-size:.78rem}
+.modal-visual .m-title h3{font-family:var(--ff-title);font-size:clamp(1.7rem,4vw,2.6rem);font-weight:600;line-height:1.1}
+.modal-content{padding:20px 36px 36px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px}
+.modal-content .m-sub{color:var(--accent);font-family:var(--ff-title);font-size:1.1rem;margin-bottom:12px}
+.modal-content p{color:#c9d6ea;margin-bottom:12px}
+.modal-content h4{font-family:var(--ff-title);font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.modal-content ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.modal-content li{padding-left:22px;position:relative;color:#c9d6ea;font-size:.93rem}
+.modal-content li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.m-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.m-close{position:absolute;top:14px;right:14px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid var(--line);font-size:1.3rem;display:grid;place-items:center}
+.m-nav{position:absolute;top:130px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid var(--line);display:grid;place-items:center}
+.m-prev{left:14px}.m-next{right:14px}
+@media (max-width:760px){.modal-content{grid-template-columns:1fr;padding:16px 22px 28px}.modal-visual{height:230px}.modal-visual .m-title{left:22px}.m-nav{top:95px}.modal{padding:0}.modal-box{max-height:100vh;height:100%;border-radius:0}}
+
+/* ---------- À PROPOS ---------- */
+#apropos{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-grid p{color:#c9d6ea;margin-bottom:14px}
+.about-visual{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.about-visual img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.formats div{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.formats b{display:block;font-family:var(--ff-title);font-size:1.02rem;margin-bottom:4px}
+.formats span{font-size:.82rem;color:var(--muted)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.formats{grid-template-columns:1fr}}
+
+/* ---------- CONTACT ---------- */
+#contact{background:radial-gradient(ellipse at 20% 100%,rgba(139,92,255,.14),transparent 60%),var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form .full{grid-column:1/-1}
+.contact-form label{font-size:.78rem;color:var(--muted);letter-spacing:.06em;display:flex;flex-direction:column;gap:6px}
+.contact-form input,.contact-form select,.contact-form textarea{font:inherit;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--cyan)}
+.contact-form select option{background:#0b1220}
+.contact-form textarea{min-height:130px;resize:vertical}
+.form-msg{font-size:.85rem;color:var(--cyan);min-height:1.4em}
+.form-msg.err{color:#ff9a7a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.contact-form button[disabled]{opacity:.6;cursor:wait}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr}}
+
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+
+/* ---------- MANIFESTE ---------- */
+.manifesto{min-height:470px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 22px;background:radial-gradient(ellipse at 50% 120%,rgba(0,177,226,.2),transparent 55%),linear-gradient(120deg,#081421,#0c1928 55%,#09121d);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.manifesto .num{position:relative;z-index:1;font-family:var(--ff-title);color:var(--cyan);font-size:.82rem;letter-spacing:.3em}
+.manifesto h2{position:relative;z-index:1;margin:14px 0 0;font-family:var(--ff-title);font-weight:600;font-size:clamp(2.2rem,5.5vw,4.6rem);letter-spacing:-.03em;line-height:1.05}
+.manifesto h2 span{color:var(--cyan)}
+.manifesto p.m-text{position:relative;z-index:1;max-width:520px;color:var(--muted);margin:20px 0 28px}
+.manifesto .btn{position:relative;z-index:1}
+.manifesto-orb{position:absolute;width:370px;height:370px;border-radius:50%;border:1px solid rgba(98,234,255,.14);box-shadow:inset 0 0 80px rgba(0,200,242,.06),0 0 100px rgba(0,200,242,.05)}
+.anim-on .manifesto-orb{animation:orbdrift 16s linear infinite}
+.manifesto-orb::before,.manifesto-orb::after{content:"";position:absolute;inset:18%;border:1px solid rgba(98,234,255,.18);border-radius:50%;transform:rotateX(68deg)}
+.manifesto-orb::after{transform:rotateY(68deg)}
+@keyframes orbdrift{to{transform:rotate(360deg)}}
+@media (max-width:600px){.manifesto{min-height:420px}.manifesto-orb{width:260px;height:260px}}
+.about-modal .modal-box{width:min(680px,100%)}
+.about-modal .about-body{padding:46px 40px 36px}
+.about-body h3{font-family:var(--ff-title);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:600;margin:8px 0 18px}
+.about-body p{color:#c9d6ea;margin-bottom:14px}
+.about-body .quote{border-left:2px solid var(--cyan);padding-left:18px;color:var(--cyan);font-style:italic}
+@media (max-width:760px){.about-modal .about-body{padding:56px 22px 30px}}
+.metiers{list-style:none;margin:4px 0 18px;display:flex;flex-direction:column;gap:8px}
+.metiers li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:#c9d6ea}
+.metiers b{color:var(--text)}
+.metiers span{margin-left:auto;font-size:.72rem;padding:2px 10px;border-radius:20px;background:rgba(62,230,255,.12);color:var(--cyan)}
+.metiers span.soon{background:rgba(255,138,61,.12);color:var(--orange)}
+
+
+/* ---------- EXPOSITION INTERACTIVE ---------- */
+.expo{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at 30% 60%,#0d1a30,#04070e 70%);display:flex;flex-direction:column;opacity:0;transition:opacity .4s ease}
+.expo.open{opacity:1}
+.expo[hidden]{display:none}
+.expo-top{display:flex;align-items:center;gap:24px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.expo-title small{display:block;font-size:.66rem;letter-spacing:.3em;color:var(--orange)}
+.expo-title b{font-family:var(--ff-title);font-size:1.3rem;font-weight:600}
+.expo-steps{display:flex;gap:6px;margin-left:auto;margin-right:56px;flex-wrap:wrap}
+.expo-steps button{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;border:1px solid var(--line);font-size:.8rem;color:var(--muted);transition:all .25s}
+.expo-steps button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:.72rem;color:var(--text)}
+.expo-steps button.done i{background:rgba(255,138,61,.3)}
+.expo-steps button[aria-current="true"]{color:var(--text);border-color:var(--orange);background:rgba(255,138,61,.12)}
+.expo-steps button[aria-current="true"] i{background:var(--orange);color:#1a0b02}
+.expo-close{position:absolute;top:12px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:1.4rem;display:grid;place-items:center;background:rgba(0,0,0,.4)}
+.expo-main{flex:1;display:grid;grid-template-columns:1fr 380px;min-height:0}
+.expo-stage{position:relative;min-height:0}
+.expo-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.expo-hint{position:absolute;left:18px;bottom:14px;font-size:.78rem;color:var(--cyan);letter-spacing:.05em;pointer-events:none;background:rgba(4,8,16,.6);padding:5px 12px;border-radius:20px}
+.x-tip{position:absolute;display:none;pointer-events:none;max-width:240px;background:rgba(8,14,28,.95);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.8rem;color:#c9d6ea;z-index:3}
+.expo-panel{border-left:1px solid var(--line);padding:26px 26px 22px;overflow-y:auto;display:flex;flex-direction:column;background:rgba(6,10,20,.6)}
+.expo-panel .x-num{font-size:.72rem;letter-spacing:.28em;color:var(--orange)}
+.expo-panel h3{font-family:var(--ff-title);font-size:1.45rem;font-weight:600;line-height:1.2;margin:8px 0 14px}
+#xText p{color:#c9d6ea;font-size:.93rem;margin-bottom:12px;opacity:0;animation:xin .7s ease forwards}
+@keyframes xin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#xUi{display:flex;flex-direction:column;gap:12px;margin:8px 0 16px}
+.x-btns{display:flex;flex-wrap:wrap;gap:8px}
+.x-btns button{padding:8px 14px;border-radius:24px;border:1px solid var(--line);font-size:.82rem;color:#dbe6f5;transition:all .2s}
+.x-btns button:hover{border-color:var(--cyan)}
+.x-btns button[aria-pressed="true"]{background:var(--cyan);color:#04121a;border-color:var(--cyan)}
+.x-slider{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:#dbe6f5}
+.x-slider span{display:flex;justify-content:space-between}
+.x-slider output{color:var(--orange);font-weight:600}
+.x-slider input{accent-color:var(--orange);width:100%}
+.x-info,.x-stats{font-size:.86rem;color:#c9d6ea;padding:10px 14px;border-radius:12px;background:rgba(62,230,255,.06);border:1px solid rgba(62,230,255,.15);min-height:44px}
+.x-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.x-compo{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:.72rem;font-weight:600}
+.x-compo div{display:grid;place-items:center;color:#fff}
+.x-terrain{margin-top:auto;padding:12px 16px;border-left:3px solid var(--orange);background:rgba(255,138,61,.08);border-radius:0 12px 12px 0;font-size:.86rem;color:#e6d7c8}
+.x-terrain b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:4px}
+.expo-nav{display:flex;gap:10px;margin-top:16px}
+.expo-nav button{flex:1;padding:11px;border-radius:30px;border:1px solid var(--line);font-size:.85rem}
+.expo-nav #xNext{background:var(--orange);color:#1a0b02;border-color:var(--orange);font-weight:600}
+.expo-nav button:disabled{opacity:.35;cursor:default}
+.expo-badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;padding:3px 10px;border-radius:20px;background:rgba(255,138,61,.15);color:var(--orange);border:1px solid rgba(255,138,61,.35)}
+@media (max-width:900px){
+  .expo-top{padding:10px 14px;gap:10px}.expo-title b{font-size:1.05rem}
+  .expo-steps{margin:0;width:100%;order:3}.expo-steps button{padding:6px 10px;font-size:.72rem}.expo-steps button span{display:none}
+  .expo-main{grid-template-columns:1fr;grid-template-rows:52vh 1fr}
+  .expo-panel{border-left:0;border-top:1px solid var(--line);padding:18px}
+}
+
+/* ---------- TOAST (clic droit) ---------- */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:120;background:rgba(10,18,32,.95);border:1px solid var(--cyan);color:var(--text);padding:12px 22px;border-radius:30px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="anim-on">
+
+<!-- ================= PAGE D'ENTRÉE ================= -->
+<div id="entree" role="dialog" aria-label="Entrée du site">
+  <div class="kb">
+    <img src="images/entree-salle-ecran-leger-2027.webp" alt="Conférence devant un écran géant montrant un atome">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="entree-shade"></div>
+  <div class="entree-content">
+    <h1>Les mini-conférences<br>de <em>Luc Bénart</em></h1>
+    <p class="entree-sub">Ce que la physique quantique dit de votre métier</p>
+    <div class="enter-wrap">
+      <button class="enter-btn" type="button" id="enterBtn"><i></i>Entrer</button>
+      <span class="enter-note">en plein écran</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EN-TÊTE ================= -->
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a href="#accueil" class="logo"><i></i>LUC BÉNART</a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#univers">L'atome</a>
+      <a href="#conferences">Conférences</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+      <button class="tool-btn" id="animToggle" type="button" aria-pressed="true" title="Activer / désactiver les animations">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></svg>
+      </button>
+      <button class="tool-btn" id="fsToggle" type="button" title="Plein écran">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </nav>
+    <button class="tool-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= COUVERTURE ================= -->
+<section class="hero" id="accueil" data-cover="0">
+  <!-- Couverture 1 : pupitre + atome bleu -->
+  <div class="hero-layer is-active" data-cover="0">
+    <div class="kb">
+      <img src="images/couverture-pupitre-leger-2027.webp" alt="Luc Bénart au pupitre devant un atome lumineux et l'espace-temps">
+      <canvas></canvas>
+    </div>
+  </div>
+  <div class="hero-shade"></div>
+
+  <div class="hero-content">
+    <div class="kicker">Mini-conférences de vulgarisation</div>
+    <h1>La physique,<br><em>de l'atome aux étoiles</em></h1>
+    <p class="lead">Des conférences courtes et vivantes pour comprendre le feu, l'énergie, les particules et l'étrange monde quantique — sans équations compliquées.</p>
+    <div class="cta-row">
+      <a href="#conferences" class="btn btn-primary">Voir les conférences</a>
+      <a href="#contact" class="btn btn-ghost">Réserver une date</a>
+    </div>
+  </div>
+  <a href="#univers" class="scroll-down" aria-label="Descendre"></a>
+</section>
+
+<!-- ================= L'ATOME EN 3D ================= -->
+<section id="univers" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">01 — UNIVERS QUANTIQUE</div>
+      <h2>Un électron ne tourne pas autour du noyau</h2>
+      <p>Oubliez la petite planète sur son orbite. En physique quantique, l'électron est décrit par un <strong>nuage de probabilité</strong> : chaque point lumineux ci-dessous est un endroit où l'on pourrait le trouver si on le mesurait. Faites tourner l'atome et changez d'orbitale.</p>
+    </div>
+    <div class="atom-grid">
+      <div class="atom-stage reveal">
+        <canvas id="atom3d" aria-label="Atome d'hydrogène en 3D : nuage de probabilité de l'électron"></canvas>
+        <div class="atom-legend">
+          <span><i style="background:#5ce8ff;box-shadow:0 0 8px #5ce8ff"></i>phase +</span>
+          <span><i style="background:#a26bff;box-shadow:0 0 8px #a26bff"></i>phase −</span>
+        </div>
+        <div class="atom-hint">Glissez pour faire tourner</div>
+      </div>
+      <div class="reveal">
+        <div class="orb-btns" role="group" aria-label="Choix de l'orbitale">
+          <button type="button" data-orb="1s" aria-pressed="true">1s</button>
+          <button type="button" data-orb="2s" aria-pressed="false">2s</button>
+          <button type="button" data-orb="2p" aria-pressed="false">2p</button>
+          <button type="button" data-orb="3d" aria-pressed="false">3d</button>
+        </div>
+        <div class="orb-info" id="orbInfo" aria-live="polite"></div>
+        <div class="note">Le noyau est ici énormément grossi : en réalité, il est environ <strong>100 000 fois plus petit</strong> que l'atome. Si l'atome avait la taille d'un stade, le noyau serait une bille posée au centre.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFÉRENCES ================= -->
+<section id="conferences" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">02 — LES MINI-CONFÉRENCES</div>
+      <h2>Quatre portes d'entrée vers la physique</h2>
+      <p>Chaque conférence a son propre univers. Survolez une vignette pour l'animer, cliquez pour découvrir son contenu.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filtrer les conférences">
+      <button type="button" data-filter="all" aria-pressed="true">Toutes</button>
+      <button type="button" data-filter="metier" aria-pressed="false">Conférences métiers</button>
+      <button type="button" data-filter="sujet" aria-pressed="false">Grands sujets</button>
+    </div>
+    <div class="conf-grid" id="confGrid"></div>
+    <div class="soon-wrap" id="soonWrap">
+      <div class="soon-head">
+        <h3>Bientôt : d'autres métiers à l'échelle de l'atome</h3>
+        <p>Ces conférences sont en préparation. Dites-moi lesquelles vous attendez : cela m'aidera à choisir les prochaines.</p>
+        <p class="soon-note"><span aria-hidden="true">✉</span> Ce vote est bien réel : chaque clic sur « Ça m'intéresse » m'est transmis et comptabilisé, et c'est lui qui décidera de l'ordre des prochaines conférences. Merci de ne voter que pour celles qui vous intéressent vraiment.</p>
+        <p class="soon-carte"><b>Soirées à la carte :</b> certains métiers se racontent en peu de temps. On peut en réunir deux, trois ou quatre dans une même soirée : venu pour le vôtre, vous découvrirez celui des autres.</p>
+      </div>
+      <div class="soon-grid" id="soonGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTE ================= -->
+<section class="manifesto" id="demarche">
+  <div class="manifesto-orb" aria-hidden="true"></div>
+  <div class="num">LA SCIENCE COMME AVENTURE COLLECTIVE</div>
+  <h2>Questionner.<br><span>Comprendre.</span> Transmettre.</h2>
+  <p class="m-text">La science n'est pas un catalogue de réponses : c'est une méthode pour apprendre à mieux poser les questions.</p>
+  <button class="btn btn-primary" type="button" id="openDemarche">En savoir plus sur ma démarche ↗</button>
+</section>
+
+<!-- ================= À PROPOS ================= -->
+<section id="apropos" class="sec">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:24px">
+        <div class="num">03 — LE CONFÉRENCIER</div>
+        <h2>Luc Bénart</h2>
+      </div>
+      <!-- TEXTE À COMPLÉTER AVEC TON PARCOURS -->
+      <p>Passionné de sciences, Luc Bénart propose des mini-conférences de vulgarisation pour rendre la physique accessible à tous : des formats courts, illustrés et vivants, où l'on comprend les grandes idées sans équations compliquées.</p>
+      <p>Du feu de bougie aux particules du CERN, chaque conférence part d'une question simple pour arriver aux découvertes qui ont changé notre vision du monde.</p>
+      <div class="formats">
+        <div><b>Écoles &amp; collèges</b><span>Éveiller la curiosité scientifique</span></div>
+        <div><b>Médiathèques</b><span>Conférences tout public</span></div>
+        <div><b>Associations</b><span>Soirées découverte</span></div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <img src="images/conferencier-pupitre-public-leger-2027.webp" alt="Luc Bénart en conférence" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="sec">
+  <div class="wrap contact-grid">
+    <div class="sec-head reveal">
+      <div class="num">04 — CONTACT</div>
+      <h2>Organiser une mini-conférence</h2>
+      <p>Une école, une médiathèque, une association, un festival ? Décrivez votre projet : public, date souhaitée, conférence choisie, ou plusieurs sujets courts réunis dans une même soirée. Je vous réponds rapidement.</p>
+    </div>
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <label>Nom<input name="nom" required autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Organisme<input name="organisme" autocomplete="organization"></label>
+      <label>Conférence
+        <select name="conf" id="confSelect"><option value="">— Au choix —</option></select>
+      </label>
+      <label class="full">Message<textarea name="message" required></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+        <span class="form-msg" id="formMsg" role="status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= PHOTO DE FIN ================= -->
+<figure class="photo-fin">
+  <img src="images/conferencier-pupitre-public-leger-2027.webp" alt="Luc Bénart en conférence" loading="lazy">
+  <figcaption>À bientôt pour une prochaine conférence<small>Questionner · Comprendre · Transmettre</small></figcaption>
+</figure>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Luc Bénart — Mini-conférences de vulgarisation scientifique</span>
+    <a href="#accueil" style="text-decoration:none">Haut de page ↑</a>
+  </div>
+</footer>
+
+<!-- ================= MODALE ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" id="modalBox" tabindex="-1">
+    <button class="m-close" type="button" data-close aria-label="Fermer">×</button>
+    <button class="m-nav m-prev" type="button" id="mPrev" aria-label="Conférence précédente">‹</button>
+    <button class="m-nav m-next" type="button" id="mNext" aria-label="Conférence suivante">›</button>
+    <div class="modal-visual">
+      <img id="mImg" alt="" hidden>
+      <canvas id="mCanvas"></canvas>
+      <div class="m-title"><small id="mNum"></small><h3 id="mTitle"></h3></div>
+    </div>
+    <div class="modal-content">
+      <div>
+        <div class="m-sub" id="mSub"></div>
+        <div id="mText"></div>
+        <div class="tags" id="mTags"></div>
+        <div class="m-actions">
+          <button type="button" class="btn btn-primary" id="mExpo" hidden style="background:var(--orange);color:#1a0b02">Entrer dans l'exposition 🔥</button>
+          <a href="#contact" class="btn btn-ghost" data-close id="mBook">Réserver cette conférence</a>
+        </div>
+      </div>
+      <div>
+        <h4>Ce que l'on découvre</h4>
+        <ul id="mList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FICHE « LA DÉMARCHE » ================= -->
+<div class="modal about-modal" id="modalDemarche" role="dialog" aria-modal="true" aria-labelledby="demTitle" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" tabindex="-1">
+    <button class="m-close" type="button" data-close aria-label="Fermer">×</button>
+    <div class="about-body">
+      <div class="kicker">Ma démarche</div>
+      <h3 id="demTitle">Raconter votre métier à l'échelle de l'atome</h3>
+      <p><strong>Hier.</strong> Dans les années 80 et 90, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire.</p>
+      <p><strong>La pause.</strong> Avec Internet, tout le savoir devenait accessible. J'ai cru que les passeurs n'étaient plus utiles : j'ai arrêté.</p>
+      <p><strong>Le retour.</strong> Fake news, désinformation, croyances en hausse : l'accès à l'information ne suffit pas. Le savoir se transmet par l'échange humain. J'ai donc repris.</p>
+      <p><strong>Ma nouvelle approche.</strong> Je prends un métier et je le raconte à l'échelle microscopique : ce qui se passe, au niveau de la physique quantique, dans vos gestes de tous les jours.</p>
+      <ul class="metiers">
+        <li><b>Pompiers</b> — la physique du feu <span>disponible</span></li>
+        <li><b>Cuisiniers</b> — la physique en cuisine <span class="soon">bientôt</span></li>
+        <li><b>D'autres métiers</b> <span class="soon">à venir</span></li>
+      </ul>
+      <p><strong>Et toujours</strong> les mini-conférences sur les grands sujets : énergie, particules, physique quantique…</p>
+      <p class="quote">Le savoir ne s'accumule pas : il se partage, se questionne et se défend.</p>
+      <div class="m-actions"><a href="mailto:lucbenart@gmail.com?subject=Prise%20de%20contact" class="btn btn-primary">Me contacter par mail ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EXPOSITION « AU CŒUR D'UNE FLAMME » ================= -->
+<div class="expo" id="expo" role="dialog" aria-modal="true" aria-labelledby="xTitle" hidden>
+  <header class="expo-top">
+    <div class="expo-title"><small>EXPOSITION INTERACTIVE</small><b>Au cœur d'une flamme</b></div>
+    <nav class="expo-steps" aria-label="Étapes de l'exposition">
+      <button type="button"><i>1</i><span>Le soleil</span></button>
+      <button type="button"><i>2</i><span>Le bois et l'air</span></button>
+      <button type="button"><i>3</i><span>La barrière</span></button>
+      <button type="button"><i>4</i><span>La chaîne</span></button>
+      <button type="button"><i>5</i><span>La lumière</span></button>
+    </nav>
+    <button class="expo-close" type="button" aria-label="Quitter l'exposition">×</button>
+  </header>
+  <div class="expo-main">
+    <div class="expo-stage"><canvas id="expoCanvas" aria-label="Animation interactive de l'étape"></canvas><div class="expo-hint" id="xHint"></div></div>
+    <aside class="expo-panel">
+      <div class="x-num" id="xNum"></div>
+      <h3 id="xTitle"></h3>
+      <div id="xText"></div>
+      <div id="xUi"></div>
+      <div class="x-terrain"><b>Sur le terrain</b><span id="xTerrain"></span></div>
+      <div class="expo-nav"><button type="button" id="xPrev">← Précédent</button><button type="button" id="xNext">Étape suivante →</button></div>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =========================================================
+   RÉGLAGES — à modifier ici
+   ========================================================= */
+const EMAIL_CONTACT = "lucbenart@gmail.com";
+const WEB3FORMS_CLE = "469200a3-5dfa-4a31-b64d-63197b385637";          // ← coller ici la clé reçue par e-mail de web3forms.com (sinon : envoi par la messagerie)            // ← mettre ici ton adresse e-mail (ex. "luc@...") pour le formulaire
+
+/* Contenu des conférences.
+   img : laisser "" ou mettre l'adresse de l'image de la conférence (WebP). */
+const CONFS = [
+  { id:"feu", num:"01", cat:"metier", public:"Pour les pompiers, gendarmes, agents de sécurité et responsables de locaux", anim:"fire", accent:"#ff8a3d", img:"", expo:true,
+    title:"La physique du feu", sub:"Le saut quantique au service des pompiers",
+    short:"Dans une bûche qui brûle, des milliards d'atomes s'arrachent, se recombinent et sautent d'un niveau d'énergie à l'autre : une véritable explosion d'atomes dans la cheminée.",
+    tags:["Pompiers","Sécurité","Exposition interactive"],
+    text:["Pompiers, gendarmes, agents de sécurité, responsables de locaux : vous connaissez le feu sur le terrain. Cette conférence vous le montre à l'échelle de l'atome.",
+          "Pourquoi le bois ne brûle pas tout seul, ce que sont les fumées, comment la poudre casse la réaction en chaîne, d'où vient la lumière des flammes : la physique quantique éclaire des gestes de tous les jours."],
+    list:["Un morceau de soleil : comment la photosynthèse charge le bois d'énergie.",
+          "La barrière : pourquoi l'oxygène de l'air ne brûle pas le bois… jusqu'à l'allumette.",
+          "La réaction en chaîne : ce que fait vraiment l'extincteur.",
+          "Le saut quantique : l'électron retombe et rend la lumière du soleil."] },
+  { id:"medecine", num:"02", cat:"metier", public:"Pour les soignants et le public intéressé", anim:"pet", accent:"#4fe0b0", img:"",
+    title:"La médecine et les guérisseurs quantiques", sub:"« J'ai été soigné par la médecine quantique et des guérisseurs. »",
+    short:"Radio, IRM, PET-scan, radiothérapie : le récit d'un parcours de soins, et la rencontre avec ceux qui l'ont rendu possible.",
+    tags:["Soignants","Santé","Guérisseurs"],
+    text:["Infirmiers, aides-soignants, manipulateurs radio, pharmaciens, aidants : vous côtoyez chaque jour des machines qui soignent. Mais savez-vous ce qui se passe à l'intérieur ?",
+          "À travers mon propre parcours face au cancer, je vous présente les techniques qui m'ont soigné… et les guérisseurs qui les ont rendues possibles. Vous serez surpris de découvrir qui ils sont."],
+    list:["L'antimatière qu'on injecte dans les veines lors d'un PET-scan.",
+          "Les atomes de notre corps qui « chantent » dans l'IRM.",
+          "Un seul atome de platine contre une tumeur.",
+          "Le vrai visage des guérisseurs quantiques."] },
+  { id:"energie", num:"03", cat:"sujet", public:"Pour tous les curieux", anim:"energy", accent:"#3ee6ff", img:"",
+    title:"L'énergie", sub:"Rien ne se perd, tout se transforme",
+    short:"Ondes, chaleur, mouvement, lumière : comment l'énergie circule et se transforme.",
+    tags:["Ondes","Photons","E = hf"],
+    text:["L'énergie ne se crée pas et ne disparaît pas : elle passe d'une forme à une autre. C'est l'une des lois les plus solides de toute la physique.",
+          "La lumière, elle, transporte son énergie par petits paquets, les photons. Plus sa fréquence est élevée, plus chaque paquet est énergétique : c'est la célèbre relation E = hf."],
+    list:["Les grandes formes d'énergie : mouvement, chaleur, chimique, lumineuse, nucléaire.",
+          "La conservation de l'énergie, des montagnes russes au Soleil.",
+          "Planck (1900) et Einstein (1905) : la lumière est faite de quanta.",
+          "Pourquoi le bleu est plus énergétique que le rouge, et l'ultraviolet plus encore."] },
+  { id:"modele", num:"04", cat:"sujet", public:"Pour tous les curieux", anim:"standard", accent:"#b07cff", img:"",
+    title:"Le modèle standard", sub:"Les briques élémentaires de l'Univers",
+    short:"Quarks, leptons et bosons : les 17 particules dont tout est fait.",
+    tags:["Quarks","Leptons","Boson de Higgs"],
+    text:["Toute la matière que nous connaissons est construite à partir d'une poignée de particules élémentaires, rangées dans un tableau : le modèle standard.",
+          "Il décrit aussi comment ces particules interagissent, en échangeant d'autres particules : les bosons. Le dernier à avoir été découvert, le boson de Higgs, a été observé au CERN en 2012."],
+    list:["6 quarks, 6 leptons, 4 bosons d'interaction et le boson de Higgs.",
+          "De quoi est fait un proton : trois quarks liés par des gluons.",
+          "L'antimatière : des particules qui naissent et s'annihilent par paires.",
+          "Ce que le modèle n'explique pas encore : la gravitation, la matière noire."] },
+  { id:"quantique", num:"05", cat:"sujet", public:"Pour tous les curieux", anim:"quantum", accent:"#5c8dff", img:"",
+    title:"Physique quantique", sub:"Le monde étrange de l'infiniment petit",
+    short:"Nuages de probabilité, ondes et particules : bienvenue dans l'infiniment petit.",
+    tags:["Atome","Probabilités","Dualité"],
+    text:["À l'échelle des atomes, la matière ne se comporte plus comme dans notre quotidien : une particule peut se comporter comme une onde, et sa position n'est connue qu'en probabilité.",
+          "Cette physique, qui semble défier le bon sens, est pourtant la mieux vérifiée de toutes : sans elle, pas de laser, de LED, d'ordinateur ni d'IRM."],
+    list:["Les quanta : l'énergie s'échange par paquets.",
+          "La dualité onde-corpuscule et l'expérience des fentes d'Young.",
+          "L'électron n'orbite pas : il forme un nuage de probabilité (les orbitales).",
+          "Le principe d'incertitude de Heisenberg et le rôle de la mesure."] }
+];
+
+/* =========================================================
+   OUTILS GÉNÉRAUX
+   ========================================================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+const DPR = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.25 : 1.75);
+const Q = MOBILE ? 0.5 : 1;                 // facteur de quantité de particules
+let animOn = !RM && store.get('lb-anim') !== 'off';
+const rand = (a=1,b) => b===undefined ? Math.random()*a : a+Math.random()*(b-a);
+const gauss = () => { let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+const TAU = Math.PI*2;
+$('#year').textContent = new Date().getFullYear();
+
+/* Sprites lumineux pré-calculés (rapides à dessiner) */
+const spriteCache = {};
+function glow(r,g,b,L=.65){
+  const key = r+','+g+','+b+','+L; if (spriteCache[key]) return spriteCache[key];
+  const s = 64, c = document.createElement('canvas'); c.width = c.height = s;
+  const x = c.getContext('2d'), gr = x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+  const w = (v)=>Math.round(v+(255-v)*L);
+  gr.addColorStop(0,`rgba(${w(r)},${w(g)},${w(b)},1)`);
+  gr.addColorStop(.18,`rgba(${r},${g},${b},.85)`);
+  gr.addColorStop(.45,`rgba(${r},${g},${b},.25)`);
+  gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+  x.fillStyle = gr; x.fillRect(0,0,s,s);
+  return spriteCache[key] = c;
+}
+function dot(ctx, spr, x, y, size, a){ if(a<=0)return; ctx.globalAlpha = Math.min(1,a); ctx.drawImage(spr, x-size/2, y-size/2, size, size); }
+
+/* =========================================================
+   ORBITALES DE L'HYDROGÈNE (vraies densités |ψ|²)
+   ========================================================= */
+const ORB = {
+  '1s':{ R:r=>Math.exp(-r),            Y:c=>1,         Y2max:1, rmax:9,  scale:1/3.3 },
+  '2s':{ R:r=>(2-r)*Math.exp(-r/2),    Y:c=>1,         Y2max:1, rmax:22, scale:1/10.5 },
+  '2p':{ R:r=>r*Math.exp(-r/2),        Y:c=>c,         Y2max:1, rmax:20, scale:1/9.5 },
+  '3d':{ R:r=>r*r*Math.exp(-r/3),      Y:c=>3*c*c-1,   Y2max:4, rmax:34, scale:1/16 }
+};
+for (const k in ORB){ // table de répartition radiale P(r) = r² R(r)²
+  const o = ORB[k], N = 1600; o.cdf = new Float32Array(N); let acc = 0;
+  for (let i=0;i<N;i++){ const r=(i+.5)/N*o.rmax, R=o.R(r); acc += r*r*R*R; o.cdf[i]=acc; }
+  for (let i=0;i<N;i++) o.cdf[i]/=acc;
+}
+function sampleOrbital(key, n){
+  const o = ORB[key], N = o.cdf.length, pos = new Float32Array(n*3), sign = new Int8Array(n);
+  for (let i=0;i<n;i++){
+    const u = Math.random(); let lo=0, hi=N-1;
+    while (lo<hi){ const m=(lo+hi)>>1; if (o.cdf[m]<u) lo=m+1; else hi=m; }
+    const r = (lo+Math.random())/N*o.rmax;
+    let c, y; do { c = Math.random()*2-1; y = o.Y(c); } while (Math.random()*o.Y2max > y*y);
+    const ph = Math.random()*TAU, s = Math.sqrt(1-c*c);
+    pos[i*3]   = r*s*Math.cos(ph)*o.scale;
+    pos[i*3+1] = r*c*o.scale;            // axe de l'orbitale = vertical
+    pos[i*3+2] = r*s*Math.sin(ph)*o.scale;
+    sign[i] = (o.R(r)*o.Y(c)) >= 0 ? 1 : -1;
+  }
+  return {pos, sign, n};
+}
+
+/* =========================================================
+   MOTEUR D'ANIMATION (une seule boucle, pause hors écran)
+   ========================================================= */
+const anims = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.target._anim) e.target._anim.visible = e.isIntersecting; }), {rootMargin:'80px'});
+function makeAnim(canvas, factory, opts={}){
+  const ctx = canvas.getContext('2d');
+  const a = { canvas, ctx, w:0, h:0, visible:true, enabled:true, speed:opts.speed??1, targetSpeed:opts.speed??1, opts };
+  const impl = factory(a, opts);
+  a.resize = () => {
+    const w = canvas.offsetWidth, h = canvas.offsetHeight; if (!w || !h) return;
+    a.w = w; a.h = h; canvas.width = Math.round(w*DPR); canvas.height = Math.round(h*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0); impl.resize && impl.resize(w,h);
+  };
+  a.step = (dt,t) => { if (!a.w) a.resize(); if (!a.w) return; a.speed += (a.targetSpeed-a.speed)*Math.min(1,dt*3); impl.step(dt*a.speed, t); };
+  a.destroy = () => { anims.delete(a); io.unobserve(canvas); };
+  canvas._anim = a; io.observe(canvas); anims.add(a); a.resize();
+  return a;
+}
+let last = performance.now(), T = 0, rafId = 0;
+const extraLoops = new Set();
+function loop(now){
+  const dt = Math.max(0, Math.min(.05, (now-last)/1000)); last = Math.max(last, now); T += dt;
+  for (const a of anims) if (a.visible && a.enabled) a.step(dt, T);
+  for (const f of extraLoops) f(dt, T);
+  rafId = requestAnimationFrame(loop);
+}
+function startLoop(){ if (!rafId){ last = performance.now(); rafId = requestAnimationFrame(loop); } }
+function stopLoop(){ cancelAnimationFrame(rafId); rafId = 0; }
+function stillFrame(){ for (const a of anims){ a.resize(); for (let i=0;i<40;i++) a.step(1/30, T+=1/30); } for (const f of extraLoops) f(0,T); }
+window.addEventListener('resize', () => { for (const a of anims) a.resize(); if (!animOn) stillFrame(); });
+
+/* =========================================================
+   ANIMATIONS DE LA COUVERTURE (calées sur chaque objet de chaque image)
+   ========================================================= */
+const flareCache = {};
+function flare(r,g,b){ // étoile à 4 branches + halo
+  const key = r+','+g+','+b; if (flareCache[key]) return flareCache[key];
+  const s = 128, c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+  x.drawImage(glow(r,g,b), s*.28, s*.28, s*.44, s*.44);
+  for (const hz of [true,false]){
+    const gr = hz ? x.createLinearGradient(0,0,s,0) : x.createLinearGradient(0,0,0,s);
+    gr.addColorStop(0,`rgba(${r},${g},${b},0)`); gr.addColorStop(.42,`rgba(${r},${g},${b},.55)`);
+    gr.addColorStop(.5,'rgba(255,255,255,1)'); gr.addColorStop(.58,`rgba(${r},${g},${b},.55)`); gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+    x.fillStyle = gr; hz ? x.fillRect(0,s/2-1.3,s,2.6) : x.fillRect(s/2-1.3,0,2.6,s);
+  }
+  return flareCache[key] = c;
+}
+function drawFlare(c, spr, x, y, size, ang, al){ if (al<=0.01) return; c.globalAlpha = Math.min(1,al); c.save(); c.translate(x,y); c.rotate(ang); c.drawImage(spr,-size/2,-size/2,size,size); c.restore(); }
+const easeOut = k => 1-Math.pow(1-k,3), easeIO = k => k<.5 ? 4*k*k*k : 1-Math.pow(-2*k+2,3)/2;
+
+/* ---- Bibliothèque d'effets ---- */
+const FX = {
+  // étoiles qui scintillent en croix
+  stars(H,o){ let L = []; const spr = flare(190,225,255);
+    return { resize(){ L = []; for (let i=0;i<o.n*Q;i++) L.push({x:rand(o.area[0],o.area[2]), y:rand(o.area[1],o.area[3]), ph:rand(TAU), sp:rand(.4,1.8), sz:rand(.6,1.5), r:Math.random()<.3?.785:0}); },
+      step(c,dt,t){ for (const s of L){ const tw = Math.pow(.5+.5*Math.sin(t*s.sp+s.ph),10); if (tw<.03) continue; const [x,y] = H.P(s.x,s.y); drawFlare(c,spr,x,y,H.K*.03*s.sz*(.4+tw),s.r,tw); } } }; },
+
+  // points lumineux : « excite » = bouffées d'énergie aléatoires, « twinkle » = scintillement
+  flares(H,o){ const spr = flare(...o.color), g = glow(...o.color), sw = glow(255,255,255);
+    const S = o.pts.map(p => ({p, e:0, ph:rand(TAU)})); let next = 0; const beams = [];
+    return { step(c,dt,t){ const K = H.K;
+      if (o.mode === 'excite'){ next -= dt; if (next<=0){ const s = S[(Math.random()*S.length)|0]; s.e = 1; next = rand(o.every*.4,o.every*1.4);
+          if (o.beamTo && Math.random()<.45) beams.push({from:s.p, life:0, seed:Math.random()}); } }
+      for (const s of S){ const [x,y] = H.P(...s.p);
+        if (o.mode === 'excite'){ s.e = Math.max(0, s.e-dt*1.1); const base = .55+.45*Math.sin(t*2.3+s.ph);
+          dot(c,g,x,y,K*o.size*(3.5+s.e*4),.35*base+s.e*.75); dot(c,sw,x,y,K*o.size*1.4,.45+.3*base);
+          if (s.e>0){ drawFlare(c,spr,x,y,K*o.size*10*easeOut(s.e),t*.4+s.ph,s.e*.8);
+            c.globalAlpha = s.e*.7; c.strokeStyle = `rgb(${o.color})`; c.lineWidth = 1.5; c.beginPath(); c.arc(x,y,K*o.size*(1+(1-s.e)*9),0,TAU); c.stroke(); }
+        } else { const tw = .5+.5*Math.sin(t*(1.3+s.ph*.3)+s.ph); drawFlare(c,spr,x,y,K*o.size*(6+tw*8),s.ph,.35+tw*.65); dot(c,g,x,y,K*o.size*5,.4+tw*.4); }
+      }
+      // faisceau d'énergie vers le noyau (transfert d'énergie)
+      for (let i=beams.length-1;i>=0;i--){ const b = beams[i]; b.life += dt*1.6; if (b.life>1){ beams.splice(i,1); continue; }
+        const [x0,y0] = H.P(...b.from), [x1,y1] = H.P(...o.beamTo), u = easeIO(Math.min(1,b.life*1.4));
+        c.globalAlpha = (1-b.life)*.8; c.strokeStyle = `rgb(${o.color})`; c.lineWidth = 2; c.beginPath(); c.moveTo(x0,y0);
+        const steps = 14; for (let k=1;k<=steps;k++){ const v = k/steps*u, j = Math.sin(v*30+b.seed*20)*K*.004*(1-v); c.lineTo(x0+(x1-x0)*v+j, y0+(y1-y0)*v-j); } c.stroke();
+        dot(c,sw,x0+(x1-x0)*u,y0+(y1-y0)*u,K*.02,(1-b.life)); }
+    } }; },
+
+  // noyau : cœur qui respire, ondes de choc, nucléons qui scintillent, gerbes d'étincelles
+  nucleus(H,o){ const g = glow(...o.color), sw = glow(255,255,255), spr = flare(...o.color), rings = [], sparks = []; let rt = 0;
+    return { step(c,dt,t){ const K = H.K, [x,y] = H.P(...o.at), R = o.r*K;
+      const p = .8+.2*Math.sin(t*2.4)+.08*Math.sin(t*9.1);
+      dot(c,g,x,y,R*4.5*p,.45); dot(c,sw,x,y,R*1.3*p,.6); drawFlare(c,spr,x,y,R*7*p,t*.15,.4);
+      rt -= dt; if (rt<=0){ rings.push(0); rt = o.ringEvery||1.6; }
+      c.lineWidth = 2; c.strokeStyle = `rgb(${o.color})`;
+      for (let i=rings.length-1;i>=0;i--){ rings[i] += dt*.55; const k = rings[i]; if (k>1){ rings.splice(i,1); continue; }
+        c.globalAlpha = (1-k)*.75; c.beginPath(); c.ellipse(x,y,R*(1+k*5),R*(1+k*5)*(o.flat||1),0,0,TAU); c.stroke(); }
+      if (o.twinkle) o.twinkle.forEach((q,i) => { const tw = Math.pow(.5+.5*Math.sin(t*3+i*1.7),6); const [a,b] = H.P(...q); drawFlare(c,flare(255,220,190),a,b,K*.03*(.4+tw),i,tw); });
+      if (o.sparks){ if (Math.random() < 30*dt) { const an = rand(TAU), v = rand(.08,.2)*K; sparks.push({x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,l:0,m:rand(.5,1.1)}); }
+        for (let i=sparks.length-1;i>=0;i--){ const s = sparks[i]; s.l += dt; if (s.l>s.m){ sparks.splice(i,1); continue; } s.x += s.vx*dt; s.y += s.vy*dt; s.vx *= .985; s.vy *= .985;
+          dot(c, s.l<.3?sw:g, s.x, s.y, K*.009, 1-s.l/s.m); } }
+    } }; },
+
+  // nuage électronique probabiliste
+  cloud(H,o){ const L = [], g = glow(...o.color), sw = glow(255,255,255);
+    function nw(p){ const r = -Math.log(Math.random()*Math.random()*Math.random())/3.2, th = rand(TAU);
+      p.x = Math.cos(th)*r; p.y = Math.sin(th)*r*o.flat; p.l = 0; p.m = rand(.2,.9); p.s = rand(3,7); return p; }
+    return { resize(){ L.length = 0; for (let i=0;i<o.n*Q;i++){ const p = nw({}); p.l = Math.random()*p.m; L.push(p); } },
+      step(c,dt,t){ const K = H.K, [cx,cy] = H.P(...o.at), R = o.r*K;
+        for (const p of L){ p.l += dt; if (p.l>p.m) nw(p); const al = Math.sin(p.l/p.m*Math.PI);
+          dot(c, Math.random()<.01?sw:g, cx+p.x*R, cy+p.y*R, p.s*K/1500, al); } } }; },
+
+  // électrons qui s'allument en vague tournante autour du noyau
+  chase(H,o){ const g = glow(...o.color), spr = flare(...o.color), sw = glow(255,255,255);
+    const S = o.pts.map(p => ({p, a:Math.atan2((p[1]-o.center[1])*H.ih, (p[0]-o.center[0])*H.iw)}));
+    return { step(c,dt,t){ const K = H.K, ph = t*1.6;
+      for (const s of S){ const [x,y] = H.P(...s.p);
+        let k = 0; for (const off of [0, Math.PI]){ let d = Math.abs(((s.a-ph-off)%TAU+TAU)%TAU); d = Math.min(d, TAU-d); k = Math.max(k, Math.exp(-d*d/.18)); }
+        dot(c,g,x,y,K*o.size*(3+k*7),.25+k*.8); dot(c,sw,x,y,K*o.size*1.5,.4+k*.6);
+        if (k>.5) drawFlare(c,spr,x,y,K*o.size*14*k,.785,k); } } }; },
+
+  // grands éclats lumineux qui tournent
+  rays(H,o){ const spr = flare(...o.color), g = glow(...o.color);
+    return { step(c,dt,t){ const K = H.K; o.pts.forEach((q,i) => { const [x,y] = H.P(q[0],q[1]), p = .75+.25*Math.sin(t*1.7+i*2);
+      drawFlare(c,spr,x,y,K*q[2]*4*p,t*.25+i,.9); drawFlare(c,spr,x,y,K*q[2]*2.6*p,-t*.35+i+.785,.7); dot(c,g,x,y,K*q[2]*1.4*p,.7); }); } }; },
+
+  // galaxie : bras spiraux qui tournent
+  spiral(H,o){ const L = [];
+    return { resize(){ L.length = 0; for (let i=0;i<o.n*Q;i++){ const u = Math.pow(Math.random(),.7); L.push({u, arm:(Math.random()*2)|0, j:gauss()*.22, ph:rand(TAU), s:rand(2,5),
+        spr: u<.3 ? glow(255,200,140) : (Math.random()<.5 ? glow(140,190,255) : glow(255,230,210))}); } },
+      step(c,dt,t){ const K = H.K, [cx,cy] = H.P(...o.at), cr = Math.cos(o.rot), sr = Math.sin(o.rot);
+        dot(c, glow(255,190,120), cx, cy, K*.05*(1+.15*Math.sin(t*2)), .75);
+        for (const p of L){ const th = p.arm*Math.PI + p.u*5.2 + p.j - t*.35;
+          const x = Math.cos(th)*p.u*o.rx*K, y = Math.sin(th)*p.u*o.ry*K;
+          const tw = .55+.45*Math.sin(t*3+p.ph); dot(c, p.spr, cx+x*cr-y*sr, cy+x*sr+y*cr, p.s*K/1600, tw*(1-p.u*.5)); } } }; },
+
+  // planète : atmosphère et lune en orbite
+  moon(H,o){ const g = glow(120,190,255), sw = glow(230,240,255), trail = [];
+    return { step(c,dt,t){ const K = H.K, [cx,cy] = H.P(...o.at), R = o.r*K;
+      c.globalAlpha = .55+.25*Math.sin(t*1.5); c.strokeStyle = 'rgb(120,200,255)'; c.lineWidth = 2.5; c.beginPath(); c.arc(cx,cy,R*1.08,0,TAU); c.stroke();
+      dot(c,g,cx,cy,R*3.4,.35);
+      const a = t*.9, x = cx+Math.cos(a)*o.rx*K, y = cy+Math.sin(a)*o.ry*K, behind = Math.sin(a)<0 && Math.abs(x-cx)<R;
+      trail.unshift([x,y]); if (trail.length>18) trail.pop();
+      trail.forEach((q,i) => dot(c,g,q[0],q[1],K*.012*(1-i/18),(behind?.1:.5)*(1-i/18)));
+      dot(c,sw,x,y,K*.014,behind?.15:1); } }; },
+
+  // trou de ver : matière aspirée en spirale + ondes gravitationnelles
+  vortex(H,o){ const L = [], waves = []; let wt = 0; const g = glow(120,210,255), sw = glow(255,255,255);
+    const nw = p => { p.r = rand(.6,1); p.a = rand(TAU); p.s = rand(2,5); return p; };
+    return { resize(){ L.length = 0; for (let i=0;i<o.n*Q;i++){ const p = nw({}); p.r = rand(.05,1); L.push(p); } },
+      step(c,dt,t){ const K = H.K, [cx,cy] = H.P(...o.at), R = o.r*K;
+        wt -= dt; if (wt<=0){ waves.push(0); wt = 1.1; }
+        c.lineWidth = 1.8; c.strokeStyle = 'rgb(110,210,255)';
+        for (let i=waves.length-1;i>=0;i--){ waves[i] += dt*.4; const k = waves[i]; if (k>1){ waves.splice(i,1); continue; }
+          c.globalAlpha = (1-k)*.6; c.beginPath(); c.ellipse(cx,cy,R*(.15+k*1.6),R*(.15+k*1.6)*o.flat,0,0,TAU); c.stroke(); }
+        for (const p of L){ p.a += dt*(1.2/(p.r+.12)); p.r -= dt*.18/(p.r+.25);
+          if (p.r<.04){ dot(c,sw,cx,cy,K*.03,.9); nw(p); }
+          dot(c, g, cx+Math.cos(p.a)*p.r*R, cy+Math.sin(p.a)*p.r*R*o.flat, p.s*K/1600, Math.min(1,(1-p.r)*1.6)); }
+        dot(c,glow(160,230,255),cx,cy,K*.03*(1+.2*Math.sin(t*4)),.8); } }; },
+
+  // flammes : langues de feu, braises et scintillement
+  embers(H,o){ const E = [], F = []; const pal = [glow(255,230,150,.3),glow(255,170,60,.2),glow(255,100,30,.1),glow(200,50,20,0)], spr = flare(255,160,70);
+    return { step(c,dt,t){ const K = H.K, sc = K/1600;
+      o.pts.forEach((q,i) => { const [x,y] = H.P(...q), fl = .6+.4*Math.sin(t*11+i*3)*Math.sin(t*7+i);
+        dot(c,pal[1],x,y,K*.05*fl,.55); drawFlare(c,spr,x,y,K*.05*fl,i,.5*fl);
+        if (Math.random()<18*dt*Q) F.push({x:x+gauss()*K*.008,y,vy:-rand(40,90),l:0,m:rand(.5,1),s:rand(14,30),ph:rand(TAU)});
+        if (Math.random()<9*dt*Q) E.push({x,y,vx:rand(-15,15),vy:-rand(40,110),l:0,m:rand(1.5,3.5),ph:rand(TAU)}); });
+      for (let i=F.length-1;i>=0;i--){ const f = F[i]; f.l += dt; const k = f.l/f.m; if (k>=1){ F.splice(i,1); continue; }
+        f.y += f.vy*dt*sc; f.x += Math.sin(t*5+f.ph)*30*dt*sc; dot(c,pal[Math.min(3,(k*4)|0)],f.x,f.y,f.s*sc*(1.2-k*.5),Math.min(1,k/.2)*(1-k)*.7); }
+      for (let i=E.length-1;i>=0;i--){ const e = E[i]; e.l += dt; if (e.l>e.m){ E.splice(i,1); continue; }
+        e.x += (e.vx+Math.sin(t*4+e.ph)*30)*dt*sc; e.y += e.vy*dt*sc; const k = e.l/e.m; dot(c,k<.5?pal[0]:pal[2],e.x,e.y,9*sc*(1-k*.5),1-k); }
+    } }; },
+
+  // impulsions de lumière qui filent le long de courbes
+  paths(H,o){ const pulses = []; let nt = 0; const g = glow(...o.color), sw = glow(255,255,255);
+    const B = (cv,u) => { const a = cv[0], b = cv[1], d = cv[2], v = 1-u; return [v*v*a[0]+2*v*u*b[0]+u*u*d[0], v*v*a[1]+2*v*u*b[1]+u*u*d[1]]; };
+    return { step(c,dt,t){ const K = H.K; nt -= dt; if (nt<=0){ pulses.push({ci:(Math.random()*o.curves.length)|0, u:0, sp:rand(.35,.6)}); nt = rand(.15,.45); }
+      for (let i=pulses.length-1;i>=0;i--){ const p = pulses[i]; p.u += dt*p.sp; if (p.u>1.15){ pulses.splice(i,1); continue; }
+        for (let k=0;k<12;k++){ const u = p.u-k*.012; if (u<0||u>1) continue; const [x,y] = H.P(...B(o.curves[p.ci],u)); dot(c,k?g:sw,x,y,K*.022*(1-k/12),(1-k/12)*.9); } } } }; },
+
+  // réseau moléculaire : signaux qui circulent entre les nœuds
+  network(H,o){ const sig = [], fl = o.nodes.map(() => 0); let nt = 0; const g = glow(90,200,255), sw = glow(255,255,255), spr = flare(120,210,255);
+    return { step(c,dt,t){ const K = H.K; nt -= dt; if (nt<=0){ const l = o.links[(Math.random()*o.links.length)|0]; sig.push({l: Math.random()<.5?l:[l[1],l[0]], u:0}); nt = rand(.12,.35); }
+      for (let i=sig.length-1;i>=0;i--){ const s = sig[i]; s.u += dt*1.4; if (s.u>=1){ fl[s.l[1]] = 1; sig.splice(i,1); continue; }
+        const [x0,y0] = H.P(...o.nodes[s.l[0]]), [x1,y1] = H.P(...o.nodes[s.l[1]]);
+        c.globalAlpha = .5; c.strokeStyle = 'rgb(90,200,255)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x0+(x1-x0)*s.u,y0+(y1-y0)*s.u); c.stroke();
+        dot(c,sw,x0+(x1-x0)*s.u,y0+(y1-y0)*s.u,K*.014,1); }
+      o.nodes.forEach((n,i) => { fl[i] = Math.max(0,fl[i]-dt*1.5); const [x,y] = H.P(...n); dot(c,g,x,y,K*.025*(1+fl[i]),.35+.65*fl[i]); if (fl[i]>0) drawFlare(c,spr,x,y,K*.07*fl[i],.785,fl[i]); });
+    } }; },
+
+  // pulsar : anneau en pointillés qui tourne, ondes de choc, faisceaux
+  pulsar(H,o){ const rings = []; let rt = 0; const g = glow(255,90,60), sw = glow(255,255,255), spr = flare(255,120,90);
+    return { step(c,dt,t){ const K = H.K, [x,y] = H.P(...o.at), R = o.r*K, beat = Math.pow(Math.max(0,Math.sin(t*3.2)),12);
+      dot(c,g,x,y,R*3.2*(.8+.3*beat),.6); dot(c,sw,x,y,R*.6*(1+beat),.9); drawFlare(c,spr,x,y,R*5*(1+beat),0,.5+.5*beat);
+      c.save(); c.translate(x,y); c.rotate(t*.6); c.setLineDash([R*.18,R*.12]); c.lineWidth = 2.5; c.strokeStyle = 'rgb(255,220,200)'; c.globalAlpha = .85;
+      c.beginPath(); c.arc(0,0,R,0,TAU); c.stroke(); c.rotate(-t*1.5); c.setLineDash([R*.05,R*.1]); c.globalAlpha = .55; c.beginPath(); c.arc(0,0,R*1.25,0,TAU); c.stroke(); c.restore(); c.setLineDash([]);
+      rt -= dt; if (rt<=0){ rings.push(0); rt = .98; }
+      c.lineWidth = 2; c.strokeStyle = 'rgb(255,130,100)';
+      for (let i=rings.length-1;i>=0;i--){ rings[i] += dt*.5; const k = rings[i]; if (k>1){ rings.splice(i,1); continue; } c.globalAlpha = (1-k)*.7; c.beginPath(); c.arc(x,y,R*(1.1+k*2.6),0,TAU); c.stroke(); }
+    } }; },
+
+  // éclairs électriques entre le centre de l'étoile et ses pointes
+  arcs(H,o){ let bolts = [], bt = 0; const g = glow(...o.color), sw = glow(255,255,255), spr = flare(...o.color);
+    function bolt(a,b,K){ let pts = [a,b]; for (let it=0;it<5;it++){ const n = [pts[0]]; for (let i=1;i<pts.length;i++){ const p = pts[i-1], q = pts[i], d = Math.hypot(q[0]-p[0],q[1]-p[1]);
+        n.push([(p[0]+q[0])/2+gauss()*d*.13,(p[1]+q[1])/2+gauss()*d*.13], q); } pts = n; } return pts; }
+    return { step(c,dt,t){ const K = H.K, [cx,cy] = H.P(...o.center);
+      bt -= dt; if (bt<=0){ bt = .16; bolts = o.tips.filter(() => Math.random()<.22).map(tp => ({pts:bolt([cx,cy],H.P(...tp),K), a:rand(.5,1), tip:H.P(...tp)})); }
+      dot(c,g,cx,cy,K*.06*(.8+.4*Math.random()),.7); drawFlare(c,spr,cx,cy,K*.12,t*.5,.8);
+      for (const b of bolts){ for (const pass of [[5,.12],[1.3,.7]]){ c.globalAlpha = pass[1]*b.a; c.lineWidth = pass[0]; c.strokeStyle = pass[0]>3?`rgb(${o.color})`:'#fff';
+          c.beginPath(); b.pts.forEach((p,i) => i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.stroke(); }
+        dot(c,sw,b.tip[0],b.tip[1],K*.02,b.a); }
+    } }; },
+
+  // énergie qui jaillit de la main du conférencier
+  hand(H,o){ const L = []; const cols = [glow(120,220,255),glow(190,150,255),glow(255,205,110),glow(255,130,190),glow(130,255,190),glow(255,255,255)];
+    return { step(c,dt,t){ const K = H.K, [x,y] = H.P(...o.at), sc = K/1500;
+      dot(c,cols[0],x,y,K*.02*(1+.2*Math.sin(t*4)),.5);
+      const n = Math.floor(55*Q*dt+Math.random()); for (let i=0;i<n;i++){ const an = o.dir + gauss()*.55, v = rand(50,150); L.push({x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,l:0,m:rand(1.2,2.6),ph:rand(TAU),s:rand(.003,.007),c:cols[(Math.random()*cols.length)|0]}); }
+      for (let i=L.length-1;i>=0;i--){ const p = L[i]; p.l += dt; if (p.l>p.m){ L.splice(i,1); continue; } const k = p.l/p.m;
+        p.x += (p.vx + Math.sin(t*4+p.ph)*40)*dt*sc; p.y += (p.vy + Math.cos(t*3+p.ph)*40)*dt*sc; dot(c,p.c,p.x,p.y,K*p.s*(1-k*.4),(1-k)*.9); }
+    } }; },
+
+  // oscilloscope : onde + barres d'égaliseur
+  scope(H,o){ return { step(c,dt,t){ const K = H.K, [x0,y] = H.P(o.x0,o.y), [x1] = H.P(o.x1,o.y), A = o.amp*K, W = x1-x0;
+      const gr = c.createLinearGradient(x0,0,x1,0); gr.addColorStop(0,'rgba(255,80,60,0)'); gr.addColorStop(.25,'rgb(255,110,80)'); gr.addColorStop(.6,'rgb(255,255,255)'); gr.addColorStop(.8,'rgb(110,220,255)'); gr.addColorStop(1,'rgba(110,220,255,0)');
+      const bars = 34; c.lineWidth = Math.max(2,W/bars*.35); c.strokeStyle = gr;
+      for (let i=0;i<bars;i++){ const u = i/(bars-1), h = A*Math.abs(Math.sin(t*5+i*.7)*Math.sin(t*2.3+i*.31))*(.4+.6*Math.exp(-Math.pow((u-.5-.3*Math.sin(t*.7))*2.5,2)));
+        c.globalAlpha = .75; c.beginPath(); c.moveTo(x0+u*W,y-h); c.lineTo(x0+u*W,y+h*.4); c.stroke(); }
+      for (const pass of [[6,.2],[2,1]]){ c.lineWidth = pass[0]; c.globalAlpha = pass[1]; c.beginPath();
+        for (let x=x0;x<=x1;x+=2){ const u = (x-x0)/W, env = Math.exp(-Math.pow((u-.5-.3*Math.sin(t*.7))*3,2)); const yy = y - Math.sin(u*70-t*10)*env*A*.9; x===x0?c.moveTo(x,yy):c.lineTo(x,yy); } c.stroke(); }
+    } }; },
+
+  // traînée lumineuse qui parcourt une ligne
+  beam(H,o){ let u = -1, wait = rand(1,3); const g = glow(...o.color), sw = glow(255,255,255);
+    return { step(c,dt,t){ const K = H.K; if (u<0){ wait -= dt; if (wait<=0) u = 0; return; }
+      u += dt*(o.speed||.7); if (u>1.2){ u = -1; wait = rand(1.5,4); return; }
+      const [x0,y0] = H.P(...o.from), [x1,y1] = H.P(...o.to);
+      for (let k=0;k<22;k++){ const v = u-k*.012; if (v<0||v>1) continue; dot(c,k?g:sw,x0+(x1-x0)*v,y0+(y1-y0)*v,K*.025*(1-k/22),(1-k/22)); }
+    } }; },
+
+  // équations animées : « assemble » (particules qui se rassemblent) ou « write » (tracé à la plume lumineuse)
+  equations(H,o){
+    const slots = o.slots.map((s,i) => ({...s, i:0, ph:'wait', t:-(i*1.7+.6), data:null, parts:null, sparks:[]}));
+    const font = px => `italic 400 ${px}px "Cambria Math","STIX Two Math","Times New Roman",serif`;
+    function prep(s){ const px = Math.max(16, Math.round(H.K*s.size)), text = s.list[s.i % s.list.length];
+      const cv = document.createElement('canvas'), x = cv.getContext('2d'); x.font = font(px);
+      const w = Math.ceil(x.measureText(text).width)+24, h = Math.ceil(px*1.6); cv.width = w; cv.height = h;
+      x.font = font(px); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(text,12,h/2);
+      const d = x.getImageData(0,0,w,h).data, st = Math.max(2,Math.round(px/20)), pts = [];
+      for (let yy=0;yy<h;yy+=st) for (let xx=0;xx<w;xx+=st) if (d[(yy*w+xx)*4+3]>130) pts.push([xx-w/2,yy-h/2]);
+      for (let i=pts.length-1;i>0;i--){ const j = (Math.random()*(i+1))|0; [pts[i],pts[j]] = [pts[j],pts[i]]; }
+      s.data = {text, px, w, h, pts:pts.slice(0, MOBILE?350:700)};
+      s.parts = s.data.pts.map(p => ({tx:p[0], ty:p[1], sx:p[0]*2.5+gauss()*H.K*.08, sy:p[1]*3+gauss()*H.K*.06, d:Math.random()*.35, vx:gauss()*40, vy:-rand(10,60)}));
+    }
+    const col = o.color || '#9ff0ff', g = glow(...(o.rgb||[120,230,255])), sw = glow(255,255,255);
+    function text(c,s,x,y,al,clipW){ c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = al; c.font = font(s.data.px); c.textAlign = 'left'; c.textBaseline = 'middle';
+      if (clipW!==undefined){ c.beginPath(); c.rect(x-s.data.w/2, y-s.data.h, clipW, s.data.h*2); c.clip(); }
+      c.shadowColor = col; c.shadowBlur = s.data.px*.5; c.fillStyle = col; c.fillText(s.data.text, x-s.data.w/2+12, y);
+      c.shadowBlur = s.data.px*.15; c.fillStyle = '#fff'; c.fillText(s.data.text, x-s.data.w/2+12, y); c.restore(); }
+    return { resize(){ slots.forEach(s => { if (s.data) prep(s); }); },
+      step(c,dt,t){
+        for (const s of slots){ s.t += dt; const [x,y] = H.P(...s.at);
+          if (s.ph === 'wait'){ if (s.t>0){ prep(s); s.ph = 'in'; s.t = 0; } continue; }
+          const dIn = o.mode==='write' ? 2.2 : 2, dHold = s.hold || 5, dOut = 1.4;
+          if (s.ph === 'in'){ const k = Math.min(1, s.t/dIn);
+            if (o.mode === 'assemble'){ for (const p of s.parts){ const e = easeOut(Math.max(0,Math.min(1,(k-p.d)/(1-p.d)))); dot(c, e>.98?sw:g, x+p.sx+(p.tx-p.sx)*e, y+p.sy+(p.ty-p.sy)*e, s.data.px*.16, .35+e*.65); }
+              if (k>.85) text(c,s,x,y,(k-.85)/.15); }
+            else { const e = easeIO(k), cw = s.data.w*e; text(c,s,x,y,1,cw);
+              const px = x-s.data.w/2+cw, py = y+Math.sin(t*25)*s.data.px*.2; dot(c,sw,px,py,s.data.px*.9,1); dot(c,g,px,py,s.data.px*2,.7);
+              if (Math.random()<.8) s.sparks.push({x:px,y:py,vx:rand(-40,40),vy:rand(-60,20),l:0}); }
+            if (k>=1){ s.ph = 'hold'; s.t = 0; } }
+          else if (s.ph === 'hold'){ const fl = o.mode==='write' && Math.random()<.015 ? .4 : 1;
+            text(c,s,x,y,(.85+.15*Math.sin(t*3))*fl);
+            const sh = (s.t*.45)%1.4 - .2; // reflet qui balaie l'équation
+            if (sh>0 && sh<1) dot(c,sw,x-s.data.w/2+s.data.w*sh,y,s.data.px*1.6,.35);
+            if (s.t>dHold){ s.ph = 'out'; s.t = 0; s.parts.forEach(p => { p.x = x+p.tx; p.y = y+p.ty; }); } }
+          else if (s.ph === 'out'){ const k = s.t/dOut;
+            if (o.mode === 'assemble'){ text(c,s,x,y,Math.max(0,1-k*3)); for (const p of s.parts){ p.x += p.vx*dt; p.y += p.vy*dt; dot(c,g,p.x,p.y,s.data.px*.16,1-k); } }
+            else { const n = 7, sh = s.data.h/n; for (let i=0;i<n;i++){ c.save(); c.beginPath(); c.rect(x-s.data.w, y-s.data.h/2+i*sh, s.data.w*2, sh); c.clip(); text(c,s,x+gauss()*s.data.px*k*1.5,y,1-k); c.restore(); } }
+            if (k>=1){ s.ph = 'wait'; s.t = -rand(.6,1.6); s.i++; } }
+          for (let i=s.sparks.length-1;i>=0;i--){ const p = s.sparks[i]; p.l += dt*1.6; if (p.l>1){ s.sparks.splice(i,1); continue; } p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 80*dt; dot(c,sw,p.x,p.y,s.data.px*.18,1-p.l); }
+        }
+        c.globalCompositeOperation = 'lighter';
+      } }; }
+};
+
+/* ---- Réglages des deux couvertures : chaque objet de l'image a son effet ---- */
+const COVERS = [
+  { // COUVERTURE 1 — pupitre, atome bleu, galaxie, trou de ver, flamme
+    iw:1672, ih:941, posPortrait:[.72,.5], effects:[
+    {type:'stars', area:[0,0,.55,.6], n:70},
+    {type:'stars', area:[.55,0,1,.75], n:35},
+    {type:'spiral', at:[.36,.105], rx:.09, ry:.034, rot:-.12, n:280},
+    {type:'moon', at:[.460,.247], r:.021, rx:.046, ry:.015},
+    {type:'vortex', at:[.535,.31], r:.12, flat:.32, n:110},
+    {type:'cloud', at:[.763,.33], r:.15, flat:.6, color:[90,190,255], n:340},
+    {type:'nucleus', at:[.763,.33], r:.035, color:[255,150,90], ringEvery:1.4, flat:.6,
+      twinkle:[[.725,.295],[.772,.29],[.742,.268],[.733,.337],[.798,.345],[.794,.388],[.763,.392],[.792,.287],[.757,.311]]},
+    {type:'flares', mode:'excite', color:[110,215,255], size:.006, every:.8, beamTo:[.763,.33],
+      pts:[[.656,.099],[.653,.197],[.593,.264],[.642,.345],[.605,.442],[.692,.489],[.732,.588],[.801,.553],[.911,.475],[.896,.317],[.856,.160],[.778,.054],[.781,.218],[.827,.397],[.858,.368],[.657,.358]]},
+    {type:'network', nodes:[[.928,.011],[.941,.055],[.981,.080],[.920,.097],[.980,.136],[.947,.159],[.980,.018],[.944,.114]],
+      links:[[0,1],[1,2],[1,3],[2,4],[2,6],[3,7],[7,5],[5,4],[3,5],[1,7]]},
+    {type:'paths', color:[110,210,255], curves:[[[.60,1.0],[.70,.80],[.84,.775]],[[.66,1.0],[.76,.84],[.90,.80]],[[.72,1.02],[.82,.88],[.98,.85]],[[.56,1.0],[.66,.85],[.80,.79]]]},
+    {type:'embers', pts:[[.874,.773],[.891,.781],[.925,.736],[.94,.74],[.959,.66],[.833,.772]]},
+    {type:'flares', mode:'twinkle', color:[255,170,80], size:.005, pts:[[.053,.832],[.053,.861],[.153,.859],[.331,.908],[.33,.872],[.457,.893]]},
+    {type:'equations', mode:'assemble', color:'#8ff0ff', rgb:[110,225,255], slots:[
+      {at:[.13,.20], size:.03,  list:['iħ ∂ψ/∂t = Ĥψ','Δx · Δp ≥ ħ/2']},
+      {at:[.30,.25], size:.032, list:['E = mc²','F = G m₁m₂ / r²']},
+      {at:[.11,.55], size:.026, list:['λ = h / p','E = hν']} ]}
+  ]},
+  { // COUVERTURE 2 — salle, écran géant (image sans « E = hf »)
+    iw:1080, ih:840, posPortrait:[.5,.5], effects:[
+    {type:'stars', area:[0,.03,1,.62], n:80},
+    {type:'beam', from:[0.0,.148], to:[0.31,.14], color:[255,80,70], speed:.6},
+    {type:'beam', from:[0.413,.236], to:[1.009,.246], color:[200,130,255], speed:.5},
+    {type:'rays', color:[255,205,170], pts:[[0.133,.471,.05],[0.408,.425,.035],[0.348,.115,.03]]},
+    {type:'nucleus', at:[0.281,.281], r:.045, color:[255,150,80], ringEvery:1.8, sparks:true},
+    {type:'chase', center:[0.281,.281], color:[255,225,190], size:.006,
+      pts:[[0.26,.182],[0.284,.181],[0.33,.211],[0.331,.25],[0.355,.257],[0.363,.285],[0.359,.319],[0.344,.346],[0.313,.379],[0.257,.386],[0.233,.421],[0.205,.352],[0.205,.311],[0.204,.28],[0.202,.244],[0.243,.346],[0.116,.294],[0.394,.236],[0.348,.115],[0.408,.425],[0.277,.506]]},
+    {type:'pulsar', at:[0.618,.238], r:.058},
+    {type:'arcs', center:[0.809,.262], color:[140,190,255], tips:[[0.812,.124],[0.974,.293],[0.812,.379],[0.691,.243],[0.929,.271],[0.743,.139]]},
+    {type:'flares', mode:'excite', color:[170,210,255], size:.006, every:.75,
+      pts:[[0.711,.515],[0.808,.48],[0.918,.46],[0.901,.518],[0.867,.567],[0.849,.388],[0.9,.382],[0.935,.319],[0.878,.487],[0.825,.531],[0.771,.56]]},
+    {type:'hand', at:[0.684,.455], dir:-2.6},
+    {type:'scope', x0:0.31, x1:0.596, y:.553, amp:.03},
+    {type:'equations', mode:'write', color:'#ffffff', rgb:[170,215,255], slots:[
+      {at:[0.625,.36], size:.045, list:['E = hν'], hold:7},
+      {at:[0.481,.17], size:.026, list:['iħ ∂ψ/∂t = Ĥψ','λ = h / p']},
+      {at:[0.86,.21], size:.03,  list:['E = mc²','c = λν']},
+      {at:[0.11,.47], size:.024, list:['Δx · Δp ≥ ħ/2','p = ħk']} ]}
+  ]}
+];
+
+const HERO_VITESSE = 0.5;    // 1 = rapide, 0.5 = deux fois plus lent
+function heroFactory(a, cfg){
+  let s = 1, ox = 0, oy = 0, HT = 0;
+  const H = { iw:cfg.iw, ih:cfg.ih, K:1, P:(nx,ny) => [ox+nx*cfg.iw*s, oy+ny*cfg.ih*s] };
+  const fx = cfg.effects.map(e => FX[e.type](H, e));
+  return {
+    resize(w,h){
+      const img = a.canvas.previousElementSibling, portrait = w/h < 1, pos = portrait ? cfg.posPortrait : [.5,.5];
+      img.style.objectPosition = `${pos[0]*100}% ${pos[1]*100}%`;
+      s = Math.max(w/cfg.iw, h/cfg.ih); ox = (w-cfg.iw*s)*pos[0]; oy = (h-cfg.ih*s)*pos[1]; H.K = cfg.iw*s;
+      fx.forEach(f => f.resize && f.resize());
+    },
+    step(dt,t){
+      const c = a.ctx; c.clearRect(0,0,a.w,a.h); c.globalCompositeOperation = 'lighter';
+      const d = dt*HERO_VITESSE; HT += d; for (const f of fx) f.step(c,d,HT);
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    }
+  };
+}
+
+const hero = $('#accueil');
+makeAnim($('#accueil .hero-layer canvas'), heroFactory, COVERS[0]);
+
+/* =========================================================
+   ANIMATIONS DES CONFÉRENCES
+   ========================================================= */
+// 01 — FEU : flamme turbulente, braises, photons émis par désexcitation
+function fireFactory(a){
+  const parts = [], sparks = [], flashes = [];
+  const pal = [glow(255,225,150,.3), glow(255,190,70,.25), glow(255,125,25,.15), glow(225,60,15,.1), glow(120,30,10,0)];
+  const sprB = glow(110,160,255), sprY = glow(255,230,120);
+  return { step(dt,t){
+    const c = a.ctx, w = a.w, h = a.h, S = Math.min(w,h)/340;
+    c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(5,8,16,.35)'; c.fillRect(0,0,w,h);
+    c.globalCompositeOperation = 'lighter';
+    const cx = a.opts.big ? w*.74 : w*.78, base = a.opts.big ? h*.92 : h*.5;
+    const n = Math.floor(120*Q*dt*(a.opts.big?2:1) + Math.random());
+    for (let i=0;i<n;i++) parts.push({x:cx+gauss()*w*.045, y:base+rand(0,8), vy:-rand(60,120)*S, life:0, max:rand(.6,1.3), sz:rand(18,38)*S, ph:rand(TAU)});
+    for (let i=parts.length-1;i>=0;i--){ const p = parts[i]; p.life += dt; const k = p.life/p.max; if (k>=1){ parts.splice(i,1); continue; }
+      p.y += p.vy*dt; p.x += (Math.sin(t*4+p.ph+p.y*.03)*28*k + (cx-p.x)*1.4)*dt;
+      dot(c, pal[Math.min(4,(k*5)|0)], p.x, p.y, p.sz*(.55+k*.6)*(1.15-k*.7), Math.min(1,k/.25)*(1-k)*.42); }
+    // base bleue (molécules excitées CH, C2)
+    dot(c, sprB, cx, base+4, Math.min(w,h)*.22, .3+.08*Math.sin(t*9));
+    // braises
+    if (Math.random() < 14*dt*Q*(a.opts.big?2:1)) sparks.push({x:cx+gauss()*w*.04, y:base-h*.15, vx:rand(-30,30), vy:-rand(50,110), life:0, max:rand(1.5,3), ph:rand(TAU)});
+    for (let i=sparks.length-1;i>=0;i--){ const s = sparks[i]; s.life += dt; if (s.life>s.max){ sparks.splice(i,1); continue; }
+      s.x += (s.vx+Math.sin(t*5+s.ph)*40)*dt*S; s.y += s.vy*dt*S; dot(c, pal[1], s.x, s.y, 6*S, 1-s.life/s.max); }
+    // désexcitation : un atome excité émet un photon
+    if (Math.random() < 1.2*dt) flashes.push({x:cx+gauss()*w*.05, y:base-rand(.1,.45)*h, a:rand(TAU), life:0});
+    for (let i=flashes.length-1;i>=0;i--){ const f = flashes[i]; f.life += dt; if (f.life>1){ flashes.splice(i,1); continue; }
+      const d = f.life*120*S; dot(c, sprY, f.x, f.y, 14*S*(1-f.life), 1-f.life*2);
+      dot(c, sprY, f.x+Math.cos(f.a)*d, f.y+Math.sin(f.a)*d, 7*S, 1-f.life); }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  }};
+}
+// 02 — ÉNERGIE : paquets d'ondes (photons) dont la couleur dépend de la fréquence, E = hf
+function energyFactory(a){
+  const packets = []; let spawnT = 0;
+  const colorOf = f => { const u = Math.min(1,Math.max(0,(f-.6)/1.6)); const hue = 0 + u*270; return `hsl(${hue},100%,62%)`; };
+  return { step(dt,t){
+    const c = a.ctx, w = a.w, h = a.h;
+    c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(5,8,16,.28)'; c.fillRect(0,0,w,h);
+    c.globalCompositeOperation = 'lighter';
+    // ondes circulaires depuis une source
+    const sx = w*.08, sy = a.opts.big ? h*.5 : h*.3;
+    c.lineWidth = 1;
+    for (let k=0;k<7;k++){ const r = ((t*60 + k*w*.09) % (w*.63)); c.globalAlpha = .18*(1-r/(w*.63)); c.strokeStyle = '#3ee6ff'; c.beginPath(); c.arc(sx,sy,r,0,TAU); c.stroke(); }
+    dot(c, glow(62,230,255), sx, sy, 40+6*Math.sin(t*4), .8);
+    spawnT -= dt; if (spawnT<=0){ spawnT = rand(.35,.8)/(a.opts.big?1.6:1); const f = rand(.6,2.2);
+      packets.push({x:-60, y:(a.opts.big?rand(.15,.85):rand(.1,.48))*h, f, v:rand(110,170), A:rand(10,18)*(Math.min(w,h)/340)}); }
+    for (let i=packets.length-1;i>=0;i--){ const p = packets[i]; p.x += p.v*dt; if (p.x > w+80){ packets.splice(i,1); continue; }
+      const col = colorOf(p.f), sig = 38;
+      for (const pass of [[5,.18],[1.6,.95]]){
+        c.lineWidth = pass[0]; c.globalAlpha = pass[1]; c.strokeStyle = col; c.beginPath();
+        for (let x=-sig*2.6;x<=sig*2.6;x+=2){ const env = Math.exp(-(x*x)/(sig*sig)); const y = p.y + Math.sin(x*.09*p.f*1.6 - t*10)*p.A*env; x===-sig*2.6?c.moveTo(p.x+x,y):c.lineTo(p.x+x,y); }
+        c.stroke(); }
+    }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  }};
+}
+// 03 — MODÈLE STANDARD : quarks, leptons, bosons ; interactions et créations de paires
+function standardFactory(a){
+  const TYPES = [ {k:'q',col:[176,124,255]}, {k:'q',col:[255,90,120]}, {k:'q',col:[90,255,160]}, {k:'l',col:[62,230,255]}, {k:'b',col:[255,150,60]} ];
+  const ps = [], links = [], flashes = []; let pairT = 1;
+  function add(x,y,vx,vy,ty,life){ ps.push({x,y,vx,vy,ty,life:0,max:life||Infinity,spr:glow(...ty.col)}); }
+  return {
+    resize(w,h){ if (ps.length) return; const n = Math.round((a.opts.big?26:16)*(MOBILE?.7:1)); for (let i=0;i<n;i++) add(rand(w),rand(h),rand(-20,20),rand(-20,20),TYPES[(Math.random()*TYPES.length)|0]); },
+    step(dt,t){
+      const c = a.ctx, w = a.w, h = a.h, S = Math.min(w,h)/340, D = Math.min(w,h)*.3;
+      c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(5,8,16,.3)'; c.fillRect(0,0,w,h);
+      c.globalCompositeOperation = 'lighter';
+      for (let i=ps.length-1;i>=0;i--){ const p = ps[i]; p.life += dt; if (p.life>p.max){ flashes.push({x:p.x,y:p.y,life:0}); ps.splice(i,1); continue; }
+        p.x += p.vx*dt; p.y += p.vy*dt; if (p.x<0||p.x>w) p.vx*=-1; if (p.y<0||p.y>h) p.vy*=-1; }
+      // liens d'interaction
+      for (let i=0;i<ps.length;i++) for (let j=i+1;j<ps.length;j++){ const A = ps[i], B = ps[j], dx = B.x-A.x, dy = B.y-A.y, d = Math.hypot(dx,dy);
+        if (d < D){ const al = (1-d/D)*.35; c.globalAlpha = al; c.strokeStyle = A.ty.k==='q'&&B.ty.k==='q' ? '#c79bff' : '#3ee6ff'; c.lineWidth = 1;
+          c.beginPath();
+          if (A.ty.k==='b'||B.ty.k==='b'){ // boson échangé : ligne ondulée façon diagramme de Feynman
+            const nx = -dy/d, ny = dx/d; for (let s=0;s<=1.0001;s+=.04){ const o = Math.sin(s*d*.25 - t*8)*4*S; const x = A.x+dx*s+nx*o, y = A.y+dy*s+ny*o; s===0?c.moveTo(x,y):c.lineTo(x,y); }
+          } else { c.moveTo(A.x,A.y); c.lineTo(B.x,B.y); }
+          c.stroke(); } }
+      for (const p of ps){ const fade = p.max<Infinity ? Math.min(1,p.life*3, (p.max-p.life)*3) : 1;
+        const sz = (p.ty.k==='q'?22:p.ty.k==='l'?16:20)*S; dot(c, p.spr, p.x, p.y, sz*(1+.12*Math.sin(t*3+p.x)), .95*fade); }
+      // création de paire particule / antiparticule
+      pairT -= dt; if (pairT<=0){ pairT = rand(.9,1.8)/(a.opts.big?1.5:1); const x = rand(.15,.85)*w, y = rand(.2,.8)*h, an = rand(TAU), v = rand(40,70), ty = TYPES[(Math.random()*4)|0];
+        flashes.push({x,y,life:0}); add(x,y,Math.cos(an)*v,Math.sin(an)*v,ty,rand(1.4,2.4)); add(x,y,-Math.cos(an)*v,-Math.sin(an)*v,ty,rand(1.4,2.4)); }
+      for (let i=flashes.length-1;i>=0;i--){ const f = flashes[i]; f.life += dt*1.6; if (f.life>1){ flashes.splice(i,1); continue; }
+        dot(c, glow(255,255,255), f.x, f.y, 50*S*f.life, (1-f.life)*.8);
+        c.globalAlpha = (1-f.life)*.6; c.strokeStyle = '#ffffff'; c.lineWidth = 1; c.beginPath(); c.arc(f.x,f.y,40*S*f.life,0,TAU); c.stroke(); }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    }};
+}
+// 04 — QUANTIQUE : nuage de probabilité 2D qui passe d'une orbitale à l'autre
+function quantumFactory(a){
+  const keys = ['1s','2p','3d','2s'], pools = {}; keys.forEach(k => pools[k] = sampleOrbital(k, 2200));
+  const N = Math.round((a.opts.big?1500:900)*(MOBILE?.6:1)), pts = [];
+  let ki = 0, timer = 0, rot = 0;
+  const sprP = glow(92,232,255), sprN = glow(162,107,255), sprW = glow(255,240,220);
+  function pick(i){ const pool = pools[keys[ki]], j = (Math.random()*pool.n)|0; return { x:pool.pos[j*3], y:pool.pos[j*3+1], z:pool.pos[j*3+2], s:pool.sign[j] }; }
+  for (let i=0;i<N;i++){ const p = pick(i); pts.push({...p, tx:p.x, ty:p.y, tz:p.z, life:Math.random(), max:rand(.4,1.2)}); }
+  return { step(dt,t){
+    const c = a.ctx, w = a.w, h = a.h, R = Math.min(w,h)*(a.opts.big?.42:.3);
+    c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(5,8,16,.45)'; c.fillRect(0,0,w,h);
+    c.globalCompositeOperation = 'lighter';
+    timer += dt; if (timer > 4.5){ timer = 0; ki = (ki+1)%keys.length; for (const p of pts){ const q = pick(); p.tx=q.x; p.ty=q.y; p.tz=q.z; p.s=q.s; } }
+    rot += dt*.35; const cr = Math.cos(rot), sr = Math.sin(rot), cx = w*(a.opts.big?.72:.74), cy = h*(a.opts.big?.5:.3);
+    for (const p of pts){
+      p.life += dt; if (p.life > p.max && timer > 1.5){ const q = pick(); p.x=p.tx=q.x; p.y=p.ty=q.y; p.z=p.tz=q.z; p.s=q.s; p.life=0; p.max=rand(.4,1.2); }
+      p.x += (p.tx-p.x)*Math.min(1,dt*2.5); p.y += (p.ty-p.y)*Math.min(1,dt*2.5); p.z += (p.tz-p.z)*Math.min(1,dt*2.5);
+      const X = p.x*cr - p.z*sr, Z = p.x*sr + p.z*cr, Y = p.y*.98 + Z*.18;
+      const al = Math.sin(Math.min(1,p.life/p.max)*Math.PI)*.8+.15;
+      dot(c, p.s>0?sprP:sprN, cx+X*R, cy-Y*R, (4+Z*1.5)*(R/150), al*.7);
+    }
+    dot(c, glow(255,140,70), cx, cy, R*.16*(1+.1*Math.sin(t*3)), .9); dot(c, sprW, cx, cy, R*.05, 1);
+    c.fillStyle = 'rgba(232,241,255,.55)'; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    c.font = `600 ${Math.max(12,R*.09)}px Space Grotesk, sans-serif`; c.fillText('orbitale ' + keys[ki], a.opts.big ? 36 : 20, a.opts.big ? 40 : 34);
+  }};
+}
+
+// 02 — MÉDECINE : un anneau de détecteurs façon PET-scan ; chaque annihilation lance deux photons dos à dos
+function petFactory(a){
+  const ev = [], hits = [], lines = []; let nt = 0;
+  const g = glow(79,224,176), sw = glow(255,255,255);
+  return { step(dt,t){
+    const c = a.ctx, w = a.w, h = a.h, big = a.opts.big;
+    const cx = big ? w*.7 : w*.74, cy = big ? h*.5 : h*.3, R = Math.min(w,h)*(big?.4:.24);
+    c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(5,8,16,.35)'; c.fillRect(0,0,w,h);
+    // anneau de détecteurs
+    const N = 48; c.lineWidth = Math.max(2,R*.05);
+    for (let i=0;i<N;i++){ const a0 = i/N*TAU, a1 = a0 + TAU/N*.7, hit = hits[i]||0;
+      c.strokeStyle = hit>0 ? `rgba(160,255,220,${.35+hit*.65})` : 'rgba(120,190,170,.22)';
+      c.beginPath(); c.arc(cx,cy,R,a0,a1); c.stroke(); hits[i] = Math.max(0,hit-dt*1.8); }
+    // silhouette (coupe du thorax) et zone qui « mange » le sucre marqué
+    c.strokeStyle = 'rgba(120,190,170,.18)'; c.lineWidth = 1; c.beginPath(); c.ellipse(cx,cy,R*.62,R*.45,0,0,TAU); c.stroke();
+    const tx = cx+R*.22, ty = cy-R*.08;
+    c.globalCompositeOperation = 'lighter';
+    // traces accumulées : l'image qui se forme
+    for (let i=lines.length-1;i>=0;i--){ const L = lines[i]; L.l -= dt*.25; if (L.l<=0){ lines.splice(i,1); continue; }
+      c.globalAlpha = L.l*.12; c.strokeStyle = '#4fe0b0'; c.beginPath(); c.moveTo(L.x0,L.y0); c.lineTo(L.x1,L.y1); c.stroke(); }
+    dot(c,g,tx,ty,R*.35,.25+.1*Math.sin(t*2));
+    nt -= dt; if (nt<=0){ nt = rand(.12,.35)/(big?1.6:1);
+      const hot = Math.random()<.65, an0 = rand(TAU), rr = Math.sqrt(Math.random());
+      const x = hot ? tx+gauss()*R*.06 : cx+Math.cos(an0)*rr*R*.55, y = hot ? ty+gauss()*R*.06 : cy+Math.sin(an0)*rr*R*.4;
+      ev.push({x,y,dir:rand(TAU),p:0}); }
+    for (let i=ev.length-1;i>=0;i--){ const e = ev[i]; e.p += dt*1.4;
+      if (e.p<.15){ dot(c,sw,e.x,e.y,R*.12*(1-e.p/.15)+4,1); continue; }
+      const k = Math.min(1,(e.p-.15)/.6);
+      // distance au cercle dans les deux sens
+      const dx = Math.cos(e.dir), dy = Math.sin(e.dir), ox = e.x-cx, oy = e.y-cy, bq = ox*dx+oy*dy, cq = ox*ox+oy*oy-R*R, disc = Math.sqrt(bq*bq-cq);
+      const d1 = -bq+disc, d2 = -bq-disc;
+      const p1 = [e.x+dx*d1*k, e.y+dy*d1*k], p2 = [e.x+dx*d2*k, e.y+dy*d2*k];
+      dot(c,sw,p1[0],p1[1],R*.06,1); dot(c,sw,p2[0],p2[1],R*.06,1);
+      if (k>=1){ for (const ang of [Math.atan2(p1[1]-cy,p1[0]-cx), Math.atan2(p2[1]-cy,p2[0]-cx)]) hits[Math.floor(((ang+TAU)%TAU)/TAU*N)] = 1;
+        lines.push({x0:p1[0],y0:p1[1],x1:p2[0],y1:p2[1],l:1}); if (lines.length>140) lines.shift(); ev.splice(i,1); } }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  }};
+}
+const FACT = { fire:fireFactory, energy:energyFactory, standard:standardFactory, quantum:quantumFactory, pet:petFactory };
+
+/* --- Vignettes --- */
+const grid = $('#confGrid'), select = $('#confSelect'), cardAnims = [];
+let optN = 0;
+CONFS.forEach((cf,i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'conf-card reveal' + (cf.soon?' soon':''); b.dataset.cat = cf.cat; b.style.setProperty('--accent', cf.accent);
+  const typeTxt = cf.cat==='metier' ? 'Conférence métier' : 'Grand sujet';
+  b.setAttribute('aria-label', cf.soon ? `${cf.title} — à venir` : `${cf.title} — ouvrir la fiche`);
+  if (cf.soon) b.setAttribute('aria-disabled','true');
+  b.innerHTML = `${cf.img?`<img class="card-img" src="${cf.img}" alt="" loading="lazy">`:''}<canvas aria-hidden="true"></canvas>
+    <div class="card-body"><span class="c-type ${cf.cat}">${typeTxt}</span>${cf.num?`<div class="c-num">CONFÉRENCE ${cf.num}</div>`:''}<h3>${cf.title}</h3>
+    <div class="c-public">${cf.public}</div><p>${cf.short}</p>
+    ${cf.soon ? '<span class="c-soon">À venir</span>' : `<div class="tags">${cf.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Découvrir</span>${cf.expo?' <span class="expo-badge">🔥 exposition interactive</span>':''}`}</div>`;
+  grid.appendChild(b);
+  const an = makeAnim($('canvas',b), FACT[cf.anim], {speed: cf.soon ? .15 : (MOBILE?.8:.3)}); cardAnims.push(an);
+  if (cf.soon) return;
+  const fast = () => an.targetSpeed = 1, slow = () => an.targetSpeed = MOBILE?.8:.3;
+  b.addEventListener('mouseenter', fast); b.addEventListener('focus', fast);
+  b.addEventListener('mouseleave', slow); b.addEventListener('blur', slow);
+  b.addEventListener('click', () => openModal(i));
+  cf.opt = ++optN;
+  select.insertAdjacentHTML('beforeend', `<option>${cf.num} — ${cf.title}</option>`);
+});
+const NAV = CONFS.map((c,i) => i).filter(i => !CONFS[i].soon);
+
+
+/* --- Conférences métiers à venir + bouton « Ça m'intéresse » --- */
+const SOON = [
+  {ico:"🍳", t:"La cuisine à l'échelle de l'atome", p:"Pour les cuisiniers et les passionnés de cuisine", x:"Cuissons, saveurs, émulsions : ce que la physique quantique dit de votre cuisine."},
+  {ico:"🥖", t:"Le secret de la croûte dorée", p:"Pour les boulangers et les pâtissiers", x:"Sous la chaleur du four, des milliards d'atomes se réarrangent : la croûte dorée, c'est de la physique."},
+  {ico:"⚒️", t:"Le métal qui parle en couleurs", p:"Pour les forgerons, soudeurs et métallurgistes", x:"Rouge sombre, orange, blanc : votre métal vous donne sa température par sa lumière."},
+  {ico:"🚚", t:"Le GPS, Einstein et les horloges atomiques", p:"Pour les routiers, ambulanciers, taxis et livreurs", x:"Sans la physique quantique… et sans Einstein, votre GPS se tromperait de plusieurs kilomètres par jour."},
+  {ico:"🔎", t:"La lumière qui révèle l'invisible", p:"Pour les gendarmes et la police scientifique", x:"Le sang qui brille dans le noir, les traces cachées : quand la lumière devient témoin."},
+  {ico:"🌾", t:"Des champs qui capturent le soleil", p:"Pour les agriculteurs, viticulteurs et jardiniers", x:"Chaque feuille est une usine à lumière : la photosynthèse vue par ceux qui en vivent."},
+  {ico:"🔧", t:"Le feu en boîte", p:"Pour les garagistes et mécaniciens", x:"Un moteur, c'est une flamme domptée ; une batterie, des atomes qui voyagent."},
+  {ico:"💡", t:"Le courant plus lent qu'un escargot", p:"Pour les électriciens", x:"Les électrons de vos câbles avancent de quelques millimètres par seconde… et pourtant la lumière s'allume aussitôt."},
+  {ico:"📷", t:"Un prix Nobel dans votre appareil photo", p:"Pour les photographes", x:"Chaque pixel est un piège à grains de lumière : votre appareil fonctionne grâce à une découverte d'Einstein."},
+  {ico:"👓", t:"La lumière sur mesure", p:"Pour les opticiens", x:"Des verres qui foncent tout seuls au soleil, des reflets qui disparaissent : l'optique joue avec la nature même de la lumière."},
+  {ico:"✂️", t:"La beauté à l'échelle de l'atome", p:"Pour les coiffeurs et esthéticiennes", x:"Couleur des cheveux, lampe à ongles, soleil sur la peau : ce que la lumière fait vraiment à la matière."},
+  {ico:"💻", t:"Traverser les murs", p:"Pour les informaticiens et les métiers du bureau", x:"Chaque photo enregistrée sur une clé USB franchit une barrière infranchissable : bienvenue dans l'effet tunnel."}
+];
+const soonGrid = $('#soonGrid');
+SOON.forEach((c,i) => {
+  const d = document.createElement('div'); d.className = 'soon-card';
+  const key = 'lb-vote-' + i, voted = store.get(key) === '1';
+  d.innerHTML = `<span class="s-tag">À venir</span><span class="s-ico" aria-hidden="true">${c.ico}</span><h4>${c.t}</h4><div class="s-pub">${c.p}</div><div class="s-txt">${c.x}</div>
+    <button type="button" class="s-vote" title="Vote réel : chaque clic m'est transmis et comptabilisé"${voted?' disabled':''}>${voted?'✓ Merci, c\'est noté':'👍 Ça m\'intéresse'}</button>`;
+  const btn = $('.s-vote',d);
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    try {
+      if (!WEB3FORMS_CLE) throw 0;
+      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body: JSON.stringify({access_key:WEB3FORMS_CLE, subject:`Intérêt pour une conférence à venir : ${c.t}`, from_name:'Site Luc Bénart — conférences',
+          Conférence:c.t, Public:c.p, Message:'Un visiteur a cliqué sur « Ça m\'intéresse ».', botcheck:''})});
+      const res = await r.json(); if (!res.success) throw 0;
+      store.set(key,'1'); btn.textContent = '✓ Merci, c\'est noté';
+    } catch(e){ btn.disabled = false; btn.textContent = '👍 Ça m\'intéresse'; toast('L\'envoi n\'a pas abouti, réessayez plus tard.'); }
+  });
+  soonGrid.appendChild(d);
+});
+
+select.add(new Option('Soirée à la carte : plusieurs sujets', 'Soirée à la carte (plusieurs sujets)'));
+
+/* --- Filtres --- */
+$$('.filters button').forEach(btn => btn.addEventListener('click', () => {
+  $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x===btn));
+  const f = btn.dataset.filter;
+  $$('.conf-card').forEach(card => card.classList.toggle('hidden', f!=='all' && card.dataset.cat!==f));
+  $('#soonWrap').hidden = f==='sujet';
+  cardAnims.forEach(an => an.resize());
+}));
+
+/* =========================================================
+   FICHE (MODALE)
+   ========================================================= */
+const modal = $('#modal'), mBox = $('#modalBox'); let mIndex = 0, mAnim = null, lastFocus = null;
+function fillModal(i){
+  const cf = CONFS[i]; mIndex = i; mBox.style.setProperty('--accent', cf.accent);
+  $('#mNum').textContent = (cf.cat==='metier' ? 'CONFÉRENCE MÉTIER · ' : 'GRAND SUJET · ') + cf.num; $('#mTitle').textContent = cf.title; $('#mSub').textContent = cf.sub;
+  $('#mText').innerHTML = `<p style="font-style:italic;color:#e6d7c8">${cf.public}</p>` + cf.text.map(p => `<p>${p}</p>`).join('');
+  $('#mList').innerHTML = cf.list.map(l => `<li>${l}</li>`).join('');
+  $('#mTags').innerHTML = cf.tags.map(t => `<span>${t}</span>`).join('');
+  const img = $('#mImg'); if (cf.img){ img.src = cf.img; img.hidden = false; } else img.hidden = true;
+  if (mAnim) mAnim.destroy();
+  const old = $('#mCanvas'), cv = old.cloneNode(); old.replaceWith(cv);
+  mAnim = makeAnim(cv, FACT[cf.anim], {big:true, speed:1});
+  if (!animOn) stillFrame();
+  $('#mBook').onclick = () => { select.selectedIndex = cf.opt; };
+  $('#mExpo').hidden = !cf.expo;
+  mBox.scrollTop = 0;
+}
+function openModal(i){
+  lastFocus = document.activeElement; fillModal(i);
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('no-scroll');
+  requestAnimationFrame(() => { mAnim.resize(); mBox.focus(); });
+}
+function closeModal(){
+  modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('no-scroll');
+  if (mAnim){ mAnim.destroy(); mAnim = null; }
+  lastFocus && lastFocus.focus();
+}
+modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+$('#mPrev').addEventListener('click', () => { const k = NAV.indexOf(mIndex); fillModal(NAV[(k+NAV.length-1)%NAV.length]); });
+$('#mNext').addEventListener('click', () => { const k = NAV.indexOf(mIndex); fillModal(NAV[(k+1)%NAV.length]); });
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowRight') $('#mNext').click();
+  if (e.key === 'ArrowLeft') $('#mPrev').click();
+  if (e.key === 'Tab'){ // garder le focus dans la fiche
+    const f = $$('button, a[href], [tabindex]:not([tabindex="-1"])', mBox).filter(x => !x.hidden && x.offsetParent);
+    if (!f.length) return; const first = f[0], lastEl = f[f.length-1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastEl){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* =========================================================
+   ATOME 3D (Three.js)
+   ========================================================= */
+const ORB_INFO = {
+  '1s':['Orbitale 1s — l\'état fondamental','Le niveau d\'énergie le plus bas de l\'hydrogène : un nuage sphérique, plus dense près du noyau. L\'électron n\'a pas de trajectoire ; chaque point est une position où une mesure pourrait le trouver.'],
+  '2s':['Orbitale 2s — une sphère dans la sphère','Un niveau d\'énergie plus élevé. Entre les deux couches, une surface « nodale » où la probabilité de trouver l\'électron est nulle. Les deux couleurs montrent le signe (la phase) de la fonction d\'onde.'],
+  '2p':['Orbitale 2p — deux lobes','Deux lobes de part et d\'autre du noyau, de phases opposées. Au centre, un plan nodal : on n\'y trouve jamais l\'électron… et pourtant il occupe les deux lobes à la fois.'],
+  '3d':['Orbitale 3d — deux lobes et un anneau','Plus le niveau d\'énergie monte, plus le nuage est grand et sa forme complexe. Ici, les tailles des orbitales ont été harmonisées pour rester lisibles : en réalité, la 3d est bien plus étendue que la 1s.']
+};
+function showOrbInfo(k){ const el = $('#orbInfo'); el.style.opacity = 0; setTimeout(() => { el.innerHTML = `<h3>${ORB_INFO[k][0]}</h3><p>${ORB_INFO[k][1]}</p>`; el.style.opacity = 1; }, 200); }
+showOrbInfo('1s');
+
+let atom = null;
+function initAtom(){
+  const canvas = $('#atom3d');
+  if (!window.THREE){ // secours si Three.js ne charge pas : version 2D
+    makeAnim(canvas, quantumFactory, {big:true}); $$('.orb-btns, .atom-legend').forEach(e => e.style.display='none'); return;
+  }
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:!MOBILE, alpha:true});
+  renderer.setPixelRatio(DPR);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
+  camera.position.set(0, 0, 5.4);
+  const group = new THREE.Group(); group.rotation.x = .38; scene.add(group);
+
+  // texture du point lumineux
+  const tex = new THREE.CanvasTexture(glow(255,255,255));
+  const N = MOBILE ? 4000 : 8000, RAD = 1.5;
+  const pools = {}; for (const k in ORB) pools[k] = sampleOrbital(k, N*2);
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(N*3), col = new Float32Array(N*3), from = new Float32Array(N*3), to = new Float32Array(N*3), fromC = new Float32Array(N*3), toC = new Float32Array(N*3);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3)); geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+  const CP = [.36,.91,1], CN = [.64,.42,1];
+  function setTarget(i, pool){ const j = (Math.random()*pool.n)|0; to[i*3]=pool.pos[j*3]*RAD; to[i*3+1]=pool.pos[j*3+1]*RAD; to[i*3+2]=pool.pos[j*3+2]*RAD;
+    const c = pool.sign[j]>0?CP:CN; toC[i*3]=c[0]; toC[i*3+1]=c[1]; toC[i*3+2]=c[2]; }
+  let current = '1s', morph = 1;
+  for (let i=0;i<N;i++){ setTarget(i, pools[current]); }
+  pos.set(to); col.set(toC); from.set(to); fromC.set(toC);
+  const mat = new THREE.PointsMaterial({size:MOBILE?.07:.055, map:tex, vertexColors:true, transparent:true, opacity:.85, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true});
+  group.add(new THREE.Points(geo, mat));
+
+  // noyau : protons (orange) et neutrons (bleu) — fortement grossi
+  const nucleus = new THREE.Group(); group.add(nucleus);
+  const sg = new THREE.SphereGeometry(.06, 20, 16);
+  const mP = new THREE.MeshStandardMaterial({color:0xff7a3d, emissive:0xff5a1d, emissiveIntensity:.55, roughness:.35});
+  const mN = new THREE.MeshStandardMaterial({color:0x8fb4ff, emissive:0x2a4cff, emissiveIntensity:.35, roughness:.35});
+  for (let i=0;i<12;i++){ const m = new THREE.Mesh(sg, i%2?mN:mP); const v = new THREE.Vector3(gauss(),gauss(),gauss()).normalize().multiplyScalar(Math.cbrt(Math.random())*.1); m.position.copy(v); nucleus.add(m); }
+  scene.add(new THREE.AmbientLight(0x8899ff, .5));
+  const pl = new THREE.PointLight(0xffffff, 1.4, 10); pl.position.set(2,2,3); scene.add(pl);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(glow(255,140,60)), blending:THREE.AdditiveBlending, transparent:true, depthWrite:false}));
+  halo.scale.set(.9,.9,1); group.add(halo);
+
+  // rotation à la souris / au doigt
+  let drag = false, px = 0, py = 0, vy = .25, vx = 0;
+  canvas.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; vy = (e.clientX-px)*.4; vx = (e.clientY-py)*.4; px = e.clientX; py = e.clientY;
+    group.rotation.y += vy*.012; group.rotation.x = Math.max(-1.2, Math.min(1.2, group.rotation.x + vx*.012)); if (!animOn) renderer.render(scene,camera); });
+  const end = () => { drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+
+  function resize(){ const w = canvas.offsetWidth, h = canvas.offsetHeight; if (!w) return; renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+  resize(); window.addEventListener('resize', resize);
+  let visible = true; new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
+
+  function setOrbital(k){
+    if (k === current) return; current = k; morph = 0; from.set(pos); fromC.set(col);
+    for (let i=0;i<N;i++) setTarget(i, pools[k]);
+    $$('.orb-btns button').forEach(b => b.setAttribute('aria-pressed', b.dataset.orb===k)); showOrbInfo(k);
+    if (!animOn){ morph = 1; pos.set(to); col.set(toC); geo.attributes.position.needsUpdate = geo.attributes.color.needsUpdate = true; renderer.render(scene,camera); }
+  }
+  $$('.orb-btns button').forEach(b => b.addEventListener('click', () => setOrbital(b.dataset.orb)));
+
+  const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+  function frame(dt,t){
+    if (!visible) return;
+    if (!drag){ group.rotation.y += vy*dt*(Math.abs(vy)>.3?1:1); vy += (.25-vy)*Math.min(1,dt*1.5); }
+    if (morph < 1){ morph = Math.min(1, morph+dt/1.6); const e = ease(morph);
+      for (let i=0;i<N*3;i++){ pos[i] = from[i]+(to[i]-from[i])*e; col[i] = fromC[i]+(toC[i]-fromC[i])*e; } }
+    else { // chaque image : quelques « nouvelles mesures » de la position de l'électron
+      const k = Math.round(N*.012), pool = pools[current];
+      for (let n=0;n<k;n++){ const i = (Math.random()*N)|0; setTarget(i,pool); pos[i*3]=to[i*3]; pos[i*3+1]=to[i*3+1]; pos[i*3+2]=to[i*3+2]; col[i*3]=toC[i*3]; col[i*3+1]=toC[i*3+1]; col[i*3+2]=toC[i*3+2]; }
+    }
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+    nucleus.rotation.y += dt*.8; nucleus.rotation.z += dt*.3;
+    const p = 1+.08*Math.sin(t*2.4); halo.scale.set(.9*p,.9*p,1);
+    renderer.render(scene, camera);
+  }
+  extraLoops.add(frame);
+  atom = {render:()=>renderer.render(scene,camera)};
+}
+initAtom();
+
+/* =========================================================
+   PAGE D'ENTRÉE : bouton animé → plein écran → couverture
+   ========================================================= */
+(function(){
+  const box = $('#entree'); document.body.classList.add('no-scroll');
+  const an = makeAnim($('canvas',box), heroFactory, COVERS[1]);
+  $('#enterBtn').addEventListener('click', () => {
+    const el = document.documentElement;
+    try { const fs = el.requestFullscreen || el.webkitRequestFullscreen; if (fs && !document.fullscreenElement) fs.call(el); } catch(e){}
+    box.classList.add('out'); document.body.classList.remove('no-scroll'); scrollTo(0,0);
+    setTimeout(() => { an.destroy(); box.remove(); }, 1400);
+  });
+})();
+
+/* =========================================================
+   INTERFACE : en-tête, menu, révélations, animations on/off, plein écran
+   ========================================================= */
+const header = $('#header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 40); onScroll();
+addEventListener('scroll', onScroll, {passive:true});
+const nav = $('#nav'), menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+$$('.nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold:.12});
+$$('.reveal').forEach(el => rio.observe(el));
+
+function applyAnim(){
+  document.body.classList.toggle('anim-on', animOn); document.body.classList.toggle('no-anim', !animOn);
+  $('#animToggle').setAttribute('aria-pressed', animOn);
+  if (animOn) startLoop(); else { stopLoop(); requestAnimationFrame(stillFrame); }
+}
+$('#animToggle').addEventListener('click', () => { animOn = !animOn; store.set('lb-anim', animOn?'on':'off'); applyAnim(); toast(animOn ? 'Animations activées' : 'Animations désactivées'); });
+applyAnim();
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopLoop(); else if (animOn) startLoop(); });
+
+$('#fsToggle').addEventListener('click', () => {
+  const d = document, el = d.documentElement;
+  if (!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+  else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+});
+
+/* --- Formulaire de contact : envoi direct par Web3Forms (secours : messagerie) --- */
+$('#contactForm').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, msg = $('#formMsg'), btn = $('button[type=submit]', f);
+  msg.classList.remove('err');
+  if (!f.nom.value.trim() || !f.email.value.trim() || !f.message.value.trim()){ msg.classList.add('err'); msg.textContent = 'Merci de remplir le nom, l\'e-mail et le message.'; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){ msg.classList.add('err'); msg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+  if (f.botcheck.checked) return; // robot détecté
+  const conf = f.conf.value || 'au choix';
+  const viaMessagerie = () => {
+    const body = `Nom : ${f.nom.value}\nE-mail : ${f.email.value}\nOrganisme : ${f.organisme.value}\nConférence : ${conf}\n\n${f.message.value}`;
+    location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Demande de mini-conférence')}&body=${encodeURIComponent(body)}`;
+  };
+  if (!WEB3FORMS_CLE){ viaMessagerie(); msg.textContent = 'Votre messagerie s\'ouvre pour envoyer la demande.'; return; }
+  btn.disabled = true; msg.textContent = 'Envoi en cours…';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({ access_key: WEB3FORMS_CLE, subject: `Demande de mini-conférence — ${conf}`, from_name: 'Site Luc Bénart — conférences',
+        Nom: f.nom.value, email: f.email.value, Organisme: f.organisme.value || '—', Conférence: conf, Message: f.message.value, botcheck: '' }) });
+    const res = await r.json();
+    if (r.ok && res.success){ f.reset(); msg.textContent = 'Merci ! Votre demande est bien partie, je vous réponds rapidement.'; }
+    else throw new Error(res.message || 'erreur');
+  } catch(err){
+    msg.classList.add('err');
+    msg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="mailFallback" style="color:inherit">Envoyer plutôt par votre messagerie</a>.';
+    $('#mailFallback').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
+  } finally { btn.disabled = false; }
+});
+
+/* --- Fiche « La démarche » --- */
+const demModal = $('#modalDemarche'); let demFocus = null;
+function openDem(){ demFocus = document.activeElement; demModal.classList.add('open'); demModal.setAttribute('aria-hidden','false'); document.body.classList.add('no-scroll'); $('.modal-box',demModal).focus(); }
+function closeDem(){ demModal.classList.remove('open'); demModal.setAttribute('aria-hidden','true'); document.body.classList.remove('no-scroll'); demFocus && demFocus.focus(); }
+$('#openDemarche').addEventListener('click', openDem);
+demModal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDem(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && demModal.classList.contains('open')) closeDem(); });
+
+/* =========================================================
+   EXPOSITION INTERACTIVE — « AU CŒUR D'UNE FLAMME »
+   4 étapes : réactifs (bois) · énergie d'activation · combustion · lumière
+   ========================================================= */
+const ATOMS = {
+  C:{rf:.55, col:[58,63,74],  hi:[150,160,178], name:'Carbone (C)'},
+  H:{rf:.36, col:[215,224,236], hi:[255,255,255], name:'Hydrogène (H)'},
+  O:{rf:.52, col:[214,48,52],  hi:[255,150,150], name:'Oxygène (O)'}
+};
+const atomSprCache = {};
+function atomSprite(t){
+  if (atomSprCache[t]) return atomSprCache[t];
+  const s = 64, c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d'), A = ATOMS[t];
+  const g = x.createRadialGradient(s*.36,s*.34,s*.04,s*.5,s*.5,s*.5);
+  g.addColorStop(0,`rgb(${A.hi})`); g.addColorStop(.45,`rgb(${A.col})`); g.addColorStop(1,`rgb(${A.col.map(v=>v*.35|0)})`);
+  x.fillStyle = g; x.beginPath(); x.arc(s/2,s/2,s/2-1,0,TAU); x.fill();
+  return atomSprCache[t] = c;
+}
+function drawAtom(c,t,x,y,u,al=1){ const r = ATOMS[t].rf*u; c.globalAlpha = al; c.drawImage(atomSprite(t),x-r,y-r,2*r,2*r); }
+
+const MOLS = {
+  CH4:{a:[['C',0,0],['H',1.15,0],['H',-1.15,0],['H',0,1.15],['H',0,-1.15]], b:[[0,1],[0,2],[0,3],[0,4]], name:'Méthane', info:'Un gaz sorti du bois chauffé : il va brûler.'},
+  H2:{a:[['H',-.45,0],['H',.45,0]], b:[[0,1]], name:'Hydrogène', info:'Gaz sorti du bois, très inflammable.'},
+  CO:{a:[['C',-.55,0],['O',.55,0]], b:[[0,1]], name:'Monoxyde de carbone', info:'Toxique et inflammable : signe d\'un manque d\'air.'},
+  O2:{a:[['O',-.55,0],['O',.55,0]], b:[[0,1]], name:'Oxygène de l\'air', info:'Il nourrit le feu.'},
+  CO2:{a:[['O',-1.15,0],['C',0,0],['O',1.15,0]], b:[[0,1],[1,2]], name:'Gaz carbonique', info:'Carbone + oxygène réunis : le feu a bien brûlé.'},
+  H2O:{a:[['O',0,0],['H',-.85,.6],['H',.85,.6]], b:[[0,1],[0,2]], name:'Vapeur d\'eau', info:'Hydrogène + oxygène réunis.'},
+  OH:{a:[['O',0,0],['H',.85,.25]], b:[[0,1]], rad:true, name:'Fragment réactif', info:'Très agité, il passe le relais : c\'est la réaction en chaîne.'},
+  Hr:{a:[['H',0,0]], b:[], rad:true, name:'Fragment réactif', info:'Un atome d\'hydrogène seul, pressé de se lier.'},
+  Or:{a:[['O',0,0]], b:[], rad:true, name:'Fragment réactif', info:'Un atome d\'oxygène seul, très réactif.'},
+  C4:{a:[['C',-.5,-.4],['C',.5,-.4],['C',0,.45],['C',1,.5]], b:[[0,1],[1,2],[0,2],[1,3]], name:'Suie', info:'Carbone qui n\'a pas brûlé : la fumée noire.'}
+};
+function drawMol(c,m,u,al=1){
+  const M = MOLS[m.k], ca = Math.cos(m.ang), sa = Math.sin(m.ang);
+  const P = M.a.map(([t,dx,dy]) => [t, m.x+(dx*ca-dy*sa)*u, m.y+(dx*sa+dy*ca)*u]);
+  if (M.rad){ dot(c,glow(255,215,90),m.x,m.y,u*4.2*(1+.15*Math.sin(T*9+m.x)),.75*al); }
+  c.globalAlpha = .7*al; c.strokeStyle = '#c8d2e6'; c.lineWidth = Math.max(1,u*.2);
+  for (const [i,j] of M.b){ c.beginPath(); c.moveTo(P[i][1],P[i][2]); c.lineTo(P[j][1],P[j][2]); c.stroke(); }
+  for (const [t,x,y] of P) drawAtom(c,t,x,y,u,al);
+  if (M.rad){ const e = m.ang*3+T*4; dot(c,glow(255,240,140),m.x+Math.cos(e)*u*1.1,m.y+Math.sin(e)*u*1.1,u*.9,al); }
+}
+function wl2rgb(l){ let r=0,g=0,b=0;
+  if (l<440){ r=-(l-440)/60; b=1; } else if (l<490){ g=(l-440)/50; b=1; } else if (l<510){ g=1; b=-(l-510)/20; }
+  else if (l<580){ r=(l-510)/70; g=1; } else if (l<645){ r=1; g=-(l-645)/65; } else r=1;
+  const f = l<420 ? .3+.7*(l-380)/40 : l>700 ? .3+.7*(780-l)/80 : 1;
+  return [r,g,b].map(v => Math.round(255*Math.max(0,v)*f)); }
+function bbRGB(K){ const t = K/100; let r,g,b;
+  r = t<=66 ? 255 : 329.7*Math.pow(t-60,-.1332);
+  g = t<=66 ? 99.47*Math.log(t)-161.12 : 288.12*Math.pow(t-60,-.0755);
+  b = t>=66 ? 255 : t<=19 ? 0 : 138.52*Math.log(t-10)-305.04;
+  return [r,g,b].map(v => Math.round(Math.max(0,Math.min(255,v)))); }
+
+/* ---------- petits éléments d'interface ---------- */
+function uiSlider(box,label,min,max,val,unit,onIn){
+  const w = document.createElement('label'); w.className = 'x-slider';
+  w.innerHTML = `<span>${label} <output>${val} ${unit}</output></span><input type="range" min="${min}" max="${max}" value="${val}">`;
+  const inp = $('input',w), out = $('output',w); inp.addEventListener('input',() => { out.textContent = inp.value+' '+unit; onIn(+inp.value); });
+  box.appendChild(w); return inp; }
+function uiButtons(box,list,onClick,activeIdx){
+  const g = document.createElement('div'); g.className = 'x-btns';
+  list.forEach((t,i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (activeIdx!==undefined) b.setAttribute('aria-pressed', i===activeIdx);
+    b.addEventListener('click',() => { if (activeIdx!==undefined) $$('button',g).forEach((x,k)=>x.setAttribute('aria-pressed',k===i)); onClick(i,b); }); g.appendChild(b); });
+  box.appendChild(g); return g; }
+function canvasPos(cv,e){ const r = cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+
+/* ---------- ÉTAPE 1 : les réactifs (le bois) ---------- */
+function sceneReactifs(a,o){
+  const fire = [], O2s = [], atoms = []; let sel = null, lens = {x:0,y:0,r:0}, hot = {x:0,y:0}, u = 10;
+  const pal = [glow(255,225,150,.3),glow(255,170,60,.2),glow(255,110,30,.1),glow(200,50,20,0)];
+  const INFO = {
+    C:'<b>Carbone</b> — le cœur du bois, la moitié de sa masse. Depuis la photosynthèse, ses électrons sont dans un état excité : ils gardent l\'énergie du soleil.',
+    H:'<b>Hydrogène</b> — le plus léger des atomes. En brûlant, il devient vapeur d\'eau : la fumée blanche.',
+    O:'<b>Oxygène du bois</b> — il y en a déjà dans le bois, mais pas assez pour qu\'il brûle tout seul.',
+    O2:'<b>Oxygène de l\'air</b> — un cinquième de l\'air. Il frappe le bois sans arrêt… mais trop lentement pour se lier au carbone.'
+  };
+  const info = document.createElement('div'); info.className = 'x-info'; info.innerHTML = 'Cliquez sur un atome dans la loupe.'; o.ui.appendChild(info);
+  const bar = document.createElement('div'); bar.className = 'x-compo';
+  bar.innerHTML = '<div style="flex:50;background:#4a515e">carbone ½</div><div style="flex:44;background:#c0393c">oxygène</div><div style="flex:6;background:#d7dfea;color:#111"></div>';
+  o.ui.insertAdjacentHTML('beforeend','<div class="x-label">De quoi est fait le bois sec</div>'); o.ui.appendChild(bar);
+  function build(){
+    atoms.length = 0; const R = lens.r;
+    // chaîne de cellulose : cycles de 5 C + 1 O, reliés par un O
+    const n = 3, step = R*.62, x0 = lens.x - step*(n-1)/2;
+    for (let k=0;k<n;k++){ const cx = x0+k*step, cy = lens.y + (k%2?.08:-.08)*R, rr = R*.16;
+      const ring = []; for (let i=0;i<6;i++){ const an = -Math.PI/2 + i*TAU/6 + (k%2?Math.PI/6:0); ring.push({t: i===0?'O':'C', x:cx+Math.cos(an)*rr, y:cy+Math.sin(an)*rr}); }
+      ring.forEach((p,i) => { atoms.push({...p, ph:rand(TAU)}); if (i>0){ const an = Math.atan2(p.y-cy,p.x-cx);
+        const sub = (i%2) ? 'H' : 'O'; const d = rr*.85; atoms.push({t:sub, x:p.x+Math.cos(an)*d, y:p.y+Math.sin(an)*d, ph:rand(TAU), bond:p});
+        if (sub==='O') atoms.push({t:'H', x:p.x+Math.cos(an)*d*1.55, y:p.y+Math.sin(an)*d*1.55, ph:rand(TAU)}); } });
+      ring.forEach((p,i) => { const q = ring[(i+1)%6]; atoms.push({bondOnly:true, p, q}); });
+      if (k<n-1) atoms.push({t:'O', x:cx+step/2, y:cy+(k%2?-.08:.08)*R*.2, ph:rand(TAU), link:true});
+    }
+    O2s.length = 0; for (let i=0;i<5;i++) O2s.push({k:'O2', x:lens.x+rand(-.7,.7)*R, y:lens.y+rand(-.75,-.45)*R*(Math.random()<.5?1:-1), ang:rand(TAU), vx:rand(-12,12), vy:rand(-8,8)});
+  }
+  a.canvas.addEventListener('click', e => { const [x,y] = canvasPos(a.canvas,e); sel = null;
+    for (const m of O2s) if (Math.hypot(m.x-x,m.y-y) < u*1.6){ sel = m; info.innerHTML = INFO.O2; return; }
+    let best = null, bd = 1e9; for (const p of atoms){ if (p.bondOnly) continue; const d = Math.hypot(p.x-x,p.y-y); if (d<bd){ bd = d; best = p; } }
+    if (best && bd < u*1.3){ sel = best; info.innerHTML = INFO[best.t]; } }, {signal:o.signal});
+  return {
+    resize(w,h){ const port = w<h*0.9; lens.r = Math.min(port? w*.42 : w*.27, h*(port?.26:.4)); lens.x = port? w*.5 : w*.68; lens.y = port? h*.68 : h*.5;
+      hot.x = port ? w*.5 : w*.24; hot.y = port ? h*.3 : h*.6; u = lens.r/9; build(); },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h, port = w<h*.9, S = Math.min(w,h)/500;
+      c.clearRect(0,0,w,h);
+      // bûche
+      const lx = port ? w*.5 : w*.24, ly = port ? h*.34 : h*.66, lw = Math.min(w*(port?.6:.36), h*.55), lh = lw*.28;
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      const gr = c.createLinearGradient(0,ly-lh/2,0,ly+lh/2); gr.addColorStop(0,'#6b4426'); gr.addColorStop(.5,'#4a2c16'); gr.addColorStop(1,'#2a170b');
+      c.fillStyle = gr; c.beginPath(); c.roundRect(lx-lw/2,ly-lh/2,lw,lh,lh/2); c.fill();
+      c.strokeStyle = 'rgba(20,10,4,.6)'; c.lineWidth = 1.5; for (let i=1;i<6;i++){ c.beginPath(); c.moveTo(lx-lw/2+lh*.4, ly-lh/2+i*lh/6); c.bezierCurveTo(lx-lw/6,ly-lh/2+i*lh/6+3,lx+lw/6,ly-lh/2+i*lh/6-3,lx+lw/2-lh*.4,ly-lh/2+i*lh/6); c.stroke(); }
+      c.fillStyle = '#9a6b3c'; c.beginPath(); c.ellipse(lx+lw/2-lh*.25,ly,lh*.25,lh/2,0,0,TAU); c.fill();
+      c.strokeStyle = '#6b4426'; for (let i=1;i<4;i++){ c.beginPath(); c.ellipse(lx+lw/2-lh*.25,ly,lh*.25*i/4,lh/2*i/4,0,0,TAU); c.stroke(); }
+      // braises sur la bûche + flammes
+      c.globalCompositeOperation = 'lighter';
+      const n = Math.floor(90*dt*Q+Math.random()); for (let i=0;i<n;i++) fire.push({x:lx+rand(-.42,.42)*lw, y:ly-lh*.45, vy:-rand(50,110)*S, l:0, m:rand(.5,1.2), s:rand(16,34)*S, ph:rand(TAU)});
+      for (let i=fire.length-1;i>=0;i--){ const f = fire[i]; f.l += dt; const k = f.l/f.m; if (k>=1){ fire.splice(i,1); continue; }
+        f.y += f.vy*dt; f.x += Math.sin(t*4+f.ph+f.y*.03)*25*dt*k; dot(c,pal[Math.min(3,(k*4)|0)],f.x,f.y,f.s*(1.1-k*.5),Math.min(1,k/.2)*(1-k)*.55); }
+      for (let i=0;i<8;i++) dot(c,glow(255,90,20),lx+(i/7-.5)*lw*.85,ly-lh*.42,lh*.5,.25+.15*Math.sin(t*5+i));
+      // zone chauffée et loupe
+      const hx = lx+lw*.12, hy = ly-lh*.3;
+      dot(c,glow(120,220,255),hx,hy,u*2.5,.8);
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = .35; c.strokeStyle = '#7fe9ff'; c.lineWidth = 1; c.setLineDash([4,5]);
+      const an = Math.atan2(lens.y-hy,lens.x-hx), pa = an+Math.PI/2;
+      c.beginPath(); c.moveTo(hx,hy); c.lineTo(lens.x+Math.cos(pa)*lens.r, lens.y+Math.sin(pa)*lens.r); c.moveTo(hx,hy); c.lineTo(lens.x-Math.cos(pa)*lens.r, lens.y-Math.sin(pa)*lens.r); c.stroke(); c.setLineDash([]);
+      c.globalAlpha = 1; c.save(); c.beginPath(); c.arc(lens.x,lens.y,lens.r,0,TAU); c.clip();
+      const bg = c.createRadialGradient(lens.x,lens.y,0,lens.x,lens.y,lens.r); bg.addColorStop(0,'#10203a'); bg.addColorStop(1,'#060b16'); c.fillStyle = bg; c.fillRect(lens.x-lens.r,lens.y-lens.r,lens.r*2,lens.r*2);
+      const vib = u*.12;
+      c.strokeStyle = 'rgba(200,210,230,.55)'; c.lineWidth = u*.2;
+      for (const p of atoms){ if (p.bondOnly){ c.beginPath(); c.moveTo(p.p.x,p.p.y); c.lineTo(p.q.x,p.q.y); c.stroke(); } else if (p.bond){ c.beginPath(); c.moveTo(p.bond.x,p.bond.y); c.lineTo(p.x,p.y); c.stroke(); } }
+      for (const p of atoms){ if (p.bondOnly) continue; const jx = Math.sin(t*6+p.ph)*vib, jy = Math.cos(t*5+p.ph)*vib;
+        if (sel===p){ c.globalCompositeOperation = 'lighter'; dot(c,glow(120,230,255),p.x,p.y,u*3.4,.9); c.globalCompositeOperation = 'source-over'; }
+        drawAtom(c,p.t,p.x+jx,p.y+jy,u*1.5); }
+      for (const m of O2s){ m.x += m.vx*dt*S; m.y += m.vy*dt*S; m.ang += dt*.6;
+        if (Math.hypot(m.x-lens.x,m.y-lens.y) > lens.r*.88){ m.vx = -m.vx; m.vy = -m.vy; m.x += m.vx*dt*2; m.y += m.vy*dt*2; }
+        if (sel===m){ c.globalCompositeOperation = 'lighter'; dot(c,glow(120,230,255),m.x,m.y,u*4,.9); c.globalCompositeOperation = 'source-over'; }
+        drawMol(c,m,u*1.3); }
+      c.restore(); c.globalAlpha = 1;
+      c.strokeStyle = 'rgba(127,233,255,.8)'; c.lineWidth = 2; c.beginPath(); c.arc(lens.x,lens.y,lens.r,0,TAU); c.stroke();
+      c.fillStyle = 'rgba(232,241,255,.75)'; c.font = `600 ${Math.max(12,Math.min(16,u*.5))}px Space Grotesk, sans-serif`; c.textAlign = 'center';
+      c.fillText('Le bois vu de très près : carbone, hydrogène, oxygène', lens.x, lens.y+lens.r+22);
+      c.textAlign = 'left';
+    } };
+}
+
+/* ---------- ÉTAPE 2 : l'énergie d'activation ---------- */
+function sceneActivation(a,o){
+  let temp = 150, u = 10, chain = [], gases = [], O2s = [], flashes = [], ball = {x:.18, mode:'basin', p:0}, overT = 0;
+  const info = document.createElement('div'); info.className = 'x-info';
+  uiSlider(o.ui,'Coup de pouce de l\'allumette',0,100,22,'%',v => { temp = 20+v*5.8; });
+  o.ui.appendChild(info);
+  const zone = () => temp<100 ? ['Bois au repos','L\'oxygène frappe le bois et rebondit : trop lent pour franchir la barrière.'] : temp<200 ? ['Le bois sèche','L\'eau qu\'il contient s\'en va.'] :
+    temp<300 ? ['Le bois fume','Il se défait et libère des gaz : ce sont eux qui vont brûler.'] : ['Le feu prend','L\'oxygène, assez rapide, franchit la barrière et se lie au carbone.'];
+    temp<300 ? ['Pyrolyse','Les chaînes se cassent : le bois libère des gaz inflammables (les fumées).'] : ['Inflammation','Les gaz rencontrent l\'oxygène de l\'air et s\'enflamment : la flamme apparaît.'];
+  const E = x => { const s = Math.min(1,Math.max(0,(x-.3)/.4)), sm = s*s*(3-2*s); return .58+(.86-.58)*sm - .54*Math.exp(-Math.pow((x-.48)/.12,2)); };
+  return {
+    resize(w,h){ const port = w<h*.9; u = Math.min(w,h)/(port?34:46); chain = [];
+      const x0 = port ? w*.1 : w*.06, x1 = port ? w*.9 : w*.58, y = port ? h*.86 : h*.8, n = 12;
+      for (let i=0;i<n;i++){ const x = x0+(x1-x0)*i/(n-1); chain.push({t: i%3===2?'O':'C', x, y, ph:rand(TAU), hs:[['H',0,-1.4],['H',0,1.4]]}); }
+      O2s = []; for (let i=0;i<9;i++) O2s.push({k:'O2', x:rand(x0,x1), y:(port?h*.5:h*.2)+rand(0,.18)*h, ang:rand(TAU), vx:rand(-15,15), vy:rand(-6,6)});
+      gases = []; },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h, port = w<h*.9, k = temp/600;
+      c.clearRect(0,0,w,h); const [zt,zd] = zone(); info.innerHTML = `<b>${zt}</b> — ${zd}`;
+      const flameY = port ? h*.55 : h*.34;
+      // halo de flamme quand ça brûle
+      c.globalCompositeOperation = 'lighter';
+      if (temp>=300){ const fI = (temp-300)/300; for (let i=0;i<6;i++) dot(c,glow(255,130,40),(port?w*.1:w*.06)+(i/5)*((port?w*.8:w*.52)),flameY+u*2,u*14,.18+.25*fI*(.7+.3*Math.sin(t*6+i))); }
+      if (temp>=200 && temp<300){ c.globalCompositeOperation = 'source-over'; c.globalAlpha = Math.min(.35,gases.length*.012); c.fillStyle = '#5b6170'; c.fillRect(0,0,w*(port?1:.62),flameY+u*6); }
+      c.globalCompositeOperation = 'source-over';
+      // chaîne qui vibre
+      const amp = u*(.1+k*1.4);
+      chain.forEach(p => { p.jx = Math.sin(t*(8+k*14)+p.ph)*amp*.6 + gauss()*amp*.15; p.jy = Math.cos(t*(9+k*12)+p.ph)*amp; });
+      c.strokeStyle = 'rgba(200,210,230,.6)'; c.lineWidth = u*.25; c.beginPath(); chain.forEach((p,i) => i?c.lineTo(p.x+p.jx,p.y+p.jy):c.moveTo(p.x+p.jx,p.y+p.jy)); c.stroke();
+      chain.forEach(p => { p.hs.forEach(([tt,dx,dy]) => { const x = p.x+p.jx+dx*u, y = p.y+p.jy+dy*u; c.beginPath(); c.moveTo(p.x+p.jx,p.y+p.jy); c.lineTo(x,y); c.stroke(); drawAtom(c,tt,x,y,u*1.6); }); drawAtom(c,p.t,p.x+p.jx,p.y+p.jy,u*1.8); });
+      // émission de gaz
+      const rate = temp<100 ? 0 : temp<200 ? .8 : 1+(temp-200)/400*7;
+      if (Math.random() < rate*dt){ const p = chain[(Math.random()*chain.length)|0]; const kinds = temp<200 ? ['H2O'] : ['H2O','CO','CH4','H2','CO','CH4'];
+        gases.push({k:kinds[(Math.random()*kinds.length)|0], x:p.x, y:p.y-u*2, vx:rand(-10,10), vy:-rand(25,45), ang:rand(TAU), va:rand(-1,1), l:0}); }
+      for (let i=gases.length-1;i>=0;i--){ const g = gases[i]; g.l += dt; g.x += (g.vx+Math.sin(t*2+i)*8)*dt; g.y += g.vy*dt; g.ang += g.va*dt;
+        if (temp>=300 && g.y < flameY+u*3 && g.k!=='H2O' && g.k!=='CO2' && Math.random()<dt*2.5){ flashes.push({x:g.x,y:g.y,l:0}); g.k = Math.random()<.5?'CO2':'H2O'; g.burnt = true; }
+        if (g.y < -u*3 || g.l > 14){ gases.splice(i,1); continue; }
+        drawMol(c,g,u*1.2,g.burnt?Math.max(0,1-(g.l-6)/8):1); }
+      if (gases.length>60) gases.splice(0,gases.length-60);
+      for (const m of O2s){ m.x += m.vx*dt; m.y += m.vy*dt; m.ang += dt*.5; if (m.x<0||m.x>(port?w:w*.6)) m.vx*=-1; if (m.y<flameY-u*8||m.y>flameY+u*4) m.vy*=-1; drawMol(c,m,u*1.2,.85); }
+      c.globalCompositeOperation = 'lighter';
+      for (let i=flashes.length-1;i>=0;i--){ const f = flashes[i]; f.l += dt*1.8; if (f.l>1){ flashes.splice(i,1); continue; } dot(c,glow(255,170,60),f.x,f.y,u*10*f.l+u*2,(1-f.l)); }
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+      // thermomètre / zone
+      c.fillStyle = '#e8f1ff'; c.font = `600 ${Math.max(14,u*2.2)}px Space Grotesk, sans-serif`; c.fillText(`Coup de pouce ${Math.round((temp-20)/5.8)} % — ${zt}`, port?w*.06:w*.05, port?h*.06:h*.1);
+      // diagramme d'énergie
+      if (!port || true){ const bx = port ? w*.08 : w*.64, by = port ? h*.1 : h*.14, bw = port ? w*.84 : w*.33, bh = port ? h*.3 : h*.5;
+        c.globalAlpha = 1; c.fillStyle = 'rgba(10,18,34,.85)'; c.strokeStyle = 'rgba(120,190,255,.2)'; c.beginPath(); c.roundRect(bx,by,bw,bh,12); c.fill(); c.stroke();
+        const X = v => bx+bw*(.06+.88*v), Y = v => by+bh*(.08+.84*v);
+        c.strokeStyle = '#7fe9ff'; c.lineWidth = 2.5; c.beginPath(); for (let v=0; v<=1.001; v+=.01) v?c.lineTo(X(v),Y(E(v))):c.moveTo(X(v),Y(E(v))); c.stroke();
+        c.fillStyle = 'rgba(232,241,255,.8)'; c.font = `${Math.max(10,bh*.055)}px Inter, sans-serif`;
+        c.fillText('bois + oxygène', X(.0), Y(.44)); c.fillText('le soleil ressort', X(.6), Y(.97)); c.fillText('la barrière', X(.4), Y(.08));
+        c.strokeStyle = 'rgba(255,170,90,.8)'; c.lineWidth = 1.2; c.setLineDash([3,3]); c.beginPath(); c.moveTo(X(.48),Y(E(.48))); c.lineTo(X(.48),Y(.58)); c.stroke(); c.setLineDash([]);
+        // la bille
+        if (ball.mode === 'basin'){ ball.x = .2 + Math.sin(t*3.2)*(.04+.2*Math.min(1,temp/300)); overT += dt; if (temp>=300 && overT>1.6){ ball.mode = 'over'; ball.p = ball.x; overT = 0; } }
+        else { ball.p += dt*.45; ball.x = ball.p; if (ball.x>.85){ flashes.push({x:X(.85),y:Y(E(.85)),l:0}); ball.mode = 'basin'; } }
+        const bxx = X(ball.x), byy = Y(E(ball.x)) - 7;
+        c.globalCompositeOperation = 'lighter'; dot(c,glow(255,200,90),bxx,byy,26,.9); c.globalCompositeOperation = 'source-over';
+        c.fillStyle = '#ffd27a'; c.beginPath(); c.arc(bxx,byy,6,0,TAU); c.fill(); }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    } };
+}
+
+/* ---------- ÉTAPE 3 : la combustion (réaction en chaîne) ---------- */
+function sceneCombustion(a,o){
+  let u = 10, mols = [], powder = [], flashes = [], lowAir = false, rate = 0, evts = 0, acc = 0;
+  const cnt = {CO2:0,H2O:0,CO:0,C4:0};
+  const stats = document.createElement('div'); stats.className = 'x-stats';
+  uiButtons(o.ui,['Air normal','Manque d\'air'],i => { lowAir = i===1; },0);
+  uiButtons(o.ui,['Projeter de la poudre','Rallumer'],i => { if (i===0) spray(); else ignite(); });
+  o.ui.appendChild(stats);
+  const tip = document.createElement('div'); tip.className = 'x-tip'; a.canvas.parentNode.appendChild(tip);
+  o.signal.addEventListener('abort',() => tip.remove());
+  const add = (k,x,y,extra={}) => mols.push({k,x,y,vx:rand(-30,30),vy:rand(-30,30),ang:rand(TAU),va:rand(-1.5,1.5),l:0,...extra});
+  const fuels = ['CH4','CH4','H2','CO'];
+  function ignite(){ for (let i=0;i<5;i++) add(Math.random()<.5?'OH':'Hr', a.w*rand(.3,.7), a.h*rand(.55,.8)); }
+  function spray(){ for (let i=0;i<70;i++) powder.push({x:rand(.05,.95)*a.w, y:-rand(0,a.h*.3), vy:rand(60,120), vx:rand(-15,15), l:0}); }
+  a.canvas.addEventListener('mousemove', e => { const [x,y] = canvasPos(a.canvas,e); let hit = null;
+    for (const m of mols) if (Math.hypot(m.x-x,m.y-y) < u*1.8){ hit = m; break; }
+    if (hit){ tip.style.display = 'block'; tip.style.left = x+14+'px'; tip.style.top = y+10+'px'; tip.innerHTML = `<b>${MOLS[hit.k].name}</b><br>${MOLS[hit.k].info}`; } else tip.style.display = 'none'; }, {signal:o.signal});
+  a.canvas.addEventListener('mouseleave', () => tip.style.display = 'none', {signal:o.signal});
+  return {
+    resize(w,h){ u = Math.min(w,h)/40; if (!mols.length){ for (let i=0;i<16;i++) add(fuels[i%4], rand(.1,.9)*w, rand(.4,.95)*h); for (let i=0;i<22;i++) add('O2', rand(.05,.95)*w, rand(.05,.95)*h); ignite(); } },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h;
+      c.clearRect(0,0,w,h);
+      // lueur de la flamme selon l'intensité de la réaction
+      c.globalCompositeOperation = 'lighter'; const I = Math.min(1,rate/6);
+      dot(c,glow(255,120,30),w*.5,h*.85,Math.max(w,h)*1.1,.12+.5*I); dot(c,glow(255,190,90),w*.5,h*.95,Math.max(w,h)*.6,.2*I);
+      c.globalCompositeOperation = 'source-over';
+      // apports : gaz de pyrolyse par le bas, air par les côtés
+      const nf = mols.filter(m => fuels.includes(m.k)).length, no = mols.filter(m => m.k==='O2').length;
+      if (nf < 16 && Math.random() < dt*6) add(fuels[(Math.random()*4)|0], rand(.15,.85)*w, h+u, {vy:-rand(30,60)});
+      if (no < (lowAir?5:22) && Math.random() < dt*(lowAir?.8:7)) add('O2', Math.random()<.5?-u:w+u, rand(.2,.9)*h);
+      if (lowAir){ const o2 = mols.filter(m => m.k==='O2'); if (o2.length>6 && Math.random()<dt*2){ const m = o2[0]; mols.splice(mols.indexOf(m),1); } }
+      // déplacement
+      for (const m of mols){ m.l += dt; m.x += m.vx*dt; m.y += m.vy*dt; m.ang += m.va*dt;
+        const prod = m.k==='CO2'||m.k==='H2O'||m.k==='C4'||(m.k==='CO'&&m.prod);
+        if (prod){ m.vy -= 25*dt; } else { if (m.x<u){m.x=u;m.vx=Math.abs(m.vx);} if (m.x>w-u){m.x=w-u;m.vx=-Math.abs(m.vx);} if (m.y<u){m.y=u;m.vy=Math.abs(m.vy);} if (m.y>h-u){m.y=h-u;m.vy=-Math.abs(m.vy);} }
+        const sp = Math.hypot(m.vx,m.vy), mx = MOLS[m.k].rad ? 110 : 70; if (sp>mx){ m.vx*=.97; m.vy*=.97; } }
+      // réactions : un radical touche un combustible
+      const rads = mols.filter(m => MOLS[m.k].rad);
+      for (const r of rads){ if (r.dead) continue; if (r.l > 6){ r.dead = true; continue; }
+        { let best = null, bd = u*14; for (const f of mols){ if (!fuels.includes(f.k) || f.prod || f.dead) continue; const d = Math.hypot(f.x-r.x,f.y-r.y); if (d<bd){ bd = d; best = f; } }
+          if (best){ r.vx += (best.x-r.x)/bd*120*dt; r.vy += (best.y-r.y)/bd*120*dt; } }
+        for (const f of mols){ if (f.dead || !fuels.includes(f.k) || f.prod) continue; if (Math.hypot(f.x-r.x,f.y-r.y) > u*2.8) continue;
+          const o2 = mols.find(m => m.k==='O2' && !m.dead && Math.hypot(m.x-f.x,m.y-f.y) < u*14) || (!lowAir && mols.find(m => m.k==='O2' && !m.dead));
+          r.dead = true; f.dead = true; evts++;
+          if (o2){ o2.dead = true; flashes.push({x:f.x,y:f.y,l:0});
+            const out = f.k==='CH4' ? ['CO2','H2O','H2O'] : f.k==='H2' ? ['H2O'] : ['CO2'];
+            out.forEach(k => { add(k,f.x+rand(-u,u),f.y+rand(-u,u),{vy:-rand(20,50)}); cnt[k]++; });
+            const nR = 1 + (Math.random()<.6 ? 1 : 0); for (let q=0;q<nR;q++) add(['OH','Hr','Or'][(Math.random()*3)|0], f.x, f.y);
+          } else { // pas assez d'oxygène : combustion incomplète
+            if (f.k==='CH4'){ const k = Math.random()<.5 ? 'CO' : 'C4'; add(k,f.x,f.y,{prod:true,vy:-rand(15,35)}); cnt[k]++; if (Math.random()<.45) add('OH',f.x,f.y); }
+            else if (f.k==='CO'){ add('CO',f.x,f.y,{prod:true}); cnt.CO++; }
+            flashes.push({x:f.x,y:f.y,l:.5}); }
+          break; } }
+      // poudre : capture les radicaux
+      c.globalAlpha = .85; c.fillStyle = '#f2d7ff';
+      for (let i=powder.length-1;i>=0;i--){ const p = powder[i]; p.l += dt; p.x += p.vx*dt; p.y += p.vy*dt; if (p.y>h+10||p.l>6){ powder.splice(i,1); continue; }
+        c.fillRect(p.x-2,p.y-2,4,4); for (const r of rads) if (!r.dead && Math.hypot(r.x-p.x,r.y-p.y) < u*2.4){ r.dead = true; flashes.push({x:r.x,y:r.y,l:.6,col:1}); } }
+      mols = mols.filter(m => !m.dead && m.y > -u*4 && !(m.prod && m.l>9) && !((m.k==='CO2'||m.k==='H2O') && m.l>7));
+      if (mols.filter(m => MOLS[m.k].rad).length > 26){ const r = mols.find(m => MOLS[m.k].rad); r.dead = true; mols = mols.filter(m => !m.dead); }
+      // dessin
+      for (const m of mols) drawMol(c,m,u, (m.k==='CO2'||m.k==='H2O') ? Math.max(.25,1-m.l/7) : 1);
+      c.globalCompositeOperation = 'lighter';
+      for (let i=flashes.length-1;i>=0;i--){ const f = flashes[i]; f.l += dt*2; if (f.l>1){ flashes.splice(i,1); continue; } dot(c,f.col?glow(230,180,255):glow(255,170,60),f.x,f.y,u*8*f.l+u*2,(1-f.l)*.9); }
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+      acc += dt; if (acc>=.5){ rate = rate*.5 + (evts/acc)*.5; evts = 0; acc = 0;
+        const etat = rate>3 ? '<span style="color:#ff9a4a">vive</span>' : rate>.6 ? '<span style="color:#ffd27a">faible</span>' : '<span style="color:#9fb0c8">éteinte</span>';
+        stats.innerHTML = `Flamme : <b>${etat}</b><br>gaz carbonique : ${cnt.CO2} · vapeur d\'eau : ${cnt.H2O}<br><span style="color:#ff9a7a">monoxyde de carbone : ${cnt.CO}</span> · suie : ${cnt.C4}`; }
+    } };
+}
+
+/* ---------- ÉTAPE 4 : la lumière (le saut quantique) ---------- */
+function sceneLumiere(a,o){
+  const EM = [ {n:'Le bleu de la flamme', l:431, d:'à la base de la flamme'}, {n:'Le vert-bleu', l:516, d:'au cœur de la flamme'}, {n:'Le jaune', l:589, d:'donné par les sels minéraux du bois'} ];
+  let em = 0, tempC = 1000, u = 10, state = 'excited', st = 0, hitter = null, photons = [], lines = {}, auto = 0;
+  const info = document.createElement('div'); info.className = 'x-info';
+  o.ui.insertAdjacentHTML('beforeend','<div class="x-label">Qui émet la lumière ?</div>');
+  uiButtons(o.ui, EM.map(e => e.n), i => { em = i; kick(); }, 0);
+  uiButtons(o.ui, ['Approcher un oxygène'], () => kick());
+  o.ui.insertAdjacentHTML('beforeend','<div class="x-label">La suie qui brille comme une braise</div>');
+  uiSlider(o.ui,'Température de la suie',500,1500,tempC,'°C',v => tempC = v);
+  o.ui.appendChild(info);
+  function kick(){ if (state==='excited' && !hitter) hitter = {p:0}; }
+  a.canvas.addEventListener('click', () => kick(), {signal:o.signal});
+  const colName = C => C<650 ? 'rouge sombre' : C<850 ? 'rouge' : C<1000 ? 'rouge cerise' : C<1200 ? 'orange' : C<1350 ? 'jaune' : 'blanc';
+  return {
+    resize(w,h){ u = Math.min(w,h)/40; },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h, port = w<h*.9; c.clearRect(0,0,w,h);
+      const E = EM[em]; info.innerHTML = `<b>${E.n}</b>, ${E.d}. Suie à ${tempC} °C : <b>${colName(tempC)}</b>.`;
+      // ---- moitié 1 : l'échelle des niveaux d'énergie
+      const L = {x:port?w*.06:w*.04, y:port?h*.04:h*.08, w:port?w*.88:w*.46, h:port?h*.44:h*.8};
+      const gx0 = L.x+L.w*.3, gx1 = L.x+L.w*.58, yG = L.y+L.h*.62, gap = L.h*.42*(589/E.l)*.85, yE = yG-gap;
+      c.strokeStyle = 'rgba(200,215,240,.7)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(gx0,yG); c.lineTo(gx1,yG); c.stroke();
+      c.strokeStyle = 'rgba(255,200,120,.8)'; c.beginPath(); c.moveTo(gx0,yE); c.lineTo(gx1,yE); c.stroke();
+      c.setLineDash([4,5]); c.strokeStyle = 'rgba(200,215,240,.25)'; c.beginPath(); c.moveTo(gx0,L.y+L.h*.06); c.lineTo(gx1,L.y+L.h*.06); c.stroke(); c.setLineDash([]);
+      c.fillStyle = 'rgba(232,241,255,.75)'; c.font = `${Math.max(11,u*1.05)}px Inter, sans-serif`;
+      c.fillText('état de repos', gx1+8, yG+4); c.fillText('état excité', gx1+8, yE+4);
+      // l'électron du carbone est excité depuis la photosynthèse ; l'oxygène arrive, il se lie, l'électron retombe
+      const ex = (gx0+gx1)/2; let ey = yE, eAl = 1;
+      drawAtom(c,'C',gx0-u*2.2,(yE+yG)/2,u*2.4);
+      if (hitter){ hitter.p += dt*1.1; const k = Math.min(1,hitter.p), hx = L.x-u*2 + (gx0-u*4.4-(L.x-u*2))*easeOut(k), hy = (yE+yG)/2;
+        drawAtom(c,'O',hx,hy,u*2.2);
+        if (k>=1){ hitter = null; state = 'down'; st = 0; } }
+      if (state==='down'){ drawAtom(c,'O',gx0-u*4.4,(yE+yG)/2,u*2.2); st += dt; const k = Math.min(1,st/.15); ey = yE+(yG-yE)*k;
+        if (k>=1){ state = 'ground'; st = 0; photons.push({x:ex, y:(yE+yG)/2, l:E.l}); lines[E.l] = Math.min(1,(lines[E.l]||0)+.25); } }
+      else if (state==='ground'){ drawAtom(c,'O',gx0-u*4.4,(yE+yG)/2,u*2.2,Math.max(0,1-st)); st += dt; ey = yG; eAl = Math.max(0,1-st);
+        if (st>1.1){ state = 'excited'; st = 0; } }
+      else if (state==='excited'){ st += dt; eAl = Math.min(1,st*2); auto += dt; if (auto>2.2){ auto = 0; kick(); } }
+      c.fillStyle = 'rgba(232,241,255,.75)'; c.textAlign = 'center';
+      c.fillText(state==='ground' ? 'carbone et oxygène liés' : 'carbone chargé de soleil', gx0-u*2.2, (yE+yG)/2+u*3.2); c.textAlign = 'left';
+      if (state==='down'){ c.strokeStyle = 'rgba(255,220,140,.5)'; c.setLineDash([3,3]); c.beginPath(); c.moveTo(ex,yG); c.lineTo(ex,yE); c.stroke(); c.setLineDash([]); }
+      c.globalCompositeOperation = 'lighter'; dot(c,glow(120,220,255),ex,ey,u*3.2,.95*eAl); c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = eAl; c.fillStyle = '#dff8ff'; c.beginPath(); c.arc(ex,ey,u*.45,0,TAU); c.fill(); c.globalAlpha = 1;
+      // photons émis
+      for (let i=photons.length-1;i>=0;i--){ const p = photons[i]; p.x += dt*u*14; if (p.x > L.x+L.w){ photons.splice(i,1); continue; }
+        const col = wl2rgb(p.l), k2 = 589/p.l; c.strokeStyle = `rgb(${col})`; c.lineWidth = 2.2; c.beginPath();
+        for (let s=-u*4; s<=u*4; s+=1.5){ const env = Math.exp(-(s*s)/(u*u*5)); const yy = p.y + Math.sin(s*.55*k2 - t*14)*u*.9*env; s===-u*4?c.moveTo(p.x+s,yy):c.lineTo(p.x+s,yy); } c.stroke();
+        c.fillStyle = '#ffffff'; c.font = `italic ${Math.max(13,u*1.2)}px "Times New Roman", serif`; c.fillText('E = hν', p.x-u*1.5, p.y-u*1.8); }
+      c.font = `${Math.max(11,u*1.05)}px Inter, sans-serif`;
+      // spectre de raies
+      const sx0 = L.x+L.w*.06, sx1 = L.x+L.w*.94, sy = L.y+L.h*.86, sh = L.h*.08;
+      c.fillStyle = 'rgba(255,255,255,.04)'; c.fillRect(sx0,sy,sx1-sx0,sh);
+      for (let l=380; l<=750; l+=4){ const col = wl2rgb(l); c.fillStyle = `rgba(${col},.12)`; c.fillRect(sx0+(l-380)/370*(sx1-sx0),sy,(sx1-sx0)/92+1,sh); }
+      for (const l in lines){ const col = wl2rgb(+l), x = sx0+(l-380)/370*(sx1-sx0); c.globalCompositeOperation = 'lighter'; dot(c,glow(...col),x,sy+sh/2,sh*3,lines[l]); c.globalCompositeOperation = 'source-over';
+        c.fillStyle = `rgb(${col})`; c.globalAlpha = lines[l]; c.fillRect(x-1.5,sy,3,sh); c.globalAlpha = 1; }
+      c.fillStyle = 'rgba(232,241,255,.6)'; c.fillText('chaque couleur de flamme est une signature', sx0, sy-u*.6);
+      // ---- moitié 2 : incandescence de la suie
+      const R = {x:port?w*.06:w*.54, y:port?h*.52:h*.08, w:port?w*.88:w*.42, h:port?h*.44:h*.8};
+      const K = tempC+273, col = bbRGB(K), I = Math.min(1,Math.pow(K/1773,4));
+      const cx = R.x+R.w*.5, cy = R.y+R.h*.28;
+      c.globalCompositeOperation = 'lighter'; dot(c,glow(...col),cx,cy,R.h*.5*(.5+I),.35+.6*I); c.globalCompositeOperation = 'source-over';
+      for (let i=0;i<7;i++){ const an = i*.9+t*.2, rr = (i%3)*u*.9; drawAtom(c,'C',cx+Math.cos(an)*rr,cy+Math.sin(an)*rr,u*1.7,1); }
+      c.globalCompositeOperation = 'lighter'; dot(c,glow(...col),cx,cy,u*7,.25+.6*I); c.globalCompositeOperation = 'source-over';
+      c.fillStyle = `rgb(${col})`; c.font = `600 ${Math.max(13,u*1.4)}px Space Grotesk, sans-serif`; c.textAlign = 'center';
+      c.fillText(`grain de suie à ${tempC} °C : ${colName(tempC)}`, cx, cy+R.h*.2); c.textAlign = 'left';
+      // courbe de rayonnement (loi de Planck)
+      const px0 = R.x+R.w*.06, px1 = R.x+R.w*.96, py1 = R.y+R.h*.95, ph = R.h*.42, lmin = 300, lmax = 3200;
+      const B = (l,TK) => { const x = 1.4388e7/(l*TK); return 1/(Math.pow(l,5)*(Math.exp(x)-1)); }, Bmax = B(2898000/K,K)*1.05;
+      const X = l => px0+(l-lmin)/(lmax-lmin)*(px1-px0);
+      for (let l=lmin; l<lmax; l+=12){ const v = Math.min(1,B(l,K)/Bmax), x = X(l), hh = v*ph;
+        c.fillStyle = l>=380&&l<=750 ? `rgb(${wl2rgb(l)})` : l>750 ? 'rgba(170,40,30,.75)' : 'rgba(120,80,200,.5)'; c.fillRect(x,py1-hh,(px1-px0)/((lmax-lmin)/12)+1,hh); }
+      c.strokeStyle = 'rgba(200,215,240,.4)'; c.beginPath(); c.moveTo(px0,py1); c.lineTo(px1,py1); c.stroke();
+      c.fillStyle = 'rgba(232,241,255,.7)'; c.font = `${Math.max(10,u*.95)}px Inter, sans-serif`;
+      c.fillText('visible', X(420), py1+u*1.3); c.fillText('infrarouge : la chaleur que l\'on sent', X(1150), py1+u*1.3);
+      const lpk = 2898000/K; c.strokeStyle = 'rgba(255,255,255,.5)'; c.setLineDash([3,3]); c.beginPath(); c.moveTo(X(lpk),py1); c.lineTo(X(lpk),py1-ph); c.stroke(); c.setLineDash([]);
+      
+    } };
+}
+
+
+/* ---------- PROLOGUE : un morceau de soleil (la photosynthèse) ---------- */
+function sceneSoleil(a,o){
+  let u = 10, photons = [], pairs = [], freeO = [], store = [], spawnT = 0, nStore = 0;
+  const info = document.createElement('div'); info.className = 'x-info'; o.ui.appendChild(info);
+  uiButtons(o.ui,['Envoyer un rayon de soleil'],() => shoot());
+  let G = {};
+  function layout(w,h){ const port = w<h*.9; u = Math.min(w,h)/40;
+    G = { sun:[port?w*.18:w*.1, port?h*.1:h*.16], leaf:[port?w*.55:w*.42, port?h*.38:h*.42], leafR:port?w*.3:Math.min(w*.2,h*.26),
+          air:[port?w*.85:w*.8, port?h*.08:h*.12], wood:[port?w*.5:w*.62, port?h*.86:h*.82], woodW:port?w*.8:w*.5 }; }
+  function newPair(){ const [lx,ly] = G.leaf; pairs.push({x:lx+rand(-.45,.45)*G.leafR, y:ly+rand(-.25,.25)*G.leafR, ang:rand(TAU), state:'bound'}); }
+  function shoot(){ const tgt = pairs.find(p => p.state==='bound' && !p.targeted); if (!tgt) return; tgt.targeted = true;
+    photons.push({x:G.sun[0], y:G.sun[1], tx:tgt.x, ty:tgt.y, p:0, pair:tgt}); }
+  a.canvas.addEventListener('click', () => shoot(), {signal:o.signal});
+  return {
+    resize(w,h){ layout(w,h); pairs = []; for (let i=0;i<6;i++) newPair(); },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
+      info.innerHTML = `<b>Réserve de soleil :</b> ${nStore} atome${nStore>1?'s':''} de carbone excité${nStore>1?'s':''} mis en réserve dans le bois.`;
+      // soleil
+      c.globalCompositeOperation = 'lighter';
+      dot(c,glow(255,200,90),G.sun[0],G.sun[1],u*16*(1+.04*Math.sin(t*2)),.9); dot(c,glow(255,240,200),G.sun[0],G.sun[1],u*5,1);
+      drawFlare(c,flare(255,210,120),G.sun[0],G.sun[1],u*22,t*.1,.7);
+      c.globalCompositeOperation = 'source-over';
+      // feuille
+      const [lx,ly] = G.leaf, R = G.leafR;
+      c.save(); c.translate(lx,ly); c.rotate(-.35);
+      const lg = c.createRadialGradient(-R*.2,-R*.1,R*.1,0,0,R*1.1); lg.addColorStop(0,'rgba(90,190,90,.55)'); lg.addColorStop(1,'rgba(20,80,40,.35)');
+      c.fillStyle = lg; c.beginPath(); c.moveTo(-R*1.15,0); c.quadraticCurveTo(0,-R*.85,R*1.15,0); c.quadraticCurveTo(0,R*.85,-R*1.15,0); c.fill();
+      c.strokeStyle = 'rgba(150,230,150,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-R*1.15,0); c.lineTo(R*1.15,0); c.stroke();
+      for (let i=-3;i<=3;i++){ if (!i) continue; c.beginPath(); c.moveTo(i*R*.28,0); c.lineTo(i*R*.28+R*.18,(i%2?-1:1)*R*.38); c.stroke(); }
+      c.restore();
+      // le bois qui se remplit
+      const [wx,wy] = G.wood, ww = G.woodW, wh = u*5;
+      c.fillStyle = 'rgba(90,55,25,.55)'; c.strokeStyle = 'rgba(160,110,60,.5)'; c.beginPath(); c.roundRect(wx-ww/2,wy-wh/2,ww,wh,wh/2); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(232,241,255,.75)'; c.font = `${Math.max(11,u*1.05)}px Inter, sans-serif`; c.textAlign = 'center';
+      c.fillText('le bois : une réserve de soleil', wx, wy+wh/2+u*1.8); c.fillText('oxygène rendu à l\'air', G.air[0], G.air[1]-u*2.5);
+      c.fillText('la feuille', lx, ly-R*.75); c.textAlign = 'left';
+      // photons
+      for (let i=photons.length-1;i>=0;i--){ const ph = photons[i]; ph.p += dt*.7; const k = Math.min(1,ph.p);
+        const x = ph.x+(ph.tx-ph.x)*k, y = ph.y+(ph.ty-ph.y)*k, ang = Math.atan2(ph.ty-ph.y,ph.tx-ph.x);
+        c.save(); c.translate(x,y); c.rotate(ang); c.strokeStyle = '#ffe27a'; c.lineWidth = 2.2; c.beginPath();
+        for (let sx=-u*4; sx<=u*1; sx+=1.5){ const env = Math.exp(-((sx+u*1.5)**2)/(u*u*3)); const yy = Math.sin(sx*.6 - t*16)*u*.8*env; sx===-u*4?c.moveTo(sx,yy):c.lineTo(sx,yy); } c.stroke(); c.restore();
+        c.globalCompositeOperation = 'lighter'; dot(c,glow(255,230,120),x,y,u*2.5,.8); c.globalCompositeOperation = 'source-over';
+        if (k>=1){ photons.splice(i,1); const pr = ph.pair; pr.state = 'split'; pr.t = 0;
+          freeO.push({x:pr.x+u*.6, y:pr.y, tx:G.air[0]+rand(-u*3,u*3), ty:G.air[1]+rand(-u,u*2), p:0});
+          pr.cx = pr.x; pr.cy = pr.y; pr.tx = wx+rand(-.42,.42)*ww; pr.ty = wy+rand(-.25,.25)*wh; } }
+      // paires carbone-oxygène dans la feuille
+      for (let i=pairs.length-1;i>=0;i--){ const pr = pairs[i];
+        if (pr.state==='bound'){ pr.ang += dt*.5; const dx = Math.cos(pr.ang)*u*.6, dy = Math.sin(pr.ang)*u*.6;
+          c.strokeStyle = 'rgba(200,210,230,.7)'; c.lineWidth = u*.25; c.beginPath(); c.moveTo(pr.x-dx,pr.y-dy); c.lineTo(pr.x+dx,pr.y+dy); c.stroke();
+          drawAtom(c,'C',pr.x-dx,pr.y-dy,u*1.9); drawAtom(c,'O',pr.x+dx,pr.y+dy,u*1.8); }
+        else { pr.t += dt*.6; const k = easeIO(Math.min(1,pr.t)), x = pr.cx+(pr.tx-pr.cx)*k, y = pr.cy+(pr.ty-pr.cy)*k;
+          c.globalCompositeOperation = 'lighter'; dot(c,glow(120,220,255),x,y,u*3,.9); c.globalCompositeOperation = 'source-over';
+          drawAtom(c,'C',x,y,u*1.9);
+          if (k>=1){ store.push({x,y,ph:rand(TAU)}); nStore++; pairs.splice(i,1); newPair(); if (store.length>60) store.shift(); } } }
+      // oxygène libéré
+      for (let i=freeO.length-1;i>=0;i--){ const f = freeO[i]; f.p += dt*.45; const k = easeOut(Math.min(1,f.p)); drawAtom(c,'O',f.x+(f.tx-f.x)*k,f.y+(f.ty-f.y)*k,u*1.8,1-Math.max(0,f.p-1.5)); if (f.p>2.5) freeO.splice(i,1); }
+      // carbones excités en réserve : leur électron brille, en haut
+      for (const st of store){ drawAtom(c,'C',st.x,st.y,u*1.7); const e = t*3+st.ph;
+        c.globalCompositeOperation = 'lighter'; dot(c,glow(120,220,255),st.x+Math.cos(e)*u*1.2,st.y+Math.sin(e)*u*1.2,u*1.6,.85); c.globalCompositeOperation = 'source-over'; }
+      spawnT -= dt; if (spawnT<=0){ spawnT = 1.6; shoot(); }
+      c.globalAlpha = 1;
+    } };
+}
+
+/* ---------- Contenus des étapes ---------- */
+const EXPO_FLAMME = [
+  { t:'Un morceau de soleil', scene:sceneSoleil, hint:'Cliquez pour envoyer un rayon de soleil',
+    p:['Tout commence dans une feuille. La lumière du soleil sépare le carbone de l\'oxygène. L\'oxygène repart dans l\'air, le carbone reste dans la plante.',
+       'Ses électrons gardent l\'énergie de la lumière : ils sont dans un <b>état excité</b>. Le bois est une <b>réserve de soleil</b>. Faire du feu, c\'est la libérer.'],
+    terrain:'Une bûche rend en quelques minutes le soleil que l\'arbre a accumulé pendant des années.' },
+  { t:'Le bois et l\'air', scene:sceneReactifs, hint:'Cliquez sur un atome dans la loupe',
+    p:['Le bois, c\'est surtout du <b>carbone</b>, avec de l\'hydrogène et de l\'oxygène, assemblés en longues chaînes.',
+       'Tout autour, l\'air est plein d\'<b>oxygène</b>. Il frappe le bois sans arrêt… et pourtant le bois ne brûle pas. Pourquoi ?'],
+    terrain:'Une fumée épaisse, c\'est du bois devenu gaz : du combustible en suspension, prêt à s\'enflammer.' },
+  { t:'La barrière et le coup de pouce', scene:sceneActivation, hint:'Donnez le coup de pouce avec le curseur',
+    p:['L\'oxygène qui frappe le bois rebondit : il n\'est pas assez rapide pour franchir la <b>barrière</b> qui le sépare du carbone.',
+       'L\'allumette donne le <b>coup de pouce</b> : elle accélère l\'oxygène. Assez rapide, il franchit la barrière et retrouve le carbone : le feu démarre.'],
+    terrain:'Les fumées accumulées sous un plafond sont du combustible en attente : qu\'elles reçoivent le coup de pouce, et tout peut s\'embraser d\'un coup.' },
+  { t:'La réaction en chaîne', scene:sceneCombustion, hint:'Survolez les molécules · testez le manque d\'air et la poudre',
+    p:['Quand l\'oxygène retrouve le carbone, ils se lient… et l\'énergie gardée depuis la photosynthèse est libérée.',
+       'Cette énergie accélère à son tour l\'oxygène voisin, qui franchit la barrière, et ainsi de suite : le feu s\'entretient tout seul. C\'est la <b>réaction en chaîne</b>. Les fragments en jaune passent le relais.'],
+    terrain:'L\'eau calme le feu, l\'étouffement lui retire l\'oxygène, la poudre casse la chaîne. Manque d\'air : monoxyde de carbone, toxique et inflammable, et risque d\'explosion de fumées à l\'ouverture.' },
+  { t:'La lumière : le saut quantique', scene:sceneLumiere, hint:'Choisissez une couleur · changez la température de la suie',
+    p:['En se liant à l\'oxygène, l\'électron du carbone quitte son état excité et retombe : il libère un <b>photon</b>, un grain de lumière. C\'est l\'énergie du soleil, reçue lors de la photosynthèse, qui ressort : <b>E = hν</b>.',
+       'Le jaune-orangé vient surtout de la <b>suie</b> : de minuscules grains de carbone qui brillent comme des braises.'],
+    terrain:'La couleur des flammes et des fumées renseigne sur leur température. Et la chaleur qu\'on sent à distance est aussi de la lumière : de l\'infrarouge, invisible.' }
+];
+
+/* ---------- Ouverture / navigation de l'exposition ---------- */
+const expo = $('#expo'); let expoStep = 0, expoAnim = null, expoAC = null, expoFocus = null;
+function expoGo(i){
+  expoStep = i; const S = EXPO_FLAMME[i];
+  $$('.expo-steps button').forEach((b,k) => { b.setAttribute('aria-current', k===i); b.classList.toggle('done', k<i); });
+  $('#xNum').textContent = `ÉTAPE ${i+1} / ${EXPO_FLAMME.length}`; $('#xTitle').textContent = S.t;
+  $('#xText').innerHTML = S.p.map((p,k) => `<p style="animation-delay:${.15+k*.35}s">${p}</p>`).join('');
+  $('#xTerrain').innerHTML = S.terrain; $('#xHint').textContent = S.hint;
+  $('#xPrev').disabled = i===0; $('#xNext').textContent = i===EXPO_FLAMME.length-1 ? 'Terminer la visite ✓' : 'Étape suivante →';
+  const ui = $('#xUi'); ui.innerHTML = '';
+  if (expoAC) expoAC.abort(); if (expoAnim) expoAnim.destroy();
+  const old = $('#expoCanvas'), cv = old.cloneNode(); old.replaceWith(cv);
+  expoAC = new AbortController();
+  expoAnim = makeAnim(cv, S.scene, {ui, signal:expoAC.signal});
+  $('.expo-panel').scrollTop = 0;
+  if (!animOn) stillFrame();
+}
+function expoOpen(){ expoFocus = document.activeElement; if (modal.classList.contains('open')) closeModal();
+  expo.hidden = false; document.body.classList.add('no-scroll'); requestAnimationFrame(() => { expo.classList.add('open'); expoGo(0); $('.expo-close').focus(); }); }
+function expoClose(){ expo.classList.remove('open'); if (expoAC) expoAC.abort(); if (expoAnim){ expoAnim.destroy(); expoAnim = null; }
+  setTimeout(() => { expo.hidden = true; }, 400); document.body.classList.remove('no-scroll'); expoFocus && expoFocus.focus(); }
+$$('.expo-steps button').forEach((b,i) => b.addEventListener('click', () => expoGo(i)));
+$('#xPrev').addEventListener('click', () => expoStep>0 && expoGo(expoStep-1));
+$('#xNext').addEventListener('click', () => expoStep<EXPO_FLAMME.length-1 ? expoGo(expoStep+1) : expoClose());
+$('.expo-close').addEventListener('click', expoClose);
+document.addEventListener('keydown', e => { if (!expo.hidden && e.key === 'Escape') expoClose(); });
+$('#mExpo').addEventListener('click', expoOpen);
+
+
+/* --- Clic droit désactivé, avec un message courtois --- */
+const toastEl = $('#toast'); let toastT;
+function toast(t){ toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); }
+document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le clic droit est désactivé sur ce site. Merci de votre compréhension !'); });
+</script>
+</body>
+</html>
