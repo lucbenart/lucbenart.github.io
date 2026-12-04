@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V16 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V17 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>/* Page ouverte dans son propre cadre de visite : on n'affiche rien (elle ferme aussitôt la visite) */
+try { if (window.self !== window.top) document.documentElement.className += ' dans-cadre'; } catch (e) {}</script>
+<style>.dans-cadre body{visibility:hidden!important}</style>
 
 <!-- Référencement -->
 <title>Luc Bénart – Géants, auteur jeunesse, moto et conférences</title>
@@ -675,8 +678,12 @@ a{color:inherit;text-decoration:none}
     var c = document.getElementById('visiteCadre');
     try { c.contentWindow.location.replace(url); } catch (e) { c.src = url; }
   }
-  function sitePeutSOuvrirDansLaPage(url){ return /^https:\/\/(cdpn\.io|codepen\.io|vintus\.org|lucbenart\.fr)\//.test(url); }
+  function sitePeutSOuvrirDansLaPage(url){ return /^https:\/\/(cdpn\.io|codepen\.io|vintus\.org|lucbenart\.fr|[a-z0-9-]+\.blogspot\.com)\//.test(url); }
+  /* D'où vient la visite : depuis « Mes explorations », le retour y ramène */
+  var CLE_RETOUR = 'lucbenart-retour-explo', origineVisite = 'accueil';
   function visiter(url, titre){
+    origineVisite = app.classList.contains('mode-explo') ? 'explo' : 'accueil';
+    try { if (origineVisite === 'explo') sessionStorage.setItem(CLE_RETOUR, String(Date.now())); else sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
     chargerCadre(url); cadreCharge = true;
     document.getElementById('visiteSeule').href = url;
     document.getElementById('visiteTitre').textContent = titre || '';
@@ -693,10 +700,15 @@ a{color:inherit;text-decoration:none}
       if (sitePeutSOuvrirDansLaPage(a.href)){ e.preventDefault(); visiter(a.href, a.dataset.titre || a.textContent.replace('→','').trim()); }
     });
   });
-  document.getElementById('visiteRetour').addEventListener('click', afficherAccueil);
+  function fermerVisite(){
+    try { sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
+    if (origineVisite === 'explo'){ document.documentElement.style.setProperty('--accent', '#00eaff'); mode('explo'); fondAccueil(); }
+    else afficherAccueil();
+  }
+  document.getElementById('visiteRetour').addEventListener('click', fermerVisite);
   /* Si un site visité renvoie vers lucbenart.fr (son propre bouton « Retour »), on ferme simplement la visite */
   window.addEventListener('message', function(e){
-    if (e.data === 'lucbenart-fermer-visite' && app.classList.contains('mode-visite')) afficherAccueil();
+    if (e.data === 'lucbenart-fermer-visite' && app.classList.contains('mode-visite')) fermerVisite();
   });
 
   /* ---- Boutons de coin ---- */
@@ -739,7 +751,11 @@ a{color:inherit;text-decoration:none}
     p.addEventListener('click', function(e){ if (e.target === p) retour(); });
   });
   /* Bouton « retour » du téléphone ou du navigateur : revient à l'accueil du site */
-  window.addEventListener('popstate', function(){ if (!app.classList.contains('mode-entree')) afficherAccueil(); });
+  window.addEventListener('popstate', function(){
+    if (app.classList.contains('mode-entree')) return;
+    if (app.classList.contains('mode-visite')){ fermerVisite(); if (origineVisite === 'explo') history.pushState({vue:'explo'}, ''); return; }
+    afficherAccueil();
+  });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !app.classList.contains('mode-accueil') && !app.classList.contains('mode-entree') && !app.classList.contains('mode-visite')) retour();
   });
@@ -757,8 +773,23 @@ a{color:inherit;text-decoration:none}
     }
   });
 
-  /* Démarrage : toujours l'écran d'entrée (le clic sur « Entrer » remet le plein écran) */
-  afficherEntree();
+  /* Démarrage : toujours l'écran d'entrée (le clic sur « Entrer » remet le plein écran),
+     sauf au retour d'un blog ou d'une appli de « Mes explorations » qui a quitté la page : on revient sur ce panneau,
+     et le premier toucher remet le plein écran */
+  var retourExplo = false;
+  try { var tRetour = +sessionStorage.getItem(CLE_RETOUR); retourExplo = tRetour && (Date.now() - tRetour < 3 * 3600 * 1000); sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
+  if (window.self !== window.top) retourExplo = false;
+  if (retourExplo){
+    afficherAccueil(); ouvrirPanneau('explo');
+    var remettrePE = function(){
+      document.removeEventListener('pointerup', remettrePE, true);
+      var d = document.documentElement;
+      try { if (!enPleinEcran()){ if (d.requestFullscreen) d.requestFullscreen().catch(function(){}); else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen(); } } catch (e) {}
+    };
+    document.addEventListener('pointerup', remettrePE, true);
+  } else {
+    afficherEntree();
+  }
 
   /* Préchargement discret des grandes images des activités */
   window.addEventListener('load', function(){
