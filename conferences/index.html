@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Ouverte depuis lucbenart.fr (dans le cadre de visite) : pas de page d'entrée, on arrive directement sur la couverture */
+try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
+</script>
+<style>.dans-cadre #entree,.dans-cadre #fsToggle{display:none!important}</style>
 <meta name="theme-color" content="#111820">
 <title>Luc Bénart — Mini-conférences de physique</title>
 <meta name="description" content="Mini-conférences de vulgarisation scientifique par Luc Bénart : physique du feu, énergie, modèle standard et physique quantique.">
@@ -176,6 +181,7 @@ section{position:relative}
 .soon-card .s-ico{font-size:1.6rem;filter:grayscale(.6);opacity:.8}
 .soon-card .s-tag{position:absolute;top:18px;right:18px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#cfd6e0;border:1px dashed rgba(255,255,255,.3);padding:3px 10px;border-radius:20px}
 .soon-card h4{font-family:var(--ff-title);font-weight:600;font-size:1.12rem;color:#dfe6ef;margin-top:4px}
+.soon-card .s-acc{font-family:var(--ff-title);font-size:.95rem;color:#ffb27a}
 .soon-card .s-pub{font-size:.8rem;font-style:italic;color:#c8b8a8}
 .soon-card .s-txt{font-size:.88rem;color:var(--muted);flex:1}
 .soon-card .s-vote{align-self:flex-start;margin-top:10px;padding:7px 14px;border-radius:24px;border:1px solid rgba(255,138,61,.5);color:#ffb27a;font-size:.82rem;transition:background .2s,color .2s}
@@ -399,11 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="hero-content">
     <div class="kicker">Mini-conférences de vulgarisation</div>
     <h1>La physique,<br><em>de l'atome aux étoiles</em></h1>
-    <p class="lead">Des conférences courtes et vivantes pour comprendre le feu, l'énergie, les particules et l'étrange monde quantique — sans équations compliquées.</p>
-    <div class="cta-row">
-      <a href="#conferences" class="btn btn-primary">Voir les conférences</a>
-      <a href="#contact" class="btn btn-ghost">Réserver une date</a>
-    </div>
+    <p class="lead">Des conférences courtes et vivantes, sans équations compliquées. Ma méthode : partir de votre métier (pompier, soignant, mécanicien…) et vous montrer ce qui s'y passe vraiment, à l'échelle de l'atome.</p>
   </div>
   <a href="#univers" class="scroll-down" aria-label="Descendre"></a>
 </section>
@@ -640,11 +642,11 @@ const CONFS = [
           "Le saut quantique : l'électron retombe et rend la lumière du soleil."] },
   { id:"medecine", num:"02", cat:"metier", public:"Pour les soignants et le public intéressé", anim:"pet", accent:"#4fe0b0", img:"",
     title:"La médecine et les guérisseurs quantiques", sub:"« J'ai été soigné par la médecine quantique et des guérisseurs. »",
-    short:"Radio, IRM, PET-scan, radiothérapie : le récit d'un parcours de soins, et la rencontre avec ceux qui l'ont rendu possible.",
+    short:"Radio, IRM, TEP-scan, radiothérapie : le récit d'un parcours de soins, et la rencontre avec ceux qui l'ont rendu possible.",
     tags:["Soignants","Santé","Guérisseurs"],
     text:["Infirmiers, aides-soignants, manipulateurs radio, pharmaciens, aidants : vous côtoyez chaque jour des machines qui soignent. Mais savez-vous ce qui se passe à l'intérieur ?",
           "À travers mon propre parcours face au cancer, je vous présente les techniques qui m'ont soigné… et les guérisseurs qui les ont rendues possibles. Vous serez surpris de découvrir qui ils sont."],
-    list:["L'antimatière qu'on injecte dans les veines lors d'un PET-scan.",
+    list:["L'antimatière qu'on injecte dans les veines lors d'une TEP (tomographie par émission de positons).",
           "Les atomes de notre corps qui « chantent » dans l'IRM.",
           "Un seul atome de platine contre une tumeur.",
           "Le vrai visage des guérisseurs quantiques."] },
@@ -1205,7 +1207,7 @@ function quantumFactory(a){
   }};
 }
 
-// 02 — MÉDECINE : un anneau de détecteurs façon PET-scan ; chaque annihilation lance deux photons dos à dos
+// 02 — MÉDECINE : un anneau de détecteurs façon TEP-scan ; chaque annihilation lance deux photons dos à dos
 function petFactory(a){
   const ev = [], hits = [], lines = []; let nt = 0;
   const g = glow(79,224,176), sw = glow(255,255,255);
@@ -1273,24 +1275,38 @@ const NAV = CONFS.map((c,i) => i).filter(i => !CONFS[i].soon);
 
 /* --- Conférences métiers à venir + bouton « Ça m'intéresse » --- */
 const SOON = [
-  {ico:"🍳", t:"La cuisine à l'échelle de l'atome", p:"Pour les cuisiniers et les passionnés de cuisine", x:"Cuissons, saveurs, émulsions : ce que la physique quantique dit de votre cuisine."},
-  {ico:"🥖", t:"Le secret de la croûte dorée", p:"Pour les boulangers et les pâtissiers", x:"Sous la chaleur du four, des milliards d'atomes se réarrangent : la croûte dorée, c'est de la physique."},
-  {ico:"⚒️", t:"Le métal qui parle en couleurs", p:"Pour les forgerons, soudeurs et métallurgistes", x:"Rouge sombre, orange, blanc : votre métal vous donne sa température par sa lumière."},
-  {ico:"🚚", t:"Le GPS, Einstein et les horloges atomiques", p:"Pour les routiers, ambulanciers, taxis et livreurs", x:"Sans la physique quantique… et sans Einstein, votre GPS se tromperait de plusieurs kilomètres par jour."},
-  {ico:"🔎", t:"La lumière qui révèle l'invisible", p:"Pour les gendarmes et la police scientifique", x:"Le sang qui brille dans le noir, les traces cachées : quand la lumière devient témoin."},
-  {ico:"🌾", t:"Des champs qui capturent le soleil", p:"Pour les agriculteurs, viticulteurs et jardiniers", x:"Chaque feuille est une usine à lumière : la photosynthèse vue par ceux qui en vivent."},
-  {ico:"🔧", t:"Le feu en boîte", p:"Pour les garagistes et mécaniciens", x:"Un moteur, c'est une flamme domptée ; une batterie, des atomes qui voyagent."},
-  {ico:"💡", t:"Le courant plus lent qu'un escargot", p:"Pour les électriciens", x:"Les électrons de vos câbles avancent de quelques millimètres par seconde… et pourtant la lumière s'allume aussitôt."},
-  {ico:"📷", t:"Un prix Nobel dans votre appareil photo", p:"Pour les photographes", x:"Chaque pixel est un piège à grains de lumière : votre appareil fonctionne grâce à une découverte d'Einstein."},
-  {ico:"👓", t:"La lumière sur mesure", p:"Pour les opticiens", x:"Des verres qui foncent tout seuls au soleil, des reflets qui disparaissent : l'optique joue avec la nature même de la lumière."},
-  {ico:"✂️", t:"La beauté à l'échelle de l'atome", p:"Pour les coiffeurs et esthéticiennes", x:"Couleur des cheveux, lampe à ongles, soleil sur la peau : ce que la lumière fait vraiment à la matière."},
-  {ico:"💻", t:"Traverser les murs", p:"Pour les informaticiens et les métiers du bureau", x:"Chaque photo enregistrée sur une clé USB franchit une barrière infranchissable : bienvenue dans l'effet tunnel."}
+  {id:"metal", ico:"⚒️", m:"Métiers du métal", t:"Le métal qui parle en couleurs", p:"Pour les mécaniciens, garagistes, forgerons et soudeurs",
+   x:"Le forgeron lit la chaleur du fer à sa couleur, le mécanicien dompte une flamme enfermée dans un moteur : deux métiers, une même histoire d'atomes, de feu et de lumière."},
+  {id:"informatique", ico:"💻", m:"Informatique", t:"Traverser les murs", p:"Pour les informaticiens et techniciens réseau",
+   x:"Chaque photo enregistrée sur une clé USB franchit une barrière infranchissable : bienvenue dans l'effet tunnel."},
+  {id:"agriculture", ico:"🌾", m:"Agriculture", t:"Des champs qui capturent le soleil", p:"Pour les agriculteurs, viticulteurs et jardiniers",
+   x:"Chaque feuille est une usine à lumière : la photosynthèse vue par ceux qui en vivent."},
+  {id:"electricite", ico:"💡", m:"Électricité", t:"Le courant plus lent qu'un escargot", p:"Pour les électriciens",
+   x:"Les électrons de vos câbles avancent de quelques millimètres par seconde… et pourtant la lumière s'allume aussitôt."},
+  {id:"cuisson", ico:"🥖", m:"L'art de la cuisson", t:"Le secret de la croûte dorée", p:"Pour les cuisiniers, boulangers et pâtissiers",
+   x:"Saisir une viande, dorer une croûte de pain, monter une mayonnaise : sous la chaleur, des milliards d'atomes se réarrangent. La cuisine, c'est de la physique."},
+  {id:"bureautique", ico:"🖨️", m:"Bureautique", t:"La lumière qui imprime", p:"Pour les secrétaires, assistants et métiers du bureau",
+   x:"Photocopieuse, imprimante laser, écran : votre bureau est rempli de lasers, d'électricité statique et de grains de lumière."},
+  {id:"photographie", ico:"📷", m:"Photographie", t:"Un prix Nobel dans votre appareil photo", p:"Pour les photographes",
+   x:"Chaque pixel est un piège à grains de lumière : votre appareil fonctionne grâce à une découverte d'Einstein."},
+  {id:"opticien", ico:"👓", m:"Opticien", t:"La lumière sur mesure", p:"Pour les opticiens",
+   x:"Des verres qui foncent tout seuls au soleil, des reflets qui disparaissent : l'optique joue avec la nature même de la lumière."},
+  {id:"police", ico:"🔎", m:"Police", t:"La lumière qui révèle l'invisible", p:"Pour les policiers, gendarmes et la police scientifique",
+   x:"Traces invisibles, empreintes, fibres : la police scientifique fait parler la matière avec la lumière."},
+  {id:"route", ico:"🚚", m:"Métiers de la route", t:"Le GPS, Einstein et les horloges atomiques", p:"Pour les routiers, ambulanciers, taxis et livreurs",
+   x:"Votre GPS se tromperait de plusieurs kilomètres par jour sans les horloges atomiques… et sans Einstein."},
+  {id:"beaute", ico:"✂️", m:"Salon de beauté", t:"La beauté à l'échelle de l'atome", p:"Pour les coiffeurs et esthéticiennes",
+   x:"Couleur des cheveux, lampe à ongles, soleil sur la peau : ce que la lumière fait vraiment à la matière."}
 ];
+/* Anciennes fiches retirées le 04/12/2026 (gardées pour plus tard) :
+  {id:"cuisine", ico:"🍳", m:"Cuisine", t:"La cuisine à l'échelle de l'atome", p:"Pour les cuisiniers et les passionnés de cuisine", x:"Cuissons, saveurs, émulsions : ce que la physique quantique dit de votre cuisine."},
+  {id:"boulangerie", ico:"🥖", m:"Boulangerie", t:"Le secret de la croûte dorée", p:"Pour les boulangers et les pâtissiers", x:"Sous la chaleur du four, des milliards d'atomes se réarrangent : la croûte dorée, c'est de la physique."}
+*/
 const soonGrid = $('#soonGrid');
 SOON.forEach((c,i) => {
   const d = document.createElement('div'); d.className = 'soon-card';
-  const key = 'lb-vote-' + i, voted = store.get(key) === '1';
-  d.innerHTML = `<span class="s-tag">À venir</span><span class="s-ico" aria-hidden="true">${c.ico}</span><h4>${c.t}</h4><div class="s-pub">${c.p}</div><div class="s-txt">${c.x}</div>
+  const key = 'lb-vote-' + c.id, voted = store.get(key) === '1';
+  d.innerHTML = `<span class="s-tag">À venir</span><span class="s-ico" aria-hidden="true">${c.ico}</span><h4>${c.m}</h4><div class="s-acc">« ${c.t} »</div><div class="s-pub">${c.p}</div><div class="s-txt">${c.x}</div>
     <button type="button" class="s-vote" title="Vote réel : chaque clic m'est transmis et comptabilisé"${voted?' disabled':''}>${voted?'✓ Merci, c\'est noté':'👍 Ça m\'intéresse'}</button>`;
   const btn = $('.s-vote',d);
   btn.addEventListener('click', async () => {
@@ -1298,8 +1314,8 @@ SOON.forEach((c,i) => {
     try {
       if (!WEB3FORMS_CLE) throw 0;
       const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body: JSON.stringify({access_key:WEB3FORMS_CLE, subject:`Intérêt pour une conférence à venir : ${c.t}`, from_name:'Site Luc Bénart — conférences',
-          Conférence:c.t, Public:c.p, Message:'Un visiteur a cliqué sur « Ça m\'intéresse ».', botcheck:''})});
+        body: JSON.stringify({access_key:WEB3FORMS_CLE, subject:`Intérêt pour une conférence à venir : ${c.m} (${c.t})`, from_name:'Site Luc Bénart — conférences',
+          Métier:c.m, Conférence:c.t, Public:c.p, Message:'Un visiteur a cliqué sur « Ça m\'intéresse ».', botcheck:''})});
       const res = await r.json(); if (!res.success) throw 0;
       store.set(key,'1'); btn.textContent = '✓ Merci, c\'est noté';
     } catch(e){ btn.disabled = false; btn.textContent = '👍 Ça m\'intéresse'; toast('L\'envoi n\'a pas abouti, réessayez plus tard.'); }
@@ -1457,7 +1473,9 @@ initAtom();
    PAGE D'ENTRÉE : bouton animé → plein écran → couverture
    ========================================================= */
 (function(){
-  const box = $('#entree'); document.body.classList.add('no-scroll');
+  const box = $('#entree');
+  if (document.documentElement.classList.contains('dans-cadre')) { box.remove(); return; }
+  document.body.classList.add('no-scroll');
   const an = makeAnim($('canvas',box), heroFactory, COVERS[1]);
   $('#enterBtn').addEventListener('click', () => {
     const el = document.documentElement;
