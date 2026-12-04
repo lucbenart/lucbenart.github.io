@@ -270,6 +270,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .manifesto h2 span{color:var(--cyan)}
 .manifesto p.m-text{position:relative;z-index:1;max-width:520px;color:var(--muted);margin:20px 0 28px}
 .manifesto .btn{position:relative;z-index:1}
+.manifesto p.m-afis{position:relative;z-index:1;margin-top:22px;font-size:.8rem;letter-spacing:.04em;color:var(--muted)}
+.manifesto p.m-afis a,footer a[href*="afis"]{color:var(--cyan);text-decoration:none}
+.afis{margin-top:4px;padding:10px 14px;border-left:3px solid var(--cyan);background:rgba(62,230,255,.06);border-radius:0 10px 10px 0;font-size:.92rem}
+.afis a{color:var(--cyan);text-decoration:none}
 .manifesto-orb{position:absolute;width:370px;height:370px;border-radius:50%;border:1px solid rgba(98,234,255,.14);box-shadow:inset 0 0 80px rgba(0,200,242,.06),0 0 100px rgba(0,200,242,.05)}
 .anim-on .manifesto-orb{animation:orbdrift 16s linear infinite}
 .manifesto-orb::before,.manifesto-orb::after{content:"";position:absolute;inset:18%;border:1px solid rgba(98,234,255,.18);border-radius:50%;transform:rotateX(68deg)}
@@ -514,6 +518,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <h2>Questionner.<br><span>Comprendre.</span> Transmettre.</h2>
   <p class="m-text">La science n'est pas un catalogue de réponses : c'est une méthode pour apprendre à mieux poser les questions.</p>
   <button class="btn btn-primary" type="button" id="openDemarche">En savoir plus sur ma démarche ↗</button>
+  <p class="m-afis">Membre de l'<a href="https://www.afis.org" target="_blank" rel="noopener">AFIS</a> · Association française pour l'information scientifique</p>
 </section>
 
 <!-- ================= À PROPOS ================= -->
@@ -527,6 +532,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <!-- TEXTE À COMPLÉTER AVEC TON PARCOURS -->
       <p>Passionné de sciences, Luc Bénart propose des mini-conférences de vulgarisation pour rendre la physique accessible à tous : des formats courts, illustrés et vivants, où l'on comprend les grandes idées sans équations compliquées.</p>
       <p>Du feu de bougie aux particules du CERN, chaque conférence part d'une question simple pour arriver aux découvertes qui ont changé notre vision du monde.</p>
+      <p class="afis"><a href="https://www.afis.org" target="_blank" rel="noopener"><b>Membre de l'AFIS</b></a>, l'Association française pour l'information scientifique, qui défend depuis 1968 une information scientifique fiable face aux pseudo-sciences et à la désinformation.</p>
       <div class="formats">
         <div><b>Écoles &amp; collèges</b><span>Éveiller la curiosité scientifique</span></div>
         <div><b>Médiathèques</b><span>Conférences tout public</span></div>
@@ -572,7 +578,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> Luc Bénart — Mini-conférences de vulgarisation scientifique</span>
+    <span>© <span id="year"></span> Luc Bénart — Mini-conférences de vulgarisation scientifique · Membre de l'<a href="https://www.afis.org" target="_blank" rel="noopener">AFIS</a></span>
     <a href="#accueil" style="text-decoration:none">Haut de page ↑</a>
   </div>
 </footer>
