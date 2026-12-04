@@ -171,6 +171,21 @@ section{position:relative}
 .photo-fin::after{bottom:0;background:linear-gradient(transparent,var(--bg,#0b0f17))}
 .photo-fin figcaption{position:absolute;left:0;right:0;bottom:7%;z-index:2;text-align:center;font-family:var(--ff-title);font-size:clamp(1rem,2.2vw,1.5rem);color:#f3e9de;text-shadow:0 2px 14px rgba(0,0,0,.8);padding:0 20px}
 .photo-fin figcaption small{display:block;margin-top:6px;font-family:inherit;font-size:.62em;letter-spacing:.2em;text-transform:uppercase;color:#ffb27a}
+/* ---------- BON À SAVOIR ---------- */
+.bas-sec{padding-top:40px}
+.bas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bas-card{position:relative;padding:24px 24px 22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));display:flex;flex-direction:column;gap:10px}
+.bas-card::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--accent,#ff8a3d)}
+.bas-top{display:flex;align-items:center;gap:12px}
+.bas-ico{font-size:1.7rem;line-height:1}
+.bas-tag{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#ff8a3d)}
+.bas-card h3{font-family:var(--ff-title);font-weight:600;font-size:1.15rem;line-height:1.25;color:#eef3fa}
+.bas-card p{color:#c9d6ea;font-size:.92rem;line-height:1.6}
+.bas-card p b{color:#fff;font-weight:600}
+.bas-chiffre{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+.bas-chiffre b{color:var(--accent,#ff8a3d)}
+@media (max-width:1000px){.bas-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.bas-grid{grid-template-columns:1fr}}
 .soon-card{position:relative;padding:22px 22px 18px;border-radius:18px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:6px;transition:border-color .3s,background .3s}
 .soon-card:hover{border-color:rgba(255,138,61,.5);background:rgba(255,138,61,.04)}
 .soon-card .s-ico{font-size:1.6rem;filter:grayscale(.6);opacity:.8}
@@ -368,6 +383,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .sec p,.sec li{font-size:15px;line-height:1.6}
   .atom-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
   .soon-grid{grid-template-columns:repeat(2,1fr)}
+  .bas-grid{grid-template-columns:1fr}
   .manifesto{min-height:0;padding:56px 24px}
   .photo-fin img{max-height:100vh}
 
@@ -508,6 +524,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="soon-grid" id="soonGrid"></div>
     </div>
+  </div>
+</section>
+
+<!-- ================= BON À SAVOIR ================= -->
+<section id="bonasavoir" class="sec bas-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">BON À SAVOIR</div>
+      <h2>Petites histoires de science</h2>
+      <p>Des anecdotes tirées des conférences, à raconter autour de vous.</p>
+    </div>
+    <div class="bas-grid" id="basGrid"></div>
   </div>
 </section>
 
@@ -1348,6 +1376,36 @@ const SOON = [
   {id:"cuisine", ico:"🍳", m:"Cuisine", t:"La cuisine à l'échelle de l'atome", p:"Pour les cuisiniers et les passionnés de cuisine", x:"Cuissons, saveurs, émulsions : ce que la physique quantique dit de votre cuisine."},
   {id:"boulangerie", ico:"🥖", m:"Boulangerie", t:"Le secret de la croûte dorée", p:"Pour les boulangers et les pâtissiers", x:"Sous la chaleur du four, des milliards d'atomes se réarrangent : la croûte dorée, c'est de la physique."}
 */
+
+/* =========================================================
+   BON À SAVOIR — pour ajouter une anecdote : copier un bloc { … }
+   ========================================================= */
+const BONS = [
+  {ico:"🌳", conf:"La physique du feu", accent:"#7bd389",
+   t:"D'où vient le bois d'un arbre ?",
+   x:["Vers 1640, le Flamand <b>Jan Baptist van Helmont</b> plante un jeune saule de 5 livres dans un pot de 200 livres de terre, pesée avec soin. Pendant cinq ans, il ne lui donne que de l'eau de pluie.",
+      "Le saule pèse alors 169 livres… et la terre n'a perdu qu'environ 60 grammes ! Le bois ne vient donc presque pas du sol. Van Helmont en conclut qu'il est fait d'eau. Il se trompe à moitié : l'essentiel vient de <b>l'air</b>, capté grâce à la lumière du soleil."],
+   n:"Publiée en <b>1648</b>, l'une des premières expériences de biologie avec une balance."},
+  {ico:"🔥", conf:"La physique du feu", accent:"#ff8a3d",
+   t:"Les cendres : la part du sol",
+   x:["Quand une bûche brûle, presque tout repart dans l'air, d'où il était venu. Il ne reste qu'une poignée de cendres : les <b>sels minéraux</b> (calcium, potassium, magnésium…) que les racines avaient puisés dans la terre avec l'eau.",
+      "Ce sont précisément les quelques grammes que la terre de van Helmont avait perdus. C'est pour ça que les jardiniers mettent la cendre de bois au potager : ils rendent au sol ce que l'arbre lui avait pris."],
+   n:"Les cendres ne pèsent qu'environ <b>1 %</b> du bois sec."},
+  {ico:"🏺", conf:"La physique du feu", accent:"#c9a0ff",
+   t:"La potasse, « la cendre du pot »",
+   x:["Autrefois, on faisait bouillir de la cendre de bois dans de grands pots pour en tirer un sel précieux, utilisé pour le savon, le verre ou la teinture. Les Anglais l'appelaient <b>pot ash</b>, « la cendre du pot » : c'est devenu la <b>potasse</b>.",
+      "En 1807, le chimiste anglais <b>Humphry Davy</b> en extrait un métal inconnu, si léger qu'il flotte sur l'eau… et s'y enflamme. Il le baptise <b>potassium</b>, du nom de la potasse."],
+   n:"Le potassium de votre banane porte le nom d'un <b>pot de cendres</b>."}
+];
+const basGrid = $('#basGrid');
+BONS.forEach(b => {
+  const d = document.createElement('article');
+  d.className = 'bas-card reveal'; d.style.setProperty('--accent', b.accent);
+  d.innerHTML = `<div class="bas-top"><span class="bas-ico" aria-hidden="true">${b.ico}</span><span class="bas-tag">${b.conf}</span></div>
+    <h3>${b.t}</h3>${b.x.map(p=>`<p>${p}</p>`).join('')}<div class="bas-chiffre">${b.n}</div>`;
+  basGrid.appendChild(d);
+});
+
 const soonGrid = $('#soonGrid');
 SOON.forEach((c,i) => {
   const d = document.createElement('div'); d.className = 'soon-card';
