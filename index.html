@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V17 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V21 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -182,7 +182,7 @@ a{color:inherit;text-decoration:none}
 #app:not(.mode-accueil) .invitation{opacity:0!important;visibility:hidden}
 
 /* Hors de l'accueil, les cartes s'effacent */
-.mode-entree .carte,.mode-activite .carte,.mode-explo .carte,.mode-contact .carte{opacity:0!important;pointer-events:none!important;filter:blur(6px)}
+.mode-entree .carte,.mode-activite .carte,.mode-detail .carte,.mode-explo .carte,.mode-contact .carte{opacity:0!important;pointer-events:none!important;filter:blur(6px)}
 
 /* ============ BOUTONS DE COIN DE L'ACCUEIL ============ */
 .coin{position:absolute;z-index:6;bottom:2.2vh;display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:30px;
@@ -196,7 +196,7 @@ a{color:inherit;text-decoration:none}
 .coin[hidden]{display:none}
 
 /* ============ FICHE D'UNE ACTIVITÉ ============ */
-.fiche{position:absolute;z-index:5;left:4vw;bottom:5vh;width:min(520px,38vw);padding:22px 26px;
+.fiche{position:absolute;z-index:5;left:4vw;bottom:5vh;width:min(460px,30vw);padding:22px 26px;
   transform:translate(-30px,0);opacity:0;pointer-events:none;
   border-left:2px solid var(--accent);border-radius:0 14px 14px 0;
   background:linear-gradient(90deg,rgba(1,8,16,.86),rgba(1,8,16,.45));backdrop-filter:blur(8px);
@@ -215,23 +215,55 @@ a{color:inherit;text-decoration:none}
 .bouton-plein.inactif{opacity:.5;pointer-events:none}
 .bouton-retour{border-color:rgba(255,255,255,.3);color:#cfe2e8}
 .bouton-retour:hover{border-color:var(--cyan);color:var(--cyan)}
+/* Accroche « En savoir plus » : au centre, en bas */
+.accroche{position:absolute;z-index:5;left:50%;bottom:5vh;width:min(400px,30vw);text-align:center;
+  transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.mode-activite .accroche{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition-delay:.45s}
+.accroche p{font-family:Rajdhani,Montserrat,sans-serif;font-weight:700;font-size:clamp(17px,1.5vw,23px);line-height:1.2;color:#fff;
+  margin-bottom:14px;text-shadow:0 2px 14px #000,0 0 4px #000,0 0 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+.bouton-accroche{display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:40px;
+  border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 22%,rgba(0,10,18,.65));backdrop-filter:blur(6px);
+  color:#fff;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  animation:appel 2.4s ease-in-out infinite;transition:background .25s,color .25s}
+.bouton-accroche:hover,.bouton-accroche:focus-visible{background:var(--accent);color:#001218;outline:none}
+.bouton-accroche .fleche{display:inline-block;animation:fleche 1.2s ease-in-out infinite}
+@keyframes appel{0%,100%{box-shadow:0 0 10px color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 30px color-mix(in srgb,var(--accent) 80%,transparent)}}
+@keyframes fleche{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.fiche #ficheEnSavoirPlus,.fiche-accroche{display:none}
 
 .accueil{position:absolute;z-index:12;top:20px;left:22px;display:flex;align-items:center;gap:10px;
   padding:9px 14px;border:1px solid rgba(0,234,255,.5);border-radius:30px;background:rgba(0,10,18,.55);
   backdrop-filter:blur(6px);color:var(--cyan);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
   opacity:0;pointer-events:none;transition:opacity .4s}
-.mode-activite .accueil,.mode-explo .accueil,.mode-contact .accueil{opacity:1;pointer-events:auto}
+.mode-activite .accueil,.mode-detail .accueil,.mode-explo .accueil,.mode-contact .accueil{opacity:1;pointer-events:auto}
 .mode-visite .carte{opacity:0!important;pointer-events:none!important}
 #app.mode-visite .invitation{opacity:0!important;visibility:hidden}
 
 /* ============ PANNEAUX : MES EXPLORATIONS ET CONTACT ============ */
 .panneau-fond{position:absolute;z-index:9;inset:0;display:flex;align-items:center;justify-content:center;
   background:rgba(1,5,12,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .45s}
-.mode-explo #explo,.mode-contact #contact{opacity:1;pointer-events:auto}
+.mode-explo #explo,.mode-contact #contact,.mode-detail #detail{opacity:1;pointer-events:auto}
 .panneau{width:min(1100px,92vw);max-height:84vh;overflow:auto;padding:30px 34px;border-radius:16px;
   border:1px solid rgba(0,234,255,.45);background:rgba(3,12,20,.92);
   box-shadow:0 0 40px rgba(0,234,255,.18);transform:translateY(16px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.mode-explo #explo .panneau,.mode-contact #contact .panneau{transform:none}
+.mode-explo #explo .panneau,.mode-contact #contact .panneau,.mode-detail #detail .panneau{transform:none}
+/* Panneau « En savoir plus » : aux couleurs de l'activité */
+#detail .panneau{width:min(980px,92vw);border-color:color-mix(in srgb,var(--accent) 60%,transparent);
+  box-shadow:0 0 40px color-mix(in srgb,var(--accent) 22%,transparent)}
+#detail .panneau-entete h2 small{color:var(--accent)}
+.detail-corps{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start}
+.detail-texte p{color:#d8e6ea;line-height:1.7;font-size:15px;margin-bottom:14px}
+.detail-texte p:first-child{font-size:17px;color:#fff}
+.detail-texte em{color:var(--accent);font-style:italic}
+.detail-bref{padding:18px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.detail-bref h3{font-size:11px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+.detail-bref ul{list-style:none}
+.detail-bref li{position:relative;padding:7px 0 7px 18px;font-size:13px;line-height:1.45;color:#dce8ec;border-bottom:1px solid rgba(255,255,255,.07)}
+.detail-bref li:last-child{border-bottom:0}
+.detail-bref li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.detail-boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.detail-boutons .bouton-plein{font-size:12px;padding:15px 22px}
+.articles-details{display:none}
 .panneau-entete{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px}
 .panneau-entete h2{font-family:Rajdhani,Montserrat,sans-serif;font-size:34px;text-transform:uppercase;letter-spacing:.04em}
 .panneau-entete h2 small{display:block;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:.28em;color:var(--cyan);font-weight:600}
@@ -345,12 +377,19 @@ a{color:inherit;text-decoration:none}
   .fiche p{font-size:12px;line-height:1.45;margin-bottom:10px}
   .fiche-boutons{flex-wrap:nowrap;gap:8px}
   .bouton{flex:1;justify-content:center;padding:10px 8px;font-size:9px;letter-spacing:.08em;gap:6px;text-align:center}
+  /* Téléphone : l'accroche passe dans la fiche, centrée */
+  .accroche{display:none}
+  .fiche #ficheEnSavoirPlus{display:inline-flex;animation:appel 2.4s ease-in-out infinite}
+  .fiche-accroche{display:block;text-align:center;font-family:Rajdhani,Montserrat,sans-serif;font-weight:700;font-size:15px;line-height:1.2;color:#fff;margin:0 0 10px}
   .accueil{top:calc(env(safe-area-inset-top) + 14px);left:14px}
 
   .panneau,#contact .panneau{width:100%;height:100%;max-height:none;border-radius:0;border:0;
     padding:calc(env(safe-area-inset-top) + 70px) 20px calc(env(safe-area-inset-bottom) + 30px)}
   .panneau-entete h2{font-size:28px}
   .explo-grille{grid-template-columns:1fr;gap:22px}
+  .detail-corps{grid-template-columns:1fr;gap:20px}
+  .detail-texte p{font-size:14px}.detail-texte p:first-child{font-size:15px}
+  .detail-boutons{flex-wrap:nowrap}
 }
 
 /* Téléphone à l'horizontale : cartes plus compactes */
@@ -396,6 +435,8 @@ a{color:inherit;text-decoration:none}
         data-tag="Le net + ultra" data-bouton="Découvrir le site"
         data-lien="https://cdpn.io/pen/debug/gOaQyXL"
         data-img="images/activites/ordi-webmaster.jpg"
+        data-bouton-accroche="Voir les coulisses"
+        data-accroche="Ce site, je l'ai construit de A à Z. Envie de voir comment&nbsp;?"
         data-img-mobile="images/activites/mobile-webmaster.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-globe"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-globe"></i></span><span class="carte-nom">Webmaster</span></span>
@@ -405,6 +446,8 @@ a{color:inherit;text-decoration:none}
         data-tag="VINTUS Légendarium" data-bouton="Entrer dans la manufacture"
         data-lien="https://vintus.org/"
         data-img="images/activites/ordi-geants.jpg"
+        data-bouton-accroche="Rencontrer les géants"
+        data-accroche="Comment fait-on marcher un géant de 4,20 m&nbsp;?"
         data-img-mobile="images/activites/mobile-geants.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-theater-masks"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-theater-masks"></i></span><span class="carte-nom">Géants</span></span>
@@ -414,6 +457,8 @@ a{color:inherit;text-decoration:none}
         data-tag="Littérature jeunesse" data-bouton="Ouvrir le livre"
         data-lien="https://cdpn.io/pen/debug/dyWeqqj?authentication_hash=vWkRwpDzyLXM"
         data-img="images/activites/ordi-auteur.jpg"
+        data-bouton-accroche="Feuilleter les histoires"
+        data-accroche="Deux livres, deux légendes : laquelle découvrirez-vous en premier&nbsp;?"
         data-img-mobile="images/activites/mobile-auteur.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-book-open"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-book-open"></i></span><span class="carte-nom">Auteur</span></span>
@@ -423,6 +468,8 @@ a{color:inherit;text-decoration:none}
         data-tag="LUCKY LUC Racing · 600 cm³" data-bouton="Prendre la piste"
         data-lien="https://cdpn.io/pen/debug/qBeXavJ?authentication_hash=GnrnbeEDKYyr"
         data-img="images/activites/ordi-pilote-moto.jpg"
+        data-bouton-accroche="Entrer dans le paddock"
+        data-accroche="Pourquoi un pilote ne part-il jamais sans rien essayer&nbsp;?"
         data-img-mobile="images/activites/mobile-pilote-moto.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-flag-checkered"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-flag-checkered"></i></span><span class="carte-nom">Pilote moto</span></span>
@@ -432,6 +479,8 @@ a{color:inherit;text-decoration:none}
         data-tag="CAFE RACER FACTORY" data-bouton="Entrer dans le garage"
         data-lien="https://cdpn.io/pen/debug/XWygEZq?authentication_hash=VGrWNpaqyoeM"
         data-img="images/activites/ordi-preparateur-moto.jpg"
+        data-bouton-accroche="Le nez dans la bulle"
+        data-accroche="Savez-vous pourquoi on les appelle «&nbsp;café&nbsp;racers&nbsp;»&nbsp;?"
         data-img-mobile="images/activites/mobile-preparateur-moto.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-tools"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-tools"></i></span><span class="carte-nom">Préparateur moto</span></span>
@@ -443,6 +492,8 @@ a{color:inherit;text-decoration:none}
         data-tag="Vulgarisation scientifique" data-bouton="Découvrir les conférences"
         data-lien="https://lucbenart.fr/conferences/"
         data-img="images/activites/ordi-conferencier.jpg"
+        data-bouton-accroche="Plonger dans l'atome"
+        data-accroche="Que se passe-t-il, à l'échelle de l'atome, dans votre métier&nbsp;?"
         data-img-mobile="images/activites/mobile-conferencier.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-atom"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-atom"></i></span><span class="carte-nom">Conférencier</span></span>
@@ -452,6 +503,8 @@ a{color:inherit;text-decoration:none}
         data-tag="Reconstitution médiévale" data-bouton="Franchir la porte"
         data-lien="https://cdpn.io/pen/debug/eYqgpNW"
         data-img="images/activites/ordi-medieviste.jpg"
+        data-bouton-accroche="Remonter le temps"
+        data-accroche="Et si le Moyen Âge n'était pas celui que l'on croit&nbsp;?"
         data-img-mobile="images/activites/mobile-medieviste.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-shield-alt"></i></span><span class="carte-nom">Médiéviste</span></span>
@@ -461,6 +514,8 @@ a{color:inherit;text-decoration:none}
         data-tag="Développement social · HANDIANE" data-bouton="Découvrir l'engagement"
         data-lien="https://handiane.blogspot.com/"
         data-img="images/activites/ordi-benevolat.jpg"
+        data-bouton-accroche="Découvrir Handiane"
+        data-accroche="Comment une selle peut-elle changer la vie d'un enfant&nbsp;?"
         data-img-mobile="images/activites/mobile-benevolat.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-hands-helping"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-hands-helping"></i></span><span class="carte-nom">Bénévolat</span></span>
@@ -470,6 +525,8 @@ a{color:inherit;text-decoration:none}
         data-tag="Tout pour la musique" data-bouton="Univers en préparation"
         data-lien=""
         data-img="images/activites/ordi-musicien.jpg"
+        data-bouton-accroche="Écouter mon histoire"
+        data-accroche="Vingt ans de piano-bar, de New York à la Floride…"
         data-img-mobile="images/activites/mobile-musicien.jpg">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-guitar"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-guitar"></i></span><span class="carte-nom">Musicien</span></span>
@@ -490,16 +547,160 @@ a{color:inherit;text-decoration:none}
     <div class="fiche-tag" id="ficheTag"></div>
     <h2 id="ficheTitre" class="sr-only"></h2>
     <p id="ficheTexte"></p>
+    <p class="fiche-accroche" id="ficheAccroche"></p>
     <div class="fiche-boutons">
-      <a class="bouton bouton-plein" id="ficheLien" href="#"><span id="ficheBouton">Découvrir le site</span><span aria-hidden="true">→</span></a>
+      <button class="bouton bouton-plein" id="ficheEnSavoirPlus" type="button"><span id="ficheEnSavoirPlusTexte">En savoir plus</span><span aria-hidden="true">→</span></button>
       <button class="bouton bouton-retour" id="ficheRetour" type="button"><span aria-hidden="true">←</span> Retour à l'accueil</button>
     </div>
   </section>
+
+  <!-- Accroche « En savoir plus » (centre bas, ordinateur) -->
+  <div class="accroche" id="accroche">
+    <p id="accrocheTexte"></p>
+    <button class="bouton-accroche" id="accrocheBouton" type="button"><span id="accrocheBoutonTexte">En savoir plus</span><span class="fleche" aria-hidden="true">→</span></button>
+  </div>
 
   <button class="accueil" id="boutonAccueil" type="button"><i class="fas fa-home"></i> Accueil</button>
 
   <button class="coin coin-gauche" id="coinContact" type="button" aria-label="M'écrire"><i class="fas fa-envelope"></i><span class="coin-texte">M'écrire</span></button>
   <button class="coin coin-droite" id="coinPleinEcran" type="button" aria-label="Plein écran"><i class="fas fa-compress"></i><span class="coin-texte">Quitter le plein écran</span></button>
+
+
+  <!-- En savoir plus sur une activité (le texte vient des articles ci-dessous) -->
+  <div class="panneau-fond" id="detail">
+    <div class="panneau" role="dialog" aria-modal="true" aria-labelledby="detailTitre">
+      <div class="panneau-entete">
+        <h2 id="detailTitre"><small id="detailTag"></small><span id="detailNom"></span></h2>
+        <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+      </div>
+      <div id="detailContenu"></div>
+      <div class="detail-boutons">
+        <a class="bouton bouton-plein" id="ficheLien" href="#"><span id="ficheBouton">Découvrir le site</span><span aria-hidden="true">→</span></a>
+        <button class="bouton bouton-retour" type="button" data-fermer><span aria-hidden="true">←</span> Retour à l'accueil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TEXTES « EN SAVOIR PLUS » : un article par activité, à modifier ici ===== -->
+  <div class="articles-details">
+
+    <article data-activite="webmaster">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>Un site web, c'est souvent la première impression que l'on donne. Je conçois des sites de A à Z, ou seulement la partie qui vous manque : l'idée, la mise en page, les images, le code, puis la mise en ligne.</p>
+        <p>Mon conseil : <em>« Ne négligez pas votre identité numérique ! »</em> Un site clair, rapide, lisible aussi bien sur ordinateur que sur téléphone, et bien référencé, fait connaître une activité mieux que n'importe quelle carte de visite.</p>
+        <p>Associations, compagnies artistiques, projets personnels : chaque site est pensé sur mesure, avec ses animations et son univers.</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Webmaster freelance</li>
+        <li>Conception, design, développement et mise en ligne</li>
+        <li>Sites adaptés à l'ordinateur et au téléphone</li>
+        <li>Réalisations : ce site, VINTUS Légendarium, la Fédération Handiane France, les mini-conférences…</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="geants">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>Avec la compagnie VINTUS Légendarium, dont je suis le directeur artistique, nous fabriquons des géants dans notre manufacture, puis nous les faisons vivre dans la rue.</p>
+        <p>Notre idée : <em>« La culture hors les murs : réinventer la rue comme le plus grand, le plus libre et le plus vivant des théâtres. »</em> Gilgamesh, le roi d'Uruk, mesure 4,20 m ; Bumbee, le transformer, 2,70 m. D'autres géants sont en cours de fabrication à l'atelier.</p>
+        <p>Notre style : un steampunk où l'électricité et le numérique s'invitent, avec une touche de cyan.</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Déambulations et spectacles</li>
+        <li>Géants accompagnés de leurs marionnettistes</li>
+        <li>Création de personnages sur mesure</li>
+        <li>Basés dans le Gard, vallée du Vidourle ; déplacements partout en Europe</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="auteur">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>Pour grandir, les enfants ont besoin de développer leur imagination. Quoi de mieux qu'un livre pour les emmener dans un univers merveilleux ?</p>
+        <p>J'écris des histoires pour la jeunesse, avec l'envie d'ouvrir des portes : faire rêver, bien sûr, mais aussi éveiller la curiosité et donner le goût de comprendre le monde.</p>
+        <p>Deux livres sont déjà parus : l'album <em>« Une histoire du tonnerre »</em>, aux éditions Handiane, et <em>« La légende de Vintus »</em>, aux éditions Vintus.</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Littérature jeunesse</li>
+        <li>« Une histoire du tonnerre », éditions Handiane</li>
+        <li>« La légende de Vintus », éditions Vintus</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="pilote-moto">
+      <div class="detail-corps"><div class="detail-texte">
+        <p><em>« À partir du moment où je monte sur une moto, je suis un jeune homme. »</em></p>
+        <p>Pilote privé sous les couleurs de mon écurie, LUCKY LUC Racing, je roule en catégorie 600 cm³ : une Honda CBR 600F de 1999, puis une CBR 600FS Rossi Replica de 2001.</p>
+        <p>Ma méthode : observer les autres pilotes, secteur par secteur, et ne travailler qu'un ou deux points de pilotage à chaque séance. On progresse plus vite… mais je ne pars jamais sans rien essayer, ce serait du gâchis !</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Pilote privé, catégorie 600 cm³</li>
+        <li>Écurie LUCKY LUC Racing</li>
+        <li>Fiches techniques des motos, avant et après modifications</li>
+        <li>Blog de piste et album photo</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="preparateur-moto">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>Le café racer est né dans les années 1960, chez de jeunes Anglais qui faisaient la course de café en café. Aujourd'hui, on parle de moto « néo-rétro customisée ».</p>
+        <p>Avec CAFE RACER FACTORY, je prépare des motos à petit budget : mécanique, transformation, finitions. L'objectif est de donner à chaque machine un vrai caractère, sans se ruiner.</p>
+        <p>Chaque projet se raconte en avant/après : on voit la moto d'origine, puis ce qu'elle est devenue.</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Préparation moto à petit budget</li>
+        <li>Restauration de motos anciennes</li>
+        <li>Mécanique et transformation</li>
+        <li>Projets en avant/après</li>
+        <li>Café racers et néo-rétro</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="conferencier">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>Dans les années 80 et 90, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire. Avec Internet, j'ai cru que les passeurs n'étaient plus utiles… Les fausses informations m'ont prouvé le contraire : j'ai repris.</p>
+        <p>Ma méthode : partir de votre métier et vous montrer ce qui s'y passe vraiment, à l'échelle de l'atome. <em>Ce que la physique quantique dit de votre métier</em>, sans équations compliquées.</p>
+        <p>À côté des conférences métiers, je propose aussi les grands sujets : l'énergie, le modèle standard des particules, la physique quantique.</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Mini-conférences courtes et vivantes</li>
+        <li>« La physique du feu », pour les pompiers, avec une exposition interactive</li>
+        <li>« La médecine et les guérisseurs quantiques »</li>
+        <li>Écoles, médiathèques, associations</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="medieviste">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>Le Moyen Âge n'est pas une époque figée : c'est un monde de savoir-faire, de récits et d'imaginaires qui nous parlent encore.</p>
+        <p>La reconstitution médiévale permet de le faire revivre : gestes, objets, costumes, histoires… pour comprendre comment on vivait, et ce qu'il nous en reste.</p>
+        <p>Le site est en cours de construction, mais vous pouvez déjà en voir un aperçu.</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Reconstitution médiévale</li>
+        <li>Savoir-faire et récits du Moyen Âge</li>
+        <li>Site en construction : un aperçu est en ligne</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="benevolat">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>Mettre son énergie, ses idées et ses compétences au service des autres : c'est le sens de mon engagement bénévole.</p>
+        <p>Je dirige la Fédération Handiane France, une association d'intérêt général. Elle met sa selle Handiane à la disposition d'une dizaine d'antennes en France, pour que les enfants en situation de handicap puissent eux aussi partir en balade.</p>
+        <p>J'accompagne les antennes au quotidien : leurs projets, leurs dossiers, leur communication.</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>Fédération Handiane France</li>
+        <li>Association d'intérêt général</li>
+        <li>10 antennes en France</li>
+        <li>La selle Handiane, pour les enfants en situation de handicap</li>
+      </ul></aside></div>
+    </article>
+
+    <article data-activite="musicien">
+      <div class="detail-corps"><div class="detail-texte">
+        <p>J'ai appris la musique à New York, où j'ai vécu six ans : le jazz, le blues et la bossa-nova, avec des séjours en Floride, à Pensacola.</p>
+        <p>Pendant vingt ans, j'ai été musicien de bar et de piano-bar : saxophoniste alto, chanteur et claviériste. J'ai aussi enseigné ces instruments, en cours particuliers et aux orphelins des Apprentis d'Auteuil.</p>
+        <p>Cet univers est en préparation sur le site. Revenez bientôt l'écouter !</p>
+      </div><aside class="detail-bref"><h3>En bref</h3><ul>
+        <li>20 ans de bar et de piano-bar</li>
+        <li>Saxophone alto, chant, claviers</li>
+        <li>Jazz, blues, bossa-nova, appris à New York</li>
+        <li>Professeur en privé et aux Apprentis d'Auteuil</li>
+      </ul></aside></div>
+    </article>
+
+  </div>
 
   <!-- Mes explorations -->
   <div class="panneau-fond" id="explo">
@@ -630,7 +831,7 @@ a{color:inherit;text-decoration:none}
   function fondAccueil(){ changerFond(estMobile() ? FOND_MOBILE : FOND_ORDI, false); }
 
   function mode(nom){
-    app.classList.remove('mode-entree','mode-accueil','mode-activite','mode-explo','mode-contact','mode-visite');
+    app.classList.remove('mode-entree','mode-accueil','mode-activite','mode-detail','mode-explo','mode-contact','mode-visite');
     if (nom !== 'visite' && cadreCharge) { chargerCadre('about:blank'); cadreCharge = false; }
     app.classList.add('mode-' + nom);
   }
@@ -658,7 +859,17 @@ a{color:inherit;text-decoration:none}
     document.getElementById('ficheTag').textContent = c.dataset.tag || '';
     document.getElementById('ficheTitre').textContent = c.querySelector('.carte-nom').textContent;
     document.getElementById('ficheTexte').textContent = c.querySelector('.carte-texte').textContent;
-    document.getElementById('ficheBouton').textContent = c.dataset.bouton || 'Découvrir le site';
+    document.getElementById('ficheBouton').textContent = c.dataset.lien ? (c.dataset.bouton || 'Découvrir le site') : 'Univers en préparation';
+    /* Texte « En savoir plus » de l'activité */
+    document.getElementById('accrocheTexte').textContent = c.dataset.accroche || '';
+    document.getElementById('accrocheBoutonTexte').textContent = c.dataset.boutonAccroche || 'En savoir plus';
+    document.getElementById('ficheEnSavoirPlusTexte').textContent = c.dataset.boutonAccroche || 'En savoir plus';
+    document.getElementById('ficheAccroche').textContent = c.dataset.accroche || '';
+    var cle = (c.dataset.img || '').replace(/^.*ordi-|\.jpg$/g, '');
+    var article = document.querySelector('.articles-details [data-activite="' + cle + '"]');
+    document.getElementById('detailTag').textContent = c.dataset.tag || '';
+    document.getElementById('detailNom').textContent = c.querySelector('.carte-nom').textContent;
+    document.getElementById('detailContenu').innerHTML = article ? article.innerHTML : '';
     var lien = document.getElementById('ficheLien');
     if (c.dataset.lien){ lien.href = c.dataset.lien; lien.classList.remove('inactif'); }
     else { lien.removeAttribute('href'); lien.classList.add('inactif'); }
@@ -667,7 +878,7 @@ a{color:inherit;text-decoration:none}
     history.pushState({vue:'activite'}, '');
   }
   function ouvrirPanneau(nom){
-    var dejaPanneau = app.classList.contains('mode-explo') || app.classList.contains('mode-contact');
+    var dejaPanneau = app.classList.contains('mode-explo') || app.classList.contains('mode-contact') || app.classList.contains('mode-detail');
     mode(nom);
     if (dejaPanneau) history.replaceState({vue:nom}, ''); else history.pushState({vue:nom}, '');
   }
@@ -744,6 +955,13 @@ a{color:inherit;text-decoration:none}
   });
   function retour(){ if (history.state && history.state.vue) history.back(); else afficherAccueil(); }
   document.getElementById('ficheRetour').addEventListener('click', retour);
+  /* « En savoir plus » : le tableau remplace la fiche ; en le fermant, on revient à l'accueil */
+  function ouvrirDetail(){
+    mode('detail'); history.replaceState({vue:'detail'}, '');
+    var p = document.querySelector('#detail .panneau'); if (p) p.scrollTop = 0;
+  }
+  document.getElementById('ficheEnSavoirPlus').addEventListener('click', ouvrirDetail);
+  document.getElementById('accrocheBouton').addEventListener('click', ouvrirDetail);
   document.getElementById('boutonAccueil').addEventListener('click', retour);
   document.getElementById('ouvrirContact').addEventListener('click', function(){ ouvrirPanneau('contact'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-fermer]'), function(b){ b.addEventListener('click', retour); });
@@ -766,9 +984,9 @@ a{color:inherit;text-decoration:none}
 
   /* Changement d'orientation ou de taille : on garde l'écran en cours */
   window.addEventListener('resize', function(){
-    if (app.classList.contains('mode-activite') && carteActive){
+    if ((app.classList.contains('mode-activite') || app.classList.contains('mode-detail')) && carteActive){
       changerFond('url("' + (estMobile() ? (carteActive.dataset.imgMobile || carteActive.dataset.img) : carteActive.dataset.img) + '")', true);
-    } else if (!app.classList.contains('mode-activite')){
+    } else if (!app.classList.contains('mode-activite') && !app.classList.contains('mode-detail')){
       fondAccueil();
     }
   });
