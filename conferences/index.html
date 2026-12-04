@@ -3,11 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-/* Ouverte depuis lucbenart.fr (dans le cadre de visite) : pas de page d'entrée, on arrive directement sur la couverture */
-try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
-</script>
-<style>.dans-cadre #entree,.dans-cadre #fsToggle{display:none!important}</style>
 <meta name="theme-color" content="#111820">
 <title>Luc Bénart — Mini-conférences de physique</title>
 <meta name="description" content="Mini-conférences de vulgarisation scientifique par Luc Bénart : physique du feu, énergie, modèle standard et physique quantique.">
@@ -348,6 +343,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 /* ---------- TOAST (clic droit) ---------- */
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:120;background:rgba(10,18,32,.95);border:1px solid var(--cyan);color:var(--text);padding:12px 22px;border-radius:30px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center;max-width:90vw}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- TÉLÉPHONE À L'HORIZONTALE ---------- */
+@media (orientation: landscape) and (max-height: 500px){
+  /* l'entrée et la couverture gardent leur image plein écran */
+  .site-header .wrap{height:48px}
+  .hero{min-height:0}
+  .hero-content{bottom:46px;width:min(520px,62vw)}
+  .hero[data-cover="0"]{--hx:38vw}
+  .hero h1{font-size:clamp(1.5rem,4.2vw,2rem)}
+  .hero p.lead{margin-top:8px;font-size:.88rem;line-height:1.5}
+  .kicker{margin-bottom:8px;font-size:.66rem}
+  .scroll-down{bottom:10px;width:22px;height:34px}
+
+  /* le contenu qui suit : une colonne centrée, aérée */
+  .wrap{width:min(760px,100%);padding:0 24px}
+  .sec{padding:64px 0}
+  .sec-head{max-width:640px;margin:0 auto 32px;text-align:center}
+  .sec-head h2{font-size:1.7rem}
+  .sec p,.sec li{font-size:15px;line-height:1.6}
+  .atom-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .soon-grid{grid-template-columns:repeat(2,1fr)}
+  .manifesto{min-height:0;padding:56px 24px}
+  .photo-fin img{max-height:100vh}
+
+  /* fiche : image et texte côte à côte, tout tient à l'écran */
+  .modal{padding:0}
+  .modal-box{width:100%;height:100%;max-height:100%;border-radius:0;display:grid;grid-template-columns:42% 1fr}
+  .modal-visual{height:100%}
+  .modal-visual .m-title{left:20px;bottom:16px}
+  .modal-visual .m-title h3{font-size:1.5rem}
+  .modal-content{grid-template-columns:1fr;gap:18px;padding:52px 22px 24px;overflow-y:auto}
+  .m-nav{top:50%;transform:translateY(-50%)}
+  .m-next{right:auto;left:calc(42% - 56px)}
+
+  /* exposition : scène à gauche, explications à droite */
+  .expo-top{padding:6px 14px;gap:10px;flex-wrap:nowrap}
+  .expo-title small{display:none}.expo-title b{font-size:1rem}
+  .expo-steps{width:auto;order:0;margin:0 52px 0 auto;flex-wrap:nowrap}
+  .expo-steps button{padding:5px 9px;font-size:.7rem}.expo-steps button span{display:none}
+  .expo-close{top:6px;right:10px;width:36px;height:36px}
+  .expo-main{grid-template-columns:1fr 320px;grid-template-rows:none}
+  .expo-panel{border-top:0;border-left:1px solid var(--line);padding:14px 16px}
+  .expo-panel h3{font-size:1.15rem;margin:4px 0 8px}
+  .expo-hint{bottom:auto;top:10px}
+}
 </style>
 </head>
 <body class="anim-on">
@@ -575,7 +615,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="about-body">
       <div class="kicker">Ma démarche</div>
       <h3 id="demTitle">Raconter votre métier à l'échelle de l'atome</h3>
-      <p><strong>Hier.</strong> Dans les années 80, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire.</p>
+      <p><strong>Hier.</strong> Dans les années 80 et 90, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire.</p>
       <p><strong>La pause.</strong> Avec Internet, tout le savoir devenait accessible. J'ai cru que les passeurs n'étaient plus utiles : j'ai arrêté.</p>
       <p><strong>Le retour.</strong> Fake news, désinformation, croyances en hausse : l'accès à l'information ne suffit pas. Le savoir se transmet par l'échange humain. J'ai donc repris.</p>
       <p><strong>Ma nouvelle approche.</strong> Je prends un métier et je le raconte à l'échelle microscopique : ce qui se passe, au niveau de la physique quantique, dans vos gestes de tous les jours.</p>
@@ -1473,9 +1513,7 @@ initAtom();
    PAGE D'ENTRÉE : bouton animé → plein écran → couverture
    ========================================================= */
 (function(){
-  const box = $('#entree');
-  if (document.documentElement.classList.contains('dans-cadre')) { box.remove(); return; }
-  document.body.classList.add('no-scroll');
+  const box = $('#entree'); document.body.classList.add('no-scroll');
   const an = makeAnim($('canvas',box), heroFactory, COVERS[1]);
   $('#enterBtn').addEventListener('click', () => {
     const el = document.documentElement;
