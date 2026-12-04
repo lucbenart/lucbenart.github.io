@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V21 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V23 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -381,7 +381,7 @@ a{color:inherit;text-decoration:none}
   .accroche{display:none}
   .fiche #ficheEnSavoirPlus{display:inline-flex;animation:appel 2.4s ease-in-out infinite}
   .fiche-accroche{display:block;text-align:center;font-family:Rajdhani,Montserrat,sans-serif;font-weight:700;font-size:15px;line-height:1.2;color:#fff;margin:0 0 10px}
-  .accueil{top:calc(env(safe-area-inset-top) + 14px);left:14px}
+  .accueil{display:none!important}
 
   .panneau,#contact .panneau{width:100%;height:100%;max-height:none;border-radius:0;border:0;
     padding:calc(env(safe-area-inset-top) + 70px) 20px calc(env(safe-area-inset-bottom) + 30px)}
@@ -437,7 +437,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-webmaster.jpg"
         data-bouton-accroche="Voir les coulisses"
         data-accroche="Ce site, je l'ai construit de A à Z. Envie de voir comment&nbsp;?"
-        data-img-mobile="images/activites/mobile-webmaster.jpg">
+        data-img-mobile="images/activites/mobile-webmaster.jpg"
+        data-haut-mobile="0.129">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-globe"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-globe"></i></span><span class="carte-nom">Webmaster</span></span>
         <span class="sr-only carte-texte">De l'idée à l'écran : conception, identité numérique, design et développement web.</span>
@@ -448,7 +449,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-geants.jpg"
         data-bouton-accroche="Rencontrer les géants"
         data-accroche="Comment fait-on marcher un géant de 4,20 m&nbsp;?"
-        data-img-mobile="images/activites/mobile-geants.jpg">
+        data-img-mobile="images/activites/mobile-geants.jpg"
+        data-haut-mobile="0.144">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-theater-masks"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-theater-masks"></i></span><span class="carte-nom">Géants</span></span>
         <span class="sr-only carte-texte">Des personnages monumentaux, des légendes vivantes et la rue transformée en théâtre.</span>
@@ -459,7 +461,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-auteur.jpg"
         data-bouton-accroche="Feuilleter les histoires"
         data-accroche="Deux livres, deux légendes : laquelle découvrirez-vous en premier&nbsp;?"
-        data-img-mobile="images/activites/mobile-auteur.jpg">
+        data-img-mobile="images/activites/mobile-auteur.jpg"
+        data-haut-mobile="0.134">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-book-open"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-book-open"></i></span><span class="carte-nom">Auteur</span></span>
         <span class="sr-only carte-texte">Des histoires pour ouvrir les portes de l'imaginaire et accompagner les enfants dans leurs découvertes.</span>
@@ -470,7 +473,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-pilote-moto.jpg"
         data-bouton-accroche="Entrer dans le paddock"
         data-accroche="Pourquoi un pilote ne part-il jamais sans rien essayer&nbsp;?"
-        data-img-mobile="images/activites/mobile-pilote-moto.jpg">
+        data-img-mobile="images/activites/mobile-pilote-moto.jpg"
+        data-haut-mobile="0.135">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-flag-checkered"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-flag-checkered"></i></span><span class="carte-nom">Pilote moto</span></span>
         <span class="sr-only carte-texte">Le goût de la piste, de la trajectoire juste et de cette liberté qui commence quand le moteur s'éveille.</span>
@@ -481,7 +485,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-preparateur-moto.jpg"
         data-bouton-accroche="Le nez dans la bulle"
         data-accroche="Savez-vous pourquoi on les appelle «&nbsp;café&nbsp;racers&nbsp;»&nbsp;?"
-        data-img-mobile="images/activites/mobile-preparateur-moto.jpg">
+        data-img-mobile="images/activites/mobile-preparateur-moto.jpg"
+        data-haut-mobile="0.138">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-tools"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-tools"></i></span><span class="carte-nom">Préparateur moto</span></span>
         <span class="sr-only carte-texte">Mécanique, transformation et préparation à petit budget : donner du caractère à chaque machine.</span>
@@ -494,7 +499,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-conferencier.jpg"
         data-bouton-accroche="Plonger dans l'atome"
         data-accroche="Que se passe-t-il, à l'échelle de l'atome, dans votre métier&nbsp;?"
-        data-img-mobile="images/activites/mobile-conferencier.jpg">
+        data-img-mobile="images/activites/mobile-conferencier.jpg"
+        data-haut-mobile="0.143">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-atom"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-atom"></i></span><span class="carte-nom">Conférencier</span></span>
         <span class="sr-only carte-texte">Rendre les merveilles de la science claires, captivantes et accessibles à tous.</span>
@@ -505,7 +511,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-medieviste.jpg"
         data-bouton-accroche="Remonter le temps"
         data-accroche="Et si le Moyen Âge n'était pas celui que l'on croit&nbsp;?"
-        data-img-mobile="images/activites/mobile-medieviste.jpg">
+        data-img-mobile="images/activites/mobile-medieviste.jpg"
+        data-haut-mobile="0.131">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-shield-alt"></i></span><span class="carte-nom">Médiéviste</span></span>
         <span class="sr-only carte-texte">Explorer les savoir-faire, les récits et les imaginaires du Moyen Âge.</span>
@@ -516,7 +523,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-benevolat.jpg"
         data-bouton-accroche="Découvrir Handiane"
         data-accroche="Comment une selle peut-elle changer la vie d'un enfant&nbsp;?"
-        data-img-mobile="images/activites/mobile-benevolat.jpg">
+        data-img-mobile="images/activites/mobile-benevolat.jpg"
+        data-haut-mobile="0.129">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-hands-helping"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-hands-helping"></i></span><span class="carte-nom">Bénévolat</span></span>
         <span class="sr-only carte-texte">Mettre l'énergie, les idées et les compétences au service des autres et du collectif.</span>
@@ -527,7 +535,8 @@ a{color:inherit;text-decoration:none}
         data-img="images/activites/ordi-musicien.jpg"
         data-bouton-accroche="Écouter mon histoire"
         data-accroche="Vingt ans de piano-bar, de New York à la Floride…"
-        data-img-mobile="images/activites/mobile-musicien.jpg">
+        data-img-mobile="images/activites/mobile-musicien.jpg"
+        data-haut-mobile="0.14">
         <span class="carte-art" aria-hidden="true"><i class="fas fa-guitar"></i></span>
         <span class="carte-titre"><span class="carte-ico"><i class="fas fa-guitar"></i></span><span class="carte-nom">Musicien</span></span>
         <span class="sr-only carte-texte">Un autre langage, d'autres rythmes, la même envie de créer et de partager.</span>
@@ -600,7 +609,7 @@ a{color:inherit;text-decoration:none}
     <article data-activite="geants">
       <div class="detail-corps"><div class="detail-texte">
         <p>Avec la compagnie VINTUS Légendarium, dont je suis le directeur artistique, nous fabriquons des géants dans notre manufacture, puis nous les faisons vivre dans la rue.</p>
-        <p>Notre idée : <em>« La culture hors les murs : réinventer la rue comme le plus grand, le plus libre et le plus vivant des théâtres. »</em> Gilgamesh, le roi d'Uruk, mesure 4,20 m ; Bumbee, le transformer, 2,70 m. D'autres géants sont en cours de fabrication à l'atelier.</p>
+        <p>Notre idée : <em>« La culture hors les murs : réinventer la rue comme le plus grand, le plus libre et le plus vivant des théâtres. »</em> Parmi eux, un géant mythique de 4,20 m et Bumbee, le transformer, haut de 2,70 m. D'autres géants sont en cours de fabrication à l'atelier.</p>
         <p>Notre style : un steampunk où l'électricité et le numérique s'invitent, avec une touche de cyan.</p>
       </div><aside class="detail-bref"><h3>En bref</h3><ul>
         <li>Déambulations et spectacles</li>
@@ -651,7 +660,7 @@ a{color:inherit;text-decoration:none}
 
     <article data-activite="conferencier">
       <div class="detail-corps"><div class="detail-texte">
-        <p>Dans les années 80 et 90, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire. Avec Internet, j'ai cru que les passeurs n'étaient plus utiles… Les fausses informations m'ont prouvé le contraire : j'ai repris.</p>
+        <p>Dans les années 80, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire. Avec Internet, j'ai cru que les passeurs n'étaient plus utiles… Les fausses informations m'ont prouvé le contraire : j'ai repris.</p>
         <p>Ma méthode : partir de votre métier et vous montrer ce qui s'y passe vraiment, à l'échelle de l'atome. <em>Ce que la physique quantique dit de votre métier</em>, sans équations compliquées.</p>
         <p>À côté des conférences métiers, je propose aussi les grands sujets : l'énergie, le modèle standard des particules, la physique quantique.</p>
       </div><aside class="detail-bref"><h3>En bref</h3><ul>
@@ -818,10 +827,19 @@ a{color:inherit;text-decoration:none}
      haut = true : l'image est calée en haut de l'écran (la tête n'est jamais coupée) */
   function changerFond(image, haut){
     var suivant = fonds[1 - fondActif], actuel = fonds[fondActif];
-    var position = haut ? 'center top' : (estMobile() ? 'center bottom' : 'center center');
+    var position = haut ? 'center top' : (estMobile() ? 'center bottom' : 'center center'), taille = '';
+    /* Téléphone : l'image de l'activité remonte, le nom « Luc Bénart » arrive juste en haut de l'écran
+       (data-haut-mobile = part de l'image, en haut, qui n'est que du noir) */
+    if (haut && estMobile() && carteActive && carteActive.dataset.hautMobile){
+      var f = parseFloat(carteActive.dataset.hautMobile), W = window.innerWidth, H = window.innerHeight, marge = 14;
+      var e = Math.max(W / 853, (H - marge) / (1844 * (1 - f)));
+      taille = Math.round(853 * e) + 'px auto';
+      position = Math.round((W - 853 * e) / 2) + 'px ' + Math.round(marge - f * 1844 * e) + 'px';
+    }
     if (actuel.dataset.image === image && actuel.style.backgroundPosition === position) return;
     suivant.style.backgroundImage = image;
     suivant.style.backgroundPosition = position;
+    suivant.style.backgroundSize = taille;
     suivant.dataset.image = image;
     suivant.classList.toggle('affiche', image === FOND_MOBILE);
     suivant.classList.add('visible');
