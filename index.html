@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V23 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V25 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -404,7 +404,42 @@ a{color:inherit;text-decoration:none}
   .invitation{display:none}
   .entree{bottom:4vh}
   .bouton-entrer{padding:11px 24px;font-size:15px}
+
+  /* Téléphone à l'horizontale (position normale sur mobile) :
+     le fond est resserré pour que le nom ne passe pas sous les vignettes ;
+     une copie floutée de l'image bouche les côtés, pour faire croire à une seule image */
+  .bg.paysage{background-image:none!important;overflow:hidden}
+  .bg.paysage::before,.bg.paysage::after{content:"";position:absolute;pointer-events:none;background-image:var(--fond-ordi);background-repeat:no-repeat}
+  .bg.paysage::before{inset:-40px;background-position:center;background-size:cover;filter:blur(16px) brightness(.55) saturate(1.15)}
+  .bg.paysage::after{inset:0;background-position:center;background-size:max(84vw, 100vh * 1672 / 941 * .98) auto;
+    -webkit-mask-image:linear-gradient(90deg,transparent 7vw,#000 13vw,#000 87vw,transparent 93vw);
+            mask-image:linear-gradient(90deg,transparent 7vw,#000 13vw,#000 87vw,transparent 93vw)}
+  /* Boutons de l'accueil : plein écran en simple icône, les deux resserrés vers le centre */
+  .coin-gauche{left:43%}
+  .coin-droite{left:57%;width:36px;height:36px;padding:0;justify-content:center}
+  .coin-droite .coin-texte{display:none}
+  /* Le bouton « Accueil » ne sert plus : fiche et tableaux ont leur propre retour */
+  .accueil{display:none!important}
+  /* Fiche et accroche : un bandeau bas et compact, pour laisser voir le nom et le métier écrits sur l'image */
+  .fiche{left:3vw;bottom:3vh;width:44vw;padding:10px 14px;border-radius:0 10px 10px 0}
+  .fiche-tag{font-size:9px;letter-spacing:.18em;margin-bottom:6px}
+  .fiche-tag::before{width:20px}
+  .fiche p{font-size:11px;line-height:1.4;margin-bottom:8px}
+  .fiche .bouton{padding:7px 12px;font-size:9px;letter-spacing:.12em;gap:8px}
+  .accroche{left:auto;right:3vw;bottom:3vh;width:40vw;transform:translateY(16px)}
+  .mode-activite .accroche{transform:none}
+  .accroche p{font-size:15px;margin-bottom:9px}
+  .bouton-accroche{padding:10px 20px;font-size:10px;letter-spacing:.16em}
 }
+/* Message pour l'iPhone (il ne peut pas basculer tout seul à l'horizontale) */
+#astuceIphone{position:absolute;z-index:20;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-10px);
+  width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:30px;
+  border:1.5px solid var(--or);background:rgba(10,8,2,.82);backdrop-filter:blur(6px);color:#f6e7c4;
+  font-size:12px;line-height:1.3;box-shadow:0 0 14px rgba(232,192,106,.35);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+#astuceIphone.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#astuceIphone .tourne{font-size:20px;color:var(--or);display:inline-block;animation:tourne 2.4s ease-in-out infinite}
+@keyframes tourne{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:landscape){#astuceIphone{display:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#app:not(.mode-entree) .carte{opacity:1;filter:none}}
 </style>
@@ -798,6 +833,7 @@ a{color:inherit;text-decoration:none}
 
 </div>
 
+<div id="astuceIphone" role="status"><span class="tourne" aria-hidden="true">📱</span><span>Astuce : tournez votre téléphone à l'horizontale, le site est encore plus beau !</span></div>
 <div id="msg-clic-droit">Merci de votre visite ! Les contenus de ce site sont protégés.</div>
 
 <script>
@@ -842,6 +878,7 @@ a{color:inherit;text-decoration:none}
     suivant.style.backgroundSize = taille;
     suivant.dataset.image = image;
     suivant.classList.toggle('affiche', image === FOND_MOBILE);
+    suivant.classList.toggle('paysage', image === FOND_ORDI);
     suivant.classList.add('visible');
     actuel.classList.remove('visible');
     fondActif = 1 - fondActif;
@@ -856,14 +893,37 @@ a{color:inherit;text-decoration:none}
 
   /* ---- Les écrans ---- */
   function afficherEntree(){ mode('entree'); fondAccueil(); }
-  function entrer(){
-    try { sessionStorage.setItem(CLE_SESSION, '1'); } catch (e) {}
+  /* Plein écran ; sur téléphone, on bascule et on bloque l'écran à l'horizontale
+     (possible sur Android ; l'iPhone ne le permet pas et garde la version verticale) */
+  function estTelephone(){ return window.matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 600; }
+  function bloquerPaysage(){
+    if (!estTelephone()) return;
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); } catch (e) {}
+  }
+  function pleinEcran(){
     var d = document.documentElement;
     try {
-      if (d.requestFullscreen) d.requestFullscreen().catch(function(){});
-      else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen();
+      if (d.requestFullscreen) d.requestFullscreen().then(bloquerPaysage).catch(function(){});
+      else if (d.webkitRequestFullscreen) { d.webkitRequestFullscreen(); setTimeout(bloquerPaysage, 300); }
     } catch (e) {}
+  }
+  /* iPhone : un petit message propose de tourner le téléphone (une fois par visite) */
+  function estIphone(){ return /iPhone|iPod/.test(navigator.userAgent); }
+  function astuceIphone(){
+    if (!estIphone() || !estMobile()) return;
+    try { if (sessionStorage.getItem('lucbenart-astuce')) return; sessionStorage.setItem('lucbenart-astuce', '1'); } catch (e) {}
+    var a = document.getElementById('astuceIphone');
+    setTimeout(function(){ a.classList.add('visible'); }, 1200);
+    var cacher = function(){ a.classList.remove('visible'); };
+    setTimeout(cacher, 9000);
+    a.addEventListener('click', cacher);
+    window.addEventListener('orientationchange', cacher);
+  }
+  function entrer(){
+    try { sessionStorage.setItem(CLE_SESSION, '1'); } catch (e) {}
+    pleinEcran();
     afficherAccueil();
+    astuceIphone();
   }
   function afficherAccueil(){
     carteActive = null;
@@ -956,8 +1016,7 @@ a{color:inherit;text-decoration:none}
     var d = document.documentElement;
     try {
       if (enPleinEcran()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
-      else if (d.requestFullscreen) d.requestFullscreen().catch(function(){});
-      else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen();
+      else pleinEcran();
     } catch (e) {}
   });
   document.addEventListener('fullscreenchange', majCoinPE);
@@ -1020,7 +1079,7 @@ a{color:inherit;text-decoration:none}
     var remettrePE = function(){
       document.removeEventListener('pointerup', remettrePE, true);
       var d = document.documentElement;
-      try { if (!enPleinEcran()){ if (d.requestFullscreen) d.requestFullscreen().catch(function(){}); else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen(); } } catch (e) {}
+      try { if (!enPleinEcran()) pleinEcran(); } catch (e) {}
     };
     document.addEventListener('pointerup', remettrePE, true);
   } else {
