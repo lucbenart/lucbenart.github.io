@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#000000">
-<title>Le feu nucléaire — v7</title>
+<title>Le feu nucléaire — v8</title>
 <style>
 /* =========================================================
    LE FEU NUCLÉAIRE — PAGE DE PRÉSENTATION (conférence) — v1
@@ -1072,7 +1072,7 @@ function relaisEcoute(){ const es = new EventSource(RELAIS.db+'/conf/compteurs.j
   es.addEventListener('patch', e => { const d = JSON.parse(e.data); for (const k in (d.data||{})) recu(k, d.data[k]); }); }
 function recu(nom, val){ val = +val || 0; const avant = (nom in CPT) ? CPT[nom] : val; CPT[nom] = val; if (val > avant) action(nom, val-avant); majSalle(); }
 function relaisEtat(v){ if (!EN_LIGNE || v===etatEnCours) return; etatEnCours = v;
-  fetch(RELAIS.db+'/conf/etat.json', {method:'PUT', body:JSON.stringify({k:RELAIS.cle, v, n:Date.now()})}).catch(() => {}); }
+  fetch(RELAIS.db+'/conf/etat.json', {method:'PUT', body:JSON.stringify({k:RELAIS.cle, v:v+'|'+Date.now()})}).catch(() => {}); }
 function entrerInter(S){ relaisEtat(S.inter || 'attente');
   mains = {air:0, sol:0}; poudreAcc = 0; fileP = 0; ['air','sol','photons','pouce','poudre'].forEach(k => BASE[k] = CPT[k] || 0); majSalle(); }
 // ce que fait chaque clic du public (ou chaque salve d'applaudissements)

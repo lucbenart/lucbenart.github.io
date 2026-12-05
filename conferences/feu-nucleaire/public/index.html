@@ -81,10 +81,10 @@ function montrer(id){ $$('.etat').forEach(e => e.classList.toggle('on', e.id ===
 
 /* --- l'état de la conférence, envoyé en direct par la présentation --- */
 function ecouter(){
-  const es = new EventSource(RELAIS.db + '/conf/etat.json');
-  const appliquer = d => { if (!d) return; if (d.v !== undefined) etat = d.v; if (d.n !== undefined) session = String(d.n); afficher(); };
-  es.addEventListener('put', e => { const d = JSON.parse(e.data); if (d.path === '/') appliquer(d.data); else appliquer({[d.path.slice(1)]: d.data}); });
-  es.addEventListener('patch', e => appliquer(JSON.parse(e.data).data));
+  // une seule lecture publique : « moment|numéro », par ex. « sondage|1733423512345 »
+  const es = new EventSource(RELAIS.db + '/conf/etat/v.json');
+  es.addEventListener('put', e => { const d = JSON.parse(e.data); if (d.path !== '/') return;
+    const [v, n] = String(d.data || '').split('|'); etat = v || ''; session = n || ''; afficher(); });
   es.onerror = () => { if (es.readyState === 2){ montrer('hors'); setTimeout(ecouter, 3000); } };
 }
 function afficher(){
