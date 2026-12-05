@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Le feu nucléaire — en direct</title>
+<style>
+/* =========================================================
+   LE FEU NUCLÉAIRE — PAGE DU PUBLIC (téléphone) — v1
+   Elle change toute seule selon le moment de la conférence.
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#f3ece4;font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column}
+header{padding:14px 18px;text-align:center;border-bottom:1px solid rgba(255,200,150,.15)}
+header b{display:block;font-family:Georgia,serif;font-weight:400;font-size:1.25rem;color:#ffcf9a;letter-spacing:.06em}
+header small{color:#a99c8f;font-size:.85rem}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center}
+.etat{display:none;flex-direction:column;align-items:center;gap:22px;width:100%}
+.etat.on{display:flex}
+h1{font-family:Georgia,serif;font-weight:400;font-size:1.8rem;line-height:1.2}
+p{font-size:1.1rem;line-height:1.45;color:#e2d6c8;max-width:28rem}
+.gros{width:min(78vw,320px);height:min(78vw,320px);border-radius:50%;border:0;font:inherit;color:#1a0b02;font-size:1.5rem;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;transition:transform .08s}
+.gros:active{transform:scale(.94)}
+.gros i{font-style:normal;font-size:3.4rem;line-height:1}
+.soleil{background:radial-gradient(circle at 40% 35%,#fff6c8,#ffcf4a 45%,#ff9a2a);box-shadow:0 0 50px rgba(255,190,70,.6)}
+.pouce{background:radial-gradient(circle at 40% 35%,#ffe2c0,#ff8a3d 50%,#d0461a);box-shadow:0 0 50px rgba(255,120,50,.6)}
+.poudre{background:radial-gradient(circle at 40% 35%,#ffffff,#e4d8ff 50%,#a98bff);box-shadow:0 0 50px rgba(180,150,255,.55)}
+.choix{display:flex;flex-direction:column;gap:16px;width:min(86vw,360px)}
+.choix button{padding:22px;border-radius:18px;border:2px solid;font:inherit;font-size:1.5rem;font-weight:600;background:none;touch-action:manipulation}
+.choix .air{color:#9ff3ff;border-color:#3ee6ff}
+.choix .sol{color:#f0c080;border-color:#c08a4a}
+.choix button:active{transform:scale(.97)}
+.compte{font-size:1.15rem;color:#ffcf9a}
+.discret{color:#8f8378;font-size:.9rem}
+#pt{position:fixed;inset:0;pointer-events:none}
+a{color:#ffcf9a}
+</style>
+</head>
+<body>
+<header><b>LE FEU NUCLÉAIRE</b><small>Luc Bénart — conférence interactive</small></header>
+<main>
+  <section class="etat on" id="e-connexion"><h1>Connexion…</h1><p>Un instant, je rejoins la conférence.</p></section>
+
+  <section class="etat" id="e-attente"><h1>Bienvenue !</h1>
+    <p>Gardez cette page ouverte : elle s'animera toute seule aux moments où vous pourrez participer.</p>
+    <p class="discret">Pensez à couper la sonnerie de votre téléphone. Merci !</p></section>
+
+  <section class="etat" id="e-sondage"><h1>D'où vient l'arbre ?</h1>
+    <p>La plus grande partie de son bois vient…</p>
+    <div class="choix"><button class="air" data-vote="air">🌬️ De l'air</button><button class="sol" data-vote="sol">🌱 Du sol</button></div></section>
+  <section class="etat" id="e-vote-ok"><h1>Merci !</h1><p>Votre vote est compté. Regardez le grand écran…</p></section>
+
+  <section class="etat" id="e-photons"><h1>Envoyez la lumière du soleil !</h1>
+    <button class="gros soleil" data-cpt="photons"><i>☀</i>Un photon</button>
+    <div class="compte" id="c-photons"></div><p class="discret">Appuyez autant que vous voulez.</p></section>
+
+  <section class="etat" id="e-barriere"><h1>Tous ensemble : le coup de pouce !</h1>
+    <button class="gros pouce" data-cpt="pouce"><i>🔥</i>Coup de pouce</button>
+    <div class="compte" id="c-pouce"></div><p class="discret">Si la salle arrête d'appuyer, le coup de pouce retombe…</p></section>
+
+  <section class="etat" id="e-poudre"><h1>Éteignez le feu !</h1>
+    <button class="gros poudre" data-cpt="poudre"><i>🧯</i>Poudre</button>
+    <div class="compte" id="c-poudre"></div><p class="discret">La poudre casse la réaction en chaîne.</p></section>
+
+  <section class="etat" id="e-fin"><h1>Merci d'avoir participé !</h1>
+    <p>Retrouvez les mini-conférences sur<br><a href="https://lucbenart.fr/conferences/">lucbenart.fr/conferences</a></p></section>
+
+  <section class="etat" id="e-hors"><h1>Connexion perdue</h1><p>Vérifiez votre réseau : la page se reconnectera toute seule.</p></section>
+</main>
+<canvas id="pt"></canvas>
+
+<script>
+const RELAIS = { db: 'https://conferences-luc-default-rtdb.europe-west1.firebasedatabase.app' };   // ← même adresse Firebase que dans la présentation : à remplir
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let etat = '', session = '';
+function montrer(id){ $$('.etat').forEach(e => e.classList.toggle('on', e.id === 'e-'+id)); }
+
+/* --- l'état de la conférence, envoyé en direct par la présentation --- */
+function ecouter(){
+  const es = new EventSource(RELAIS.db + '/conf/etat.json');
+  const appliquer = d => { if (!d) return; if (d.v !== undefined) etat = d.v; if (d.n !== undefined) session = String(d.n); afficher(); };
+  es.addEventListener('put', e => { const d = JSON.parse(e.data); if (d.path === '/') appliquer(d.data); else appliquer({[d.path.slice(1)]: d.data}); });
+  es.addEventListener('patch', e => appliquer(JSON.parse(e.data).data));
+  es.onerror = () => { if (es.readyState === 2){ montrer('hors'); setTimeout(ecouter, 3000); } };
+}
+function afficher(){
+  if (etat === 'sondage'){ montrer(localStorage.getItem('vote-'+session) ? 'vote-ok' : 'sondage'); return; }
+  montrer(['photons','barriere','poudre','fin'].includes(etat) ? etat : 'attente');
+}
+
+/* --- les votes (un par sondage) --- */
+$$('[data-vote]').forEach(b => b.addEventListener('click', () => {
+  try{ localStorage.setItem('vote-'+session, b.dataset.vote); }catch(e){}
+  ajouter(b.dataset.vote, 1, true); vibrer(30); montrer('vote-ok'); }));
+
+/* --- les gros boutons : les appuis sont regroupés et envoyés plusieurs fois par seconde --- */
+const enAttente = {}, mesTotaux = {};
+let derniers = [];
+$$('[data-cpt]').forEach(b => b.addEventListener('pointerdown', e => {
+  e.preventDefault(); const now = performance.now();
+  derniers = derniers.filter(t => now - t < 1000); if (derniers.length >= 8) return;   // 8 appuis par seconde au maximum
+  derniers.push(now); const nom = b.dataset.cpt;
+  enAttente[nom] = (enAttente[nom]||0) + 1; mesTotaux[nom] = (mesTotaux[nom]||0) + 1;
+  $('#c-'+nom).textContent = `Vous avez envoyé ${mesTotaux[nom]} ${nom==='photons'?'photon':nom==='pouce'?'coup de pouce':'jet de poudre'}${mesTotaux[nom]>1?'s':''}`;
+  vibrer(12); etincelles(e.clientX, e.clientY, nom);
+}));
+setInterval(() => { for (const nom in enAttente){ const n = Math.min(enAttente[nom], 25); if (n > 0){ enAttente[nom] -= n; ajouter(nom, n); } } }, 400);
+function ajouter(nom, n, important){
+  fetch(`${RELAIS.db}/conf/compteurs/${nom}.json`, {method:'PUT', body: JSON.stringify({'.sv': {increment: n}})})
+    .then(r => { if (!r.ok && important) setTimeout(() => ajouter(nom, n, true), 1500); })
+    .catch(() => { if (important) setTimeout(() => ajouter(nom, n, true), 1500); else enAttente[nom] = (enAttente[nom]||0) + n; });
+}
+function vibrer(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
+
+/* --- petites étincelles sous le doigt --- */
+const cv = $('#pt'), cx = cv.getContext('2d'); let P = [];
+function taille(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener('resize', taille); taille();
+const COUL = {photons:'255,220,120', pouce:'255,140,60', poudre:'210,190,255'};
+function etincelles(x,y,nom){ for (let i=0;i<14;i++){ const a = Math.random()*Math.PI*2, v = 80+Math.random()*220; P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,c:COUL[nom]}); } }
+let t0 = performance.now();
+(function boucle(t){ const dt = Math.min(.05,(t-t0)/1000); t0 = t; cx.clearRect(0,0,innerWidth,innerHeight);
+  P = P.filter(p => (p.l += dt) < .7); for (const p of P){ p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 300*dt;
+    cx.globalAlpha = 1 - p.l/.7; cx.fillStyle = `rgb(${p.c})`; cx.beginPath(); cx.arc(p.x,p.y,3,0,7); cx.fill(); }
+  requestAnimationFrame(boucle); })(t0);
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+if (!RELAIS.db){ montrer('hors'); $('#e-hors h1').textContent = 'Pas encore active'; $('#e-hors p').textContent = 'La conférence interactive n\'est pas encore branchée.'; }
+else ecouter();
+</script>
+</body>
+</html>
