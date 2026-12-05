@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Ouverte depuis lucbenart.fr (dans le cadre de visite) : pas de page d'entrée, on arrive directement sur la couverture */
+try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
+</script>
+<style>.dans-cadre #entree,.dans-cadre #fsToggle{display:none!important}</style>
 <meta name="theme-color" content="#111820">
 <title>Luc Bénart — Mini-conférences de physique</title>
 <meta name="description" content="Mini-conférences de vulgarisation scientifique par Luc Bénart : physique du feu, énergie, modèle standard et physique quantique.">
@@ -1577,7 +1582,9 @@ initAtom();
    PAGE D'ENTRÉE : bouton animé → plein écran → couverture
    ========================================================= */
 (function(){
-  const box = $('#entree'); document.body.classList.add('no-scroll');
+  const box = $('#entree');
+  if (document.documentElement.classList.contains('dans-cadre')) { box.remove(); return; }
+  document.body.classList.add('no-scroll');
   const an = makeAnim($('canvas',box), heroFactory, COVERS[1]);
   $('#enterBtn').addEventListener('click', () => {
     const el = document.documentElement;
