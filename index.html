@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V25 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V26 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -310,6 +310,9 @@ a{color:inherit;text-decoration:none}
   text-transform:uppercase;color:#cfe9ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .visite-seule{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8fb2bb;white-space:nowrap}
 .visite-seule:hover{color:var(--cyan)}
+.visite-seule{background:none;border:0;cursor:pointer;font-family:inherit}
+/* Sur la fiche, le retour se fait par l'encart de gauche : pas de bouton Accueil en plus */
+.mode-activite .accueil{opacity:0!important;pointer-events:none!important}
 .visite iframe{flex:1;width:100%;border:0;background:#000}
 @media (max-width:600px){.visite-titre{display:none}.visite-barre{justify-content:space-between}}
 
@@ -802,7 +805,7 @@ a{color:inherit;text-decoration:none}
     <div class="visite-barre">
       <button class="visite-retour" id="visiteRetour" type="button"><span aria-hidden="true">←</span> Retour sur le site de Luc</button>
       <span class="visite-titre" id="visiteTitre"></span>
-      <a class="visite-seule" id="visiteSeule" href="#">Ouvrir en pleine page ↗</a>
+      <button class="visite-seule" id="visitePE" type="button">Quitter le plein écran</button>
     </div>
     <iframe id="visiteCadre" title="Site visité" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
   </div>
@@ -974,7 +977,6 @@ a{color:inherit;text-decoration:none}
     origineVisite = app.classList.contains('mode-explo') ? 'explo' : 'accueil';
     try { if (origineVisite === 'explo') sessionStorage.setItem(CLE_RETOUR, String(Date.now())); else sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
     chargerCadre(url); cadreCharge = true;
-    document.getElementById('visiteSeule').href = url;
     document.getElementById('visiteTitre').textContent = titre || '';
     mode('visite');
   }
@@ -1019,6 +1021,18 @@ a{color:inherit;text-decoration:none}
       else pleinEcran();
     } catch (e) {}
   });
+  /* Barre de visite : à droite, le même interrupteur de plein écran (on reste dans le site) */
+  var visitePE = document.getElementById('visitePE');
+  function majVisitePE(){
+    if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled){ visitePE.style.display = 'none'; return; }
+    visitePE.textContent = enPleinEcran() ? 'Quitter le plein écran' : 'Plein écran';
+  }
+  visitePE.addEventListener('click', function(){
+    try { if (enPleinEcran()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else pleinEcran(); } catch (e) {}
+  });
+  majVisitePE();
+  document.addEventListener('fullscreenchange', majVisitePE);
+  document.addEventListener('webkitfullscreenchange', majVisitePE);
   document.addEventListener('fullscreenchange', majCoinPE);
   document.addEventListener('webkitfullscreenchange', majCoinPE);
   majCoinPE();
