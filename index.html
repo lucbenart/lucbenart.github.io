@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V27 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V28 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -353,26 +353,31 @@ a{color:inherit;text-decoration:none}
 
   /* Affiche entière visible (titre non coupé) : calée en haut sur toute la largeur, fondu vers le noir en dessous */
   .fondu-bas{display:none}
-  /* (s'applique à tous les écrans verticaux, des petits téléphones aux tablettes) */
-  @media all{
-    /* Hauteur de l'affiche : en entier sur la largeur ; sur les écrans courts elle rétrécit pour laisser la place aux pastilles */
-    #app{--haff:min(100vw * 1672 / 941, (100svh - 205px) * 1.25)}
-    /* L'écran est toujours entièrement couvert : en dessous (et sur les côtés si besoin), une copie floutée et assombrie de l'affiche ;
-       par-dessus, l'affiche nette calée en haut, qui se fond dans le flou vers le bas (la flèche dessinée disparaît) */
-    .bg.affiche{background-image:none!important;overflow:hidden}
-    .bg.affiche::before,.bg.affiche::after{content:"";position:absolute;pointer-events:none;background-image:var(--fond-mobile);background-repeat:no-repeat}
-    .bg.affiche::before{inset:-40px;background-position:center bottom;background-size:cover;filter:blur(16px) brightness(.5) saturate(1.15)}
-    .bg.affiche::after{inset:0;background-position:center top;background-size:auto var(--haff);
-      /* fondu vers le bas, et sur les côtés quand l'affiche est moins large que l'écran (grands téléphones, tablettes) */
-      --laff:calc(var(--haff) * 941 / 1672);
-      -webkit-mask-image:linear-gradient(180deg,#000 calc(var(--haff) * .70),transparent calc(var(--haff) * .885)),
+  /* Affiche verticale : elle couvre tout l'écran (calée en haut, rognée de 2 % maximum sur les côtés pour ne jamais couper le nom) ;
+     sur les téléphones très allongés, le bas se fond dans une copie floutée et assombrie de l'affiche, derrière les pastilles */
+  #app{--laff:clamp(100vw, 100svh * 941 / 1672, 104vw)}
+  .bg.affiche{background-image:none!important;overflow:hidden}
+  .bg.affiche::before,.bg.affiche::after{content:"";position:absolute;pointer-events:none;background-image:var(--fond-mobile);background-repeat:no-repeat}
+  .bg.affiche::before{inset:-40px;background-position:center bottom;background-size:cover;filter:blur(16px) brightness(.45) saturate(1.15)}
+  .bg.affiche::after{inset:0;background-position:center top;background-size:var(--laff) auto;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .72),rgba(0,0,0,.25) calc(var(--laff) * 1672 / 941 * .84),transparent calc(var(--laff) * 1672 / 941 * .88));
+            mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .72),rgba(0,0,0,.25) calc(var(--laff) * 1672 / 941 * .84),transparent calc(var(--laff) * 1672 / 941 * .88))}
+  /* Tablettes et écrans larges : l'affiche entière, centrée, ses côtés fondus dans le flou */
+  @media (min-aspect-ratio:3/5){
+    #app{--laff:min(100vw, (100svh - 205px) * 1.25 * 941 / 1672)}
+    .bg.affiche::after{
+      -webkit-mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .70),transparent calc(var(--laff) * 1672 / 941 * .885)),
         linear-gradient(90deg,transparent calc(50% - var(--laff) / 2),#000 calc(50% - var(--laff) / 2 + 28px),#000 calc(50% + var(--laff) / 2 - 28px),transparent calc(50% + var(--laff) / 2));
-              mask-image:linear-gradient(180deg,#000 calc(var(--haff) * .70),transparent calc(var(--haff) * .885)),
+              mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .70),transparent calc(var(--laff) * 1672 / 941 * .885)),
         linear-gradient(90deg,transparent calc(50% - var(--laff) / 2),#000 calc(50% - var(--laff) / 2 + 28px),#000 calc(50% + var(--laff) / 2 - 28px),transparent calc(50% + var(--laff) / 2));
       -webkit-mask-composite:source-in;mask-composite:intersect}
-    /* Pastilles sous l'affiche, centrées dans la place restante ; si la place manque, elles remontent juste ce qu'il faut */
-    .cartes{top:min(calc(var(--haff) - 10px), calc(100svh - 232px));bottom:calc(env(safe-area-inset-bottom) + 14px);
-      grid-template-rows:auto auto;align-content:center}
+  }
+  .cartes{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);grid-template-rows:auto auto;align-content:end}
+  /* écrans courts : pastilles un peu plus petites, pour laisser voir la phrase de l'affiche */
+  @media (max-height:720px){
+    .cartes{row-gap:8px;bottom:calc(env(safe-area-inset-bottom) + 8px)}
+    .carte .carte-art,.carte[data-vignette] .carte-art{width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px);font-size:clamp(16px,4.6vw,21px)}
+    .carte,.carte[data-vignette]{gap:4px}
   }
   .voile{background:linear-gradient(0deg,rgba(1,5,12,.85) 0%,rgba(1,5,12,0) 28%)}
   .fiche{left:0;right:0;top:auto;bottom:0;width:100%;padding:22px 18px calc(env(safe-area-inset-bottom) + 20px);
