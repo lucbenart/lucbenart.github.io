@@ -16,7 +16,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   LUC BÉNART — CONFÉRENCES — v27 (feu = conférence « Le feu nucléaire », exposition retirée, téléphone à l'horizontale en 2 colonnes)
+   LUC BÉNART — CONFÉRENCES — v28 (démarche en tête, atome et Bon à savoir retirés, mini-conférences en section 03)
    ========================================================= */
 :root{
   --bg:#070b14; --bg2:#0b1220; --panel:rgba(14,22,38,.72);
@@ -300,6 +300,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .manifesto-orb::after{transform:rotateY(68deg)}
 @keyframes orbdrift{to{transform:rotate(360deg)}}
 @media (max-width:600px){.manifesto{min-height:420px}.manifesto-orb{width:260px;height:260px}}
+.m-demarche{position:relative;z-index:1;max-width:680px;margin:34px auto 0;text-align:left;padding:30px 34px;border:1px solid var(--line);border-radius:22px;background:rgba(6,12,22,.72)}
+.m-demarche h3{font-family:var(--ff-title);font-size:clamp(1.4rem,3vw,2rem);font-weight:600;margin:8px 0 16px}
+.m-demarche p{color:#c9d6ea;margin-bottom:12px}
+.m-demarche .quote{border-left:2px solid var(--cyan);padding-left:18px;color:var(--cyan);font-style:italic;margin-top:16px}
+@media (max-width:600px){.m-demarche{padding:22px 18px}}
 .about-modal .modal-box{width:min(680px,100%)}
 .about-modal .about-body{padding:46px 40px 36px}
 .about-body h3{font-family:var(--ff-title);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:600;margin:8px 0 18px}
@@ -391,8 +396,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <a href="#accueil" class="logo"><i></i>LUC BÉNART</a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="#univers">L'atome</a>
+      <a href="#demarche">Démarche</a>
       <a href="#conferences">Conférences</a>
+      <a href="#mini">Mini-conférences</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
       <button class="tool-btn" id="animToggle" type="button" aria-pressed="true" title="Activer / désactiver les animations">
@@ -424,38 +430,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h1>La physique,<br><em>de l'atome aux étoiles</em></h1>
     <p class="lead">Des conférences courtes et vivantes, sans équations compliquées. Ma méthode : partir de votre métier (pompier, soignant, mécanicien…) et vous montrer ce qui s'y passe vraiment, à l'échelle de l'atome.</p>
   </div>
-  <a href="#univers" class="scroll-down" aria-label="Descendre"></a>
+  <a href="#demarche" class="scroll-down" aria-label="Descendre"></a>
 </section>
 
-<!-- ================= L'ATOME EN 3D ================= -->
-<section id="univers" class="sec">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="num">01 — UNIVERS QUANTIQUE</div>
-      <h2>Un électron ne tourne pas autour du noyau</h2>
-      <p>Oubliez la petite planète sur son orbite. En physique quantique, l'électron est décrit par un <strong>nuage de probabilité</strong> : chaque point lumineux ci-dessous est un endroit où l'on pourrait le trouver si on le mesurait. Faites tourner l'atome et changez d'orbitale.</p>
-    </div>
-    <div class="atom-grid">
-      <div class="atom-stage reveal">
-        <canvas id="atom3d" aria-label="Atome d'hydrogène en 3D : nuage de probabilité de l'électron"></canvas>
-        <div class="atom-legend">
-          <span><i style="background:#5ce8ff;box-shadow:0 0 8px #5ce8ff"></i>phase +</span>
-          <span><i style="background:#a26bff;box-shadow:0 0 8px #a26bff"></i>phase −</span>
-        </div>
-        <div class="atom-hint">Glissez pour faire tourner</div>
-      </div>
-      <div class="reveal">
-        <div class="orb-btns" role="group" aria-label="Choix de l'orbitale">
-          <button type="button" data-orb="1s" aria-pressed="true">1s</button>
-          <button type="button" data-orb="2s" aria-pressed="false">2s</button>
-          <button type="button" data-orb="2p" aria-pressed="false">2p</button>
-          <button type="button" data-orb="3d" aria-pressed="false">3d</button>
-        </div>
-        <div class="orb-info" id="orbInfo" aria-live="polite"></div>
-        <div class="note">Le noyau est ici énormément grossi : en réalité, il est environ <strong>100 000 fois plus petit</strong> que l'atome. Si l'atome avait la taille d'un stade, le noyau serait une bille posée au centre.</div>
-      </div>
-    </div>
+<!-- ================= 01 — LA DÉMARCHE ================= -->
+<section class="manifesto" id="demarche">
+  <div class="manifesto-orb" aria-hidden="true"></div>
+  <div class="num">01 — LA SCIENCE COMME AVENTURE COLLECTIVE</div>
+  <h2>Questionner.<br><span>Comprendre.</span> Transmettre.</h2>
+  <div class="m-demarche">
+    <div class="kicker">Ma démarche</div>
+    <h3>Raconter votre métier à l'échelle de l'atome</h3>
+    <p><strong>Hier.</strong> Dans les années 90, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire.</p>
+    <p><strong>La pause.</strong> Avec Internet, tout le savoir devenait accessible. J'ai cru que les passeurs n'étaient plus utiles : j'ai arrêté.</p>
+    <p><strong>Le retour.</strong> Fake news, désinformation, croyances en hausse : l'accès à l'information ne suffit pas. Le savoir se transmet par l'échange humain. J'ai donc repris.</p>
+    <p><strong>Ma nouvelle approche.</strong> Je prends un métier et je le raconte à l'échelle microscopique : ce qui se passe, au niveau de la physique quantique, dans vos gestes de tous les jours.</p>
+    <ul class="metiers">
+      <li><b>Pompiers</b> — la physique du feu <span>disponible</span></li>
+      <li><b>Cuisiniers</b> — la physique en cuisine <span class="soon">bientôt</span></li>
+      <li><b>D'autres métiers</b> <span class="soon">à venir</span></li>
+    </ul>
+    <p><strong>Et toujours</strong> les mini-conférences sur les grands sujets : énergie, particules, physique quantique…</p>
+    <p class="quote">Le savoir ne s'accumule pas : il se partage, se questionne et se défend.</p>
   </div>
+  <p class="m-afis">Membre de l'<a href="https://www.afis.org" target="_blank" rel="noopener">AFIS</a> · Association française pour l'information scientifique</p>
 </section>
 
 <!-- ================= CONFÉRENCES ================= -->
@@ -472,10 +470,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <button type="button" data-filter="sujet" aria-pressed="false">Grands sujets</button>
     </div>
     <div class="conf-grid" id="confGrid"></div>
-    <div class="soon-wrap" id="soonWrap">
+  </div>
+</section>
+
+<!-- ================= LES MINI-CONFÉRENCES ================= -->
+<section id="mini" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">03 — LES MINI-CONFÉRENCES</div>
+      <h2>Les mini-conférences métiers</h2>
+      <p>Des sujets plus courts, chacun à l'échelle de l'atome. Ils sont en préparation : dites-moi lesquels vous attendez, cela m'aidera à choisir les prochains.</p>
+    </div>
+    <div class="soon-wrap" id="soonWrap" style="margin-top:0">
       <div class="soon-head">
-        <h3>À venir : les mini-conférences métiers</h3>
-        <p>Des sujets plus courts, chacun à l'échelle de l'atome. Ils sont en préparation : dites-moi lesquels vous attendez, cela m'aidera à choisir les prochains.</p>
         <p class="soon-note"><span aria-hidden="true">✉</span> Ce vote est bien réel : chaque clic sur « Ça m'intéresse » m'est transmis et comptabilisé, et c'est lui qui décidera de l'ordre des prochaines conférences. Merci de ne voter que pour celles qui vous intéressent vraiment.</p>
         <p class="soon-carte"><b>Soirées à la carte :</b> certains métiers se racontent en peu de temps. On peut en réunir deux, trois ou quatre dans une même soirée : venu pour le vôtre, vous découvrirez celui des autres.</p>
       </div>
@@ -484,34 +491,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<!-- ================= BON À SAVOIR ================= -->
-<section id="bonasavoir" class="sec bas-sec">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="num">BON À SAVOIR</div>
-      <h2>Petites histoires de science</h2>
-      <p>Des anecdotes tirées des conférences, à raconter autour de vous.</p>
-    </div>
-    <div class="bas-grid" id="basGrid"></div>
-  </div>
-</section>
-
-<!-- ================= MANIFESTE ================= -->
-<section class="manifesto" id="demarche">
-  <div class="manifesto-orb" aria-hidden="true"></div>
-  <div class="num">LA SCIENCE COMME AVENTURE COLLECTIVE</div>
-  <h2>Questionner.<br><span>Comprendre.</span> Transmettre.</h2>
-  <p class="m-text">La science n'est pas un catalogue de réponses : c'est une méthode pour apprendre à mieux poser les questions.</p>
-  <button class="btn btn-primary" type="button" id="openDemarche">En savoir plus sur ma démarche ↗</button>
-  <p class="m-afis">Membre de l'<a href="https://www.afis.org" target="_blank" rel="noopener">AFIS</a> · Association française pour l'information scientifique</p>
-</section>
-
 <!-- ================= À PROPOS ================= -->
 <section id="apropos" class="sec">
   <div class="wrap about-grid">
     <div class="reveal">
       <div class="sec-head" style="margin-bottom:24px">
-        <div class="num">03 — LE CONFÉRENCIER</div>
+        <div class="num">04 — LE CONFÉRENCIER</div>
         <h2>Luc Bénart</h2>
       </div>
       <!-- TEXTE À COMPLÉTER AVEC TON PARCOURS -->
@@ -534,7 +519,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="contact" class="sec">
   <div class="wrap contact-grid">
     <div class="sec-head reveal">
-      <div class="num">04 — CONTACT</div>
+      <div class="num">05 — CONTACT</div>
       <h2>Organiser une mini-conférence</h2>
       <p>Une école, une médiathèque, une association, un festival ? Décrivez votre projet : public, date souhaitée, conférence choisie, ou plusieurs sujets courts réunis dans une même soirée. Je vous réponds rapidement.</p>
     </div>
@@ -597,33 +582,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div>
 
-<!-- ================= FICHE « LA DÉMARCHE » ================= -->
-<div class="modal about-modal" id="modalDemarche" role="dialog" aria-modal="true" aria-labelledby="demTitle" aria-hidden="true">
-  <div class="modal-bg" data-close></div>
-  <div class="modal-box" tabindex="-1">
-    <button class="m-close" type="button" data-close aria-label="Fermer">×</button>
-    <div class="about-body">
-      <div class="kicker">Ma démarche</div>
-      <h3 id="demTitle">Raconter votre métier à l'échelle de l'atome</h3>
-      <p><strong>Hier.</strong> Dans les années 80 et 90, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire.</p>
-      <p><strong>La pause.</strong> Avec Internet, tout le savoir devenait accessible. J'ai cru que les passeurs n'étaient plus utiles : j'ai arrêté.</p>
-      <p><strong>Le retour.</strong> Fake news, désinformation, croyances en hausse : l'accès à l'information ne suffit pas. Le savoir se transmet par l'échange humain. J'ai donc repris.</p>
-      <p><strong>Ma nouvelle approche.</strong> Je prends un métier et je le raconte à l'échelle microscopique : ce qui se passe, au niveau de la physique quantique, dans vos gestes de tous les jours.</p>
-      <ul class="metiers">
-        <li><b>Pompiers</b> — la physique du feu <span>disponible</span></li>
-        <li><b>Cuisiniers</b> — la physique en cuisine <span class="soon">bientôt</span></li>
-        <li><b>D'autres métiers</b> <span class="soon">à venir</span></li>
-      </ul>
-      <p><strong>Et toujours</strong> les mini-conférences sur les grands sujets : énergie, particules, physique quantique…</p>
-      <p class="quote">Le savoir ne s'accumule pas : il se partage, se questionne et se défend.</p>
-      <div class="m-actions"><a href="mailto:lucbenart@gmail.com?subject=Prise%20de%20contact" class="btn btn-primary">Me contacter par mail ↗</a></div>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* =========================================================
    RÉGLAGES — à modifier ici
@@ -1308,35 +1269,6 @@ const SOON = [
   {id:"boulangerie", ico:"🥖", m:"Boulangerie", t:"Le secret de la croûte dorée", p:"Pour les boulangers et les pâtissiers", x:"Sous la chaleur du four, des milliards d'atomes se réarrangent : la croûte dorée, c'est de la physique."}
 */
 
-/* =========================================================
-   BON À SAVOIR — pour ajouter une anecdote : copier un bloc { … }
-   ========================================================= */
-const BONS = [
-  {ico:"🌳", conf:"La physique du feu", accent:"#7bd389",
-   t:"D'où vient le bois d'un arbre ?",
-   x:["Vers 1640, le Flamand <b>Jan Baptist van Helmont</b> plante un jeune saule de 5 livres dans un pot de 200 livres de terre, pesée avec soin. Pendant cinq ans, il ne lui donne que de l'eau de pluie.",
-      "Le saule pèse alors 169 livres… et la terre n'a perdu qu'environ 60 grammes ! Le bois ne vient donc presque pas du sol. Van Helmont en conclut qu'il est fait d'eau. Il se trompe à moitié : l'essentiel vient de <b>l'air</b>, capté grâce à la lumière du soleil."],
-   n:"Publiée en <b>1648</b>, l'une des premières expériences de biologie avec une balance."},
-  {ico:"🔥", conf:"La physique du feu", accent:"#ff8a3d",
-   t:"Les cendres : la part du sol",
-   x:["Quand une bûche brûle, presque tout repart dans l'air, d'où il était venu. Il ne reste qu'une poignée de cendres : les <b>sels minéraux</b> (calcium, potassium, magnésium…) que les racines avaient puisés dans la terre avec l'eau.",
-      "Ce sont précisément les quelques grammes que la terre de van Helmont avait perdus. C'est pour ça que les jardiniers mettent la cendre de bois au potager : ils rendent au sol ce que l'arbre lui avait pris."],
-   n:"Les cendres ne pèsent qu'environ <b>1 %</b> du bois sec."},
-  {ico:"🏺", conf:"La physique du feu", accent:"#c9a0ff",
-   t:"La potasse, « la cendre du pot »",
-   x:["Autrefois, on faisait bouillir de la cendre de bois dans de grands pots pour en tirer un sel précieux, utilisé pour le savon, le verre ou la teinture. Les Anglais l'appelaient <b>pot ash</b>, « la cendre du pot » : c'est devenu la <b>potasse</b>.",
-      "En 1807, le chimiste anglais <b>Humphry Davy</b> en extrait un métal inconnu, si léger qu'il flotte sur l'eau… et s'y enflamme. Il le baptise <b>potassium</b>, du nom de la potasse."],
-   n:"Le potassium de votre banane porte le nom d'un <b>pot de cendres</b>."}
-];
-const basGrid = $('#basGrid');
-BONS.forEach(b => {
-  const d = document.createElement('article');
-  d.className = 'bas-card reveal'; d.style.setProperty('--accent', b.accent);
-  d.innerHTML = `<div class="bas-top"><span class="bas-ico" aria-hidden="true">${b.ico}</span><span class="bas-tag">${b.conf}</span></div>
-    <h3>${b.t}</h3>${b.x.map(p=>`<p>${p}</p>`).join('')}<div class="bas-chiffre">${b.n}</div>`;
-  basGrid.appendChild(d);
-});
-
 const soonGrid = $('#soonGrid');
 SOON.forEach((c,i) => {
   const d = document.createElement('div'); d.className = 'soon-card';
@@ -1365,7 +1297,6 @@ $$('.filters button').forEach(btn => btn.addEventListener('click', () => {
   $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x===btn));
   const f = btn.dataset.filter;
   $$('.conf-card').forEach(card => card.classList.toggle('hidden', f!=='all' && card.dataset.cat!==f));
-  $('#soonWrap').hidden = f==='sujet';
   cardAnims.forEach(an => an.resize());
 }));
 
@@ -1413,95 +1344,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* =========================================================
-   ATOME 3D (Three.js)
-   ========================================================= */
-const ORB_INFO = {
-  '1s':['Orbitale 1s — l\'état fondamental','Le niveau d\'énergie le plus bas de l\'hydrogène : un nuage sphérique, plus dense près du noyau. L\'électron n\'a pas de trajectoire ; chaque point est une position où une mesure pourrait le trouver.'],
-  '2s':['Orbitale 2s — une sphère dans la sphère','Un niveau d\'énergie plus élevé. Entre les deux couches, une surface « nodale » où la probabilité de trouver l\'électron est nulle. Les deux couleurs montrent le signe (la phase) de la fonction d\'onde.'],
-  '2p':['Orbitale 2p — deux lobes','Deux lobes de part et d\'autre du noyau, de phases opposées. Au centre, un plan nodal : on n\'y trouve jamais l\'électron… et pourtant il occupe les deux lobes à la fois.'],
-  '3d':['Orbitale 3d — deux lobes et un anneau','Plus le niveau d\'énergie monte, plus le nuage est grand et sa forme complexe. Ici, les tailles des orbitales ont été harmonisées pour rester lisibles : en réalité, la 3d est bien plus étendue que la 1s.']
-};
-function showOrbInfo(k){ const el = $('#orbInfo'); el.style.opacity = 0; setTimeout(() => { el.innerHTML = `<h3>${ORB_INFO[k][0]}</h3><p>${ORB_INFO[k][1]}</p>`; el.style.opacity = 1; }, 200); }
-showOrbInfo('1s');
-
-let atom = null;
-function initAtom(){
-  const canvas = $('#atom3d');
-  if (!window.THREE){ // secours si Three.js ne charge pas : version 2D
-    makeAnim(canvas, quantumFactory, {big:true}); $$('.orb-btns, .atom-legend').forEach(e => e.style.display='none'); return;
-  }
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:!MOBILE, alpha:true});
-  renderer.setPixelRatio(DPR);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
-  camera.position.set(0, 0, 5.4);
-  const group = new THREE.Group(); group.rotation.x = .38; scene.add(group);
-
-  // texture du point lumineux
-  const tex = new THREE.CanvasTexture(glow(255,255,255));
-  const N = MOBILE ? 4000 : 8000, RAD = 1.5;
-  const pools = {}; for (const k in ORB) pools[k] = sampleOrbital(k, N*2);
-  const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(N*3), col = new Float32Array(N*3), from = new Float32Array(N*3), to = new Float32Array(N*3), fromC = new Float32Array(N*3), toC = new Float32Array(N*3);
-  geo.setAttribute('position', new THREE.BufferAttribute(pos,3)); geo.setAttribute('color', new THREE.BufferAttribute(col,3));
-  const CP = [.36,.91,1], CN = [.64,.42,1];
-  function setTarget(i, pool){ const j = (Math.random()*pool.n)|0; to[i*3]=pool.pos[j*3]*RAD; to[i*3+1]=pool.pos[j*3+1]*RAD; to[i*3+2]=pool.pos[j*3+2]*RAD;
-    const c = pool.sign[j]>0?CP:CN; toC[i*3]=c[0]; toC[i*3+1]=c[1]; toC[i*3+2]=c[2]; }
-  let current = '1s', morph = 1;
-  for (let i=0;i<N;i++){ setTarget(i, pools[current]); }
-  pos.set(to); col.set(toC); from.set(to); fromC.set(toC);
-  const mat = new THREE.PointsMaterial({size:MOBILE?.07:.055, map:tex, vertexColors:true, transparent:true, opacity:.85, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true});
-  group.add(new THREE.Points(geo, mat));
-
-  // noyau : protons (orange) et neutrons (bleu) — fortement grossi
-  const nucleus = new THREE.Group(); group.add(nucleus);
-  const sg = new THREE.SphereGeometry(.06, 20, 16);
-  const mP = new THREE.MeshStandardMaterial({color:0xff7a3d, emissive:0xff5a1d, emissiveIntensity:.55, roughness:.35});
-  const mN = new THREE.MeshStandardMaterial({color:0x8fb4ff, emissive:0x2a4cff, emissiveIntensity:.35, roughness:.35});
-  for (let i=0;i<12;i++){ const m = new THREE.Mesh(sg, i%2?mN:mP); const v = new THREE.Vector3(gauss(),gauss(),gauss()).normalize().multiplyScalar(Math.cbrt(Math.random())*.1); m.position.copy(v); nucleus.add(m); }
-  scene.add(new THREE.AmbientLight(0x8899ff, .5));
-  const pl = new THREE.PointLight(0xffffff, 1.4, 10); pl.position.set(2,2,3); scene.add(pl);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(glow(255,140,60)), blending:THREE.AdditiveBlending, transparent:true, depthWrite:false}));
-  halo.scale.set(.9,.9,1); group.add(halo);
-
-  // rotation à la souris / au doigt
-  let drag = false, px = 0, py = 0, vy = .25, vx = 0;
-  canvas.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if (!drag) return; vy = (e.clientX-px)*.4; vx = (e.clientY-py)*.4; px = e.clientX; py = e.clientY;
-    group.rotation.y += vy*.012; group.rotation.x = Math.max(-1.2, Math.min(1.2, group.rotation.x + vx*.012)); if (!animOn) renderer.render(scene,camera); });
-  const end = () => { drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-
-  function resize(){ const w = canvas.offsetWidth, h = canvas.offsetHeight; if (!w) return; renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
-  resize(); window.addEventListener('resize', resize);
-  let visible = true; new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
-
-  function setOrbital(k){
-    if (k === current) return; current = k; morph = 0; from.set(pos); fromC.set(col);
-    for (let i=0;i<N;i++) setTarget(i, pools[k]);
-    $$('.orb-btns button').forEach(b => b.setAttribute('aria-pressed', b.dataset.orb===k)); showOrbInfo(k);
-    if (!animOn){ morph = 1; pos.set(to); col.set(toC); geo.attributes.position.needsUpdate = geo.attributes.color.needsUpdate = true; renderer.render(scene,camera); }
-  }
-  $$('.orb-btns button').forEach(b => b.addEventListener('click', () => setOrbital(b.dataset.orb)));
-
-  const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
-  function frame(dt,t){
-    if (!visible) return;
-    if (!drag){ group.rotation.y += vy*dt*(Math.abs(vy)>.3?1:1); vy += (.25-vy)*Math.min(1,dt*1.5); }
-    if (morph < 1){ morph = Math.min(1, morph+dt/1.6); const e = ease(morph);
-      for (let i=0;i<N*3;i++){ pos[i] = from[i]+(to[i]-from[i])*e; col[i] = fromC[i]+(toC[i]-fromC[i])*e; } }
-    else { // chaque image : quelques « nouvelles mesures » de la position de l'électron
-      const k = Math.round(N*.012), pool = pools[current];
-      for (let n=0;n<k;n++){ const i = (Math.random()*N)|0; setTarget(i,pool); pos[i*3]=to[i*3]; pos[i*3+1]=to[i*3+1]; pos[i*3+2]=to[i*3+2]; col[i*3]=toC[i*3]; col[i*3+1]=toC[i*3+1]; col[i*3+2]=toC[i*3+2]; }
-    }
-    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
-    nucleus.rotation.y += dt*.8; nucleus.rotation.z += dt*.3;
-    const p = 1+.08*Math.sin(t*2.4); halo.scale.set(.9*p,.9*p,1);
-    renderer.render(scene, camera);
-  }
-  extraLoops.add(frame);
-  atom = {render:()=>renderer.render(scene,camera)};
-}
-initAtom();
 
 /* =========================================================
    PAGE D'ENTRÉE : bouton animé → plein écran → couverture
@@ -1575,12 +1417,6 @@ $('#contactForm').addEventListener('submit', async e => {
   } finally { btn.disabled = false; }
 });
 
-/* --- Fiche « La démarche » --- */
-const demModal = $('#modalDemarche'); let demFocus = null;
-function openDem(){ demFocus = document.activeElement; demModal.classList.add('open'); demModal.setAttribute('aria-hidden','false'); document.body.classList.add('no-scroll'); $('.modal-box',demModal).focus(); }
-function closeDem(){ demModal.classList.remove('open'); demModal.setAttribute('aria-hidden','true'); document.body.classList.remove('no-scroll'); demFocus && demFocus.focus(); }
-$('#openDemarche').addEventListener('click', openDem);
-demModal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDem(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && demModal.classList.contains('open')) closeDem(); });
 
 /* --- Clic droit désactivé, avec un message courtois --- */
