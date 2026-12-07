@@ -1,0 +1,49 @@
+/* PAGE « WEBMASTER » - ajustements pour lucbenart.fr (V2) */
+
+/* Pas de barre de défilement */
+html{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Une seule version : la version ordinateur, ajustée en CSS pour les téléphones et tablettes */
+
+/* Ouvert depuis lucbenart.fr : le site a déjà sa barre et son plein écran */
+.dans-cadre .btn-fullscreen{display:none!important}
+
+/* Téléphone à l'horizontale : la couverture ne change pas, puis une colonne centrée et aérée */
+@media (orientation:landscape) and (max-height:500px), (max-width:700px){
+  .main_content{float:none!important;width:100%!important;max-width:700px;margin:0 auto;padding:0 20px!important;
+    background-attachment:scroll!important}
+  #center_content{padding-left:0!important}
+  .head{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .head h1{padding-top:0;font-size:9vw}
+  .head h3{font-size:2.6vw}
+  .about h1,.skills h1,.products h1,.contact h1{font-size:22px;letter-spacing:.5rem;padding-top:40px}
+  .about div p,.skills div p{font-size:15px;line-height:1.6;margin:14px 0}
+  p::first-letter{font-size:3.4em}
+  .w3-panel h2{font-size:20px}
+  .card-sliders{height:auto;margin:20px 0 10px}
+  .card-sliders .container{margin:0 auto;height:auto!important}
+  .card-sliders .container .row{top:0;height:auto}
+  .card-sliders .row.mt-5{margin-top:10px!important}
+  .card-sliders .card-decks .card-deck .card{height:62vh}
+  .container{margin:40px auto}
+  footer ul{justify-content:center}
+}
+
+/* Message du clic droit */
+#msg-clic-droit{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:100000;max-width:90vw;
+  padding:12px 22px;border-radius:30px;border:1px solid #ebcb34;background:rgba(10,10,10,.92);color:#fff;
+  font:14px/1.4 'Lato',sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#msg-clic-droit.visible{opacity:1;transform:translate(-50%,0)}
+
+/* Téléphone à la verticale (iPhone) : titre plus grand, cartes des sites l'une sous l'autre */
+@media (max-width:700px) and (orientation:portrait){
+  .head h1{font-size:14vw;letter-spacing:.6rem}
+  .head h3{font-size:3.6vw;letter-spacing:.15rem}
+  .card-sliders .card-decks .card-deck.deck-active{flex-direction:column}
+  .card-sliders .card-decks .card-deck .card{height:38vh;margin:10px 0}
+}
+footer h3{text-align:center}
+
+/* Téléphone à l'horizontale : bouton « FERMER » du catalogue plus discret */
+@media (max-height:500px){ #idcatalogue .buttoncatalogue{padding:8px 16px;font-size:12px!important} }

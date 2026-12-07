@@ -1,0 +1,31 @@
+/* CATALOGUE - ajustements pour lucbenart.fr (V1) */
+
+/* Apparition en fondu (remplace W3.CSS, qui n'était chargé que pour ça) */
+.apparition{animation:apparition 2s ease}
+@keyframes apparition{from{opacity:0}to{opacity:1}}
+
+/* Pas de barre de défilement */
+html,body,.horizontal-scroll-wrapper{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Fond : l'image du gorille couvre l'écran */
+body{background-size:cover;background-position:left center}
+
+/* Consigne : molette à la souris, doigt sur écran tactile */
+.consigne-doigt{display:none}
+@media (pointer:coarse){.consigne-souris{display:none}.consigne-doigt{display:inline}}
+
+/* Téléphone à l'horizontale : titre et consigne plus petits */
+@media (max-height:500px){
+  h1{font-size:1.2rem}
+  p{font-size:1rem}
+  .fa-arrow-right{font-size:22px}
+  .icon-scroll{top:30%;left:16%}
+  header{top:-150%}
+}
+
+/* Message du clic droit */
+#msg-clic-droit{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:100000;max-width:90vw;white-space:normal;
+  padding:12px 22px;border-radius:30px;border:1px solid #ebcb34;background:rgba(10,10,10,.92);color:#fff;
+  font:14px/1.4 'Lato',sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#msg-clic-droit.visible{opacity:1;transform:translate(-50%,0)}
