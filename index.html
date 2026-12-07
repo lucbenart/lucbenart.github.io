@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V29 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V30 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -484,7 +484,7 @@ a{color:inherit;text-decoration:none}
     <div class="colonne colonne-gauche">
       <button class="carte" data-vignette="images/cartes/carte-01-webmaster.webp" style="--pos:52%;--i:0;--ton:#00eaff"
         data-tag="Le net + ultra" data-bouton="Découvrir le site"
-        data-lien="https://cdpn.io/pen/debug/gOaQyXL"
+        data-lien="https://lucbenart.fr/webmaster/"
         data-img="images/activites/ordi-webmaster.jpg"
         data-bouton-accroche="Voir les coulisses"
         data-accroche="Ce site, je l'ai construit de A à Z. Envie de voir comment&nbsp;?"
@@ -1054,7 +1054,16 @@ a{color:inherit;text-decoration:none}
   document.getElementById('boutonEntrer').addEventListener('click', entrer);
   cartes.forEach(function(c){
     c.addEventListener('click', function(){
-      if (c.dataset.explo) ouvrirPanneau('explo'); else ouvrirActivite(c);
+      if (c.dataset.explo){ ouvrirPanneau('explo'); return; }
+      /* Accès direct : la vignette ouvre tout de suite la page de l'activité (la fiche ne sert plus qu'aux univers sans page) */
+      if (c.dataset.lien && sitePeutSOuvrirDansLaPage(c.dataset.lien)){
+        carteActive = c;
+        visiter(c.dataset.lien, c.querySelector('.carte-nom').textContent);
+        history.pushState({vue:'visite'}, '');
+        return;
+      }
+      if (c.dataset.lien){ window.location.href = c.dataset.lien; return; }
+      ouvrirActivite(c);
     });
   });
   function retour(){ if (history.state && history.state.vue) history.back(); else afficherAccueil(); }
