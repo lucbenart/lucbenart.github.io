@@ -81,3 +81,8 @@ footer h3{text-align:center}
   p::first-letter{font-size:2.4em!important}
   .buttoncatalogue{padding:10px 22px;font-size:13px}
 }
+
+/* Cartes « Sites réalisés » : un seul nom, petit, jaune, avec une ombre */
+.card-sliders .card-img-overlay{display:flex;align-items:flex-end;justify-content:center;padding:0 0 18px;background:rgba(0,0,0,.25)!important}
+.card-sliders .carte-nom{font-family:'Lato',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:#ebcb34;
+  text-shadow:0 2px 6px #000,0 0 12px #000}
