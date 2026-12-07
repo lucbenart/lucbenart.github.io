@@ -29,3 +29,7 @@ body{background-size:cover;background-position:left center}
   padding:12px 22px;border-radius:30px;border:1px solid #ebcb34;background:rgba(10,10,10,.92);color:#fff;
   font:14px/1.4 'Lato',sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 #msg-clic-droit.visible{opacity:1;transform:translate(-50%,0)}
+
+/* Titre seul, en haut à gauche, à droite du bouton « FERMER » de la page Webmaster */
+.titre-catalogue{position:fixed;z-index:5;top:calc(1vh + 4px);left:150px;margin:0;font-size:1.3rem;line-height:44px;letter-spacing:.12em;white-space:nowrap;left:175px}
+@media (max-height:500px){.titre-catalogue{font-size:1rem;line-height:34px;left:120px;top:calc(1vh + 2px)}}
