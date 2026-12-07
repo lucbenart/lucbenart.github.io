@@ -1,4 +1,4 @@
-/* PAGE « WEBMASTER » - ajustements pour lucbenart.fr (V2) */
+/* PAGE « WEBMASTER » - ajustements pour lucbenart.fr (V3) */
 
 /* Pas de barre de défilement */
 html{scrollbar-width:none;-ms-overflow-style:none}
@@ -9,18 +9,20 @@ html{scrollbar-width:none;-ms-overflow-style:none}
 /* Ouvert depuis lucbenart.fr : le site a déjà sa barre et son plein écran */
 .dans-cadre .btn-fullscreen{display:none!important}
 
-/* Téléphone à l'horizontale : la couverture ne change pas, puis une colonne centrée et aérée */
-@media (orientation:landscape) and (max-height:500px), (max-width:700px){
-  .main_content{float:none!important;width:100%!important;max-width:700px;margin:0 auto;padding:0 20px!important;
-    background-attachment:scroll!important}
+/* Téléphone à l'horizontale : comme sur ordinateur, la tête du gorille reste fixe sur le tiers gauche,
+   le texte défile sur les deux tiers de droite (le fond est posé sur un calque fixe : background-attachment:fixed ne marche pas sur mobile) */
+@media (orientation:landscape) and (max-height:500px){
+  body{background-image:none!important}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(images/fond-gorille.webp) no-repeat left center;background-size:cover}
+  .main_content{background-image:none!important;float:right!important;width:66%!important;margin:0;padding:0 4vw 0 2vw!important}
   #center_content{padding-left:0!important}
   .head{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-  .head h1{padding-top:0;font-size:9vw}
-  .head h3{font-size:2.6vw}
-  .about h1,.skills h1,.products h1,.contact h1{font-size:22px;letter-spacing:.5rem;padding-top:40px}
-  .about div p,.skills div p{font-size:15px;line-height:1.6;margin:14px 0}
-  p::first-letter{font-size:3.4em}
-  .w3-panel h2{font-size:20px}
+  .head h1{padding-top:0;font-size:7vw;letter-spacing:.6rem}
+  .head h3{font-size:2.2vw;letter-spacing:.2rem}
+  .about h1,.skills h1,.products h1,.contact h1{font-size:20px;letter-spacing:.4rem;padding-top:40px}
+  .about div p,.skills div p{font-size:14px;line-height:1.6;margin:12px 0}
+  p::first-letter{font-size:3.2em}
+  .w3-panel h2{font-size:18px}
   .card-sliders{height:auto;margin:20px 0 10px}
   .card-sliders .container{margin:0 auto;height:auto!important}
   .card-sliders .container .row{top:0;height:auto}
@@ -28,6 +30,20 @@ html{scrollbar-width:none;-ms-overflow-style:none}
   .card-sliders .card-decks .card-deck .card{height:62vh}
   .container{margin:40px auto}
   footer ul{justify-content:center}
+}
+
+/* Téléphone à la verticale (iPhone) : une colonne, fond fixe aussi */
+@media (max-width:700px) and (orientation:portrait){
+  body{background-image:none!important}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(images/fond-gorille.webp) no-repeat 10% center;background-size:cover;opacity:.55}
+  .main_content{background-image:none!important;float:none!important;width:100%!important;padding:0 20px!important}
+  #center_content{padding-left:0!important}
+  .head{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .about h1,.skills h1,.products h1,.contact h1{font-size:20px;letter-spacing:.4rem;padding-top:40px}
+  .about div p,.skills div p{font-size:15px;line-height:1.6;margin:12px 0}
+  .card-sliders{height:auto}
+  .card-sliders .container .row{top:0;height:auto}
+  .container{margin:40px auto}
 }
 
 /* Message du clic droit */
@@ -47,3 +63,21 @@ footer h3{text-align:center}
 
 /* Téléphone à l'horizontale : bouton « FERMER » du catalogue plus discret */
 @media (max-height:500px){ #idcatalogue .buttoncatalogue{padding:8px 16px;font-size:12px!important} }
+
+/* Téléphone (horizontal et vertical) : la carte « Merci à vous d'être là » est retirée, elle ne tient pas entière à l'écran */
+@media (orientation:landscape) and (max-height:500px), (max-width:700px){ .carte-merci{display:none!important} }
+
+/* Téléphone : textes jaunes plus petits (grand titre, titres de rubriques, lettrines, citation) */
+@media (orientation:landscape) and (max-height:500px){
+  .head h1{font-size:5vw!important;letter-spacing:.45rem!important}
+  .about h1,.skills h1,.products h1,.contact h1,.card-sliders h1{font-size:15px!important;letter-spacing:.3rem!important;padding-top:30px!important}
+  p::first-letter{font-size:2.4em!important}
+  .w3-panel .fa{font-size:11px!important}
+  .buttoncatalogue{padding:10px 22px;font-size:13px}
+}
+@media (max-width:700px) and (orientation:portrait){
+  .head h1{font-size:10vw!important;letter-spacing:.4rem!important}
+  .about h1,.skills h1,.products h1,.contact h1{font-size:15px!important;letter-spacing:.3rem!important;padding-top:30px!important}
+  p::first-letter{font-size:2.4em!important}
+  .buttoncatalogue{padding:10px 22px;font-size:13px}
+}
