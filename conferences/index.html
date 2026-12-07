@@ -16,7 +16,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   LUC BÉNART — CONFÉRENCES — v29 (nouveau texte de la démarche)
+   LUC BÉNART — CONFÉRENCES — v30 (textes et images centrés, largeur max. deux tiers de l'écran)
    ========================================================= */
 :root{
   --bg:#070b14; --bg2:#0b1220; --panel:rgba(14,22,38,.72);
@@ -369,6 +369,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .m-nav{top:50%;transform:translateY(-50%)}
   .m-next{right:auto;left:calc(42% - 56px)}
 
+}
+
+/* ---------- V30 : tout centré, rien de plus large que les deux tiers de l'écran (écrans plus larges que hauts, et ordinateurs) ---------- */
+@media (min-width:761px), (orientation: landscape){
+  .wrap{width:66.6vw;max-width:66.6vw;padding:0}
+  .sec-head,.sec-head p{max-width:none;margin-left:auto;margin-right:auto;text-align:center}
+  .filters{justify-content:center}
+  .conf-card,.conf-card .card-body{text-align:center}
+  .conf-card .tags{justify-content:center}
+  .soon-head,.soon-head p{text-align:center;margin-left:auto;margin-right:auto}
+  .soon-note{justify-content:center;text-align:left}
+  .soon-card{align-items:center;text-align:center}
+  .soon-card .s-vote{align-self:center}
+  .m-demarche{max-width:66.6vw;text-align:center}
+  .m-demarche .kicker{justify-content:center}
+  .m-demarche .quote{border-left:0;padding-left:0;border-top:2px solid var(--cyan);padding-top:14px}
+  .metiers li{justify-content:center;text-align:center} .metiers span{margin-left:10px}
+  .about-grid{text-align:center} .about-grid .sec-head{text-align:center}
+  .formats div{text-align:center}
+  .afis{border-left:0;border-top:3px solid var(--cyan);border-radius:0 0 10px 10px}
+  .about-visual{max-width:66.6vw;margin:0 auto}
+  .contact-grid .sec-head{text-align:center}
+  .contact-form{text-align:left}
+  .contact-form .full:last-child{justify-content:center}
+  .photo-fin{width:66.6vw;margin:0 auto}
+  .modal-box{width:min(980px,66.6vw)}
+  footer .wrap{justify-content:center;text-align:center}
 }
 </style>
 </head>
