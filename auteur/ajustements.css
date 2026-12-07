@@ -1,0 +1,33 @@
+/* PAGE « AUTEUR » - ajustements pour lucbenart.fr (V1) */
+
+/* Pas de barre de défilement */
+html{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Ouvert depuis lucbenart.fr : le site a déjà sa barre et son plein écran */
+.dans-cadre .btn-fullscreen{display:none!important}
+
+/* Le cœur du bas de page doit pouvoir accueillir ses petits cœurs */
+.particletext.hearts{display:inline-block;padding:0 10px}
+
+/* Téléphone à l'horizontale : couverture inchangée, puis une colonne centrée et aérée */
+@media (orientation:landscape) and (max-height:500px){
+  .body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:4vh}
+  .body > *{margin-block:3vh}
+  .body h2{font-size:clamp(1rem,3.2vw,1.6rem);line-height:1.6}
+  .body h2 span{font-size:clamp(1.6rem,6.5vw,3.4rem)}
+  .body h2 + p{font-size:clamp(1rem,2.6vw,1.4rem)}
+  .responsive-wrapper{max-width:680px}
+  .magazine-column{padding:0 20px}
+  .article-title--large{font-size:1.5rem}
+  .article-title--medium,.article-title--small{font-size:1.25rem}
+  .article-excerpt,.article-creditation{font-size:1rem;line-height:1.55}
+  .noFrame img{max-height:80vh;width:auto}
+  .footer p{font-size:1rem;max-width:640px;padding:0 20px}
+}
+
+/* Message du clic droit */
+#msg-clic-droit{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:100000;max-width:90vw;
+  padding:12px 22px;border-radius:30px;border:1px solid #c29a56;background:rgba(50,48,47,.94);color:#fff;
+  font:14px/1.4 'DM Sans',sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#msg-clic-droit.visible{opacity:1;transform:translate(-50%,0)}
