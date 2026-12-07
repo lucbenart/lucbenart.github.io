@@ -1,4 +1,4 @@
-/* PAGE « AUTEUR » - ajustements pour lucbenart.fr (V1) */
+/* PAGE « AUTEUR » - ajustements pour lucbenart.fr (V2) */
 
 /* Pas de barre de défilement */
 html{scrollbar-width:none;-ms-overflow-style:none}
@@ -31,3 +31,16 @@ html{scrollbar-width:none;-ms-overflow-style:none}
   padding:12px 22px;border-radius:30px;border:1px solid #c29a56;background:rgba(50,48,47,.94);color:#fff;
   font:14px/1.4 'DM Sans',sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 #msg-clic-droit.visible{opacity:1;transform:translate(-50%,0)}
+
+/* Téléphone à l'horizontale : tous les textes et les images centrés, sur les deux tiers de l'écran au maximum */
+@media (orientation:landscape) and (max-height:500px){
+  .responsive-wrapper{max-width:66.6vw}
+  .magazine-column{padding:0}
+  .article,.article *,.article-excerpt p,.article-creditation p,.footer p,.figure p,figcaption{text-align:center!important}
+  .article-title,.article-excerpt,.article-creditation,blockquote,.footer p{margin-left:auto!important;margin-right:auto!important}
+  .footer > div,.footer p{max-width:66.6vw}
+  img,.article-img img,.noFrame img{max-width:100%;max-height:66vh;width:auto;margin-left:auto;margin-right:auto}
+  .article-img{display:flex;justify-content:center}
+  blockquote{padding:34px 40px}
+  .copyRightArea{max-width:66.6vw}
+}
