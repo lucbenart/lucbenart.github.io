@@ -1,0 +1,204 @@
+/* Lucky Luc Racing — ajustements lucbenart.fr (V4 : diaporama à l'horizontale) */
+
+/* ==========================================================
+   V3 — AJOUTS LUC BÉNART (déc. 2026)
+   ========================================================== */
+
+/* Ouvert depuis lucbenart.fr : la barre du site gère le plein écran */
+.dans-cadre .btn-fullscreen { display: none !important; }
+
+/* Message du clic droit */
+#msgClicDroit {
+  position: fixed; left: 50%; bottom: 30px; z-index: 100000;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: #000; color: #fff; border: 2px solid red; border-radius: 30px;
+  padding: 12px 24px; font: bold 15px/1.3 Arial, sans-serif; text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,.5); transition: opacity .3s, transform .3s;
+}
+#msgClicDroit.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- TÉLÉPHONE TENU À LA VERTICALE : on demande de tourner ---------- */
+#tournez { display: none; }
+
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 1100px) {
+  html, body { overflow: hidden !important; height: 100%; }
+  #tournez {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: fixed; inset: 0; z-index: 99999; background: #000; color: #fff;
+    text-align: center; padding: 30px;
+  }
+  .btn-fullscreen { display: none !important; }
+  .tournez-logo {
+    font-family: "Racing Sans One", sans-serif; font-size: 34vw; line-height: .9;
+    text-shadow: 0 0 .15em rgba(255,0,0,.35);
+  }
+  .tz-r { color: red; }
+  .tz-8 { color: yellow; }
+  .tournez-tel {
+    width: 46px; height: 80px; margin: 6vh auto 4vh; border: 4px solid yellow; border-radius: 10px;
+    position: relative; animation: tournez-tel 2.4s ease-in-out infinite;
+  }
+  .tournez-tel span {
+    position: absolute; left: 50%; bottom: 5px; width: 10px; height: 4px;
+    margin-left: -5px; border-radius: 2px; background: yellow;
+  }
+  .tournez-texte {
+    font-family: "Racing Sans One", sans-serif; font-size: 26px; color: red;
+    margin: 0 0 8px; letter-spacing: .03em;
+  }
+  .tournez-sous { font: 15px/1.4 Arial, sans-serif; color: #bbb; margin: 0; }
+}
+@keyframes tournez-tel {
+  0%, 20%   { transform: rotate(0deg); }
+  50%, 75%  { transform: rotate(-90deg); }
+  100%      { transform: rotate(0deg); }
+}
+
+/* ---------- TÉLÉPHONE À L'HORIZONTALE ----------
+   Couverture plein écran, puis une colonne centrée :
+   chaque carte = image à gauche, texte à droite,
+   pour lire le texte et voir l'image en même temps. */
+@media (orientation: landscape) and (max-height: 500px) {
+
+  /* Couverture : tout l'écran */
+  .main-container { height: 100vh; height: 100dvh; overflow: hidden; }
+  .accueil { height: 100vh; height: 100dvh; width: 100%; }
+  .main-container > .container { display: none; }
+
+  .btn-fullscreen { bottom: 12px; right: 12px; width: 40px; height: 40px; }
+
+  /* Titres des motos */
+  #technique { padding: 26px 0 0; }
+  #technique h1 { font-size: 26px; line-height: 1.25; margin: 0; }
+
+  /* Colonne centrée */
+  .shell { padding: 10px 0 20px; }
+  .shell > .container { width: 78vw; max-width: 780px; height: auto; overflow: visible; }
+  .shell .row { margin: 0; }
+  .shell .row > [class*="col-"] { float: none; width: 100%; padding: 0; }
+
+  /* Carte horizontale */
+  .wsk-cp-product {
+    display: flex; align-items: center; gap: 22px;
+    margin: 16px auto; padding: 14px;
+    min-height: calc(100vh - 60px);
+    min-height: calc(100dvh - 60px);
+  }
+  .wsk-cp-product > a,
+  .wsk-cp-product > .wsk-cp-img { flex: 0 0 42%; display: block; }
+  .wsk-cp-img,
+  .wsk-cp-product:hover .wsk-cp-img,
+  .wsk-cp-product .wsk-cp-img {
+    position: static; top: auto; left: auto;
+    transform: none; -webkit-transform: none;
+    width: auto; padding: 0;
+  }
+  .wsk-cp-img img {
+    display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    object-fit: contain;
+  }
+  .wsk-cp-product .wsk-cp-img img,
+  .wsk-cp-product:hover .wsk-cp-img img { box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+
+  .wsk-cp-text { padding-top: 0; flex: 1 1 auto; min-width: 0; }
+  .wsk-cp-text .title-product h3 { font-size: 19px; margin: 6px auto; }
+  .wsk-cp-text .category { margin-bottom: 0; padding: 0; }
+  .wsk-cp-text .category > * { position: static; transform: none; -webkit-transform: none; }
+  .wsk-cp-text .category h3 { font-size: 19px; font-weight: bold; margin: 6px auto; }
+  .wsk-cp-text .description-prod { margin-bottom: 10px; font-size: 14px; line-height: 1.45; }
+  .card-footer { padding: 12px 0 2px; }
+  .price { font-size: 15px; }
+
+  /* Fenêtre "APRÈS MODIFS" : l'image tient dans l'écran */
+  .modal-dialog { width: auto; max-width: 90vw; margin: 4vh auto; }
+  .modal-body br { display: none; }
+  .modal-body .wsk-cp-img { position: static; transform: none; padding: 0; text-align: center; }
+  .modal-body .wsk-cp-img img {
+    display: block; float: none; width: auto; max-width: 100%; max-height: 88vh; margin: 0 auto;
+  }
+  .modal-footer { padding: 0; }
+
+  /* Liens Blog / Album / pied de page */
+  .container-products { width: 78vw; max-width: 780px; margin: 0 auto; }
+  .footer__h3 { margin: 1rem; }
+}
+
+
+/* ==========================================================
+   V4 — DIAPORAMA À L'HORIZONTALE (téléphone couché)
+   Une page par écran, on glisse le doigt gauche / droite.
+   Construit par le JS (fonction construireDiapo).
+   ========================================================== */
+#diapo, .diapo-fleche, #diapoCompteur { display: none; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  html.mode-diapo, html.mode-diapo body { overflow: hidden !important; height: 100%; }
+
+  #diapo {
+    display: flex; position: fixed; inset: 0;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior: contain;
+    scrollbar-width: none; background: #fff;
+  }
+  #diapo::-webkit-scrollbar { display: none; }
+
+  .diapo-page {
+    flex: 0 0 100vw; width: 100vw; height: 100vh; height: 100dvh;
+    scroll-snap-align: start; scroll-snap-stop: always;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .diapo-couv { background: #000; }
+  .diapo-couv .main-container { width: 100%; }
+
+  .diapo-moto {
+    font: bold 13px/1 Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    color: #999; margin: 0 0 8px;
+  }
+  .diapo-carte .wsk-cp-product {
+    width: 78vw; max-width: 780px; margin: 0;
+    min-height: 0; height: calc(100vh - 58px); height: calc(100dvh - 58px); margin-bottom: 10px;
+  }
+  .diapo-carte .wsk-cp-img img { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); }
+  .diapo-carte .wsk-cp-text { max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+  .diapo-carte .wsk-cp-text::-webkit-scrollbar { display: none; }
+
+  .diapo-fin .container-products { width: 78vw; max-width: 780px; margin: 0 auto; }
+  .diapo-fin .footer__h3 { margin: .6rem; }
+
+  /* Flèches et compteur */
+  html.mode-diapo .diapo-fleche {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; top: 50%; z-index: 9000; width: 42px; height: 42px; margin-top: -21px;
+    border: 2px solid yellow; border-radius: 50%; background: rgba(0,0,0,.75); color: yellow;
+    font: bold 26px/1 Arial, sans-serif; cursor: pointer; padding: 0 0 3px;
+    transition: opacity .3s;
+  }
+  #diapoPrec { left: 2.5vw; }
+  #diapoSuiv { right: 2.5vw; }
+  html.mode-diapo .diapo-fleche.cachee { opacity: 0; pointer-events: none; }
+  #diapoSuiv.appel { animation: diapo-appel 1.4s ease-in-out infinite; }
+  @keyframes diapo-appel { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+  html.mode-diapo #diapoCompteur {
+    display: block; position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%);
+    z-index: 9000; font: bold 12px/1 Arial, sans-serif; color: #888; letter-spacing: .1em;
+  }
+  html.mode-diapo .diapo-sur-couv #diapoCompteur { color: #aaa; }
+}
+
+
+/* ---------- Fenêtres "APRÈS MODIFS" (remplace Bootstrap JS + Velocity) ---------- */
+.modal.in .modal-dialog.anim-bounce { animation: modal-bounce .75s both; }
+.modal.in .modal-dialog.anim-flash  { animation: modal-flash .75s both; }
+@keyframes modal-bounce {
+  0%   { transform: translateY(-30px); opacity: 0; }
+  30%  { transform: translateY(0); opacity: 1; }
+  50%  { transform: translateY(-14px); }
+  70%  { transform: translateY(0); }
+  85%  { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+@keyframes modal-flash { 0%,50%,100% { opacity: 1; } 25%,75% { opacity: 0; } }
