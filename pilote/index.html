@@ -21,6 +21,21 @@
   <link rel="stylesheet" href="../commun/polices/inter/inter.css">
   <!-- Styles de la page -->
   <link rel="stylesheet" href="style.css">
+  <style>
+  /* V3g — téléphone à l'horizontale : plus de menu (on garde le liseré qui se remplit),
+     retour et plein écran en simples boutons posés à gauche et à droite, sans bande noire */
+  @media (orientation: landscape) and (max-height: 500px) {
+    :root, .dans-cadre { --bande: 0px; --menu: 3px; }
+    #menu { height: 3px; padding: 0; background: none; border: 0; }
+    #menu .menu-logo, #menu nav { display: none; }
+    #progression { bottom: 0; height: 3px; }
+    #bandeRetour {
+      top: 6px; left: max(8px, env(safe-area-inset-left)); right: auto; height: auto; padding: 5px 12px;
+      background: rgba(0,0,0,.72); border: 1px solid var(--jaune); border-radius: 30px; font-size: 12px; backdrop-filter: blur(4px);
+    }
+    #btnPleinEcran { top: 6px; bottom: auto; right: max(8px, env(safe-area-inset-right)); width: 32px; height: 32px; border-radius: 50%; transform: none; }
+  }
+  </style>
 </head>
 <body>
 
@@ -411,7 +426,6 @@ La CBR 600 Rossi Replica ne reçoit aucune modification technique ; il s&#x27;ag
         <address>ZAE Ganges, Quartier des Broues, Atelier 16<br>1 rue du Thirondel<br>34190 Ganges</address>
         <div class="zr-boutons">
           <a class="btn btn-rouge" href="tel:+33679661986">Appeler <span>›</span></a>
-          <a class="btn btn-rouge" href="mailto:zonerouge34@aol.fr">Écrire <span>›</span></a>
           <a class="btn btn-rouge" href="https://www.google.com/maps/search/?api=1&amp;query=1+rue+du+Thirondel+34190+Ganges" target="_blank" rel="noopener">Itinéraire <span>›</span></a>
         </div>
         <p class="zr-tel">06 79 66 19 86 — zonerouge34@aol.fr</p>
