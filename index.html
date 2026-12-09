@@ -436,8 +436,14 @@ a{color:inherit;text-decoration:none}
   /* Téléphone à l'horizontale (position normale sur mobile) :
      le fond est resserré pour que le nom ne passe pas sous les vignettes ;
      une copie floutée de l'image bouche les côtés, pour faire croire à une seule image */
-  /* V33 : l'image 16/9 remplit vraiment tout l'écran (plus de côtés en couleur unie) */
-  .bg.paysage{background-size:cover!important;background-position:center!important}
+  /* Fond resserré (V32) : l'image actuelle n'est pas assez large pour un téléphone ;
+     une copie floutée bouche les côtés. À remplacer par une image plus large (voir V34) */
+  .bg.paysage{background-image:none!important;overflow:hidden}
+  .bg.paysage::before,.bg.paysage::after{content:"";position:absolute;pointer-events:none;background-image:var(--fond-ordi);background-repeat:no-repeat}
+  .bg.paysage::before{inset:-40px;background-position:center;background-size:cover;filter:blur(16px) brightness(.55) saturate(1.15)}
+  .bg.paysage::after{inset:0;background-position:center;background-size:max(84vw, 100vh * 1672 / 941 * .98) auto;
+    -webkit-mask-image:linear-gradient(90deg,transparent 7vw,#000 13vw,#000 87vw,transparent 93vw);
+            mask-image:linear-gradient(90deg,transparent 7vw,#000 13vw,#000 87vw,transparent 93vw)}
   /* vignettes collées aux bords de l'écran pour gagner quelques pixels */
   .colonne-gauche{left:max(6px, env(safe-area-inset-left))}
   .colonne-droite{right:max(6px, env(safe-area-inset-right))}
@@ -975,6 +981,7 @@ a{color:inherit;text-decoration:none}
     astuceIphone();
   }
   function afficherAccueil(){
+    visiteAReprendre = null;
     carteActive = null;
     document.documentElement.style.setProperty('--accent', '#00eaff');
     mode('accueil');
@@ -1012,7 +1019,13 @@ a{color:inherit;text-decoration:none}
 
   /* Ouvre un site dans la page : le plein écran reste actif et le retour est toujours là */
   /* Chargement du cadre sans créer d'étape dans l'historique (le bouton retour du téléphone reste cohérent) */
+  var urlVisite = '', titreVisite = '', pagesInternes = 0, chargementPrevu = false, visiteAReprendre = null;
+  document.getElementById('visiteCadre').addEventListener('load', function(){
+    if (chargementPrevu){ chargementPrevu = false; return; }
+    if (app.classList.contains('mode-visite')) pagesInternes++;
+  });
   function chargerCadre(url){
+    chargementPrevu = true;
     var c = document.getElementById('visiteCadre');
     try { c.contentWindow.location.replace(url); } catch (e) { c.src = url; }
   }
@@ -1022,6 +1035,7 @@ a{color:inherit;text-decoration:none}
   function visiter(url, titre){
     origineVisite = app.classList.contains('mode-explo') ? 'explo' : 'accueil';
     try { if (origineVisite === 'explo') sessionStorage.setItem(CLE_RETOUR, String(Date.now())); else sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
+    urlVisite = url; titreVisite = titre || ''; pagesInternes = 0;
     chargerCadre(url); cadreCharge = true;
     document.getElementById('visiteTitre').textContent = titre || '';
     mode('visite');
@@ -1042,10 +1056,20 @@ a{color:inherit;text-decoration:none}
     if (origineVisite === 'explo'){ document.documentElement.style.setProperty('--accent', '#00eaff'); mode('explo'); fondAccueil(); }
     else afficherAccueil();
   }
-  document.getElementById('visiteRetour').addEventListener('click', fermerVisite);
+  /* « Retour sur le site de Luc » : si on est parti du site visité vers une autre page (blog, album photo…),
+     on revient d'abord sur ce site, exactement à l'endroit quitté (le site s'en souvient) */
+  document.getElementById('visiteRetour').addEventListener('click', function(){
+    if (pagesInternes > 0 && urlVisite){ pagesInternes = 0; chargerCadre(urlVisite); return; }
+    fermerVisite();
+  });
   /* Si un site visité renvoie vers lucbenart.fr (son propre bouton « Retour »), on ferme simplement la visite */
   window.addEventListener('message', function(e){
     if (e.data === 'lucbenart-fermer-visite' && app.classList.contains('mode-visite')) fermerVisite();
+    /* « Contacter Luc » depuis un site visité : le formulaire s'ouvre, et en le fermant on retourne sur ce site */
+    if (e.data === 'lucbenart-contact' && app.classList.contains('mode-visite')){
+      visiteAReprendre = { url: urlVisite, titre: titreVisite, origine: origineVisite };
+      ouvrirPanneau('contact');
+    }
   });
 
   /* ---- Boutons de coin ---- */
@@ -1109,7 +1133,16 @@ a{color:inherit;text-decoration:none}
       ouvrirActivite(c);
     });
   });
-  function retour(){ if (history.state && history.state.vue) history.back(); else afficherAccueil(); }
+  function reprendreVisite(){
+    if (!visiteAReprendre || !app.classList.contains('mode-contact')) return false;
+    var v = visiteAReprendre; visiteAReprendre = null;
+    visiter(v.url, v.titre); origineVisite = v.origine;
+    return true;
+  }
+  function retour(){
+    if (visiteAReprendre && app.classList.contains('mode-contact')){ if (history.state && history.state.vue) history.back(); else reprendreVisite(); return; }
+    if (history.state && history.state.vue) history.back(); else afficherAccueil();
+  }
   document.getElementById('ficheRetour').addEventListener('click', retour);
   /* « En savoir plus » : le tableau remplace la fiche ; en le fermant, on revient à l'accueil */
   function ouvrirDetail(){
@@ -1128,6 +1161,7 @@ a{color:inherit;text-decoration:none}
   window.addEventListener('popstate', function(){
     if (app.classList.contains('mode-entree')) return;
     if (app.classList.contains('mode-visite')){ fermerVisite(); if (origineVisite === 'explo') history.pushState({vue:'explo'}, ''); return; }
+    if (reprendreVisite()){ history.pushState({vue:'visite'}, ''); return; }
     afficherAccueil();
   });
   document.addEventListener('keydown', function(e){
