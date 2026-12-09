@@ -94,10 +94,27 @@
   // ---------- Loupe : photos de la galerie et "Après modifs" ----------
   const loupe = document.getElementById("loupe");
   const loupeImg = loupe.querySelector("img");
-  function ouvrirLoupe(src, alt) { loupeImg.src = src; loupeImg.alt = alt || ""; loupe.classList.add("ouverte"); loupe.setAttribute("aria-hidden", "false"); }
+  function ouvrirLoupe(src, alt, portrait) {
+    loupe.classList.toggle("portrait", !!portrait);
+    loupeImg.src = src; loupeImg.alt = alt || ""; loupe.classList.add("ouverte"); loupe.setAttribute("aria-hidden", "false");
+  }
   function fermerLoupe() { loupe.classList.remove("ouverte"); loupe.setAttribute("aria-hidden", "true"); }
-  document.querySelectorAll(".photo img").forEach((img) => img.addEventListener("click", () => ouvrirLoupe(img.src, img.alt)));
-  document.querySelectorAll(".btn-apres").forEach((b) => b.addEventListener("click", () => ouvrirLoupe(b.dataset.grand, "Après modifications")));
+  document.querySelectorAll(".photo img").forEach((img) => img.addEventListener("click", () => {
+    const portrait = img.closest(".photo-portrait") || img.naturalHeight > img.naturalWidth;
+    ouvrirLoupe(img.dataset.grand || img.src, img.alt, portrait);
+  }));
+
+  // « Après modifs » : la photo d'après se superpose à celle d'avant ; un clic (bouton ou photo) la retire
+  document.querySelectorAll(".fiche").forEach((f) => {
+    const b = f.querySelector(".btn-apres"), zone = f.querySelector(".fiche-img");
+    if (!b || !f.querySelector(".fiche-apres")) return;
+    const basculer = () => {
+      const vu = f.classList.toggle("apres-visible");
+      b.innerHTML = vu ? "<span>‹</span> Avant modifs" : "Après modifs <span>›</span>";
+    };
+    b.addEventListener("click", basculer);
+    zone.addEventListener("click", basculer);
+  });
   loupe.addEventListener("click", fermerLoupe);
 
   // ---------- Avant / après : poignée à glisser ----------
@@ -116,6 +133,28 @@
     // un simple toucher / clic sur la photo place la poignée à cet endroit
     c.addEventListener("click", (e) => { if (!e.target.closest(".comp-poignee")) placer(e); });
   });
+
+  // ---------- Retour exactement à l'endroit quitté (blog, album photo, contact) ----------
+  const CLE_POS = "pilote-position";
+  const memoriser = () => { try { sessionStorage.setItem(CLE_POS, JSON.stringify({ x: piste.scrollLeft, t: Date.now() })); } catch (e) {} };
+  document.querySelectorAll("#contact a, .zr-boutons a").forEach((a) => a.addEventListener("click", memoriser));
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_POS) || "null");
+    if (p && Date.now() - p.t < 3 * 3600 * 1000) {
+      const remettre = () => { piste.style.scrollSnapType = "none"; piste.scrollLeft = p.x; cible = p.x; majInterface(); setTimeout(() => (piste.style.scrollSnapType = ""), 300); };
+      remettre(); window.addEventListener("load", remettre);
+    }
+    sessionStorage.removeItem(CLE_POS);
+  } catch (e) {}
+
+  // « Contacter Luc » depuis le site de Luc : son formulaire s'ouvre, et on revient ici en le fermant
+  const contacter = document.getElementById("contacterLuc");
+  if (contacter && document.documentElement.classList.contains("dans-cadre")) {
+    contacter.addEventListener("click", (e) => {
+      e.preventDefault(); memoriser();
+      try { window.parent.postMessage("lucbenart-contact", "*"); } catch (err) {}
+    });
+  }
 
   // ---------- Plein écran (seulement hors du site de Luc) ----------
   const btnPE = document.getElementById("btnPleinEcran");

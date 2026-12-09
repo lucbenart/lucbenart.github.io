@@ -626,3 +626,38 @@ cite { display: block; margin-top: 8px; font: 800 italic 14px/1 var(--titre); le
   .fiche-img { aspect-ratio: auto; max-height: none; height: 100%; flex: 0 0 auto; width: calc((100vh - 110px) * 2 / 3); max-width: 42%; }
   .fiche-corps { padding: 10px 12px; }
 }
+
+/* ==========================================================
+   V3h
+   ========================================================== */
+/* Loupe : la photo prend tout l'écran (versions 16/9) ; les photos verticales restent entières */
+#loupe img { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; object-fit: cover; box-shadow: none; }
+#loupe.portrait img { object-fit: contain; }
+#loupe button { z-index: 2; background: rgba(0,0,0,.7); }
+
+/* « Après modifs » : la photo d'après se pose exactement sur celle d'avant, un clic la retire */
+.fiche-img { position: relative; }
+.fiche-apres {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  opacity: 0; pointer-events: none; transition: opacity .35s;
+}
+.fiche.apres-visible .fiche-apres { opacity: 1; pointer-events: auto; }
+.fiche:has(.fiche-apres) .fiche-img { cursor: pointer; }
+
+/* Téléphone couché : les textes ne sont jamais coupés en haut (place pour les boutons Retour / plein écran) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .pilote-texte, .physique-texte, .moto-texte, .epoque-texte, .circuit-texte, .zr-coord, .pb-texte, .mr-texte, .rail-titre {
+    align-self: safe center; padding-top: 40px; padding-bottom: 8px; max-height: 100%;
+  }
+  .circuit-texte { justify-content: safe center; }
+  .epoque { align-items: safe center; }
+  .epoque-jaune .epoque-texte { padding-top: 40px; }
+  .zr-texte { top: auto; bottom: 0; transform: none; padding: 40px 0 14px; max-height: 100%; display: flex; flex-direction: column; justify-content: safe center; height: 100%; }
+  .pilote-texte h2, .moto-texte h2, .physique-texte h2, .circuit-texte h2, .zr-coord h2, .pb-texte h2 { font-size: clamp(26px, 8.5vh, 40px); margin-bottom: 6px; }
+  .zr-titre { font-size: clamp(40px, 13vh, 64px); }
+  .epoque h2 { font-size: clamp(26px, 8.5vh, 38px); }
+  .moto-texte h3 { font-size: 15px; margin-bottom: 5px; }
+  .sur-titre { margin-bottom: 6px; }
+  .chiffres b { font-size: 22px; }
+  .numeros { margin-top: 5px; }
+}
