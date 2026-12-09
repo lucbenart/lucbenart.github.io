@@ -16,7 +16,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   LUC BÉNART — CONFÉRENCES — v32 (panorama horizontal par pages entières, réservation depuis la fiche)
+   LUC BÉNART — CONFÉRENCES — v33 (panorama horizontal par pages entières, réservation depuis la fiche)
    ========================================================= */
 :root{
   --bg:#070b14; --bg2:#0b1220; --panel:rgba(14,22,38,.72);
@@ -605,6 +605,37 @@ body{-webkit-user-select:none;user-select:none}
   .resa .contact-form textarea{min-height:56px}
 }
 
+/* ---------- V33 — téléphone couché : tout tient dans l'écran ---------- */
+@media (orientation: landscape) and (max-height: 500px){
+  /* la note du vote s'arrête à « … m'est transmis et comptabilisé. » */
+  .note-suite{display:none}
+  /* mini-conférences : sans icône ni ligne « Pour les… », texte plus petit, « 👍 Ça m'intéresse » en simple lien */
+  .rail-mini .soon-card .s-ico,.rail-mini .soon-card .s-pub{display:none}
+  .rail-mini .soon-card{padding:12px 14px 10px;gap:4px}
+  .rail-mini .soon-card h4{font-size:1rem;margin-top:14px}
+  .rail-mini .soon-card .s-acc{font-size:.85rem;line-height:1.3}
+  .rail-mini .soon-card .s-txt{font-size:11.5px;line-height:1.38}
+  .rail-mini .soon-card .s-tag{top:10px;right:10px;font-size:.58rem;padding:2px 8px}
+  .rail-mini .soon-card .s-vote{padding:4px 0;border:0;background:none!important;font-size:.8rem;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+  .rail-mini .soon-card .s-vote[disabled]{text-decoration:none}
+  /* le conférencier : la photo occupe toute la hauteur de l'écran, à droite */
+  #apropos > .wrap{width:61vw;max-width:61vw;margin:0 0 0 3vw}
+  #apropos .about-grid{grid-template-columns:1fr;position:static}
+  #apropos p{font-size:12px!important;line-height:1.36!important;margin-bottom:5px!important}
+  #apropos .afis{font-size:11.5px!important}
+  #apropos .formats{margin-top:6px}
+  .rail-mini .rail-titre .sec-head p,.rail-mini .rail-titre .soon-carte{font-size:12px;line-height:1.38}
+  .rail-mini .rail-titre .soon-note{margin:6px 0}
+  .rail-mini .rail-titre .rail-aide{margin-top:4px}
+  #apropos .about-visual{position:absolute;top:0;right:0;bottom:0;width:34vw;max-height:none;max-width:none;margin:0;border-radius:0;border:0;aspect-ratio:auto}
+  #apropos .about-visual img{object-position:30% 50%}
+}
+@media (orientation: landscape) and (max-height: 360px){
+  #apropos .sec-head h2{font-size:1.2rem!important;margin:0 0 2px!important}
+  #apropos .sec-head .num{font-size:.7rem}
+  #apropos .formats div{padding:3px 5px}
+}
+
 </style>
 </head>
 <body class="anim-on">
@@ -700,7 +731,7 @@ body{-webkit-user-select:none;user-select:none}
     <p>Avec une approche nouvelle : partir de votre métier, de vos gestes quotidiens, pour découvrir ce qui se passe dans l'infiniment petit, jusqu'à l'échelle de la physique quantique.</p>
     <ul class="metiers">
       <li><b>Pompiers</b> — la physique du feu <span>disponible</span></li>
-      <li><b>Professionnels de santé</b> — la médecine à l'échelle quantique <span class="soon">bientôt</span></li>
+      <li><b>Professionnels de santé</b> — la médecine à l'échelle quantique <span>disponible</span></li>
       <li><b>D'autres métiers</b> <span class="soon">à venir</span></li>
     </ul>
     <p>Je continue également mes conférences ouvertes à tous sur l'énergie, les particules et la physique quantique.</p>
@@ -737,7 +768,7 @@ body{-webkit-user-select:none;user-select:none}
       <p>Des sujets plus courts, chacun à l'échelle de l'atome. Ils sont en préparation : dites-moi lesquels vous attendez, cela m'aidera à choisir les prochains.</p>
     </div>
       <div class="soon-head">
-        <p class="soon-note"><span aria-hidden="true">✉</span> Ce vote est bien réel : chaque clic sur « Ça m'intéresse » m'est transmis et comptabilisé, et c'est lui qui décidera de l'ordre des prochaines conférences. Merci de ne voter que pour celles qui vous intéressent vraiment.</p>
+        <p class="soon-note"><span aria-hidden="true">✉</span> Ce vote est bien réel : chaque clic sur « Ça m'intéresse » m'est transmis et comptabilisé<span class="note-suite">, et c'est lui qui décidera de l'ordre des prochaines conférences. Merci de ne voter que pour celles qui vous intéressent vraiment</span>.</p>
         <p class="soon-carte"><b>Soirées à la carte :</b> certains métiers se racontent en peu de temps. On peut en réunir deux, trois ou quatre dans une même soirée : venu pour le vôtre, vous découvrirez celui des autres.</p>
       </div>
       <p class="rail-aide">Glissez pour voir les métiers <span>›››</span></p>
@@ -897,6 +928,7 @@ const CONFS = [
           "D'où vient la lumière des flammes… et la chaleur qu'on sent de loin ?",
           "Pourquoi peut-on dire que le feu de bois est nucléaire ?"] },
   { id:"medecine", num:"02", cat:"metier", public:"Pour les soignants et le public intéressé", anim:"pet", accent:"#4fe0b0", img:"",
+    format:"🩺 Conférence · environ 1 h 10 min, questions comprises",
     title:"La médecine et les guérisseurs quantiques", sub:"« J'ai été soigné par la médecine quantique et des guérisseurs. »",
     short:"Radio, IRM, TEP-scan, radiothérapie : le récit d'un parcours de soins, et la rencontre avec ceux qui l'ont rendu possible.",
     tags:["Soignants","Santé","Guérisseurs"],
