@@ -16,7 +16,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   LUC BÉNART — CONFÉRENCES — v30 (textes et images centrés, largeur max. deux tiers de l'écran)
+   LUC BÉNART — CONFÉRENCES — v32 (panorama horizontal par pages entières, réservation depuis la fiche)
    ========================================================= */
 :root{
   --bg:#070b14; --bg2:#0b1220; --panel:rgba(14,22,38,.72);
@@ -397,6 +397,214 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .modal-box{width:min(980px,66.6vw)}
   footer .wrap{justify-content:center;text-align:center}
 }
+
+/* =========================================================
+   V31 — PANORAMA HORIZONTAL (mêmes repères que la page pilote :
+   bande de retour en haut, menu, liseré de progression, flèches, plein écran en bas à droite)
+   ========================================================= */
+:root{ --bande:30px; --menu:68px; }
+.dans-cadre{ --bande:0px; }
+html,body{height:100%;overflow:hidden!important}
+body{-webkit-user-select:none;user-select:none}
+.contact-form input,.contact-form textarea,.contact-form select{-webkit-user-select:text;user-select:text}
+
+/* bande de retour au site de Luc */
+#bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
+  background:#000;color:#cfe0f0;text-decoration:none;font-family:var(--ff-title);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+#bandeRetour:hover{color:var(--cyan)}
+.dans-cadre #bandeRetour{display:none}
+
+/* menu en haut, toujours visible au-dessus du panorama */
+.site-header{top:var(--bande)}
+#fsToggle{display:none!important}
+#progression{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+#progression span{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+/* le panorama */
+#piste{position:fixed;left:0;right:0;bottom:0;top:var(--bande);display:flex;overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior:contain;scrollbar-width:none;background:var(--bg)}
+@media (pointer:coarse){ #piste{scroll-snap-type:x mandatory} }
+.cran{scroll-snap-align:start;scroll-snap-stop:always}
+.panneau{position:relative;flex:0 0 100vw;width:100vw;height:100%;overflow:hidden}
+.panneau.sec{padding:calc(var(--menu) + 2vh) 0 3vh;display:flex;align-items:safe center}
+.panneau.sec > .wrap{width:84vw;max-width:1180px}
+
+/* couverture : tout l'écran */
+.hero{height:100%;min-height:0}
+.glisser{position:absolute;z-index:3;right:5vw;bottom:5vh;margin:0;font-family:var(--ff-title);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:#cfe0f0}
+.glisser span{color:var(--cyan);display:inline-block;animation:glisse 1.3s ease-in-out infinite}
+@keyframes glisse{50%{transform:translateX(8px)}}
+
+/* démarche : le titre, puis trois cartes de texte */
+.manifesto.panneau{min-height:0;padding:var(--menu) 6vw 0;border:0}
+.rail{flex:0 0 auto;display:flex;height:100%}
+/* une « page » = un écran entier ; les cartes sont dimensionnées par le script pour remplir l'écran sans carte coupée */
+.page{flex:0 0 100vw;width:100vw;height:100%;display:flex;gap:var(--ecart);padding:calc(var(--menu) + 3vh) var(--marge) 4vh;align-items:stretch}
+:root{--marge:6vw;--ecart:22px}
+.page-incomplete{justify-content:center}
+.rail-mini .page{align-items:center}
+.rail-mini .page > .rail-titre{align-self:stretch}
+.rail-demarche{background:radial-gradient(ellipse at 50% 120%,rgba(0,177,226,.14),transparent 60%),linear-gradient(120deg,#081421,#0c1928 55%,#09121d)}
+.m-carte{flex:0 0 auto;width:min(520px,38vw);display:flex;flex-direction:column;justify-content:center;padding:28px 30px;
+  border:1px solid var(--line);border-radius:22px;background:rgba(6,12,22,.72);overflow:hidden}
+.m-carte h3{font-family:var(--ff-title);font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:600;margin:8px 0 14px}
+.m-carte p{color:#c9d6ea;margin-bottom:12px}
+.m-carte .metiers{margin:6px 0 14px}
+.m-carte-citation{justify-content:center;background:linear-gradient(160deg,rgba(62,230,255,.08),rgba(139,92,255,.08))}
+.m-carte-citation .quote{font-family:var(--ff-title);font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.4;color:var(--cyan);font-style:italic;border:0;padding:0;margin:0}
+
+/* titres des files de cartes */
+.rail-titre{flex:0 0 auto;width:min(420px,30vw);display:flex;flex-direction:column;justify-content:safe center;overflow:hidden}
+.rail-titre-large{width:min(560px,38vw)}
+.rail-titre .sec-head{margin:0 0 18px;max-width:none;text-align:left}
+.rail-titre .sec-head p{margin:0}
+.rail-titre .filters{justify-content:flex-start;margin-bottom:16px}
+.rail-titre .soon-head{text-align:left}
+.rail-titre .soon-note{margin-top:0}
+.rail-aide{font-family:var(--ff-title);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rail-aide span{color:var(--cyan);display:inline-block;animation:glisse 1.3s ease-in-out infinite}
+
+/* conférences : une vignette par cran */
+.rail-conf{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.rail-conf .conf-grid{display:flex;gap:22px;height:100%}
+.rail-conf .conf-card{flex:0 0 auto;width:min(440px,32vw);height:100%;min-height:0;text-align:left}
+.rail-conf .conf-card.hidden{display:none}
+
+/* mini-conférences : une carte par cran */
+.rail-mini .soon-grid{display:flex;gap:18px;height:100%}
+.rail-mini .soon-grid{align-items:center}
+.rail-mini .soon-card{flex:0 0 auto;width:min(320px,24vw);height:auto;max-height:100%;overflow:hidden}
+.rail-mini .soon-card .s-txt{flex:none}
+
+/* à propos, contact, fin */
+#apropos .about-grid{align-items:center}
+.about-visual{cursor:zoom-in}
+.fin{display:flex;flex-direction:column;background:var(--bg)}
+.fin .photo-fin{flex:1 1 auto;min-height:0;width:100%;margin:0}
+.fin .photo-fin img{height:100%;max-height:none;cursor:zoom-in}
+.fin footer{flex:none;padding:16px 0}
+
+/* le texte centré de la V30 reste centré dans les panneaux */
+@media (min-width:761px), (orientation: landscape){
+  .rail-titre .sec-head,.rail-titre .sec-head p,.rail-titre .soon-head,.rail-titre .soon-head p{text-align:left;margin-left:0;margin-right:0}
+  .rail-titre .filters{justify-content:flex-start}
+  .panneau.sec > .wrap{width:84vw;max-width:84vw}
+  .photo-fin{width:100%}
+}
+
+/* flèches */
+.fleche{position:fixed;top:calc(50% + (var(--bande) + var(--menu)) / 2);z-index:42;width:46px;height:46px;margin-top:-23px;border-radius:50%;
+  border:1.5px solid var(--cyan);background:rgba(3,8,16,.75);color:var(--cyan);font:600 28px/1 var(--ff-title);padding:0 0 4px;cursor:pointer;
+  box-shadow:0 0 14px rgba(62,230,255,.3);transition:opacity .3s}
+#flechePrec{left:14px} #flecheSuiv{right:14px}
+.fleche.cachee{opacity:0;pointer-events:none}
+#flecheSuiv.appel{animation:glisse 1.3s ease-in-out infinite}
+@media (pointer:coarse){ #flechePrec,#flecheSuiv:not(.appel){display:none} }
+
+
+/* photo agrandie : tout l'écran */
+#loupe{position:fixed;inset:0;z-index:150;display:none;background:#000;cursor:zoom-out}
+#loupe.ouverte{display:block}
+#loupe img{width:100vw;height:100vh;height:100dvh;object-fit:cover}
+#loupe button{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--cyan);background:rgba(0,0,0,.7);color:var(--cyan);font-size:20px}
+
+/* plein écran : en haut à droite, dans la bande de retour (retour à gauche, plein écran à droite, comme sur tout le site) */
+#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;border-radius:50%;border:1px solid var(--cyan);
+  background:rgba(3,8,16,.75);color:var(--cyan);display:grid;place-items:center;cursor:pointer}
+#btnPleinEcran svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+.dans-cadre #btnPleinEcran{display:none}
+
+/* téléphone tenu à la verticale : on demande de tourner (l'entrée reste visible par-dessus) */
+#tournez{display:none}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){
+  #tournez{display:flex;position:fixed;inset:0;z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:30px;
+    background:radial-gradient(circle at 50% 40%,#0b2a36 0%,#02070b 70%);text-align:center}
+  .tz-tel{width:52px;height:90px;border:3px solid var(--cyan);border-radius:12px;position:relative;box-shadow:0 0 18px rgba(62,230,255,.45);animation:tz-tourne 2.4s ease-in-out infinite}
+  .tz-tel span{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:var(--cyan)}
+  .tz-titre{font-family:var(--ff-title);font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+  .tz-sous{font-size:14px;color:var(--muted)}
+}
+@keyframes tz-tourne{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+
+/* ---------- TÉLÉPHONE À L'HORIZONTALE : pas de menu (juste le liseré), retour et plein écran en petits boutons ---------- */
+@media (orientation: landscape) and (max-height: 500px){
+  :root,.dans-cadre{ --bande:0px; --menu:0px; }
+  .site-header{height:3px;background:none!important;border:0!important;backdrop-filter:none!important}
+  .site-header .wrap{display:none}
+  #progression{bottom:auto;top:0;height:3px}
+  #bandeRetour{top:6px;left:max(8px,env(safe-area-inset-left));right:auto;height:auto;padding:5px 12px;border:1px solid var(--cyan);border-radius:30px;
+    background:rgba(3,8,16,.75);font-size:.62rem;backdrop-filter:blur(4px)}
+  #btnPleinEcran{top:6px;bottom:auto;right:max(8px,env(safe-area-inset-right));width:32px;height:32px}
+  #btnPleinEcran svg{width:17px;height:17px}
+  .fleche{width:38px;height:38px;margin-top:-19px;font-size:22px}
+
+  /* couverture */
+  .hero-content{bottom:34px}
+  .glisser{bottom:12px;right:60px;font-size:.7rem}
+
+  /* titres et textes : jamais coupés en haut (place pour les boutons) */
+  .panneau.sec{padding:40px 0 8px}
+  .manifesto.panneau{padding:40px 7vw 10px}
+  .manifesto h2{font-size:clamp(1.8rem,11vh,2.8rem)}
+  :root{--marge:7vw;--ecart:14px}
+  .page{padding:40px var(--marge) 12px}
+  .rail-titre{width:34vw;justify-content:safe center}
+  .rail-titre-large{width:46vw}
+  .rail-titre .sec-head{margin-bottom:10px}
+  .rail-titre .sec-head h2{font-size:1.35rem;margin:4px 0 6px}
+  .rail-titre .sec-head p,.rail-titre .soon-head p{font-size:12.5px;line-height:1.45}
+  .rail-titre .soon-note{font-size:12px;padding:7px 10px}
+  .rail-titre .filters{gap:6px;margin-bottom:10px}
+  .rail-titre .filters button{padding:5px 10px;font-size:.72rem}
+  .rail-aide{font-size:.66rem}
+  .m-carte{width:62vw;padding:16px 20px}
+  .m-carte h3{font-size:1.2rem;margin:4px 0 8px}
+  .m-carte p,.m-carte li{font-size:12.5px;line-height:1.45;margin-bottom:8px}
+  .m-carte .metiers li{padding:5px 10px}
+  .m-carte-citation .quote{font-size:1.15rem}
+  .rail-conf .conf-card{width:46vw}
+  .rail-conf .conf-card .card-body{padding:14px 16px}
+  .rail-conf .conf-card h3{font-size:1.15rem;margin:2px 0}
+  .rail-conf .conf-card p,.rail-conf .c-public{font-size:12px;line-height:1.4;margin-bottom:4px}
+  .rail-conf .tags{margin-top:6px} .rail-conf .more{margin-top:6px}
+  .rail-mini .soon-card{width:38vw;padding:14px 14px 12px}
+  .rail-mini .soon-card .s-txt{font-size:12px;line-height:1.4}
+  #apropos .about-grid{grid-template-columns:66% 1fr;gap:20px;align-items:center}
+  #apropos p{line-height:1.38!important;margin-bottom:6px!important}
+  #apropos .formats span{font-size:.64rem;line-height:1.25;display:block}
+  #apropos .sec-head{margin-bottom:6px!important}
+  #apropos .sec-head h2{font-size:1.4rem;margin:2px 0 4px}
+  #apropos .afis{padding:6px 10px;margin-top:2px}
+  #apropos .about-visual{max-height:calc(100vh - 70px)}
+  #apropos p{font-size:12.5px;line-height:1.45;margin-bottom:8px}
+  .formats{margin-top:8px;gap:6px} .formats div{padding:5px 6px}
+  .formats b{font-size:.85rem} .formats span{font-size:.7rem}
+  #contact .sec-head h2{font-size:1.4rem}
+  #contact .sec-head p{font-size:12.5px;line-height:1.45}
+  .contact-form{gap:8px}
+  .contact-form input,.contact-form select,.contact-form textarea{padding:7px 10px;font-size:13px}
+  .contact-form textarea{min-height:60px}
+  .fin footer{padding:8px 0;font-size:.72rem}
+}
+
+/* ---------- réservation depuis la fiche : un écran noir par-dessus la fiche ---------- */
+.resa{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:4vh 6vw;background:#000}
+.resa.open{display:flex;animation:fade .3s ease}
+.resa-box{position:relative;width:min(720px,100%);max-height:100%;overflow-y:auto;padding:34px 36px 28px;border:1px solid var(--line);border-radius:22px;background:#060a14}
+.resa-box .num{font-family:var(--ff-title);color:var(--cyan);font-size:.78rem;letter-spacing:.3em}
+.resa-box h3{font-family:var(--ff-title);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);margin:8px 0 20px;color:var(--accent,#fff)}
+.resa-box .m-close{top:12px;right:12px}
+.resa-bas{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.resa-merci{font-family:var(--ff-title);font-size:1.3rem;color:var(--cyan);text-align:center;padding:30px 0}
+@media (orientation: landscape) and (max-height: 500px){
+  .resa{padding:8px 7vw}
+  .resa-box{padding:16px 20px 14px}
+  .resa-box h3{font-size:1.2rem;margin:4px 0 10px}
+  .resa .contact-form{gap:8px}
+  .resa .contact-form input,.resa .contact-form textarea{padding:7px 10px;font-size:13px}
+  .resa .contact-form textarea{min-height:56px}
+}
+
 </style>
 </head>
 <body class="anim-on">
@@ -417,6 +625,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </div>
 </div>
+
+<!-- TÉLÉPHONE TENU À LA VERTICALE : on demande de tourner -->
+<div id="tournez" aria-hidden="true">
+  <div class="tz-tel"><span></span></div>
+  <p class="tz-titre">Tournez votre téléphone</p>
+  <p class="tz-sous">Ce site se lit à l'horizontale</p>
+</div>
+
+<!-- BANDE DE RETOUR AU SITE DE LUC (cachée quand la page est ouverte depuis lucbenart.fr) -->
+<a id="bandeRetour" href="https://lucbenart.fr/" target="_top">‹&nbsp; Le site de Luc Bénart</a>
 
 <!-- ================= EN-TÊTE ================= -->
 <header class="site-header" id="header">
@@ -439,10 +657,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
+  <div id="progression"><span></span></div>
 </header>
 
+<!-- ================= LE PANORAMA HORIZONTAL ================= -->
+<main id="piste">
+
 <!-- ================= COUVERTURE ================= -->
-<section class="hero" id="accueil" data-cover="0">
+<section class="hero panneau cran" id="accueil" data-cover="0" data-section="accueil">
   <!-- Couverture 1 : pupitre + atome bleu -->
   <div class="hero-layer is-active" data-cover="0">
     <div class="kb">
@@ -457,19 +679,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h1>La physique,<br><em>de l'atome aux étoiles</em></h1>
     <p class="lead">Des conférences courtes et vivantes, sans équations compliquées. Ma méthode : partir de votre métier (pompier, soignant, mécanicien…) et vous montrer ce qui s'y passe vraiment, à l'échelle de l'atome.</p>
   </div>
-  <a href="#demarche" class="scroll-down" aria-label="Descendre"></a>
+  <p class="glisser">Glissez <span>›››</span></p>
 </section>
 
 <!-- ================= 01 — LA DÉMARCHE ================= -->
-<section class="manifesto" id="demarche">
+<section class="manifesto panneau cran" id="demarche" data-section="demarche">
   <div class="manifesto-orb" aria-hidden="true"></div>
   <div class="num">01 — LA SCIENCE COMME AVENTURE COLLECTIVE</div>
   <h2>Questionner.<br><span>Comprendre.</span> Transmettre.</h2>
-  <div class="m-demarche">
+  <p class="m-afis">Membre de l'<a href="https://www.afis.org" target="_blank" rel="noopener">AFIS</a> · Association française pour l'information scientifique</p>
+</section>
+<div class="rail rail-demarche" data-section="demarche">
+  <article class="m-carte">
     <div class="kicker">Ma nouvelle approche</div>
     <h3>Raconter votre métier à l'échelle de l'atome</h3>
     <p>Dans les années 90, j'ai animé de nombreuses conférences pour rendre le savoir accessible à tous. Puis Internet est arrivé. J'ai cru que les passeurs de connaissances n'avaient plus leur place : j'ai arrêté.</p>
     <p>Mais avoir accès au savoir, ce n'est pas nécessairement comprendre. À l'heure des fake news et de la désinformation, j'ai retrouvé une conviction : la connaissance se construit aussi dans la rencontre, le dialogue et le partage. Alors, j'ai repris.</p>
+  </article>
+  <article class="m-carte">
     <p>Avec une approche nouvelle : partir de votre métier, de vos gestes quotidiens, pour découvrir ce qui se passe dans l'infiniment petit, jusqu'à l'échelle de la physique quantique.</p>
     <ul class="metiers">
       <li><b>Pompiers</b> — la physique du feu <span>disponible</span></li>
@@ -477,48 +704,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><b>D'autres métiers</b> <span class="soon">à venir</span></li>
     </ul>
     <p>Je continue également mes conférences ouvertes à tous sur l'énergie, les particules et la physique quantique.</p>
+  </article>
+  <article class="m-carte m-carte-citation">
     <p class="quote">Car le savoir n'est pas fait pour être conservé, mais pour être partagé, questionné et transmis. Et comprendre le monde reste l'une des plus belles aventures humaines.</p>
-  </div>
-  <p class="m-afis">Membre de l'<a href="https://www.afis.org" target="_blank" rel="noopener">AFIS</a> · Association française pour l'information scientifique</p>
-</section>
+  </article>
+</div>
 
 <!-- ================= CONFÉRENCES ================= -->
-<section id="conferences" class="sec">
-  <div class="wrap">
-    <div class="sec-head reveal">
+<div class="rail rail-conf" id="conferences" data-section="conferences">
+    <div class="rail-titre" data-titre>
+    <div class="sec-head">
       <div class="num">02 — LES CONFÉRENCES</div>
       <h2>Cinq portes d'entrée vers la physique</h2>
       <p>Chaque conférence a son propre univers. Survolez une vignette pour l'animer, cliquez pour découvrir son contenu.</p>
     </div>
-    <div class="filters reveal" role="group" aria-label="Filtrer les conférences">
+    <div class="filters" role="group" aria-label="Filtrer les conférences">
       <button type="button" data-filter="all" aria-pressed="true">Toutes</button>
       <button type="button" data-filter="metier" aria-pressed="false">Conférences métiers</button>
       <button type="button" data-filter="sujet" aria-pressed="false">Grands sujets</button>
     </div>
+    <p class="rail-aide">Glissez pour voir les conférences <span>›››</span></p>
+    </div>
     <div class="conf-grid" id="confGrid"></div>
-  </div>
-</section>
+</div>
 
 <!-- ================= LES MINI-CONFÉRENCES ================= -->
-<section id="mini" class="sec">
-  <div class="wrap">
-    <div class="sec-head reveal">
+<div class="rail rail-mini" id="mini" data-section="mini">
+    <div class="rail-titre rail-titre-large" data-titre>
+    <div class="sec-head">
       <div class="num">03 — LES MINI-CONFÉRENCES</div>
       <h2>Les mini-conférences métiers</h2>
       <p>Des sujets plus courts, chacun à l'échelle de l'atome. Ils sont en préparation : dites-moi lesquels vous attendez, cela m'aidera à choisir les prochains.</p>
     </div>
-    <div class="soon-wrap" id="soonWrap" style="margin-top:0">
       <div class="soon-head">
         <p class="soon-note"><span aria-hidden="true">✉</span> Ce vote est bien réel : chaque clic sur « Ça m'intéresse » m'est transmis et comptabilisé, et c'est lui qui décidera de l'ordre des prochaines conférences. Merci de ne voter que pour celles qui vous intéressent vraiment.</p>
         <p class="soon-carte"><b>Soirées à la carte :</b> certains métiers se racontent en peu de temps. On peut en réunir deux, trois ou quatre dans une même soirée : venu pour le vôtre, vous découvrirez celui des autres.</p>
       </div>
-      <div class="soon-grid" id="soonGrid"></div>
+      <p class="rail-aide">Glissez pour voir les métiers <span>›››</span></p>
     </div>
-  </div>
-</section>
+    <div class="soon-grid" id="soonGrid"></div>
+</div>
 
 <!-- ================= À PROPOS ================= -->
-<section id="apropos" class="sec">
+<section id="apropos" class="sec panneau cran" data-section="apropos">
   <div class="wrap about-grid">
     <div class="reveal">
       <div class="sec-head" style="margin-bottom:24px">
@@ -536,13 +764,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
     </div>
     <div class="about-visual reveal">
-      <img src="images/conferencier-pupitre-public-leger-2027.webp" alt="Luc Bénart en conférence" loading="lazy">
+      <img class="zoomable" src="images/conferencier-pupitre-public-leger-2027.webp" alt="Luc Bénart en conférence" loading="lazy">
     </div>
   </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section id="contact" class="sec">
+<section id="contact" class="sec panneau cran" data-section="contact">
   <div class="wrap contact-grid">
     <div class="sec-head reveal">
       <div class="num">05 — CONTACT</div>
@@ -567,17 +795,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <!-- ================= PHOTO DE FIN ================= -->
+<section class="panneau cran fin" id="fin" data-section="contact">
 <figure class="photo-fin">
-  <img src="images/conferencier-pupitre-public-leger-2027.webp" alt="Luc Bénart en conférence" loading="lazy">
+  <img class="zoomable" src="images/conferencier-pupitre-public-leger-2027.webp" alt="Luc Bénart en conférence" loading="lazy">
   <figcaption>À bientôt pour une prochaine conférence<small>Questionner · Comprendre · Transmettre</small></figcaption>
 </figure>
 
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Luc Bénart — Mini-conférences de vulgarisation scientifique · Membre de l'<a href="https://www.afis.org" target="_blank" rel="noopener">AFIS</a></span>
-    <a href="#accueil" style="text-decoration:none">Haut de page ↑</a>
+    <a href="#accueil" style="text-decoration:none">‹ Retour au début</a>
   </div>
 </footer>
+</section>
+
+</main>
+
+<!-- Flèches -->
+<button id="flechePrec" class="fleche" type="button" aria-label="Précédent">‹</button>
+<button id="flecheSuiv" class="fleche appel" type="button" aria-label="Suivant">›</button>
+
+<!-- Photo agrandie en plein écran -->
+<div id="loupe" aria-hidden="true"><img alt=""><button type="button" aria-label="Fermer">✕</button></div>
+
+<!-- Plein écran (caché quand la page est ouverte depuis lucbenart.fr) -->
+<button id="btnPleinEcran" type="button" aria-label="Plein écran">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+</button>
 
 <!-- ================= MODALE ================= -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
@@ -597,7 +841,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div id="mText"></div>
         <div class="tags" id="mTags"></div>
         <div class="m-actions">
-          <a href="#contact" class="btn btn-ghost" data-close id="mBook">Réserver cette conférence</a>
+          <button type="button" class="btn btn-ghost" id="mBook">Réserver cette conférence</button>
         </div>
       </div>
       <div>
@@ -608,6 +852,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div>
 
+
+<!-- ================= RÉSERVATION (par-dessus la fiche) ================= -->
+<div class="resa" id="resa" role="dialog" aria-modal="true" aria-labelledby="resaTitre" aria-hidden="true">
+  <div class="resa-box">
+    <button class="m-close" type="button" id="resaFermer" aria-label="Revenir à la fiche">×</button>
+    <div class="num">RÉSERVER CETTE CONFÉRENCE</div>
+    <h3 id="resaTitre"></h3>
+    <form class="contact-form" id="resaForm" novalidate>
+      <label>Nom<input name="nom" required autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">Organisme<input name="organisme" autocomplete="organization"></label>
+      <label class="full">Message<textarea name="message" required placeholder="Public, date souhaitée, lieu…"></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full resa-bas">
+        <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+        <span class="form-msg" id="resaMsg" role="status"></span>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -1244,7 +1508,7 @@ const grid = $('#confGrid'), select = $('#confSelect'), cardAnims = [];
 let optN = 0;
 CONFS.forEach((cf,i) => {
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'conf-card reveal' + (cf.soon?' soon':''); b.dataset.cat = cf.cat; b.style.setProperty('--accent', cf.accent);
+  b.type = 'button'; b.className = 'conf-card' + (cf.soon?' soon':''); b.dataset.cat = cf.cat; b.style.setProperty('--accent', cf.accent);
   const typeTxt = cf.cat==='metier' ? 'Conférence métier' : 'Grand sujet';
   b.setAttribute('aria-label', cf.soon ? `${cf.title} — à venir` : `${cf.title} — ouvrir la fiche`);
   if (cf.soon) b.setAttribute('aria-disabled','true');
@@ -1341,7 +1605,7 @@ function fillModal(i){
   const old = $('#mCanvas'), cv = old.cloneNode(); old.replaceWith(cv);
   mAnim = makeAnim(cv, FACT[cf.anim], {big:true, speed:1});
   if (!animOn) stillFrame();
-  $('#mBook').onclick = () => { select.selectedIndex = cf.opt; };
+  $('#mBook').onclick = () => ouvrirReservation(cf);
   mBox.scrollTop = 0;
 }
 function openModal(i){
@@ -1391,8 +1655,8 @@ document.addEventListener('keydown', e => {
    INTERFACE : en-tête, menu, révélations, animations on/off, plein écran
    ========================================================= */
 const header = $('#header');
-const onScroll = () => header.classList.toggle('scrolled', scrollY > 40); onScroll();
-addEventListener('scroll', onScroll, {passive:true});
+const onScroll = () => header.classList.toggle('scrolled', document.getElementById('piste').scrollLeft > 40); onScroll();
+document.getElementById('piste').addEventListener('scroll', onScroll, {passive:true});
 const nav = $('#nav'), menuBtn = $('#menuBtn');
 menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
 $$('.nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
@@ -1425,6 +1689,7 @@ $('#contactForm').addEventListener('submit', async e => {
   const conf = f.conf.value || 'au choix';
   const viaMessagerie = () => {
     const body = `Nom : ${f.nom.value}\nE-mail : ${f.email.value}\nOrganisme : ${f.organisme.value}\nConférence : ${conf}\n\n${f.message.value}`;
+    if (window.memoriserPosition) memoriserPosition();
     location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Demande de mini-conférence')}&body=${encodeURIComponent(body)}`;
   };
   if (!WEB3FORMS_CLE){ viaMessagerie(); msg.textContent = 'Votre messagerie s\'ouvre pour envoyer la demande.'; return; }
@@ -1443,12 +1708,219 @@ $('#contactForm').addEventListener('submit', async e => {
   } finally { btn.disabled = false; }
 });
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && demModal.classList.contains('open')) closeDem(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && typeof demModal !== 'undefined' && demModal.classList.contains('open')) closeDem(); });
 
 /* --- Clic droit désactivé, avec un message courtois --- */
 const toastEl = $('#toast'); let toastT;
 function toast(t){ toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); }
 document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le clic droit est désactivé sur ce site. Merci de votre compréhension !'); });
+
+/* =========================================================
+   V31 — PANORAMA HORIZONTAL
+   ========================================================= */
+(function(){
+  const piste = document.getElementById('piste');
+  const prec = document.getElementById('flechePrec'), suiv = document.getElementById('flecheSuiv');
+  const barre = document.querySelector('#progression span');
+  const auDoigt = matchMedia('(pointer: coarse)').matches;
+  const liensMenu = [...document.querySelectorAll('.nav a[href^="#"]')];
+
+  const positionDe = el => el.getBoundingClientRect().left - piste.getBoundingClientRect().left + piste.scrollLeft;
+  const visibles = () => [...piste.querySelectorAll('.cran')].filter(el => el.offsetParent !== null);
+  const crans = () => visibles().map(el => Math.max(0, Math.round(positionDe(el) - parseFloat(getComputedStyle(el).scrollMarginLeft || 0))));
+  const maxi = () => piste.scrollWidth - piste.clientWidth;
+
+  // ---------- PAGES : les cartes de chaque file sont réparties en écrans entiers, sans carte coupée ----------
+  const RAILS = [
+    { el: document.querySelector('.rail-demarche'), min: 340, titre: () => 0 },
+    { el: document.querySelector('.rail-conf'),     min: 340, titre: () => 1 },
+    { el: document.querySelector('.rail-mini'),     min: 260, titre: n => n >= 4 ? 2 : 1 }
+  ];
+  RAILS.forEach(r => {
+    r.titreEl = r.el.querySelector('[data-titre]');
+    r.items = () => [...r.el.querySelectorAll('.m-carte, .conf-card, .soon-card')];
+  });
+  function paginer(){
+    const css = getComputedStyle(document.documentElement);
+    const W = piste.clientWidth || innerWidth;
+    const marge = parseFloat(css.getPropertyValue('--marge')) * W / 100 || W * .06;
+    const ecart = parseFloat(css.getPropertyValue('--ecart')) || 22;
+    const U = W - 2 * marge;
+    RAILS.forEach(r => {
+      const n = Math.max(1, Math.floor((U + ecart) / (r.min + ecart)));
+      const w = (U - (n - 1) * ecart) / n;
+      const larg = k => (w * k + ecart * (k - 1)) + 'px';
+      const blocs = [];
+      const kt = r.titreEl ? Math.min(n, Math.max(1, r.titre(n))) : 0;
+      if (r.titreEl){ r.titreEl.style.width = larg(kt); blocs.push({el: r.titreEl, k: kt}); }
+      r.items().forEach(it => { it.style.width = larg(1); it.style.flex = '0 0 auto'; if (!it.classList.contains('hidden')) blocs.push({el: it, k: 1}); });
+      // on vide la file, puis on remplit les pages
+      const cachees = r.items().filter(it => it.classList.contains('hidden'));
+      r.el.querySelectorAll('.page').forEach(pg => pg.remove());
+      let page = null, place = 0;
+      blocs.forEach(b => {
+        if (!page || place + b.k > n){ page = document.createElement('div'); page.className = 'page cran'; r.el.appendChild(page); place = 0; }
+        page.appendChild(b.el); place += b.k;
+      });
+      if (page && place < n && blocs.length > place) page.classList.add('page-incomplete');
+      if (page) cachees.forEach(it => page.appendChild(it));   // les vignettes filtrées restent dans la file, cachées
+    });
+    if (typeof cardAnims !== 'undefined') cardAnims.forEach(an => an.resize());
+  }
+  paginer();
+  let attenteResize;
+  addEventListener('resize', () => { clearTimeout(attenteResize); attenteResize = setTimeout(() => { const pos = piste.scrollLeft / Math.max(1, piste.scrollWidth); paginer(); piste.scrollLeft = pos * piste.scrollWidth; majInterface(); }, 200); });
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => setTimeout(() => { paginer(); majInterface(); }, 0)));
+
+  // défilement doux (ordinateur) ; au doigt, défilement natif qui s'arrête sur chaque écran
+  let cible = piste.scrollLeft, anim = null;
+  function glisserVers(x){
+    cible = Math.round(Math.max(0, Math.min(maxi(), x)));
+    if (auDoigt){ piste.scrollTo({left:cible, behavior:'smooth'}); return; }
+    if (anim) return;
+    const pas = () => {
+      const ecart = cible - piste.scrollLeft;
+      if (Math.abs(ecart) <= 2){ piste.scrollLeft = cible; anim = null; return; }
+      piste.scrollLeft += Math.sign(ecart) * Math.max(2, Math.abs(ecart) * .2);
+      anim = requestAnimationFrame(pas);
+    };
+    anim = requestAnimationFrame(pas);
+  }
+  function suivant(sens){
+    const x = anim ? cible : piste.scrollLeft, liste = crans();
+    const dest = sens > 0 ? liste.find(p => p > x + 8) : [...liste].reverse().find(p => p < x - 8);
+    glisserVers(dest !== undefined ? dest : (sens > 0 ? maxi() : 0));
+  }
+  const ficheOuverte = () => document.getElementById('modal').classList.contains('open') || document.getElementById('loupe').classList.contains('ouverte') || document.getElementById('resa').classList.contains('open');
+
+  // molette : un cran de molette = un écran entier
+  let moletteLibre = true;
+  piste.addEventListener('wheel', e => {
+    if (ficheOuverte()) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!moletteLibre || Math.abs(d) < 4) return;
+    moletteLibre = false; suivant(d > 0 ? 1 : -1);
+    setTimeout(() => moletteLibre = true, 650);
+  }, {passive:false});
+
+  // clavier (sauf quand une fiche est ouverte : ses flèches changent de conférence)
+  document.addEventListener('keydown', e => {
+    if (ficheOuverte()) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
+    if (['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); suivant(-1); }
+    if (e.key === 'Home') glisserVers(0);
+    if (e.key === 'End') glisserVers(maxi());
+  });
+  prec.addEventListener('click', () => suivant(-1));
+  suiv.addEventListener('click', () => suivant(1));
+
+  // liens internes (menu, « Réserver cette conférence », « Retour au début ») : on glisse jusqu'au panneau
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el || !piste.contains(el)) return;
+    e.preventDefault();
+    setTimeout(() => glisserVers(positionDe(el)), 30);
+  });
+
+  // liseré de progression, menu actif, flèches
+  const sections = [...piste.querySelectorAll('[data-section]')];
+  function majInterface(){
+    const x = piste.scrollLeft, m = maxi();
+    barre.style.width = (m > 0 ? x / m * 100 : 0) + '%';
+    prec.classList.toggle('cachee', x < 10); suiv.classList.toggle('cachee', x > m - 10);
+    if (x > 10) suiv.classList.remove('appel');
+    const milieu = x + piste.clientWidth * .4; let active = 'accueil';
+    sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
+    liensMenu.forEach(a => a.style.color = a.getAttribute('href') === '#' + active ? 'var(--cyan)' : '');
+  }
+  piste.addEventListener('scroll', majInterface, {passive:true});
+  addEventListener('resize', majInterface); majInterface();
+
+  // photo cliquée : plein écran
+  const loupe = document.getElementById('loupe'), loupeImg = loupe.querySelector('img');
+  document.querySelectorAll('img.zoomable').forEach(img => img.addEventListener('click', () => {
+    loupeImg.src = img.dataset.grand || img.src; loupeImg.alt = img.alt; loupe.classList.add('ouverte'); loupe.setAttribute('aria-hidden','false');
+  }));
+  const fermerLoupe = () => { loupe.classList.remove('ouverte'); loupe.setAttribute('aria-hidden','true'); };
+  loupe.addEventListener('click', fermerLoupe);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerLoupe(); });
+
+  // plein écran (seulement hors du site de Luc)
+  document.getElementById('btnPleinEcran').addEventListener('click', () => {
+    const d = document, el = d.documentElement;
+    try {
+      if (!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } catch(err){}
+  });
+
+  // ---------- RÉSERVATION depuis la fiche ----------
+  const resa = document.getElementById('resa'), resaForm = document.getElementById('resaForm'), resaMsg = document.getElementById('resaMsg');
+  let resaConf = null;
+  window.ouvrirReservation = cf => {
+    resaConf = cf;
+    document.getElementById('resaTitre').textContent = cf.num + ' — ' + cf.title;
+    resa.style.setProperty('--accent', cf.accent);
+    resaMsg.textContent = ''; resaMsg.classList.remove('err');
+    resa.classList.add('open'); resa.setAttribute('aria-hidden', 'false');
+    setTimeout(() => resaForm.nom.focus(), 50);
+  };
+  const fermerResa = () => { resa.classList.remove('open'); resa.setAttribute('aria-hidden', 'true'); };
+  document.getElementById('resaFermer').addEventListener('click', fermerResa);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && resa.classList.contains('open')){ e.stopImmediatePropagation(); fermerResa(); } }, true);
+  resaForm.addEventListener('submit', async e => {
+    e.preventDefault(); const f = resaForm, btn = f.querySelector('button[type=submit]');
+    resaMsg.classList.remove('err');
+    if (!f.nom.value.trim() || !f.email.value.trim() || !f.message.value.trim()){ resaMsg.classList.add('err'); resaMsg.textContent = 'Merci de remplir le nom, l\'e-mail et le message.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){ resaMsg.classList.add('err'); resaMsg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+    if (f.botcheck.checked) return;
+    const conf = resaConf ? resaConf.num + ' — ' + resaConf.title : '';
+    const terminer = () => {
+      f.reset(); resaMsg.textContent = 'Merci ! Votre demande est bien partie, je vous réponds rapidement.';
+      setTimeout(() => { fermerResa(); if (typeof closeModal === 'function') closeModal(); }, 1800);
+    };
+    const viaMessagerie = () => {
+      memoriserPosition();
+      const body = `Nom : ${f.nom.value}\nE-mail : ${f.email.value}\nOrganisme : ${f.organisme.value}\nConférence : ${conf}\n\n${f.message.value}`;
+      location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Réservation : ' + conf)}&body=${encodeURIComponent(body)}`;
+    };
+    if (!WEB3FORMS_CLE){ viaMessagerie(); return; }
+    btn.disabled = true; resaMsg.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body: JSON.stringify({ access_key: WEB3FORMS_CLE, subject: `Réservation de conférence — ${conf}`, from_name: 'Site Luc Bénart — conférences',
+          Nom: f.nom.value, email: f.email.value, Organisme: f.organisme.value || '—', Conférence: conf, Message: f.message.value, botcheck: '' }) });
+      const res = await r.json();
+      if (r.ok && res.success) terminer(); else throw new Error(res.message || 'erreur');
+    } catch(err){
+      resaMsg.classList.add('err');
+      resaMsg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="resaSecours" style="color:inherit">Envoyer plutôt par votre messagerie</a>.';
+      document.getElementById('resaSecours').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
+    } finally { btn.disabled = false; }
+  });
+
+  // retour exactement à l'endroit quitté (lien sortant, messagerie…)
+  const CLE_POS = 'conferences-position';
+  window.memoriserPosition = () => { try { sessionStorage.setItem(CLE_POS, JSON.stringify({x:piste.scrollLeft, t:Date.now()})); } catch(err){} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href'); if (h.startsWith('#') || a.target === '_blank') return;
+    memoriserPosition();
+  }, true);
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_POS) || 'null');
+    if (p && Date.now() - p.t < 3*3600*1000){
+      const remettre = () => { piste.style.scrollSnapType = 'none'; piste.scrollLeft = p.x; cible = p.x; majInterface(); setTimeout(() => piste.style.scrollSnapType = '', 300); };
+      const box = document.getElementById('entree'); if (box) box.remove();
+      document.body.classList.remove('no-scroll');
+      remettre(); addEventListener('load', remettre);
+    }
+    sessionStorage.removeItem(CLE_POS);
+  } catch(err){}
+})();
+
 </script>
 </body>
 </html>
