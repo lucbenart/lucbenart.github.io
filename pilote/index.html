@@ -24,9 +24,13 @@
   <style>
   /* V3i — sur tout le site : retour en haut à gauche, plein écran en haut à droite (dans la bande noire sur ordinateur) */
   #btnPleinEcran { top: 2px; bottom: auto; right: 10px; width: 26px; height: 26px; font-size: 14px; z-index: 61; }
+  /* V3j — circuit d'Alès : on cadre sur le virage parabolique du bas */
+  .circuit-fond { background-position: center 86%; }
+  .circuit-fond::after { background: linear-gradient(90deg, rgba(8,9,12,.9) 0%, rgba(8,9,12,.6) 28%, rgba(8,9,12,0) 52%); }
   /* V3g — téléphone à l'horizontale : plus de menu (on garde le liseré qui se remplit),
      retour et plein écran en simples boutons posés à gauche et à droite, sans bande noire */
   @media (orientation: landscape) and (max-height: 500px) {
+    .circuit-fond::after { background: linear-gradient(90deg, rgba(8,9,12,.92) 0%, rgba(8,9,12,.7) 38%, rgba(8,9,12,0) 62%); }
     :root, .dans-cadre { --bande: 0px; --menu: 3px; }
     #menu { height: 3px; padding: 0; background: none; border: 0; }
     #menu .menu-logo, #menu nav { display: none; }
@@ -36,6 +40,43 @@
       background: rgba(0,0,0,.72); border: 1px solid var(--jaune); border-radius: 30px; font-size: 12px; backdrop-filter: blur(4px);
     }
     #btnPleinEcran { top: 6px; bottom: auto; right: max(8px, env(safe-area-inset-right)); width: 32px; height: 32px; border-radius: 50%; transform: none; }
+  }
+  /* V3k — téléphone à l'horizontale : un écran entier à chaque fois, calage franc */
+  @media (orientation: landscape) and (max-height: 500px) {
+    /* Couverture : le logo Lucky Luc Racing n° 8 file dans le coin en haut à gauche, plus d'encart à droite,
+       la moto remonte (on voit les pneus) et avance un peu */
+    .couv-badge { display: none; }
+    .couv-fond { left: 14vw; background-position: center 92%;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
+    .accueil { transform-origin: calc(50vw - 42.3vmin) calc(50vh - 18vmin); animation: logo-coin .7s 1.8s ease-in-out forwards; }
+    @keyframes logo-coin { to { transform: translate(calc(16px - 50vw + 42.3vmin), calc(44px - 50vh + 18vmin)) scale(.6); } }
+    .couv-nom { font-size: 34px; }
+    .couv-slogan { font-size: 13px; }
+
+    /* Rails : chaque titre, photo ou fiche prend tout l'écran */
+    .rail { gap: 0; padding: 0; }
+    .rail > .cran { flex: 0 0 100vw; width: 100vw; max-width: none; height: 100%; }
+    .cran, .fiche.cran, .photo.cran { scroll-margin-left: 0; }
+    .rail-titre { padding: 40px 6vw 8px 8vw; justify-content: center; }
+    .rail-titre h2 { font-size: clamp(34px, 13vh, 56px); }
+
+    /* Photos : une par écran, en entier, barres noires sur les côtés si elle n'est pas en 16/9 ;
+       les photos verticales sont retirées sur téléphone */
+    .photo-portrait { display: none; }
+    .photo { background: #000; border-bottom: 0; }
+    .photo img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+    .photo:hover img { transform: none; }
+
+    /* Fiches techniques : la photo à gauche (zone 4/3, en entier), le texte à droite, le bouton dessous */
+    .fiche { flex-direction: row; border: 0; }
+    .fiche-img { width: 60vw; max-width: none; height: 100%; max-height: none; aspect-ratio: auto; flex: 0 0 auto; background: #000; }
+    .fiche-img img, .fiche-apres { object-fit: contain; object-position: center; }
+    .fiche-apres { background: #000; }
+    .fiche-corps { flex: 1 1 auto; padding: 44px 20px 16px 22px; justify-content: center; }
+    .fiche h3 { font-size: 26px; margin-bottom: 6px; }
+    .fiche h4 { font-size: 16px; }
+    .fiche p { flex: 0 1 auto; font-size: 13.5px; line-height: 1.45; margin: 4px 0 14px; }
+    .fiche-num { font-size: 44px; top: 36px; }
   }
   </style>
 </head>
@@ -508,6 +549,14 @@ La CBR 600 Rossi Replica ne reçoit aucune modification technique ; il s&#x27;ag
   <!-- Message du clic droit -->
   <div id="msgClicDroit">Merci de votre visite ! Le contenu de ce site est protégé.</div>
 
+  <script>
+  /* V3k — sur téléphone couché, les photos verticales cachées ne sont plus des écrans */
+  (function () {
+    var mq = matchMedia("(orientation: landscape) and (max-height: 500px)");
+    function maj() { document.querySelectorAll(".photo-portrait").forEach(function (f) { f.classList.toggle("cran", !mq.matches); }); }
+    maj(); if (mq.addEventListener) mq.addEventListener("change", maj); else mq.addListener(maj);
+  })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
