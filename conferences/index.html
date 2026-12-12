@@ -16,7 +16,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   LUC BÉNART — CONFÉRENCES — v33 (panorama horizontal par pages entières, réservation depuis la fiche)
+   LUC BÉNART — CONFÉRENCES — v35 (ouverte directement : plus de bouton « Le site de Luc Bénart »)
    ========================================================= */
 :root{
   --bg:#070b14; --bg2:#0b1220; --panel:rgba(14,22,38,.72);
@@ -636,6 +636,13 @@ body{-webkit-user-select:none;user-select:none}
   #apropos .formats div{padding:3px 5px}
 }
 
+/* ---------- V35 — ouverte directement : pas de bande ni de bouton vers le site de Luc ; le plein écran reste en haut à droite ---------- */
+:root{ --bande:0px; }
+#btnPleinEcran{top:17px;right:14px;width:34px;height:34px}
+#btnPleinEcran svg{width:17px;height:17px}
+@media (orientation: landscape) and (max-height: 500px){
+  #btnPleinEcran{top:6px;right:max(8px,env(safe-area-inset-right));width:32px;height:32px}
+}
 </style>
 </head>
 <body class="anim-on">
@@ -664,8 +671,7 @@ body{-webkit-user-select:none;user-select:none}
   <p class="tz-sous">Ce site se lit à l'horizontale</p>
 </div>
 
-<!-- BANDE DE RETOUR AU SITE DE LUC (cachée quand la page est ouverte depuis lucbenart.fr) -->
-<a id="bandeRetour" href="https://lucbenart.fr/" target="_top">‹&nbsp; Le site de Luc Bénart</a>
+<!-- V35 : plus de bouton de retour vers lucbenart.fr quand la page est ouverte directement (depuis le site, c'est la barre du site qui le fournit) -->
 
 <!-- ================= EN-TÊTE ================= -->
 <header class="site-header" id="header">
@@ -910,7 +916,7 @@ body{-webkit-user-select:none;user-select:none}
 /* =========================================================
    RÉGLAGES — à modifier ici
    ========================================================= */
-const EMAIL_CONTACT = "lucbenart@gmail.com";
+const EMAIL_CONTACT = "contact@lucbenart.fr";
 const WEB3FORMS_CLE = "469200a3-5dfa-4a31-b64d-63197b385637";          // ← coller ici la clé reçue par e-mail de web3forms.com (sinon : envoi par la messagerie)            // ← mettre ici ton adresse e-mail (ex. "luc@...") pour le formulaire
 
 /* Contenu des conférences.
