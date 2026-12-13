@@ -15,7 +15,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/charm/charm.css">
 <style>
 /* =========================================================
-   LUC BÉNART — AUTEUR JEUNESSE — V20 (album Vintus : 5 dessins)
+   LUC BÉNART — AUTEUR JEUNESSE — V21 (campagne HelloAsso sur la fiche du Tonnerre)
    Charte aquarelle : papier crème, vigne, Alegreya / Lora / Caveat
    Panorama horizontal, un écran entier à la fois (mêmes repères que les pages pilote et conférences)
    ========================================================= */
@@ -151,6 +151,12 @@ p{font-size:clamp(.95rem,1.15vw,1.08rem);line-height:1.65;margin-bottom:.8em}
 .encart b{font-family:var(--f-titre);font-size:1.1rem;display:block;margin-bottom:2px}
 .encart p{margin:0;font-size:.92rem}
 #vintus .encart{border-left-color:var(--rouge)}
+.encart.campagne{border-left-color:var(--rouge)}
+.jauge{height:12px;margin:8px 0 4px;border-radius:8px;background:rgba(89,64,47,.15);border:1px solid rgba(89,64,47,.35);overflow:hidden}
+.jauge span{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#d4b65f,#ad4939);transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
+.encart .jauge-texte{font-size:.85rem;margin:0}
+.encart .jauge-texte b{display:inline;font:700 1rem/1 var(--f-titre);color:var(--rouge)}
+.boutons{display:flex;gap:10px;flex-wrap:wrap}
 
 /* ---------- 5. ILLUSTRATIONS ---------- */
 #illustrations .contenu{text-align:center}
@@ -304,6 +310,8 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   .fiche .infos span{font-size:.62rem;padding:2px 8px}
   .encart{padding:6px 10px;margin:.2em 0 .6em}
   .encart b{font-size:.85rem} .encart p{font-size:11px}
+  .jauge{height:8px;margin:4px 0 2px}
+  .encart .jauge-texte{font-size:10.5px} .encart .jauge-texte b{font-size:.8rem}
   /* illustrations, atelier, portrait */
   .galerie{gap:3vw;margin-top:0}
   .cadre{padding:6px}
@@ -417,11 +425,17 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       <p class="main">Avec Baltazar et son chien Pilepoil</p>
       <p>Une aventure pleine d'humour et d'inventions, au pays des nuages et du tonnerre. Texte et dessins de Luc Bénart, à l'encre et au pastel sec.</p>
       <div class="infos"><span>Album cartonné · 25 × 20 cm</span><span>4-6 ans, accompagné</span><span>6-10 ans, en lecture seule</span></div>
-      <div class="encart">
-        <b>Un livre au profit de l'association Handiane</b>
-        <p>L'auteur a cédé ses droits à l'association Handiane, qui met des selles adaptées à la disposition des enfants en situation de handicap.</p>
+      <div class="encart campagne">
+        <b>Aidez ce livre à voir le jour</b>
+        <p>Ses droits sont cédés à l'association Handiane, qui met des selles adaptées à la disposition des enfants en situation de handicap. La campagne finance une première impression de 1 000 exemplaires.</p>
+        <!-- MONTANTS DE LA CAMPAGNE : à mettre à jour ici -->
+        <div class="jauge" data-recolte="680" data-objectif="4000"><span></span></div>
+        <p class="jauge-texte"><b>680 €</b> récoltés sur 4 000 €</p>
       </div>
-      <a class="bouton" href="https://cdpn.io/pen/debug/dyWeqqj">Feuilleter la présentation <span>›</span></a>
+      <div class="boutons">
+        <a class="bouton" href="https://www.helloasso.com/associations/federation-handiane-france/collectes/histoire-du-tonnerre">Soutenir la campagne <span>›</span></a>
+        <a class="bouton ocre" href="https://cdpn.io/pen/debug/dyWeqqj">Découvrir le projet <span>›</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -671,6 +685,12 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       msg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="mailSecours" style="color:inherit">Envoyer plutôt par votre messagerie</a>.';
       document.getElementById('mailSecours').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
     } finally { btn.disabled = false; }
+  });
+
+  // jauge de la campagne : se remplit quand on arrive sur la fiche
+  document.querySelectorAll('.jauge').forEach(j => {
+    const pc = Math.min(100, 100 * (+j.dataset.recolte) / (+j.dataset.objectif)), barre = j.querySelector('span');
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ barre.style.width = pc + '%'; o.disconnect(); } }), {threshold:.5}).observe(j);
   });
 
   // plein écran
