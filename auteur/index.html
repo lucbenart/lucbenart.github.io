@@ -1,221 +1,708 @@
 <!DOCTYPE html>
-<html lang="fr" class="html">
+<html lang="fr">
 <head>
-  <!-- PAGE « AUTEUR » DE LUCBENART.FR - V1 (ressources hébergées sur lucbenart.fr, dossier commun/) -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>/* Ouverte depuis lucbenart.fr (dans le cadre de visite) : pas de bouton plein écran */
-  try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch (e) { document.documentElement.classList.add('dans-cadre'); }</script>
-  <title>Une histoire du tonnerre — Luc Bénart, auteur jeunesse</title>
-  <meta name="author" content="Luc Bénart">
-  <meta name="description" content="« Une histoire du tonnerre », livre pour enfants de Luc Bénart, au profit de l'association Handiane : une aventure qui éveille les jeunes esprits à la science.">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ddc7a1">
-  <link rel="canonical" href="https://lucbenart.fr/auteur/">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:url" content="https://lucbenart.fr/auteur/">
-  <meta property="og:title" content="Une histoire du tonnerre — un livre pour enfants au profit d'Handiane">
-  <meta property="og:description" content="Impression d'un livre pour enfants au profit de l'association Handiane.">
-  <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtFp3FZ5pq_oY0iYUwzQiErzTsn_-swyfWEtvqmqR8BWugtxkc-_ScGXSodk1OJhgyqE_npozVUPY18JwWrnWHtRKj_y-tIGedM_y9N0gHJdU43gTF7NWzu2AA8qs3rOZgHkWH6X47wv0tgxjKvcOyT9I42Cb91Z96gj7Z1jLYkMwIoMmw21Feg9CYUSM/s1280/IMG-OG-CAMPAGNE-2.jpg">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/commun/polices/dm-sans/dm-sans.css">
-  <link rel="stylesheet" href="/commun/polices/fraunces/fraunces.css">
-  <link rel="stylesheet" href="/commun/font-awesome-4.7/css/font-awesome.min.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ajustements.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Ouverte depuis lucbenart.fr (dans le cadre de visite) : la barre du site fournit le retour et le plein écran */
+try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
+</script>
+<meta name="theme-color" content="#F5EBD7">
+<title>Luc Bénart — Auteur &amp; illustrateur jeunesse</title>
+<meta name="description" content="Luc Bénart, auteur et illustrateur jeunesse : Une histoire du tonnerre, La légende de Vintus, dessins et coulisses de l'atelier.">
+<link rel="stylesheet" href="../commun/polices/alegreya/alegreya.css">
+<link rel="stylesheet" href="../commun/polices/lora/lora.css">
+<link rel="stylesheet" href="../commun/polices/charm/charm.css">
+<style>
+/* =========================================================
+   LUC BÉNART — AUTEUR JEUNESSE — V20 (album Vintus : 5 dessins)
+   Charte aquarelle : papier crème, vigne, Alegreya / Lora / Caveat
+   Panorama horizontal, un écran entier à la fois (mêmes repères que les pages pilote et conférences)
+   ========================================================= */
+:root{
+  --papier:#F5EBD7; --papier-clair:#FBF6EB; --encre:#59402F; --rouge:#AD4939;
+  --ocre:#D4B65F; --vert:#748052; --bleu:#7799B7; --trait:rgba(89,64,47,.22);
+  --f-titre:"Alegreya",Georgia,serif; --f-texte:"Lora",Georgia,serif; --f-main:"Charm","Segoe Script",cursive;
+  --bande:30px; --menu:104px;
+}
+.dans-cadre{ --bande:0px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--papier);scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+body{font-family:var(--f-texte);color:var(--encre);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- repères communs à toutes les pages ---------- */
+#bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
+  background:#1d140e;color:#f3e6cc;text-decoration:none;font-family:var(--f-titre);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+#bandeRetour:hover{color:var(--ocre)}
+.dans-cadre #bandeRetour,.dans-cadre #btnPleinEcran{display:none}
+#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;border-radius:50%;border:1px solid var(--ocre);
+  background:rgba(29,20,14,.8);color:var(--ocre);display:grid;place-items:center}
+#btnPleinEcran svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* en-tête (ordinateur) */
+#entete{position:fixed;top:var(--bande);left:0;right:0;height:var(--menu);z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(22px,5vw,76px);background:rgba(245,235,215,.92);border-bottom:1px solid var(--trait);backdrop-filter:blur(6px)}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque .logo{height:96px;width:auto;margin-top:4px}
+.marque span{display:block;transform:rotate(-3deg);transform-origin:left bottom}
+.marque b{display:block;font:600 2.35rem/1 var(--f-titre);letter-spacing:.005em}
+.marque i{display:block;font:700 1.45rem/1 var(--f-main);color:#c1272d;font-style:normal;margin:0 0 0 22px;position:relative;padding-bottom:7px;transform:rotate(-3deg);transform-origin:left}
+.marque i::after{content:"";position:absolute;left:-6px;right:-14px;bottom:-2px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C60 1 140 1 198 5' fill='none' stroke='%23c1272d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#menu{display:flex;gap:clamp(12px,1.8vw,28px)}
+#menu a{font-size:.88rem;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
+#menu a:hover,#menu a.actif{color:var(--rouge);border-color:var(--rouge)}
+#progression{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+#progression span{display:block;height:100%;width:0;background:var(--rouge)}
+
+/* ---------- le panorama ---------- */
+#piste{position:fixed;left:0;right:0;bottom:0;top:var(--bande);display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none}
+@media (pointer:coarse){ #piste{scroll-snap-type:x mandatory} }
+.cran{scroll-snap-align:start;scroll-snap-stop:always}
+.panneau{position:relative;flex:0 0 100vw;width:100vw;height:100%;overflow:hidden;
+  padding:calc(var(--menu) + 3vh) clamp(24px,6vw,96px) 4vh;display:flex;align-items:safe center;justify-content:center}
+/* papier : le motif de la Légende de Vintus, très léger */
+.papier{background:var(--papier)}
+.papier::before{content:"";position:absolute;inset:0;background:url(images/motif-vigne-ble-olivier.webp) center/900px auto;opacity:.07;pointer-events:none}
+.papier::after{content:"";position:absolute;inset:12px;border:1px solid rgba(169,137,89,.22);border-radius:8px;pointer-events:none}
+.contenu{position:relative;z-index:2;width:100%;max-width:1200px}
+
+/* typographie */
+.sur-titre{font:500 clamp(1.15rem,1.6vw,1.5rem)/1.1 var(--f-main);color:var(--rouge);margin-bottom:6px}
+h1,h2,h3{font-family:var(--f-titre);font-weight:600;line-height:1.05}
+h2{font-size:clamp(2rem,3.4vw,3.1rem);margin-bottom:.4em}
+h3{font-size:clamp(1.5rem,2vw,1.9rem);margin-bottom:.35em}
+p{font-size:clamp(.95rem,1.15vw,1.08rem);line-height:1.65;margin-bottom:.8em}
+.main{font:500 clamp(1.4rem,2.2vw,2rem)/1.2 var(--f-main);color:var(--rouge)}
+.filet{display:flex;align-items:center;justify-content:center;gap:18px}
+.filet::before,.filet::after{content:"";width:clamp(40px,10vw,130px);height:2px;border-radius:2px;background:var(--rouge);opacity:.7}
+.bouton{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:5px;background:var(--rouge);color:#fff9ed;
+  font-size:.92rem;text-decoration:none;box-shadow:0 3px 0 rgba(89,64,47,.25);transition:transform .2s,background .2s}
+.bouton:hover{transform:translateY(-2px);background:#8e3a2d}
+.bouton.vert{background:var(--vert)} .bouton.vert:hover{background:#5e6943}
+.bouton.ocre{background:var(--ocre);color:var(--encre)} .bouton.ocre:hover{background:#c4a44c}
+.bouton.clair{background:transparent;border:1px solid rgba(255,244,223,.7);color:#fff4df;box-shadow:none}
+.eclair{position:absolute;width:clamp(26px,2.6vw,40px);z-index:1;pointer-events:none}
+.vigne{position:absolute;z-index:1;pointer-events:none}
+
+/* ---------- 1. ACCUEIL ---------- */
+#accueil{padding:0;align-items:stretch;justify-content:flex-start}
+#accueil .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+#accueil .vigne{top:calc(var(--bande) + var(--menu) - 10px);right:-1vw;width:min(26vw,40vh)}
+.accroche{position:relative;z-index:2;margin:calc(var(--menu) + 9vh) 0 0 clamp(28px,6vw,110px);max-width:min(620px,46vw)}
+.accroche h1{font:700 clamp(2.5rem,4.3vw,4.3rem)/1.08 var(--f-main);color:#4a3426;transform:rotate(-4deg);transform-origin:left bottom;margin-bottom:.45em}
+.accroche h1 span{display:block}
+.accroche h1 span:nth-child(1){margin-left:.35em}
+.accroche h1 span:nth-child(2){margin-left:.8em}
+.accroche h1::after{content:"";display:block;width:62%;height:12px;margin:.15em 0 0 1.4em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C50 3 120 1 198 6' fill='none' stroke='%23AD4939' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.accroche-texte{margin:0 0 1.1em 2em;width:min(400px,30vw)}
+.accroche-texte img{width:100%;height:auto;
+  /* halo crème + légère ombre : le texte se détache du paysage */
+  filter:drop-shadow(0 0 2px rgba(251,244,228,.95)) drop-shadow(0 0 6px rgba(251,244,228,.9)) drop-shadow(1px 2px 2px rgba(60,40,20,.35))}
+/* bouton parchemin dessiné */
+.parchemin{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-left:1.2em;width:clamp(300px,24vw,380px);aspect-ratio:900/292;padding:0 5% 2% 15%;white-space:nowrap;
+  background:url(images/parchemin.webp) center/100% 100% no-repeat;text-decoration:none;
+  font:600 clamp(1.05rem,1.45vw,1.35rem)/1 var(--f-titre);color:#3f2c20;transform:rotate(-3deg);filter:drop-shadow(0 6px 6px rgba(60,40,20,.25));transition:transform .2s}
+.parchemin span{font-size:1.25em;line-height:.8}
+.parchemin:hover{transform:rotate(-3deg) translateY(-2px)}
+.accroche::before{content:"";position:absolute;inset:-40px -60px -40px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(245,235,215,.85),rgba(245,235,215,0));pointer-events:none}
+/* le dirigeable : penché vers l'avant (vers le titre), il flotte et avance doucement */
+.dirigeable{position:absolute;z-index:2;left:calc(60vw - 21.4vh);top:calc(var(--menu) + 5vh);height:62vh;aspect-ratio:900/1306;pointer-events:none;
+  transform-origin:50% 50%;animation:voyage 12s cubic-bezier(.45,.05,.35,1) .4s both}
+.dirigeable img{width:100%;height:100%;object-fit:contain;transform:rotate(-11deg);transform-origin:50% 40%;animation:flotte 9s ease-in-out 12.4s infinite;filter:drop-shadow(0 18px 14px rgba(60,40,20,.18))}
+/* au départ : à droite, deux fois plus gros, le haut du ballon passe sous la barre du menu ;
+   il glisse vers le centre en rétrécissant de moitié : on dirait qu'il s'éloigne */
+@keyframes voyage{
+  from{transform:translate(22vw,28vh) scale(2)}
+  to{transform:none}
+}
+/* arrivé au centre, il flotte tout doucement */
+@keyframes flotte{
+  0%,100%{transform:translate(0,0) rotate(-11deg)}
+  50%{transform:translate(-4px,-6px) rotate(-12deg)}
+}
+@media (prefers-reduced-motion: reduce){ .dirigeable,.dirigeable img{animation:none} }
+
+/* ---------- 2. MES LIVRES ---------- */
+#livres .contenu{text-align:center}
+.livres{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);margin-top:2vh;text-align:left}
+.livre{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.livre-3d{position:relative;display:inline-block;margin:0 8px 14px 22px;transform:rotate(-8deg);filter:drop-shadow(10px 16px 10px rgba(60,40,20,.33))}
+.livre-3d img{display:block;height:clamp(220px,46vh,430px);width:auto;border:2px solid #3b2a1f;border-radius:1px 5px 5px 1px;cursor:zoom-in}
+.livre-3d::before{content:"";position:absolute;left:-17px;top:5px;bottom:-7px;width:17px;border:2px solid #3b2a1f;border-right:0;border-radius:6px 0 0 6px;
+  background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.18) 45%,rgba(0,0,0,.15)),var(--dos,#3f63a8)}
+.livre-3d::after{content:"";position:absolute;left:-15px;right:3px;bottom:-9px;height:9px;border:2px solid #3b2a1f;border-top:0;border-radius:0 0 4px 4px;
+  background:repeating-linear-gradient(180deg,#fbf3e0 0 2px,#d8c59f 2px 3px)}
+.livre:nth-child(2) .livre-3d{transform:rotate(-5deg);--dos:#6e7340}
+.fiche .livre-3d{transform:rotate(-5deg)}
+.fiche .livre-3d img{height:min(70vh,610px)}
+.livre p{font-style:italic}
+#livres .vigne{left:-1vw;bottom:-2vh;width:min(22vw,36vh);transform:scaleX(1)}
+
+/* ---------- 3 & 4. FICHES LIVRES ---------- */
+.fiche{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.fiche > img{height:min(74vh,640px);width:auto;box-shadow:0 18px 30px -12px rgba(60,40,20,.5);border:1px solid rgba(89,64,47,.3);cursor:zoom-in}
+.fiche .infos{display:flex;flex-wrap:wrap;gap:8px 10px;margin:.4em 0 1em}
+.fiche .infos span{font-size:.82rem;padding:4px 12px;border-radius:30px;border:1px solid rgba(169,137,89,.55);background:rgba(251,246,235,.7)}
+.encart{margin:.4em 0 1.1em;padding:12px 16px;border:1px solid rgba(169,137,89,.6);border-left:4px solid var(--vert);background:rgba(251,246,235,.75);border-radius:6px}
+.encart b{font-family:var(--f-titre);font-size:1.1rem;display:block;margin-bottom:2px}
+.encart p{margin:0;font-size:.92rem}
+#vintus .encart{border-left-color:var(--rouge)}
+
+/* ---------- 5. ILLUSTRATIONS ---------- */
+#illustrations .contenu{text-align:center}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,36px);margin-top:3vh;align-items:end}
+.album-livre{display:flex;flex-direction:column;align-items:center;font:inherit;color:inherit;cursor:pointer}
+.album-livre .livre-3d{transition:transform .3s}
+.album-livre .livre-3d img{height:clamp(200px,44vh,400px);cursor:pointer}
+.album-livre:hover .livre-3d{transform:rotate(-3deg) translateY(-6px)}
+.album-livre:nth-child(2) .livre-3d{transform:rotate(-4deg)} .album-livre:nth-child(3) .livre-3d{transform:rotate(-7deg)}
+.album-livre:nth-child(2):hover .livre-3d,.album-livre:nth-child(3):hover .livre-3d{transform:rotate(-2deg) translateY(-6px)}
+.album-livre .cadre-titre{margin-top:14px}
+/* carnet de croquis : reliure à spirale au lieu du dos, étiquette manuscrite */
+.livre-3d.carnet::before{display:none}
+.livre-3d.carnet{margin-left:12px}
+.spirale{position:absolute;left:-9px;top:3%;bottom:3%;width:18px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,transparent 3.2px,#3b2a1f 3.8px,#6b5644 4.8px,#3b2a1f 5.6px,transparent 6.2px) 0 0/18px 15px repeat-y}
+.etiquette{position:absolute;left:12%;top:5%;padding:3px 12px;background:#f3e3c0;border:1.5px solid #3b2a1f;border-radius:2px;transform:rotate(-4deg);
+  font:700 clamp(.9rem,1.2vw,1.15rem)/1.1 var(--f-main);color:#3b2a1f;box-shadow:0 3px 5px rgba(60,40,20,.25)}
+.cadre{background:var(--papier-clair);border:1px solid rgba(169,137,89,.45);border-radius:8px;padding:10px 10px 12px;box-shadow:0 10px 18px -12px rgba(60,40,20,.4)}
+.cadre img{width:100%;height:clamp(180px,40vh,380px);object-fit:contain;background:#fff;cursor:zoom-in}
+.cadre{display:block;width:100%;text-align:center;cursor:pointer;transition:transform .25s,box-shadow .25s;font:inherit;color:inherit}
+button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 22px -12px rgba(60,40,20,.5)}
+.cadre img{pointer-events:none}
+.cadre-titre{display:block;font:700 1.35rem/1.2 var(--f-main);margin-top:8px}
+.cadre-voir{display:block;font-size:.82rem;color:var(--rouge);margin-top:2px}
+.cadre.a-venir{cursor:default}
+.cadre.a-venir > div{height:clamp(180px,40vh,380px);display:grid;place-items:center;border:2px dashed rgba(169,137,89,.6);color:rgba(89,64,47,.6);font:500 1.5rem/1.2 var(--f-main);padding:20px}
+
+/* ---------- 7. QUI SUIS-JE ---------- */
+.deux{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.deux .illus{width:100%;max-height:66vh;object-fit:contain}
+.portrait-a-venir{aspect-ratio:4/5;max-height:66vh;margin:0 auto;display:grid;place-items:center;text-align:center;padding:24px;border:2px dashed rgba(169,137,89,.6);border-radius:8px;color:rgba(89,64,47,.6);font:500 1.6rem/1.2 var(--f-main);background:rgba(251,246,235,.6)}
+
+/* portrait aux bords déchirés, texte foncé avec un halo crème pour se détacher du croquis */
+.portrait{margin:0 auto;height:min(68vh,620px);aspect-ratio:675/900;transform:rotate(-1.5deg);filter:drop-shadow(0 10px 14px rgba(40,20,5,.3))}
+.portrait img{width:100%;height:100%;cursor:zoom-in}
+#auteur .deux > div{color:#1e1510;text-shadow:0 0 3px rgba(248,240,224,.95),0 0 10px rgba(248,240,224,.9),0 0 22px rgba(248,240,224,.8)}
+#auteur .deux > div h2{color:#1e1510}
+#auteur .bouton{text-shadow:none}
+
+/* ---------- 6. ATELIER : la photo aux bords déchirés, le texte sur un parchemin en haut à gauche ---------- */
+#atelier{padding:0}
+#atelier{display:flex;align-items:center;justify-content:center}
+.atelier-photo{position:relative;z-index:1;margin:calc(var(--menu)) 0 0;width:min(calc(100vw - 5vw),calc((100vh - var(--bande) - var(--menu) - 4vh) * 1.875))}
+.atelier-photo img{width:100%;height:auto;cursor:zoom-in;filter:drop-shadow(0 10px 14px rgba(60,40,20,.25))}
+.atelier-texte{position:absolute;z-index:2;left:5%;top:6%;width:29%;transform:rotate(-2deg)}
+/* le parchemin s'étire avec le texte (le rouleau à gauche, le papier au centre) */
+.atelier-parchemin{border-style:solid;border-width:24px 16px 36px 58px;border-image-source:url(images/parchemin.webp);border-image-slice:45 30 70 110 fill;border-image-width:1;border-image-repeat:stretch;padding:2px 8px 0 6px;filter:drop-shadow(0 8px 8px rgba(40,20,5,.3))}
+.atelier-parchemin .sur-titre{margin:0;font-size:clamp(.85rem,1.05vw,1rem)}
+.atelier-parchemin h2{font-size:clamp(1.4rem,1.9vw,1.9rem);margin:0 0 .15em}
+.atelier-parchemin p{font-size:clamp(.78rem,.9vw,.9rem);line-height:1.45;margin:0 0 .3em;color:#3f2c20}
+.atelier-parchemin .main{margin:0;font-size:clamp(1rem,1.3vw,1.25rem)}
+
+/* fond de « Qui suis-je ? » : un croquis pâli, comme une page de carnet */
+.fond-croquis{position:absolute;z-index:0;left:0;bottom:0;width:100%;height:auto;max-width:none;opacity:.22;pointer-events:none}
+
+/* ---------- 8. FIN ---------- */
+#fin{padding:0;background:#16284a}
+#fin .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.fin-texte{position:absolute;z-index:2;left:50%;top:calc(var(--menu) + 4vh);transform:translateX(-30%);text-align:center;color:#fff4df;width:min(620px,60vw)}
+.fin-texte h2{font:500 clamp(2.6rem,5vw,4.6rem)/1 var(--f-main);transform:rotate(-4deg);text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.fin-texte h2::after{content:"";display:block;width:55%;height:3px;margin:.2em auto 0;border-radius:3px;background:#fff4df;opacity:.75}
+.fin-texte p{color:#f3e6cc;text-shadow:0 1px 8px rgba(0,0,0,.5);margin-top:1em}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px auto 0;padding:16px;border-radius:10px;background:rgba(14,22,46,.55);border:1px solid rgba(255,244,223,.25);backdrop-filter:blur(4px);text-align:left}
+.contact input,.contact textarea{font:inherit;font-size:.95rem;color:#fff4df;background:rgba(255,244,223,.1);border:1px solid rgba(255,244,223,.35);border-radius:6px;padding:9px 12px;outline:none;width:100%;-webkit-user-select:text;user-select:text}
+.contact input::placeholder,.contact textarea::placeholder{color:rgba(255,244,223,.65)}
+.contact input:focus,.contact textarea:focus{border-color:var(--ocre)}
+.contact textarea{grid-column:1/-1;min-height:96px;resize:none}
+.contact-bas{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.contact .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-msg{grid-column:1/-1;margin:0!important;font-size:.9rem;min-height:1.2em;color:#ffe7a8!important}
+.form-msg.err{color:#ffb4a0!important}
+.contact button[disabled]{opacity:.6;cursor:wait}
+.signature{position:absolute;z-index:2;right:24px;bottom:12px;font-size:.78rem;color:var(--encre)}
+
+/* ---------- flèches, loupe, toast ---------- */
+.fleche{position:fixed;top:calc(50% + (var(--bande) + var(--menu)) / 2);z-index:42;width:46px;height:46px;margin-top:-23px;border-radius:50%;
+  border:1.5px solid var(--rouge);background:rgba(251,246,235,.9);color:var(--rouge);font:600 28px/1 var(--f-titre);padding:0 0 4px;box-shadow:0 3px 10px rgba(89,64,47,.2);transition:opacity .3s}
+#flechePrec{left:14px} #flecheSuiv{right:14px}
+.fleche.cachee{opacity:0;pointer-events:none}
+#flecheSuiv.appel{animation:glisse 1.3s ease-in-out infinite}
+@keyframes glisse{50%{transform:translateX(7px)}}
+@media (pointer:coarse){ #flechePrec,#flecheSuiv:not(.appel){display:none} }
+#album{position:fixed;inset:0;z-index:155;display:none;background:var(--papier);flex-direction:column;align-items:center;justify-content:center;padding:3vh 6vw 2vh}
+#album.ouvert{display:flex}
+#album img{max-width:100%;max-height:calc(100vh - 9vh - 34px);object-fit:contain;box-shadow:0 12px 30px -12px rgba(60,40,20,.5);border:1px solid rgba(89,64,47,.3);touch-action:pan-y}
+.album-legende{margin:10px 0 0;font:700 1.3rem/1.2 var(--f-main);text-align:center;min-height:1.2em}
+.album-fermer,.album-prec,.album-suiv{position:absolute;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rouge);background:var(--papier-clair);color:var(--rouge);font:600 24px/1 var(--f-titre)}
+.album-fermer{top:12px;right:16px;font-size:18px}
+.album-prec{left:14px;top:50%;margin-top:-22px} .album-suiv{right:14px;top:50%;margin-top:-22px}
+.album-num{position:absolute;left:18px;top:18px;font-size:.85rem;color:rgba(89,64,47,.7)}
+#album.seul .album-prec,#album.seul .album-suiv,#album.seul .album-num{display:none}
+#loupe{position:fixed;inset:0;z-index:150;display:none;background:var(--papier);cursor:zoom-out}
+#loupe.ouverte{display:grid;place-items:center}
+#loupe img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
+#loupe button{position:absolute;top:12px;right:16px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--rouge);background:var(--papier-clair);color:var(--rouge);font-size:20px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:160;background:var(--papier-clair);border:1px solid var(--rouge);color:var(--encre);padding:11px 22px;border-radius:30px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 30px rgba(60,40,20,.25);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* téléphone à la verticale : on demande de tourner */
+#tournez{display:none}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){
+  #tournez{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:30px;background:var(--papier);text-align:center}
+  .tz-tel{width:52px;height:90px;border:3px solid var(--rouge);border-radius:12px;position:relative;animation:tz 2.4s ease-in-out infinite}
+  .tz-tel span{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:var(--rouge)}
+  .tz-titre{font:600 30px/1.1 var(--f-main);color:var(--rouge)}
+  .tz-sous{font-size:14px}
+}
+@keyframes tz{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+
+/* =========================================================
+   TÉLÉPHONE À L'HORIZONTALE : pas de menu (juste le liseré), retour et plein écran en petits boutons
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 500px){
+  :root,.dans-cadre{--bande:0px;--menu:0px}
+  #entete{height:3px;padding:0;background:none;border:0;backdrop-filter:none}
+  #entete .marque,#menu{display:none}
+  #progression{top:0;bottom:auto;height:3px}
+  #bandeRetour{top:6px;left:max(8px,env(safe-area-inset-left));right:auto;height:auto;padding:5px 12px;border-radius:30px;font-size:.62rem;background:rgba(29,20,14,.8)}
+  #btnPleinEcran{top:6px;right:max(8px,env(safe-area-inset-right));width:32px;height:32px}
+  #btnPleinEcran svg{width:17px;height:17px}
+  .panneau{padding:38px 7vw 10px}
+  .papier::after{inset:6px}
+  p{font-size:12.5px;line-height:1.45;margin-bottom:.55em}
+  h2{font-size:1.6rem} h3{font-size:1.2rem}
+  .sur-titre{font-size:1rem;margin-bottom:2px}
+  .bouton{padding:6px 12px;font-size:.75rem}
+  /* accueil */
+  #accueil .vigne{top:-6px;width:24vh}
+  .accroche{margin:10vh 0 0 6vw;max-width:48vw}
+  .accroche h1{font-size:clamp(1.7rem,10.5vh,2.6rem)}
+  .accroche-texte{margin:0 0 .8em 1.4em;width:min(250px,30vw)}
+  .parchemin{font-size:.8rem;width:215px;margin-left:1.2em}
+  .accroche p{max-width:40vw}
+  .dirigeable{top:5vh;height:62vh;left:calc(66vw - 21.4vh)}
+  /* livres */
+  .livres{gap:4vw;margin-top:1vh}
+  .livre{gap:12px}
+  .livre-3d img{height:46vh}
+  .livre-3d{margin:0 4px 10px 14px}
+  .livre-3d::before{left:-11px;width:11px}
+  .livre-3d::after{left:-9px;height:6px;bottom:-6px}
+  .livre p{font-size:11.5px}
+  .filet::before,.filet::after{width:40px}
+  #livres h2{margin-bottom:.1em}
+  #livres .vigne{width:26vh}
+  /* fiches */
+  .fiche{gap:5vw}
+  .fiche .livre-3d img{height:76vh}
+  .fiche .infos{margin:.2em 0 .6em;gap:4px 6px}
+  .fiche .infos span{font-size:.62rem;padding:2px 8px}
+  .encart{padding:6px 10px;margin:.2em 0 .6em}
+  .encart b{font-size:.85rem} .encart p{font-size:11px}
+  /* illustrations, atelier, portrait */
+  .galerie{gap:3vw;margin-top:0}
+  .cadre{padding:6px}
+  .cadre img,.cadre.a-venir div{height:52vh}
+  .album-livre .livre-3d img{height:54vh}
+  .album-livre .cadre-titre{margin-top:6px}
+  .etiquette{font-size:.72rem;padding:2px 7px}
+  .spirale{left:-7px;width:14px;background-size:14px 11px}
+  .cadre-titre{font-size:1rem;margin-top:3px}
+  .cadre-voir{font-size:.68rem}
+  .deux{gap:5vw}
+  .deux .illus,.portrait-a-venir{max-height:76vh}
+  .portrait{height:80vh}
+  .atelier-photo{margin:0;width:min(96vw,calc(96vh * 1.875))}
+  .atelier-texte{left:3.5%;top:4%;width:37%}
+  .atelier-parchemin{border-width:15px 10px 24px 38px}
+  .atelier-parchemin .sur-titre{font-size:.72rem}
+  .atelier-parchemin h2{font-size:1.1rem}
+  .atelier-parchemin p{font-size:9.5px;line-height:1.28}
+  .atelier-parchemin .main{font-size:.8rem}
+  .main{font-size:1.25rem}
+  /* fin */
+  .fin-texte{top:8vh}
+  .fin-texte h2{font-size:clamp(1.9rem,12vh,2.8rem)}
+  .fin-texte p{font-size:12px;margin-top:.4em}
+  .fin-texte{top:4vh;width:58vw}
+  .fin-texte h2{font-size:clamp(1.6rem,10vh,2.4rem)}
+  .contact{gap:6px;padding:9px;margin-top:6px}
+  .contact input,.contact textarea{font-size:12px;padding:5px 8px}
+  .contact textarea{min-height:46px}
+  .form-msg{font-size:11px}
+  .fleche{width:38px;height:38px;margin-top:-19px;font-size:22px}
+}
+</style>
 </head>
 <body>
 
-<!-- BOUTON FLOTTANT (plein écran) -->
-<button id="btn-toggle-fullscreen" class="floating-btn btn-fullscreen" type="button" aria-label="Plein écran">
-  <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-  </svg>
-  <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
-  </svg>
+<div id="tournez" aria-hidden="true">
+  <div class="tz-tel"><span></span></div>
+  <p class="tz-titre">Tournez votre téléphone</p>
+  <p class="tz-sous">Ce site se lit à l'horizontale</p>
+</div>
+
+<!-- retour au site de Luc (en haut à gauche) et plein écran (en haut à droite), comme sur toutes les pages -->
+<a id="bandeRetour" href="https://lucbenart.fr/" target="_top">‹&nbsp; Le site de Luc Bénart</a>
+<button id="btnPleinEcran" type="button" aria-label="Plein écran">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
 </button>
 
-<div class="body">
-<h1>Projet de <span>LIVRE</span> pour enfant</h1>
-<h2 class="desk">Au profit de l'association Handiane</h2>
-<h2 class="mobile">Au profit de<br>l'association Handiane</h2>
-<h2><span>UNE HISTOIRE DU TONNERRE</span>par Luc Bénart</h2>
-<p>Pour grandir, les enfants ont besoin de développer leur imagination !<br/>Quoi de mieux qu'un livre pour les emmener dans un univers merveilleux ?</p>
-</div>    
+<header id="entete">
+  <a class="marque" href="#accueil">
+    <img class="logo" src="images/logo-luc-benart-auteur.webp" alt="Luc Bénart, auteur et illustrateur" width="900" height="305">
+  </a>
+  <nav id="menu" aria-label="Navigation">
+    <a href="#accueil">Accueil</a><a href="#livres">Mes livres</a><a href="#illustrations">Illustrations</a><a href="#atelier">Mon atelier</a><a href="#auteur">Qui suis-je ?</a><a href="#fin">Contact</a>
+  </nav>
+  <div id="progression"><span></span></div>
+</header>
 
-<br><br>
-<div class="responsive-wrapper" style="all: none;">
-	<div class="page-title" style="text-align: center;">
-		<h1 style="text-align: center;">Une histoire du tonnerre</h1>
-	</div>
-	<div class="magazine-layout">
-		<div class="magazine-column">
-			<article class="article">
-				<h2 class="article-title article-title--large">
-					<a class="article-link">Inspirée par le personnage emblématique du <mark class="mark mark--primary">Petit Prince de Saint-Exupéry</mark>, cette aventure nous invite à explorer les mystères du monde et à trouver des réponses aux questions profondes qui nous habitent.</a>
-				</h2>
-				<div class="article-excerpt">
-					<p>L'histoire retrace les péripéties de Baltazar et de son fidèle chien Pilepoil, tous deux partis à la recherche de l'origine du tonnerre, des éclairs et de la foudre. Leur quête les mène à travers un univers enchanteur, peuplé d'objets fantastiques et d'animaux fabuleux !</p>
-					<p><b>"Une histoire du tonnerre"</b> est un projet ambitieux qui vise à éveiller les jeunes esprits à la recherche scientifique.</p>
-				</div>
+<main id="piste">
 
-			</article>
-			<article class="article" style="text-align: left;">
-				<h2 class="article-title article-title--medium" style="text-align: left;">
-					<a class="article-link" style="text-align: left;">Cette approche évoque les fondements mêmes de la méthode scientifique.</a>
-				</h2>
-				<div class="article-creditation" style="text-align: left;">
-					<p>Encourageons les enfants à développer leur goût pour les sciences !</p><p>Pourquoi est-il crucial de susciter cette passion dès le plus jeune âge ?</p><p>Les sciences sont l'essence de la croissance. Chaque jour, l'enfant adopte une véritable démarche expérimentale : découvertes, essais, répétitions, vérifications et conclusions.<br><br>Il s'interroge, expérimente, déduit, prévoit et, peu à peu, apprend à anticiper les phénomènes de son environnement, devenant ainsi de plus en plus autonome pour appréhender et découvrir le monde.</p> 
-				</div>
-			</article>
-		</div>
-		<div class="magazine-column" style="text-align: left;overflow-x: hidden;overflow-y: hidden;">
-			<article class="article" style="text-align: left;overflow-x: hidden;overflow-y: hidden;">
-				<figure class="article-img" style="justify-content: center;overflow-x: hidden;overflow-y: hidden;">
- 					
-					
-		<iframe
-  class="inlineFrame"
-  width="295"
-  height="530"
-  src="https://cdpn.io/pen/debug/dyjVWQN" title="Le livre animé" loading="lazy" style="overflow-x: hidden;overflow-y: hidden;">
-</iframe>			
-					
-				<div class="noFrame"><img alt="" loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEig6CsWTLVwhs8ZFT4zmNtcETArva1XW4D_UdoEA_12lKdfFSy9UTT-WdlMDAkkbvAWf56Lmc6Vjplydg_DO7YjRcEA4yLSWyLdan37FXf9_gtdtCddtnbZp5GTG9v1HvrSsPfUe-pjkDp3qipf1aWNYdMJQCv0fjIP32YyDrBKRVo_27SptV5e0LEc=s713" />
- 							</div>
-				</figure>
-				<h2 class="article-title article-title--medium" style="text-align: left;">
-					<a class="article-link" style="text-align: left;">  </a>
-				</h2>
-				<div class="article-excerpt" style="text-align: left;">
-					<p></p>
+<!-- ================= 1. ACCUEIL ================= -->
+<section class="panneau cran" id="accueil" data-section="accueil">
+  <img class="fond" src="images/accueil-paysage.webp" alt="">
+  <img class="vigne" src="images/vigne-coin-haut-droit.webp" alt="">
+  <!-- le dirigeable de Baltazar, qui vole vers le titre -->
+  <div class="dirigeable"><img src="images/dirigeable-tonnerre.webp" alt="Le dirigeable-bateau de Baltazar et Pilepoil, entouré d'éclairs"></div>
+  <div class="accroche">
+    <h1><span>Des histoires,</span><span>des dessins,</span><span>des mondes à découvrir.</span></h1>
+    <p class="accroche-texte"><img src="images/sous-titre-bienvenue.webp" alt="Bienvenue dans mon univers, où l'imagination prend son envol et les dessins racontent des histoires…" width="1000" height="248"></p>
+    <a class="parchemin" href="#livres">Découvrir mon univers <span>›</span></a>
+  </div>
+</section>
 
-<blockquote>
-  <p style="font-style: italic;">La science forge l'intelligence en mariant l'imagination à la réalité, l'intuition à la logique, l'abstrait au concret, les mains à l’esprit.</p>
-</blockquote>
-			<p style="text-align: left;">Luc Bénart</p>
-				<br>
-				<figure class="article-img">
-					<img alt="" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisPiJ2TzyhMXf7X2Vc3apy64KNeeTnQgNu2Gc2TDW9odYlBaIELh_iafCIyiwbe_OJ0mr1bf_S5w_sZ0rpKvunGcovaf6hWlzD3oMPaBYUZ1XGgtC5NcVcnvXoNqv4mpfasimT3HkVBXpcgpCJZh6ZfB923xkRfE-AY3r_NRn4NqQZyGlkYLyvGrhBUrc/s2362/img-2-site-campagne.jpg" />
-				</figure>					
-					
-					
-				</div>
-			</article>
-		</div>
-
-		<div class="magazine-column">
-			<article class="article">
-
-				<h2 class="article-title article-title--small">
-					<p class="article-link">Ce livre est bien plus qu'un simple récit.</p>
-				</h2>
-				<div class="article-creditation">
-					<p>C'est une ode à la générosité et à la collaboration. L'auteur, en cédant ses droits à notre association, a fait le choix altruiste de transformer chaque page tournée en une opportunité de changer positivement la vie des enfants.</p>
-						<br>
-				<figure class="article-img">
-					<img alt="" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiOoDq-ptjzW8y7e5g2PZE62671wMA2nuaC2yJ4x997OsbmQuJ9VuwjoZXWEhv5w-zwzvYqQ9rHQxQwgdNoNOL_FrmyEiAWKNKC_7ueaAuze4uNamZm6tc_KlztaonNj3KCumWg9RXwuSiareWpnLSIjW1-rBpvGdR7ghjLdLPxbtlOyjYrAOmvM9AbZKg/s720/2.jpg" />
-				</figure>						
-
-						<p>Et l'histoire continue : la création de ce livre est le fruit d'un engagement bénévole des membres passionnés de notre association. Chacun d'eux a offert son expertise et son enthousiasme pour donner vie à ce projet. Chaque illustration a été minutieusement conçue pour transmettre des valeurs et des rêves.</p>
-				</div>
-			</article>
-
-				<article class="article">
-				<h2 class="article-title article-title--medium" style="text-align: left;">
-					<a class="article-link" style="text-align: left;">Qui porte le projet ?</a>
-				</h2>
-				<div class="article-excerpt" style="text-align: left;">
-					<p>L'association Handiane a mis au point un équipement équestre innovant, permettant à des enfants en situation de polyhandicap de goûter aux joies de la balade à dos d'âne et de renouer avec la nature.</p>
-				</div>
-						<br><br>					
-						<figure class="article-img">
-					<img alt="" loading="lazy" src="https://1.bp.blogspot.com/-NxYhFclHjWM/YQSkzLcLgeI/AAAAAAAAE7g/qlTprbzM3jUzESeH3RL7E5dbXVzu7e0IQCLcBGAsYHQ/s855/ilustr10.png" />
-				</figure>							
-			</article>
-		</div>
-		
-		<div class="magazine-column">
-			<article class="article">
-				<div class="article-excerpt" style="text-align: left;">
-					<p>Ce dispositif spécial, certifié matériel médical, a été élaboré en partenariat avec l'École des mines d'Alès, des kinésithérapeutes, des ergothérapeutes et des parents, dans le souhait de répondre aux exigences de la loi de 2005 sur l'égalité des droits et des chances.</p>
-		<figure class="figure">
-			<br>
-    <blockquote>
-      <p style="font-style: italic;">En accédant à des endroits jusque-là interdits aux fauteuils, c'est l'accessibilité des personnes handicapées qui progresse, dans les domaines des loisirs et du tourisme.</p>
-  </blockquote>
-		<p>Pierre Rousseau, vice-président de Tourisme et Handicap</p>
-</figure>
-					
-			<br>	
-			<div>		
-			<a href="https://codepen.io/luc-benart/debug/xxNgWPe"><img alt="" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaBrSI2O5HSuDW_HhtmkCuPeP68PNMQFGSVPIrUoHAawoNN-xueRbowVtbJ4C3WRdPwBeHdjPRSOYl_jwwUKyKjJLJtQgPIKZm4rBiuQLRMepVGvNPKR9LmlOOsNG0xnyyvRQRl0d18u8rUXfYy_YmodNgyN-xsKLY0-jrVLKUbG_iXHhfUAbR8y8-00s/s1656/vignette-video-2024.JPG"/>
-		  </a>															
-       </div>				
-				</div>
-				<div class="article-author">
-				</div>
-			</article>
-			<article class="article">
-				<h2 class="article-title article-title--medium" style="text-align: left;">
-					<a class="article-link" style="text-align: left;">À quoi va servir <mark class="mark mark--tertiary">le financement ?</mark></a>
-				</h2>
-				<div class="article-excerpt" style="background-color: #f8f3eb;text-align: left;">
-					<p>Chaque livre imprimé financera des selles pour les enfants, les bénéfices permettront aussi de développer de nouveaux équipements pour l'accès à la nature.</p>
-		<figure class="figure">
-			<br>			
-      <blockquote>
-      <p style="font-style: italic;text-align: left;">L'objectif est de permettre à chaque enfant d'accéder à cette activité, indépendamment de ses moyens financiers.</p>
-      </blockquote>
-      <figcaption>
-        <span>Nadège Balavoine, présidente d'Handiane</span>
-      </figcaption>
-    </figure>					
-				</div>
-					<br>				
-			<div style="text-align: center;">		
-			<a id="info" href="https://codepen.io/luc-benart/debug/QWRpbRE" style="text-align: center;"><button class="btn">EN SAVOIR + SUR HANDIANE</button></a>															
-      </div>		
-				
-			</div>
-			</article>
-		</div>
-	<br><br><br><br><br>	
-	</div>
-
-  <footer class="footer" style="background-color: #ddc7a1;text-align: center;">
-		   <div style="text-align: center;">
-	  					<h2 class="article-title article-title--medium" style="text-align: center;">Maintenant, nous <br><mark class="mark mark--tertiary" style="text-align: center;">faisons appel à vous, nos précieux soutiens !</mark></h2>					  
-      <p style="text-align: left;">
-    Notre campagne de financement participatif a pour but de financer l'impression d'une série de 1000 exemplaires du livre. Chaque contribution compte et devient un maillon essentiel de notre chaîne de solidarité.
-		<br><br>
-		En investissant dans cette campagne, vous misez sur l'éducation, la créativité et l’inclusion. Vous contribuez à diffuser l’idée que chaque enfant, quelle que soit sa situation, mérite une chance de rêver et de s’épanouir.<br><br>
-		Rejoignez-nous dans cette aventure extraordinaire en soutenant notre campagne de financement participatif ! Ensemble, transformons des mots en actions, des pages en opportunités, et des histoires en changements réels !<br><br>Pour en savoir plus et contribuer à notre campagne, suivez le lien ci-dessous. Merci pour votre précieux soutien !<br> 
-  </p>			 
-     </div>		
-            
-						<div class="copyRightArea" style="background-color: transparent;text-align: center;">	
-								<iframe id="haWidget" title="Campagne HelloAsso" loading="lazy" src="https://www.helloasso.com/associations/federation-handiane-france/collectes/histoire-du-tonnerre/widget-vignette" style="width: 100%; height: 500px; border: none;"></iframe>	
-    				</div> 			
-    <div class="waves">
-      <div class="wave" id="wave1"></div>
-      <div class="wave" id="wave2"></div>
-      <div class="wave" id="wave3"></div>
-      <div class="wave" id="wave4"></div>
+<!-- ================= 2. MES LIVRES ================= -->
+<section class="panneau cran papier" id="livres" data-section="livres">
+  <img class="vigne" src="images/vigne-coin-bas-gauche.webp" alt="">
+  <svg class="eclair" style="right:7vw;top:calc(var(--menu) + 8vh)" viewBox="0 0 30 60" aria-hidden="true"><path d="M18 2 L6 30 L15 30 L9 58 L26 22 L16 22 L24 2 Z" fill="#E8D46A" stroke="#59402F" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <svg class="eclair" style="right:4vw;top:calc(var(--menu) + 15vh);transform:scale(.7)" viewBox="0 0 30 60" aria-hidden="true"><path d="M18 2 L6 30 L15 30 L9 58 L26 22 L16 22 L24 2 Z" fill="#E8D46A" stroke="#59402F" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="contenu">
+    <p class="sur-titre">Deux portes vers l'imaginaire</p>
+    <h2 class="filet">Mes livres</h2>
+    <div class="livres">
+      <article class="livre">
+        <span class="livre-3d" style="--dos:#3f63a8"><img class="zoomable" src="images/couverture-histoire-du-tonnerre.webp" alt="Couverture d'Une histoire du tonnerre"></span>
+        <div>
+          <h3>Une histoire du tonnerre</h3>
+          <p>Une aventure pleine d'humour et d'inventions, au pays des nuages…</p>
+          <a class="bouton ocre" href="#tonnerre">Découvrir le livre <span>›</span></a>
+        </div>
+      </article>
+      <article class="livre">
+        <span class="livre-3d"><img class="zoomable" src="images/couverture-legende-de-vintus.webp" alt="Couverture de La légende de Vintus"></span>
+        <div>
+          <h3>La légende de Vintus</h3>
+          <p>Un conte au cœur du Coutach, entre rêve et patrimoine.</p>
+          <a class="bouton vert" href="#vintus">Découvrir le livre <span>›</span></a>
+        </div>
+      </article>
     </div>
-  </footer>
-            <div class="copyRightArea2" style="background-color: transparent; text-align: center;">
- <br>
-                        <div class="col-12 text-center" style="background-color: transparent;text-align: center;">
-  <div class="copyright-text" style="background-color: transparent;text-align: center;">
-		<p style="font-size: 16px;font-weight: bold;text-align: center;"> Association Handiane 2014-2026 <span class="particletext hearts" style="color: red;">❤</span><br>&copy; Tous droits réservés</p>
-	</div>
-           </div>
-	       </div>
+  </div>
+</section>
 
-<div id="msg-clic-droit" role="status">Le clic droit est désactivé sur ce site. Merci de votre compréhension !</div>
-<script src="script.js"></script>
+<!-- ================= 3. UNE HISTOIRE DU TONNERRE ================= -->
+<section class="panneau cran papier" id="tonnerre" data-section="livres">
+  <div class="contenu fiche">
+    <span class="livre-3d" style="--dos:#3f63a8"><img class="zoomable" src="images/couverture-histoire-du-tonnerre.webp" alt="Couverture d'Une histoire du tonnerre"></span>
+    <div>
+      <p class="sur-titre">Album jeunesse</p>
+      <h2>Une histoire du tonnerre</h2>
+      <p class="main">Avec Baltazar et son chien Pilepoil</p>
+      <p>Une aventure pleine d'humour et d'inventions, au pays des nuages et du tonnerre. Texte et dessins de Luc Bénart, à l'encre et au pastel sec.</p>
+      <div class="infos"><span>Album cartonné · 25 × 20 cm</span><span>4-6 ans, accompagné</span><span>6-10 ans, en lecture seule</span></div>
+      <div class="encart">
+        <b>Un livre au profit de l'association Handiane</b>
+        <p>L'auteur a cédé ses droits à l'association Handiane, qui met des selles adaptées à la disposition des enfants en situation de handicap.</p>
+      </div>
+      <a class="bouton" href="https://cdpn.io/pen/debug/dyWeqqj">Feuilleter la présentation <span>›</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. LA LÉGENDE DE VINTUS ================= -->
+<section class="panneau cran papier" id="vintus" data-section="livres">
+  <div class="contenu fiche">
+    <span class="livre-3d" style="--dos:#6e7340"><img class="zoomable" src="images/couverture-legende-de-vintus.webp" alt="Couverture de La légende de Vintus"></span>
+    <div>
+      <p class="sur-titre">Une légende de la vallée du Vidourle</p>
+      <h2>La légende de Vintus</h2>
+      <p class="main">Le géant du Coutach</p>
+      <p>Il y a fort longtemps vivait dans le Coutach un géant nommé Vintus. Haut de deux cannes et un pied, il courait de village en village pour rendre service : il suffisait de penser à lui pour qu'il arrive.</p>
+      <p>Mais que peut la force d'un géant quand le Vidourle en furie menace le pont de Sauve ? Quand il aime Marion, qui tient tout entière au creux de sa main ? Et quand les gens de la vallée cessent de se parler ?</p>
+      <div class="encart">
+        <b>Un livre au profit de l'association</b>
+        <p>L'auteur a cédé les droits de ce livre à l'association VINTUS Légendarium, pour de nouveaux projets de développement culturel.</p>
+      </div>
+      <a class="bouton vert" href="https://vintus.org/">La compagnie VINTUS Légendarium <span>›</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. ILLUSTRATIONS ================= -->
+<section class="panneau cran papier" id="illustrations" data-section="illustrations">
+  <div class="contenu">
+    <p class="sur-titre">Du trait à l'image</p>
+    <h2 class="filet">Illustrations</h2>
+    <div class="galerie">
+      <!-- PROVISOIRE : à remplacer par tes vrais dessins et croquis -->
+      <button type="button" class="album-livre" data-album="tonnerre"><span class="livre-3d" style="--dos:#3f63a8"><img src="images/couverture-histoire-du-tonnerre.webp" alt=""></span><span class="cadre-titre">Une histoire du tonnerre</span><span class="cadre-voir">Ouvrir l'album ›</span></button>
+      <button type="button" class="album-livre" data-album="vintus"><span class="livre-3d" style="--dos:#6e7340"><img src="images/couverture-legende-de-vintus.webp" alt=""></span><span class="cadre-titre">La légende de Vintus</span><span class="cadre-voir">Ouvrir l'album ›</span></button>
+      <button type="button" class="album-livre" data-album="croquis"><span class="livre-3d carnet"><img src="images/albums/croquis-gilgamesh.webp" alt=""><span class="spirale"></span><span class="etiquette">Carnet de croquis</span></span><span class="cadre-titre">Croquis</span><span class="cadre-voir">Gilgamesh, Enkidu… ›</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. MON ATELIER ================= -->
+<section class="panneau cran papier" id="atelier" data-section="atelier">
+  <figure class="atelier-photo">
+    <img class="zoomable" src="images/atelier-luc.webp" alt="Luc Bénart à sa table à dessin, dans son atelier, le soir" width="1600" height="853">
+    <div class="atelier-texte">
+      <div class="atelier-parchemin">
+        <p class="sur-titre">Là où les histoires commencent</p>
+        <h2>Mon atelier</h2>
+        <p>Une histoire commence parfois par un personnage, un paysage, une phrase ou un simple trait de crayon.</p>
+        <p class="main">Écrire, dessiner, recommencer…</p>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- ================= 7. QUI SUIS-JE ? ================= -->
+<section class="panneau cran papier" id="auteur" data-section="auteur">
+  <img class="fond-croquis" src="images/fond-pont-de-sauve.webp" alt="">
+  <img class="vigne" src="images/vigne-coin-haut-droit.webp" alt="" style="top:calc(var(--bande) + var(--menu) - 8px);right:-1vw;width:min(18vw,30vh)">
+  <div class="contenu deux">
+    <figure class="portrait"><img class="zoomable" src="images/portrait-luc.webp" alt="Portrait de Luc Bénart, bras croisés" width="675" height="900"></figure>
+    <div>
+      <p class="sur-titre">Derrière les histoires</p>
+      <h2>Qui suis-je ?</h2>
+      <p>Je suis Luc Bénart, auteur et illustrateur. J'aime inventer des histoires, construire des univers et donner forme aux personnages qui les habitent.</p>
+      <p>Mes livres servent aussi des causes qui me tiennent à cœur : les droits d'<i>Une histoire du tonnerre</i> vont à l'association Handiane, ceux de <i>La légende de Vintus</i> à la compagnie de géants VINTUS Légendarium.</p>
+      <a class="bouton" href="#fin">Me contacter <span>›</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. FIN : ENTREZ DANS MON HISTOIRE ================= -->
+<section class="panneau cran" id="fin" data-section="fin">
+  <img class="fond" src="images/fin-nuit-etoilee.webp" alt="">
+  <div class="fin-texte">
+    <h2>Entrez dans mon histoire…</h2>
+    <p>Pour parler d'un livre, d'une illustration ou d'un projet, écrivez-moi.</p>
+    <form class="contact" id="contactForm" novalidate>
+      <input name="nom" placeholder="Votre nom" required autocomplete="name">
+      <input name="email" type="email" placeholder="Votre e-mail" required autocomplete="email">
+      <textarea name="message" placeholder="Votre message" required></textarea>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="contact-bas">
+        <button class="bouton" type="submit">Envoyer à Luc ›</button>
+        <a class="bouton clair" href="#accueil">Revenir au début</a>
+      </div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+  <p class="signature">© Luc Bénart — Auteur &amp; illustrateur</p>
+</section>
+
+</main>
+
+<button id="flechePrec" class="fleche" type="button" aria-label="Précédent">‹</button>
+<button id="flecheSuiv" class="fleche appel" type="button" aria-label="Suivant">›</button>
+<div id="album" aria-hidden="true">
+  <img alt="">
+  <p class="album-legende"></p>
+  <button type="button" class="album-fermer" aria-label="Fermer l'album">✕</button>
+  <button type="button" class="album-prec" aria-label="Dessin précédent">‹</button>
+  <button type="button" class="album-suiv" aria-label="Dessin suivant">›</button>
+  <span class="album-num"></span>
+</div>
+<div id="loupe" aria-hidden="true"><img alt=""><button type="button" aria-label="Fermer">✕</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const piste = document.getElementById('piste');
+  const prec = document.getElementById('flechePrec'), suiv = document.getElementById('flecheSuiv');
+  const barre = document.querySelector('#progression span');
+  const auDoigt = matchMedia('(pointer: coarse)').matches;
+  const liensMenu = [...document.querySelectorAll('#menu a')];
+  const positionDe = el => el.getBoundingClientRect().left - piste.getBoundingClientRect().left + piste.scrollLeft;
+  const crans = () => [...piste.querySelectorAll('.cran')].filter(el => el.offsetParent !== null).map(el => Math.round(positionDe(el)));
+  const maxi = () => piste.scrollWidth - piste.clientWidth;
+
+  // glissement doux (ordinateur) ; au doigt, défilement natif qui se cale sur chaque écran
+  let cible = piste.scrollLeft, anim = null;
+  function glisserVers(x){
+    cible = Math.round(Math.max(0, Math.min(maxi(), x)));
+    if (auDoigt){ piste.scrollTo({left:cible, behavior:'smooth'}); return; }
+    if (anim) return;
+    const pas = () => {
+      const ecart = cible - piste.scrollLeft;
+      if (Math.abs(ecart) <= 2){ piste.scrollLeft = cible; anim = null; return; }
+      piste.scrollLeft += Math.sign(ecart) * Math.max(2, Math.abs(ecart) * .2);
+      anim = requestAnimationFrame(pas);
+    };
+    anim = requestAnimationFrame(pas);
+  }
+  function suivant(sens){
+    const x = anim ? cible : piste.scrollLeft, liste = crans();
+    const dest = sens > 0 ? liste.find(p => p > x + 8) : [...liste].reverse().find(p => p < x - 8);
+    glisserVers(dest !== undefined ? dest : (sens > 0 ? maxi() : 0));
+  }
+  const loupe = document.getElementById('loupe');
+  const albumEl = document.getElementById('album');
+  const loupeOuverte = () => loupe.classList.contains('ouverte') || albumEl.classList.contains('ouvert');
+
+  // molette : un cran = un écran entier
+  let moletteLibre = true;
+  piste.addEventListener('wheel', e => {
+    if (loupeOuverte()) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!moletteLibre || Math.abs(d) < 4) return;
+    moletteLibre = false; suivant(d > 0 ? 1 : -1);
+    setTimeout(() => moletteLibre = true, 650);
+  }, {passive:false});
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fermerLoupe();
+    if (loupeOuverte()) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+    if (['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); suivant(-1); }
+    if (e.key === 'Home') glisserVers(0);
+    if (e.key === 'End') glisserVers(maxi());
+  });
+  prec.addEventListener('click', () => suivant(-1));
+  suiv.addEventListener('click', () => suivant(1));
+
+  // liens internes : on glisse jusqu'à l'écran
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el || !piste.contains(el)) return;
+    e.preventDefault(); glisserVers(positionDe(el));
+  });
+
+  // liseré de progression, menu actif, flèches
+  const sections = [...piste.querySelectorAll('[data-section]')];
+  function majInterface(){
+    const x = piste.scrollLeft, m = maxi();
+    barre.style.width = (m > 0 ? x / m * 100 : 0) + '%';
+    prec.classList.toggle('cachee', x < 10); suiv.classList.toggle('cachee', x > m - 10);
+    if (x > 10) suiv.classList.remove('appel');
+    const milieu = x + piste.clientWidth * .4; let active = 'accueil';
+    sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
+    const cibleMenu = active === 'fin' ? 'fin' : active;
+    liensMenu.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + cibleMenu));
+  }
+  piste.addEventListener('scroll', majInterface, {passive:true});
+  addEventListener('resize', () => { majInterface(); });
+  majInterface();
+
+  // image cliquée : en grand, tout l'écran
+  const loupeImg = loupe.querySelector('img');
+  document.querySelectorAll('img.zoomable').forEach(img => img.addEventListener('click', () => {
+    loupeImg.src = img.dataset.grand || img.src; loupeImg.alt = img.alt; loupe.classList.add('ouverte'); loupe.setAttribute('aria-hidden','false');
+  }));
+  function fermerLoupe(){ loupe.classList.remove('ouverte'); loupe.setAttribute('aria-hidden','true'); }
+  loupe.addEventListener('click', fermerLoupe);
+
+  // ---------- ALBUMS DE DESSINS ----------
+  const ALBUMS = {
+    tonnerre: [
+      { src:'images/couverture-histoire-du-tonnerre.webp', legende:'Une histoire du tonnerre — la couverture' }
+    ],
+    vintus: [
+      { src:'images/albums/vintus-preparatoire-couverture.webp', legende:'Dessin préparatoire à la couverture' },
+      { src:'images/albums/vintus-couverture-avant-couleur.webp', legende:'Dessin de la couverture, avant la couleur' },
+      { src:'images/albums/vintus-neige-et-marion.webp', legende:'Dessin préparatoire de Neige et Marion' },
+      { src:'images/albums/vintus-marionnettiste-fete-sauve.webp', legende:'Vintus, marionnettiste de la fête à Sauve' },
+      { src:'images/albums/vintus-sauve-saint-hippolyte.webp', legende:'Planche de croquis : Sauve et Saint-Hippolyte-du-Fort' }
+    ],
+    croquis: [
+      { src:'images/albums/croquis-gilgamesh.webp', legende:'Gilgamesh' }
+    ]
+  };
+  const aImg = albumEl.querySelector('img'), aLeg = albumEl.querySelector('.album-legende'), aNum = albumEl.querySelector('.album-num');
+  let aListe = [], aI = 0;
+  function montrer(i){ aI = (i + aListe.length) % aListe.length; const d = aListe[aI]; aImg.src = d.src; aImg.alt = d.legende || ''; aLeg.textContent = d.legende || ''; aNum.textContent = (aI+1) + ' / ' + aListe.length; }
+  function ouvrirAlbum(nom){ aListe = ALBUMS[nom] || []; if (!aListe.length) return; albumEl.classList.toggle('seul', aListe.length < 2); montrer(0); albumEl.classList.add('ouvert'); albumEl.setAttribute('aria-hidden','false'); }
+  function fermerAlbum(){ albumEl.classList.remove('ouvert'); albumEl.setAttribute('aria-hidden','true'); }
+  document.querySelectorAll('[data-album]').forEach(b => b.addEventListener('click', () => ouvrirAlbum(b.dataset.album)));
+  albumEl.querySelector('.album-fermer').addEventListener('click', fermerAlbum);
+  albumEl.querySelector('.album-prec').addEventListener('click', () => montrer(aI-1));
+  albumEl.querySelector('.album-suiv').addEventListener('click', () => montrer(aI+1));
+  albumEl.addEventListener('click', e => { if (e.target === albumEl) fermerAlbum(); });
+  document.addEventListener('keydown', e => { if (!albumEl.classList.contains('ouvert')) return;
+    if (e.key === 'Escape') fermerAlbum(); if (e.key === 'ArrowRight') montrer(aI+1); if (e.key === 'ArrowLeft') montrer(aI-1); });
+  let moletteAlbum = true;
+  albumEl.addEventListener('wheel', e => { e.preventDefault(); if (!moletteAlbum || aListe.length < 2) return; moletteAlbum = false; montrer(aI + ((e.deltaY || e.deltaX) > 0 ? 1 : -1)); setTimeout(() => moletteAlbum = true, 450); }, {passive:false});
+  let tx = null;
+  albumEl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  albumEl.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40 && aListe.length > 1) montrer(aI + (dx < 0 ? 1 : -1)); tx = null; });
+
+  // ---------- FORMULAIRE DE CONTACT (Web3Forms ; secours : messagerie) ----------
+  const WEB3FORMS_CLE = '469200a3-5dfa-4a31-b64d-63197b385637', EMAIL_CONTACT = 'contact@lucbenart.fr';
+  const form = document.getElementById('contactForm'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const f = form, btn = f.querySelector('button[type=submit]');
+    msg.classList.remove('err');
+    if (!f.nom.value.trim() || !f.email.value.trim() || !f.message.value.trim()){ msg.classList.add('err'); msg.textContent = 'Merci de remplir votre nom, votre e-mail et votre message.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){ msg.classList.add('err'); msg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+    if (f.botcheck.checked) return;
+    const viaMessagerie = () => { memoriser();
+      location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Depuis la page auteur')}&body=${encodeURIComponent(`Nom : ${f.nom.value}\nE-mail : ${f.email.value}\n\n${f.message.value}`)}`; };
+    btn.disabled = true; msg.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body: JSON.stringify({ access_key: WEB3FORMS_CLE, subject: 'Message depuis la page auteur — ' + f.nom.value, from_name: 'Site Luc Bénart — auteur jeunesse',
+          Nom: f.nom.value, email: f.email.value, Message: f.message.value, botcheck: '' }) });
+      const res = await r.json();
+      if (r.ok && res.success){ f.reset(); msg.textContent = 'Merci ! Votre message est bien parti, je vous réponds rapidement.'; }
+      else throw new Error(res.message || 'erreur');
+    } catch(err){
+      msg.classList.add('err');
+      msg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="mailSecours" style="color:inherit">Envoyer plutôt par votre messagerie</a>.';
+      document.getElementById('mailSecours').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
+    } finally { btn.disabled = false; }
+  });
+
+  // plein écran
+  document.getElementById('btnPleinEcran').addEventListener('click', () => {
+    const d = document, el = d.documentElement;
+    try {
+      if (!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } catch(err){}
+  });
+
+  // retour exactement à l'endroit quitté (lien sortant, messagerie…)
+  const CLE_POS = 'auteur-position';
+  const memoriser = () => { try { sessionStorage.setItem(CLE_POS, JSON.stringify({x:piste.scrollLeft, t:Date.now()})); } catch(err){} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href'); if (h.startsWith('#') || a.id === 'bandeRetour') return;
+    memoriser();
+  }, true);
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_POS) || 'null');
+    if (p && Date.now() - p.t < 3*3600*1000){
+      const remettre = () => { piste.style.scrollSnapType = 'none'; piste.scrollLeft = p.x; cible = p.x; majInterface(); setTimeout(() => piste.style.scrollSnapType = '', 300); };
+      remettre(); addEventListener('load', remettre);
+    }
+    sessionStorage.removeItem(CLE_POS);
+  } catch(err){}
+
+  // clic droit : message courtois
+  const toastEl = document.getElementById('toast'); let toastT;
+  document.addEventListener('contextmenu', e => { e.preventDefault(); toastEl.textContent = 'Le clic droit est désactivé sur ce site. Merci de votre compréhension !'; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); });
+})();
+</script>
 </body>
 </html>
