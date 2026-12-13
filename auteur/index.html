@@ -15,7 +15,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/charm/charm.css">
 <style>
 /* =========================================================
-   LUC BÉNART — AUTEUR JEUNESSE — V21 (campagne HelloAsso sur la fiche du Tonnerre)
+   LUC BÉNART — AUTEUR JEUNESSE — V22 (fiches des livres résumées sur téléphone)
    Charte aquarelle : papier crème, vigne, Alegreya / Lora / Caveat
    Panorama horizontal, un écran entier à la fois (mêmes repères que les pages pilote et conférences)
    ========================================================= */
@@ -157,6 +157,8 @@ p{font-size:clamp(.95rem,1.15vw,1.08rem);line-height:1.65;margin-bottom:.8em}
 .encart .jauge-texte{font-size:.85rem;margin:0}
 .encart .jauge-texte b{display:inline;font:700 1rem/1 var(--f-titre);color:var(--rouge)}
 .boutons{display:flex;gap:10px;flex-wrap:wrap}
+
+.court{display:none}
 
 /* ---------- 5. ILLUSTRATIONS ---------- */
 #illustrations .contenu{text-align:center}
@@ -305,7 +307,13 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   #livres .vigne{width:26vh}
   /* fiches */
   .fiche{gap:5vw}
-  .fiche .livre-3d img{height:76vh}
+  .fiche .livre-3d img{height:70vh}
+  /* fiches des livres sur téléphone : textes résumés, livre remonté pour qu'il tienne entier */
+  .long{display:none} .court{display:inline}
+  .fiche{align-items:center}
+  .fiche .livre-3d{align-self:start;margin-top:4vh}
+  .fiche h2{margin-bottom:.1em}
+  .fiche .main{margin-bottom:.3em}
   .fiche .infos{margin:.2em 0 .6em;gap:4px 6px}
   .fiche .infos span{font-size:.62rem;padding:2px 8px}
   .encart{padding:6px 10px;margin:.2em 0 .6em}
@@ -423,11 +431,11 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       <p class="sur-titre">Album jeunesse</p>
       <h2>Une histoire du tonnerre</h2>
       <p class="main">Avec Baltazar et son chien Pilepoil</p>
-      <p>Une aventure pleine d'humour et d'inventions, au pays des nuages et du tonnerre. Texte et dessins de Luc Bénart, à l'encre et au pastel sec.</p>
-      <div class="infos"><span>Album cartonné · 25 × 20 cm</span><span>4-6 ans, accompagné</span><span>6-10 ans, en lecture seule</span></div>
+      <p><span class="long">Une aventure pleine d'humour et d'inventions, au pays des nuages et du tonnerre. Texte et dessins de Luc Bénart, à l'encre et au pastel sec.</span><span class="court">Une aventure pleine d'humour au pays des nuages et du tonnerre, dessinée à l'encre et au pastel sec.</span></p>
+      <div class="infos"><span>Album cartonné · 25 × 20 cm</span><span class="long">4-6 ans, accompagné</span><span class="long">6-10 ans, en lecture seule</span><span class="court">De 4 à 10 ans</span></div>
       <div class="encart campagne">
         <b>Aidez ce livre à voir le jour</b>
-        <p>Ses droits sont cédés à l'association Handiane, qui met des selles adaptées à la disposition des enfants en situation de handicap. La campagne finance une première impression de 1 000 exemplaires.</p>
+        <p><span class="long">Ses droits sont cédés à l'association Handiane, qui met des selles adaptées à la disposition des enfants en situation de handicap. La campagne finance une première impression de 1 000 exemplaires.</span><span class="court">Droits cédés à l'association Handiane : la campagne finance l'impression de 1 000 exemplaires.</span></p>
         <!-- MONTANTS DE LA CAMPAGNE : à mettre à jour ici -->
         <div class="jauge" data-recolte="680" data-objectif="4000"><span></span></div>
         <p class="jauge-texte"><b>680 €</b> récoltés sur 4 000 €</p>
@@ -448,11 +456,11 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       <p class="sur-titre">Une légende de la vallée du Vidourle</p>
       <h2>La légende de Vintus</h2>
       <p class="main">Le géant du Coutach</p>
-      <p>Il y a fort longtemps vivait dans le Coutach un géant nommé Vintus. Haut de deux cannes et un pied, il courait de village en village pour rendre service : il suffisait de penser à lui pour qu'il arrive.</p>
-      <p>Mais que peut la force d'un géant quand le Vidourle en furie menace le pont de Sauve ? Quand il aime Marion, qui tient tout entière au creux de sa main ? Et quand les gens de la vallée cessent de se parler ?</p>
+      <p><span class="long">Il y a fort longtemps vivait dans le Coutach un géant nommé Vintus. Haut de deux cannes et un pied, il courait de village en village pour rendre service : il suffisait de penser à lui pour qu'il arrive.</span><span class="court">Il y a fort longtemps vivait dans le Coutach un géant, Vintus : il suffisait de penser à lui pour qu'il vienne rendre service.</span></p>
+      <p><span class="long">Mais que peut la force d'un géant quand le Vidourle en furie menace le pont de Sauve ? Quand il aime Marion, qui tient tout entière au creux de sa main ? Et quand les gens de la vallée cessent de se parler ?</span><span class="court">Mais que peut sa force quand le Vidourle menace le pont de Sauve, ou quand il aime Marion, qui tient au creux de sa main ?</span></p>
       <div class="encart">
         <b>Un livre au profit de l'association</b>
-        <p>L'auteur a cédé les droits de ce livre à l'association VINTUS Légendarium, pour de nouveaux projets de développement culturel.</p>
+        <p><span class="long">L'auteur a cédé les droits de ce livre à l'association VINTUS Légendarium, pour de nouveaux projets de développement culturel.</span><span class="court">Droits cédés à VINTUS Légendarium, pour ses projets culturels.</span></p>
       </div>
       <a class="bouton vert" href="https://vintus.org/">La compagnie VINTUS Légendarium <span>›</span></a>
     </div>
