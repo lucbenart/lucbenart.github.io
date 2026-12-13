@@ -305,7 +305,7 @@ a{color:inherit;text-decoration:none}
 .visite-retour{display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:30px;border:1px solid var(--cyan);
   color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
   box-shadow:0 0 10px rgba(0,234,255,.35)}
-.visite-retour:hover{background:var(--cyan);color:#00141a}
+.visite-retour:hover,.visite-retour.appuye{background:var(--cyan);color:#00141a}
 .visite-titre{flex:1;min-width:0;font-family:Rajdhani,Montserrat,sans-serif;font-size:16px;font-weight:700;letter-spacing:.08em;
   text-transform:uppercase;color:#cfe9ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .visite-seule{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8fb2bb;white-space:nowrap}
@@ -941,7 +941,15 @@ a{color:inherit;text-decoration:none}
 
   function mode(nom){
     app.classList.remove('mode-entree','mode-accueil','mode-activite','mode-detail','mode-explo','mode-contact','mode-visite');
-    if (nom !== 'visite' && cadreCharge) { chargerCadre('about:blank'); cadreCharge = false; }
+    if (nom !== 'visite' && cadreCharge) {
+      cadreCharge = false;
+      /* le site visité est d'abord caché tout de suite, puis déchargé une fois l'accueil affiché :
+         décharger une page lourde (animations, grandes images) prenait du temps et retardait le retour */
+      var cv = document.getElementById('visiteCadre'); cv.style.visibility = 'hidden';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){
+        if (!cadreCharge){ chargerCadre('about:blank'); cv.style.visibility = ''; }
+      }, 350); }); });
+    }
     app.classList.add('mode-' + nom);
   }
 
@@ -1058,10 +1066,19 @@ a{color:inherit;text-decoration:none}
   }
   /* « Retour sur le site de Luc » : si on est parti du site visité vers une autre page (blog, album photo…),
      on revient d'abord sur ce site, exactement à l'endroit quitté (le site s'en souvient) */
-  document.getElementById('visiteRetour').addEventListener('click', function(){
+  /* réagit dès que le doigt ou la souris appuie (sans attendre le relâchement), et ignore les clics répétés */
+  var retourVerrou = 0;
+  function actionRetour(e){
+    if (e) e.preventDefault();
+    var t = Date.now(); if (t - retourVerrou < 900) return; retourVerrou = t;
+    var b = document.getElementById('visiteRetour'); b.classList.add('appuye'); setTimeout(function(){ b.classList.remove('appuye'); }, 400);
     if (pagesInternes > 0 && urlVisite){ pagesInternes = 0; chargerCadre(urlVisite); return; }
     fermerVisite();
-  });
+  }
+  document.getElementById('visiteRetour').addEventListener('pointerdown', actionRetour);
+  document.getElementById('visiteRetour').addEventListener('click', function(e){ e.preventDefault(); if (Date.now() - retourVerrou > 900) actionRetour(e); });
+  /* juste après un retour, on n'ouvre rien par erreur sous le doigt (2e clic « pour être sûr ») */
+  app.addEventListener('click', function(e){ if (Date.now() - retourVerrou < 700 && !e.target.closest('#visiteRetour')){ e.stopPropagation(); e.preventDefault(); } }, true);
   /* Si un site visité renvoie vers lucbenart.fr (son propre bouton « Retour »), on ferme simplement la visite */
   window.addEventListener('message', function(e){
     if (e.data === 'lucbenart-fermer-visite' && app.classList.contains('mode-visite')) fermerVisite();
