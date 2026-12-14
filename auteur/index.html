@@ -15,7 +15,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/charm/charm.css">
 <style>
 /* =========================================================
-   LUC BÉNART — AUTEUR JEUNESSE — V25 (téléphone : logo sur l'accueil, « Retour » en haut à droite ; boutons masqués sur les albums)
+   LUC BÉNART — AUTEUR JEUNESSE — V31 (téléphone : barre noire fine en haut avec « Retour » et plein écran en beige)
    Charte aquarelle : papier crème, vigne, Alegreya / Lora / Caveat
    Panorama horizontal, un écran entier à la fois (mêmes repères que les pages pilote et conférences)
    ========================================================= */
@@ -32,6 +32,8 @@ html,body{height:100%;overflow:hidden;background:var(--papier);scrollbar-width:n
 body{font-family:var(--f-texte);color:var(--encre);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
 img{display:block;max-width:100%}
 a{color:inherit}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- repères communs à toutes les pages ---------- */
@@ -277,17 +279,17 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
    TÉLÉPHONE À L'HORIZONTALE : pas de menu (juste le liseré), retour et plein écran en petits boutons
    ========================================================= */
 @media (orientation: landscape) and (max-height: 500px){
-  :root,.dans-cadre{--bande:0px;--menu:0px}
+  :root{--bande:26px;--menu:0px} .dans-cadre{--bande:0px}
   #entete{height:3px;padding:0;background:none;border:0;backdrop-filter:none}
   #entete .marque,#menu{display:none}
   #progression{top:0;bottom:auto;height:3px}
-  /* retour : en haut à droite, à côté du plein écran, juste « Retour » (le logo occupe le haut à gauche) */
-  #bandeRetour{top:6px;left:auto;right:calc(max(8px,env(safe-area-inset-right)) + 40px);height:32px;padding:0 12px;border-radius:30px;font-size:.62rem;background:rgba(29,20,14,.8)}
+  /* barre noire fine en haut, comme sur l'ordinateur : « ‹ Retour » et plein écran en beige */
+  #bandeRetour{padding:0 max(14px,env(safe-area-inset-left));font-size:.66rem;color:#f3e6cc}
   .r-long{display:none} .r-court{display:inline}
-  .logo-mobile{display:block;position:absolute;z-index:3;top:8px;left:max(10px,env(safe-area-inset-left));height:19vh;max-height:78px;width:auto;pointer-events:none}
-  #btnPleinEcran{top:6px;right:max(8px,env(safe-area-inset-right));width:32px;height:32px}
-  #btnPleinEcran svg{width:17px;height:17px}
-  .panneau{padding:38px 7vw 10px}
+  .logo-mobile{display:block;position:absolute;z-index:3;top:6px;left:max(10px,env(safe-area-inset-left));height:17vh;max-height:66px;width:auto;pointer-events:none}
+  #btnPleinEcran{top:2px;right:max(10px,env(safe-area-inset-right));width:22px;height:22px;border:0;background:none;color:#f3e6cc}
+  #btnPleinEcran svg{width:15px;height:15px}
+  .panneau{padding:10px 7vw 8px}
   .papier::after{inset:6px}
   p{font-size:12.5px;line-height:1.45;margin-bottom:.55em}
   h2{font-size:1.6rem} h3{font-size:1.2rem}
@@ -295,10 +297,10 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   .bouton{padding:6px 12px;font-size:.75rem}
   /* accueil */
   #accueil .vigne{top:-6px;width:24vh}
-  .accroche{margin:21vh 0 0 6vw;max-width:48vw}
-  .accroche h1{font-size:clamp(1.5rem,9vh,2.3rem);margin-bottom:.3em}
+  .accroche{margin:19vh 0 0 6vw;max-width:48vw}
+  .accroche h1{font-size:clamp(1.4rem,8.3vh,2.1rem);margin-bottom:.25em}
   .accroche-texte{margin:0 0 .8em 1.4em;width:min(250px,30vw)}
-  .parchemin{font-size:.8rem;width:215px;margin-left:1.2em}
+  .parchemin{font-size:.55rem;width:118px;margin-left:1.6em;gap:4px}
   .accroche p{max-width:40vw}
   .dirigeable{top:5vh;height:62vh;left:calc(66vw - 21.4vh)}
   /* livres */
@@ -340,7 +342,7 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   .deux{gap:5vw}
   .deux .illus,.portrait-a-venir{max-height:76vh}
   .portrait{height:80vh}
-  .atelier-photo{margin:0;width:min(96vw,calc(96vh * 1.875))}
+  .atelier-photo{margin:0;width:min(96vw,calc((100vh - var(--bande)) * .95 * 1.875))}
   .atelier-texte{left:3.5%;top:4%;width:37%}
   .atelier-parchemin{border-width:15px 10px 24px 38px}
   .atelier-parchemin .sur-titre{font-size:.72rem}
@@ -484,7 +486,7 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       <!-- PROVISOIRE : à remplacer par tes vrais dessins et croquis -->
       <button type="button" class="album-livre" data-album="tonnerre"><span class="livre-3d" style="--dos:#3f63a8"><img src="images/couverture-histoire-du-tonnerre.webp" alt=""></span><span class="cadre-titre">Une histoire du tonnerre</span><span class="cadre-voir">Ouvrir l'album ›</span></button>
       <button type="button" class="album-livre" data-album="vintus"><span class="livre-3d" style="--dos:#6e7340"><img src="images/couverture-legende-de-vintus.webp" alt=""></span><span class="cadre-titre">La légende de Vintus</span><span class="cadre-voir">Ouvrir l'album ›</span></button>
-      <button type="button" class="album-livre" data-album="croquis"><span class="livre-3d carnet"><img src="images/albums/croquis-gilgamesh.webp" alt=""><span class="spirale"></span><span class="etiquette">Carnet de croquis</span></span><span class="cadre-titre">Croquis</span><span class="cadre-voir">Gilgamesh, guerrier géant… ›</span></button>
+      <button type="button" class="album-livre" data-album="croquis"><span class="livre-3d carnet"><img src="images/albums/croquis-gilgamesh.webp" alt=""><span class="spirale"></span><span class="etiquette">Carnet de croquis</span></span><span class="cadre-titre">Croquis</span><span class="cadre-voir">Ouvrir l'album ›</span></button>
     </div>
   </div>
 </section>
@@ -650,6 +652,7 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       { src:'images/albums/tonnerre-aventures-baltazar.webp', legende:'Les aventures de Baltazar' },
       { src:'images/albums/tonnerre-prepare-le-voyage.webp', legende:'Baltazar et Pile-Poil préparent le voyage' },
       { src:'images/albums/tonnerre-maison-arbre.webp', legende:'La maison-arbre' },
+      { src:'images/albums/tonnerre-foret-tropicale.webp', legende:'Planche technique : Baltazar et Pile-Poil en forêt tropicale' },
       { src:'images/albums/tonnerre-fin-du-reve.webp', legende:'Baltazar : la fin du rêve, retour à la réalité' }
     ],
     vintus: [
@@ -665,11 +668,14 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       { src:'images/albums/vintus-sauve-saint-hippolyte.webp', legende:'Planche de croquis : Sauve et Saint-Hippolyte-du-Fort' }
     ],
     croquis: [
-      { src:'images/albums/croquis-gilgamesh.webp', legende:'Gilgamesh' },
+      { src:'images/albums/croquis-gilgamesh.webp', legende:'Guerrier' },
+      { src:'images/albums/croquis-portrait-guerrier.webp', legende:'Portrait de guerrier, de trois-quarts et de face' },
       { src:'images/albums/croquis-guerrier-geant.webp', legende:'Croquis de guerrier géant' },
       { src:'images/albums/croquis-guerrier-geant-plan-couleur.webp', legende:'Essai : guerrier géant (couleur numérique)' },
       { src:'images/albums/croquis-guerrier-geant-mis-en-scene.webp', legende:'Essai : guerrier géant (couleur numérique, mis en scène)' },
-      { src:'images/albums/croquis-grand-pecheur-parade.webp', legende:'Le grand pêcheur : parade imaginaire au Moyen Âge' }
+      { src:'images/albums/croquis-guerrier-geant-trois-vues.webp', legende:'Essai : guerrier géant de dos, de face et de trois-quarts' },
+      { src:'images/albums/croquis-grand-pecheur-parade.webp', legende:'Le grand pêcheur : parade imaginaire au Moyen Âge' },
+      { src:'images/albums/croquis-planche-etude-viking.webp', legende:'Planche d\'étude : Viking' }
     ]
   };
   const aImg = albumEl.querySelector('img'), aLeg = albumEl.querySelector('.album-legende'), aNum = albumEl.querySelector('.album-num');
