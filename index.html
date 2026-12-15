@@ -315,28 +315,32 @@ a{color:inherit;text-decoration:none}
 .mode-activite .accueil{opacity:0!important;pointer-events:none!important}
 .visite iframe{flex:1;width:100%;border:0;background:#000}
 @media (max-width:600px){.visite-titre{display:none}.visite-barre{justify-content:space-between}}
-/* V37 — téléphone à l'horizontale : une barre noire fine au-dessus du site visité (elle ne cache plus rien),
-   « ← Retour » à gauche et le plein écran à droite, la couleur du texte assortie à la page visitée */
+/* V40 — sur ordinateur comme sur téléphone : une barre noire fine au-dessus du site visité,
+   « ← Retour » à gauche et le plein écran à droite, dans la couleur de la page visitée (plus de boutons cyan) */
+.visite{--vcoul:var(--cyan)}
+.visite[data-site="webmaster"]{--vcoul:#f2d23c}
+.visite[data-site="geants"]{--vcoul:#d8b46a}
+.visite[data-site="auteur"]{--vcoul:#f3e6cc}
+.visite[data-site="pilote"]{--vcoul:#ff4a3d}
+.visite[data-site="cafe-racer"]{--vcoul:#ff8c00}
+.visite[data-site="conferences"]{--vcoul:var(--cyan)}
+.visite[data-site="benevolat"]{--vcoul:#5fd38a}
+.visite-barre{height:30px;padding:0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  justify-content:space-between;background:#0d0d0f;border:0;box-shadow:none}
+.visite[data-site="auteur"] .visite-barre{background:#1d140e}
+.visite-titre,.vr-long{display:none}
+.visite-retour,.visite-seule{background:none;border:0;border-radius:0;box-shadow:none;color:var(--vcoul)}
+.visite-retour{padding:0;font-size:11.5px;gap:7px;letter-spacing:.18em}
+.visite-retour:hover,.visite-retour.appuye{background:none;color:#fff}
+.visite-seule{width:26px;height:26px;padding:0;font-size:0;display:flex;align-items:center;justify-content:center}
+.visite-seule:hover{color:#fff}
+/* icône dessinée : elle prend la couleur de la page */
+.visite-seule::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (orientation:landscape) and (max-height:500px){
-  .visite{--vcoul:var(--cyan)}
-  .visite[data-site="webmaster"]{--vcoul:#f2d23c}
-  .visite[data-site="geants"]{--vcoul:#d8b46a}
-  .visite[data-site="auteur"]{--vcoul:#f3e6cc}
-  .visite[data-site="pilote"]{--vcoul:#ff4a3d}
-  .visite[data-site="cafe-racer"]{--vcoul:#ff8a3d}
-  .visite[data-site="conferences"]{--vcoul:var(--cyan)}
-  .visite[data-site="benevolat"]{--vcoul:#5fd38a}
-  .visite-barre{height:26px;padding:0 max(12px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
-    justify-content:space-between;background:#0d0d0f;border:0;box-shadow:none}
-  .visite[data-site="auteur"] .visite-barre{background:#1d140e}
-  .visite-titre,.vr-long{display:none}
-  .visite-retour,.visite-seule{background:none;border:0;box-shadow:none;color:var(--vcoul)}
-  .visite-retour{padding:0;font-size:10.5px;gap:6px;letter-spacing:.16em}
-  .visite-retour:hover,.visite-retour.appuye{background:none;color:#fff}
-  .visite-seule{width:24px;height:24px;padding:0;font-size:0;display:flex;align-items:center;justify-content:center}
-  /* icône dessinée (le caractère ⛶ s'affichait dans sa propre couleur sur certains téléphones) : elle prend la couleur de la page */
-  .visite-seule::before{content:"";width:15px;height:15px;background:currentColor;
-    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6'/%3E%3C/svg%3E") center/contain no-repeat}
+  .visite-barre{height:26px;padding:0 max(12px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left))}
+  .visite-retour{font-size:10.5px;gap:6px;letter-spacing:.16em}
+  .visite-seule{width:24px;height:24px}
+  .visite-seule::before{width:15px;height:15px}
 }
 
 /* ============ MESSAGE CLIC DROIT ============ */
