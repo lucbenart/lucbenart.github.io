@@ -1,1332 +1,718 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « 10 cartes » - V31 (images hébergées dans GitHub, dossier images/)
-     Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<script>/* Page ouverte dans son propre cadre de visite : on n'affiche rien (elle ferme aussitôt la visite) */
-try { if (window.self !== window.top) document.documentElement.className += ' dans-cadre'; } catch (e) {}</script>
-<style>.dans-cadre body{visibility:hidden!important}</style>
-
-<!-- Référencement -->
-<title>Luc Bénart – Géants, auteur jeunesse, moto et conférences</title>
-<meta name="description" content="Luc Bénart, à Saint-Hippolyte-du-Fort (Gard) : fabricant de géants, auteur jeunesse, pilote moto, conférencier scientifique et webmaster.">
-<meta name="author" content="Luc Bénart">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://lucbenart.fr/">
-<meta name="theme-color" content="#000000">
-
-<!-- Partage sur les réseaux sociaux -->
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="Luc Bénart">
-<meta property="og:url" content="https://lucbenart.fr/">
-<meta property="og:title" content="Luc Bénart – Géants, auteur jeunesse, moto et conférences">
-<meta property="og:description" content="Un univers, neuf passions, une infinité d'histoires : géants, livres pour enfants, moto, conférences scientifiques, création web...">
-<meta property="og:image" content="https://lucbenart.fr/images/fond-accueil-ordi.webp">
-<meta property="og:image:alt" content="Luc Bénart au centre d'un univers cosmique">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" type="image/png" sizes="32x32" href="images/icones/icone-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="images/icones/icone-16.png">
-<link rel="icon" type="image/png" sizes="192x192" href="images/icones/icone-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/icones/apple-touch-icon.png">
-
-<!-- Fiche d'identité pour Google -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://lucbenart.fr/#site",
-      "url": "https://lucbenart.fr/",
-      "name": "Luc Bénart",
-      "inLanguage": "fr-FR",
-      "publisher": { "@id": "https://lucbenart.fr/#luc" }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://lucbenart.fr/#luc",
-      "name": "Luc Bénart",
-      "url": "https://lucbenart.fr/",
-      "jobTitle": ["Fabricant de géants", "Auteur jeunesse", "Conférencier en vulgarisation scientifique", "Webmaster et infographiste"],
-      "knowsAbout": ["Marionnettes géantes", "Arts de la rue", "Littérature jeunesse", "Vulgarisation scientifique", "Physique quantique", "Moto café racer", "Création de sites web", "Reconstitution médiévale"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Saint-Hippolyte-du-Fort", "postalCode": "30170", "addressRegion": "Occitanie", "addressCountry": "FR" },
-      "memberOf": [
-        { "@type": "Organization", "name": "VINTUS Légendarium", "url": "https://vintus.org/" },
-        { "@type": "Organization", "name": "Fédération Handiane France", "url": "https://handiane.blogspot.com/" }
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/in/lucbenart/",
-        "https://www.youtube.com/@LucBenart",
-        "https://www.facebook.com/benart.luc/",
-        "https://codepen.io/luc-benart",
-        "https://github.com/lucbenart"
-      ]
-    }
-  ]
-}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Ouverte depuis lucbenart.fr (dans le cadre de visite) : la barre du site fournit le retour et le plein écran */
+try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-
+<meta name="theme-color" content="#171716">
+<title>Café Racer Factory — Luc Bénart, préparateur moto</title>
+<meta name="description" content="Café Racer Factory : construction d'un café racer à budget serré, préparation et restauration de motos par Luc Bénart.">
+<meta property="og:title" content="Café Racer Factory">
+<meta property="og:description" content="Construction d'un café racer à budget serré">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgo3Po6QqRjoCSMOeiRUZEn_8TTx6mxl_xzdos9P1xirHPHbLQWXdgVgXP7hXXsHZew0mGPD4UiWPS8KkEWl4jrJSuew9mpiq0yoXePSUWRPzApxUWDFI3ORXe016-K3psLupF6gKgLasyAQuQm6BbAkzngk0dxG-7Pyb1ZHvgJxIearfD_igcarkoz9wU/s1446/IMG-OG-CAFE-RACER-2024-II.jpg">
+<link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirq53k3e7OJFCaO1V3Kj6cHUP6SWqXFYf49v43cl95xyKo9sYQOZSMfiRKLwQD8YFAUXZJoSGSBRiOVs63rxarp2gZk_g5VQ1fJsBy5WjYmhGCxmNDlDoF2wTfX4EYzaFjJnLbs8UcHzz4YXO65V2MsjobqmID3jYaW7BL0g14SICzzp-cGHXFnnN_tiM/s604/ICON-CAFE-RACER-2024.png">
+<link rel="stylesheet" href="../commun/polices/bebas-neue/bebas-neue.css">
+<link rel="stylesheet" href="../commun/polices/playfair-display/playfair-display.css">
+<link rel="stylesheet" href="../commun/polices/roboto-condensed/roboto-condensed.css">
+<link rel="stylesheet" href="../commun/polices/racing-sans-one/racing-sans-one.css">
 <style>
-/* ============ RÉGLAGES GÉNÉRAUX ============ */
+/* =========================================================
+   CAFÉ RACER FACTORY — V8 (illustrations détourées écrans 1, 2 et 5)
+   Charte « atelier » : noir charbon, laiton, rouge sombre, ivoire — Bebas Neue / Playfair Display / Roboto Condensed
+   Panorama horizontal, un écran entier à la fois (mêmes repères que les autres pages de lucbenart.fr)
+   ========================================================= */
 :root{
-  --cyan:#00eaff;
-  --or:#e8c06a;
-  --accent:#00eaff;
-  --texte:#eafcff;
-  --fond:#02060d;
-  --fond-ordi:url("images/fond-accueil-ordi.webp");
-  --fond-mobile:url("images/affiche-mobile.webp");
+  --ink:#171716; --coal:#292824; --brass:#B88A4D; --red:#8C3027; --ivory:#D5C9AE; --muted:#9c927f; --line:rgba(213,201,174,.19);
+  --serif:'Playfair Display',Georgia,serif; --display:'Bebas Neue',Impact,sans-serif; --body:'Roboto Condensed',Arial,sans-serif;
+  --bande:30px; --menu:76px;
 }
+.dans-cadre{ --bande:0px; }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--fond);color:var(--texte);
-  font-family:Montserrat,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-/* Pas d'ascenseur, nulle part */
-html{scrollbar-width:none}
-*{scrollbar-width:none}
-::-webkit-scrollbar{display:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html,body{height:100%;overflow:hidden;background:var(--ink);scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+body{font-family:var(--body);color:var(--ivory);line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* ============ FONDS (fondu enchaîné entre deux calques) ============ */
-#app{position:fixed;inset:0;overflow:hidden}
-.bg{position:absolute;inset:0;background:var(--fond) center/cover no-repeat;opacity:0;
-  transition:opacity .8s ease}
-.bg.visible{opacity:1}
-.voile{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;
-  background:radial-gradient(ellipse at 0% 100%,rgba(1,5,12,.75) 0%,rgba(1,5,12,.35) 35%,rgba(1,5,12,0) 60%)}
-.mode-activite .voile{opacity:1}
-#etoiles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* ---------- repères communs à toutes les pages ---------- */
+#bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
+  background:#0d0d0c;color:#ff8c00;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+#bandeRetour:hover{color:#fff}
+.dans-cadre #bandeRetour,.dans-cadre #btnPleinEcran{display:none}
+#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;color:#ff8c00;display:grid;place-items:center}
+#btnPleinEcran svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.r-court{display:none}
 
-/* ============ ÉCRAN D'ENTRÉE ============ */
-.entree{position:absolute;z-index:10;left:50%;bottom:3.5vh;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:opacity .6s, transform .6s}
-.entree-accroche{font-size:clamp(12px,1vw,15px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#eafcff;
-  text-shadow:0 0 10px rgba(0,234,255,.55),0 2px 8px #000,0 0 3px #000;
-  padding:5px 14px;border-radius:20px;background:rgba(0,4,10,.45)}
-.bouton-entrer{position:relative;padding:17px 34px;border-radius:40px;
-  font-family:Rajdhani,Montserrat,sans-serif;font-size:19px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  color:#eaffff;background:rgba(0,30,45,.55);border:1.5px solid var(--cyan);backdrop-filter:blur(6px);
-  box-shadow:0 0 18px rgba(0,234,255,.65),0 0 46px rgba(0,234,255,.35),inset 0 0 16px rgba(0,234,255,.35);
-  text-shadow:0 0 10px rgba(0,234,255,.9);animation:pulse 2.4s ease-in-out infinite;transition:background .3s,color .3s}
-.bouton-entrer:hover,.bouton-entrer:focus-visible{background:var(--cyan);color:#00141a;text-shadow:none;outline:none}
-@keyframes pulse{0%,100%{box-shadow:0 0 14px rgba(0,234,255,.55),0 0 34px rgba(0,234,255,.25),inset 0 0 14px rgba(0,234,255,.3)}
-  50%{box-shadow:0 0 26px rgba(0,234,255,.95),0 0 70px rgba(0,234,255,.5),inset 0 0 20px rgba(0,234,255,.45)}}
-#app:not(.mode-entree) .entree{opacity:0;transform:translate(-50%,20px);pointer-events:none}
+/* en-tête (ordinateur) : marque + menu, liseré rouge/laiton */
+#entete{position:fixed;top:var(--bande);left:0;right:0;height:var(--menu);z-index:40;display:flex;align-items:center;gap:34px;
+  padding:0 5vw;background:rgba(23,23,22,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#entete::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--red) 0 22%,var(--brass) 22% 24%,transparent 24%)}
+.marque{display:flex;flex-direction:column;line-height:.9;min-width:170px}
+.marque strong{font:26px/.85 var(--display);letter-spacing:1.8px;font-weight:400}
+.marque span{font-size:9.5px;letter-spacing:4px;color:var(--brass);margin-top:6px}
+#menu{display:flex;gap:clamp(14px,2vw,32px);margin-left:auto}
+#menu a{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#c3b9a5;position:relative;padding:8px 0;white-space:nowrap}
+#menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--red);transition:width .25s}
+#menu a:hover,#menu a.actif{color:var(--ivory)}
+#menu a:hover::after,#menu a.actif::after{width:100%}
+.menu-note{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+#progression{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+#progression span{display:block;height:100%;width:0;background:var(--red)}
 
-/* ============ CARTES — VERSION ORDINATEUR (en perspective) ============ */
-.cartes{position:absolute;inset:0;pointer-events:none}
-.colonne{position:absolute;top:7vh;bottom:9vh;width:clamp(160px,17vw,320px);
-  display:flex;flex-direction:column;justify-content:space-between;perspective:900px;pointer-events:none}
-.colonne-gauche{left:2.6vw}
-.colonne-droite{right:2.6vw}
-.carte{position:relative;display:block;width:100%;height:15vh;min-height:62px;border-radius:14px;overflow:hidden;
-  pointer-events:auto;text-align:left;
-  background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--ton,#00eaff) 30%,transparent),transparent 65%),
-             linear-gradient(135deg,#071a30,#01060e);
-  border:2px solid var(--or);
-  box-shadow:0 16px 34px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.8),0 0 14px rgba(232,192,106,.35),inset 0 0 0 1px rgba(0,0,0,.55),inset 0 0 16px rgba(232,192,106,.18);
-  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,opacity .5s,filter .5s;
-  opacity:0;filter:blur(8px)}
-/* Vignette illustrée (quand l'image de la carte est fournie) */
-.carte[data-vignette]{background:linear-gradient(180deg,rgba(0,10,20,0) 40%,rgba(0,8,16,.9) 100%),var(--vignette) var(--pos,50%) center/cover no-repeat}
-.carte[data-vignette] .carte-art{display:none}
-/* Illustration provisoire : grande icône lumineuse */
-.carte-art{position:absolute;top:12%;left:0;right:0;text-align:center;font-size:clamp(22px,2.6vw,46px);
-  color:var(--ton,#00eaff);text-shadow:0 0 14px var(--ton,#00eaff),0 0 30px color-mix(in srgb,var(--ton,#00eaff) 60%,transparent);opacity:.9}
-#app:not(.mode-entree) .carte{animation:arrivee .9s cubic-bezier(.2,.7,.2,1) forwards, flotte 6s ease-in-out infinite;
-  animation-delay:calc(var(--i) * 90ms + 150ms), calc(var(--i) * -0.7s)}
-/* Perspective : le bord tourné vers Luc s'éloigne, comme dans tes images de référence */
-.colonne-gauche .carte{transform-origin:left center;transform:translateX(var(--decal)) rotateY(-24deg)}
-.colonne-droite .carte{transform-origin:right center;transform:translateX(calc(var(--decal) * -1)) rotateY(24deg)}
-/* Courbe autour de Luc ; la carte du bas s'écarte pour laisser le sous-titre libre */
-.carte:nth-child(1){--decal:1vw}
-.carte:nth-child(2),.carte:nth-child(3){--decal:1.8vw}
-.carte:nth-child(4){--decal:.8vw}
-.carte:nth-child(5){--decal:-.6vw}
-@keyframes arrivee{to{opacity:1;filter:blur(0)}}
-@keyframes flotte{0%,100%{translate:0 0}50%{translate:0 -5px}}
-.carte::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateX(-110%);
-  background:linear-gradient(115deg,transparent 30%,rgba(0,234,255,.28) 50%,transparent 70%)}
-.carte:hover::after,.carte:focus-visible::after{opacity:1;animation:reflet .8s ease}
-@keyframes reflet{to{transform:translateX(110%)}}
-.colonne-gauche .carte:hover,.colonne-gauche .carte:focus-visible{transform:translateX(calc(var(--decal) + 10px)) rotateY(-8deg) scale(1.05)}
-.colonne-droite .carte:hover,.colonne-droite .carte:focus-visible{transform:translateX(calc(var(--decal) * -1 - 10px)) rotateY(8deg) scale(1.05)}
-.carte:hover,.carte:focus-visible{border-color:#ffe2a0;outline:none;
-  box-shadow:0 20px 40px rgba(0,0,0,.95),0 0 26px rgba(255,214,130,.65),inset 0 0 18px rgba(255,214,130,.3)}
-.carte-titre{position:absolute;left:12px;right:10px;bottom:9px;display:flex;align-items:center;gap:9px;
-  font-family:Rajdhani,Montserrat,sans-serif;font-weight:700;font-size:clamp(14px,1.25vw,22px);
-  letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 8px #000,0 0 14px rgba(0,0,0,.8)}
-.carte-ico{flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;
-  font-size:.82em;color:var(--cyan);background:rgba(0,12,22,.75);border:1px solid var(--or);
-  box-shadow:0 0 10px rgba(232,192,106,.45)}
-.carte[data-vignette] .carte-ico{display:grid}
-.carte:not([data-vignette]) .carte-ico{display:none}
+/* ---------- le panorama ---------- */
+#piste{position:fixed;left:0;right:0;bottom:0;top:var(--bande);display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none}
+@media (pointer:coarse){ #piste{scroll-snap-type:x mandatory} }
+.cran{scroll-snap-align:start;scroll-snap-stop:always}
+.panneau{position:relative;flex:0 0 100vw;width:100vw;height:100%;overflow:hidden;
+  padding:calc(var(--menu) + 4vh) 6vw 5vh;display:flex;align-items:safe center;justify-content:center;
+  background:radial-gradient(ellipse at 80% 15%,rgba(184,138,77,.13),transparent 55%),var(--ink)}
+.panneau.charbon{background:radial-gradient(ellipse at 15% 85%,rgba(184,138,77,.12),transparent 55%),var(--coal)}
+.contenu{position:relative;z-index:2;width:100%;max-width:1280px}
+.numero{position:absolute;right:4vw;bottom:2vh;font:clamp(110px,19vw,240px)/.8 var(--display);color:rgba(184,138,77,.1);pointer-events:none;z-index:1}
 
-.invitation{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:2;pointer-events:none;
-  display:flex;align-items:center;gap:14px;font-size:clamp(12px,1vw,15px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;
-  color:#eafcff;text-shadow:0 0 10px rgba(0,234,255,.55),0 2px 8px #000,0 0 3px #000;white-space:nowrap;animation:respire 3s ease-in-out infinite}
-.invitation > span:nth-child(2){padding:5px 14px;border-radius:20px;background:rgba(0,4,10,.45)}
-.invitation span.trait{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan));box-shadow:0 0 8px var(--cyan)}
-.invitation span.trait:last-child{transform:scaleX(-1)}
-@keyframes respire{0%,100%{opacity:.7}50%{opacity:1}}
-#app:not(.mode-accueil) .invitation{opacity:0!important;visibility:hidden}
+/* typographie de la charte */
+.kicker{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--brass)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1px}
+h2{font-size:clamp(42px,5.4vw,76px);line-height:.92;margin:12px 0 20px}
+h2 em{font-style:normal;color:var(--brass)}
+h3{font-size:clamp(26px,2.4vw,34px);line-height:.95;margin:4px 0 10px}
+.lead{font:italic clamp(17px,1.5vw,21px)/1.5 var(--serif);color:#d9cdb6;max-width:640px;margin-bottom:14px}
+.copy{color:#b9af9d;font-size:clamp(14.5px,1.1vw,16.5px);max-width:620px;margin-bottom:12px}
+.copy strong{color:var(--ivory)}
+.rule{width:74px;height:3px;background:var(--red);margin:22px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:1px solid var(--brass);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;transition:.25s;color:var(--ivory)}
+.btn.primary{background:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--brass);border-color:var(--brass);color:var(--ink);transform:translateY(-2px)}
 
-/* Hors de l'accueil, les cartes s'effacent */
-.mode-entree .carte,.mode-activite .carte,.mode-detail .carte,.mode-explo .carte,.mode-contact .carte{opacity:0!important;pointer-events:none!important;filter:blur(6px)}
+/* ---------- 1. ACCUEIL (vidéo) ---------- */
+#accueil{padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 30%,#494033 0,#171716 58%)}
+#accueil video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#accueil .voile{position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,23,22,.75),transparent 22%)}
+.hero{position:relative;z-index:2;text-align:center;padding:calc(var(--menu) + 2vh) 24px 0;max-width:1000px;animation:monte .9s both}
+.hero h1{margin:44px auto 16px}
+.hero>.kicker{color:#f0d6a8;text-shadow:0 1px 3px #000,0 0 12px #000}
+/* le logo d'origine (page CodePen) : Racing Sans One, losange sable, « CAFE RACER » orange entre deux doubles filets à pastilles */
+.logo-cr{font:400 clamp(30px,3.4vw,46px)/1 'Racing Sans One',cursive;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-align:center;
+  text-shadow:#000 1px 0 10px;display:grid;position:relative;isolation:isolate;max-inline-size:max-content}
+.logo-cr::before{content:"";position:absolute;top:-20%;left:0;width:100%;height:140%;background:#c4b090;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);z-index:-1}
+.logo-cr span{font-size:2em;font-style:oblique;color:darkorange;margin:.45rem 5px;padding-block:.25rem;position:relative;
+  border-top:4px double #32302f;border-bottom:4px double #32302f;text-shadow:#000 1px 0 10px}
+.logo-cr span::before,.logo-cr span::after{content:"";position:absolute;left:calc(50% - .5rem);width:.75rem;height:.75rem;background:#c4b090;border:2px solid #32302f;border-radius:100%;box-shadow:0 0 0 2px #c4b090}
+.logo-cr span::before{top:-8px} .logo-cr span::after{bottom:-8px}
+.hero .rule{margin:34px auto 22px}
+.hero-sub{font:italic clamp(18px,2.1vw,27px) var(--serif);color:#fff4e2;text-shadow:0 2px 12px #000,0 0 4px #000}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+.film{position:absolute;z-index:2;bottom:24px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#c0b49d;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* ============ BOUTONS DE COIN DE L'ACCUEIL ============ */
-.coin{position:absolute;z-index:6;bottom:2.2vh;display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:30px;
-  border:1.5px solid var(--or);background:rgba(10,8,2,.6);backdrop-filter:blur(6px);color:var(--or);
-  font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 12px rgba(232,192,106,.35);
-  opacity:0;pointer-events:none;transition:opacity .4s,background .25s,color .25s}
-.coin:hover,.coin:focus-visible{background:var(--or);color:#1a1200;outline:none}
-.coin-gauche{left:33.333%;transform:translateX(-50%)}
-.coin-droite{left:66.667%;transform:translateX(-50%)}
-.mode-accueil .coin{opacity:1;pointer-events:auto}
-.coin[hidden]{display:none}
+/* ---------- écrans texte + image ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center}
+.split.inverse>:first-child{order:2}
+.photo{position:relative;margin:0}
+.photo img{width:100%;max-height:min(66vh,620px);object-fit:cover;border:1px solid var(--line);box-shadow:0 30px 60px -25px #000;cursor:zoom-in}
+.photo.entiere img{object-fit:contain;background:#0f0f0e}
+/* illustrations détourées : posées directement sur le fond, sans cadre */
+.photo.detoure img{object-fit:contain;border:0;box-shadow:none;background:none;max-height:min(70vh,640px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.photo figcaption{position:absolute;left:-1px;bottom:-1px;background:var(--ink);padding:8px 14px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass);border:1px solid var(--line)}
+.auteur{display:flex;align-items:center;gap:12px;margin-top:22px}
+.auteur img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--brass)}
+.auteur b{display:block;font:22px/1 var(--display);letter-spacing:1px;font-weight:400}
+.auteur span{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass)}
+.encart{border-left:3px solid var(--red);background:rgba(41,40,36,.85);padding:14px 18px;margin:14px 0;max-width:620px}
+.encart .copy{margin:0}
+.carte{background:var(--coal);border:1px solid var(--line);padding:22px 24px;position:relative;overflow:hidden}
+.carte::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(184,138,77,.18),transparent 60%);pointer-events:none}
+.carte>*{position:relative}
+.chiffre{font:clamp(40px,4vw,56px)/1 var(--display);color:var(--brass)}
 
-/* ============ FICHE D'UNE ACTIVITÉ ============ */
-.fiche{position:absolute;z-index:5;left:4vw;bottom:5vh;width:min(460px,30vw);padding:22px 26px;
-  transform:translate(-30px,0);opacity:0;pointer-events:none;
-  border-left:2px solid var(--accent);border-radius:0 14px 14px 0;
-  background:linear-gradient(90deg,rgba(1,8,16,.86),rgba(1,8,16,.45));backdrop-filter:blur(8px);
-  box-shadow:0 0 40px rgba(0,0,0,.4);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.mode-activite .fiche{opacity:1;transform:translate(0,0);pointer-events:auto;transition-delay:.15s}
-.fiche-tag{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
-.fiche-tag::before{content:"";width:34px;height:1px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.fiche h2{font-family:Rajdhani,Montserrat,sans-serif;font-size:clamp(28px,3vw,50px);overflow-wrap:anywhere;line-height:.95;text-transform:uppercase;
-  margin:16px 0 14px;text-shadow:0 4px 30px #000}
-.fiche p{color:#d4e3e8;line-height:1.6;font-size:clamp(13px,1vw,15px);margin-bottom:18px}
-.fiche-boutons{display:flex;flex-wrap:wrap;gap:12px}
-.bouton{display:inline-flex;align-items:center;gap:12px;padding:13px 18px;font-size:11px;font-weight:800;
-  letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--accent);transition:.25s}
-.bouton-plein{background:color-mix(in srgb,var(--accent) 18%,rgba(0,10,18,.5));color:#fff}
-.bouton-plein:hover{background:var(--accent);color:#001218;box-shadow:0 0 28px color-mix(in srgb,var(--accent) 55%,transparent)}
-.bouton-plein.inactif{opacity:.5;pointer-events:none}
-.bouton-retour{border-color:rgba(255,255,255,.3);color:#cfe2e8}
-.bouton-retour:hover{border-color:var(--cyan);color:var(--cyan)}
-/* Accroche « En savoir plus » : au centre, en bas */
-.accroche{position:absolute;z-index:5;left:50%;bottom:5vh;width:min(400px,30vw);text-align:center;
-  transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.mode-activite .accroche{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition-delay:.45s}
-.accroche p{font-family:Rajdhani,Montserrat,sans-serif;font-weight:700;font-size:clamp(17px,1.5vw,23px);line-height:1.2;color:#fff;
-  margin-bottom:14px;text-shadow:0 2px 14px #000,0 0 4px #000,0 0 22px color-mix(in srgb,var(--accent) 45%,transparent)}
-.bouton-accroche{display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:40px;
-  border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 22%,rgba(0,10,18,.65));backdrop-filter:blur(6px);
-  color:#fff;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
-  animation:appel 2.4s ease-in-out infinite;transition:background .25s,color .25s}
-.bouton-accroche:hover,.bouton-accroche:focus-visible{background:var(--accent);color:#001218;outline:none}
-.bouton-accroche .fleche{display:inline-block;animation:fleche 1.2s ease-in-out infinite}
-@keyframes appel{0%,100%{box-shadow:0 0 10px color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 30px color-mix(in srgb,var(--accent) 80%,transparent)}}
-@keyframes fleche{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
-.fiche #ficheEnSavoirPlus,.fiche-accroche{display:none}
+/* ---------- 7. LA SÉLECTION ---------- */
+.motos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.moto{position:relative;background:var(--coal);border:1px solid var(--line);overflow:hidden;text-align:left;transition:.3s;display:flex;flex-direction:column}
+.moto img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .3s,transform .5s}
+.moto div{padding:14px 16px 16px}
+.moto small{font-size:10px;letter-spacing:2px;color:var(--brass)}
+.moto h3{font-size:clamp(22px,1.9vw,28px);margin:6px 0 4px}
+.moto .fleche-v{color:var(--brass);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.moto:hover{border-color:var(--brass);transform:translateY(-5px)}
+.moto:hover img{filter:none;transform:scale(1.04)}
 
-.accueil{position:absolute;z-index:12;top:20px;left:22px;display:flex;align-items:center;gap:10px;
-  padding:9px 14px;border:1px solid rgba(0,234,255,.5);border-radius:30px;background:rgba(0,10,18,.55);
-  backdrop-filter:blur(6px);color:var(--cyan);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  opacity:0;pointer-events:none;transition:opacity .4s}
-.mode-activite .accueil,.mode-detail .accueil,.mode-explo .accueil,.mode-contact .accueil{opacity:1;pointer-events:auto}
-.mode-visite .carte{opacity:0!important;pointer-events:none!important}
-#app.mode-visite .invitation{opacity:0!important;visibility:hidden}
+/* fiche moto (plein écran) */
+#fiche{position:fixed;inset:0;z-index:150;display:none;background:var(--ink)}
+#fiche.ouverte{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#fiche .f-img{background:#000 center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+#fiche .f-txt{padding:clamp(24px,6vh,70px) 5vw;display:flex;flex-direction:column;justify-content:center}
+#fiche h3{font-size:clamp(40px,4.6vw,72px);margin:12px 0 18px}
+#fiche .specs{list-style:none;border-top:1px solid var(--line)}
+#fiche .specs li{padding:10px 0;border-bottom:1px solid var(--line);color:#c9bea9;font-size:clamp(14px,1.15vw,17px)}
+#fiche .note{font:italic clamp(15px,1.25vw,18px)/1.5 var(--serif);color:#e1d6c1;margin-top:16px}
+#fiche .f-fermer{margin-top:24px;align-self:flex-start}
 
-/* ============ PANNEAUX : MES EXPLORATIONS ET CONTACT ============ */
-.panneau-fond{position:absolute;z-index:9;inset:0;display:flex;align-items:center;justify-content:center;
-  background:rgba(1,5,12,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .45s}
-.mode-explo #explo,.mode-contact #contact,.mode-detail #detail{opacity:1;pointer-events:auto}
-.panneau{width:min(1100px,92vw);max-height:84vh;overflow:auto;padding:30px 34px;border-radius:16px;
-  border:1px solid rgba(0,234,255,.45);background:rgba(3,12,20,.92);
-  box-shadow:0 0 40px rgba(0,234,255,.18);transform:translateY(16px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.mode-explo #explo .panneau,.mode-contact #contact .panneau,.mode-detail #detail .panneau{transform:none}
-/* Panneau « En savoir plus » : aux couleurs de l'activité */
-#detail .panneau{width:min(980px,92vw);border-color:color-mix(in srgb,var(--accent) 60%,transparent);
-  box-shadow:0 0 40px color-mix(in srgb,var(--accent) 22%,transparent)}
-#detail .panneau-entete h2 small{color:var(--accent)}
-.detail-corps{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start}
-.detail-texte p{color:#d8e6ea;line-height:1.7;font-size:15px;margin-bottom:14px}
-.detail-texte p:first-child{font-size:17px;color:#fff}
-.detail-texte em{color:var(--accent);font-style:italic}
-.detail-bref{padding:18px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
-.detail-bref h3{font-size:11px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-.detail-bref ul{list-style:none}
-.detail-bref li{position:relative;padding:7px 0 7px 18px;font-size:13px;line-height:1.45;color:#dce8ec;border-bottom:1px solid rgba(255,255,255,.07)}
-.detail-bref li:last-child{border-bottom:0}
-.detail-bref li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
-.detail-boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
-.detail-boutons .bouton-plein{font-size:12px;padding:15px 22px}
-.articles-details{display:none}
-.panneau-entete{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px}
-.panneau-entete h2{font-family:Rajdhani,Montserrat,sans-serif;font-size:34px;text-transform:uppercase;letter-spacing:.04em}
-.panneau-entete h2 small{display:block;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:.28em;color:var(--cyan);font-weight:600}
-.fermer{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);font-size:18px}
-.fermer:hover{border-color:var(--cyan);color:var(--cyan)}
-.explo-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.explo-grille h3{font-size:11px;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase;margin-bottom:10px;display:flex;gap:8px;align-items:center}
-.explo-grille a,.explo-grille button.lien{display:flex;width:100%;justify-content:flex-start;align-items:baseline;gap:10px;padding:9px 0;
-  border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:#dce8ec;text-align:left;transition:color .2s,padding .2s}
-.explo-grille a:hover,.explo-grille button.lien:hover{color:var(--cyan);padding-left:6px}
-.explo-grille .fl{flex:none;width:16px;text-align:center;color:var(--cyan)}
-.explo-grille a.vignette-blog{display:block;padding:4px 0 14px;border-bottom:0}
-.explo-grille a.vignette-blog:hover{padding-left:0}
-.vignette-blog img{display:block;width:100%;height:auto;aspect-ratio:1267/841;object-fit:cover;border-radius:10px;
-  border:1px solid rgba(0,234,255,.4);box-shadow:0 0 12px rgba(0,234,255,.2);transition:transform .3s,box-shadow .3s}
-.vignette-blog:hover img{transform:scale(1.03);box-shadow:0 0 20px rgba(0,234,255,.5)}
+/* ---------- 8. FIN : BITUME CHAUD ---------- */
+#fin{padding:0;display:block;background:#c4b090}
+.sable{position:absolute;left:0;right:0;top:0;height:38%;padding:calc(var(--menu) + 2.5vh) 6vw 0;color:#211d18;text-align:center}
+.sable .kicker{color:var(--red)}
+.sable h2{color:#171716;font-size:clamp(34px,4.4vw,64px);margin:8px 0 0}
+.bitume{position:absolute;left:0;right:0;bottom:0;height:62%;background:#151414}
+.bulles{position:absolute;top:0;left:0;right:0;height:1rem;background:#151414;filter:url(#goudron)}
+.bulle{position:absolute;left:var(--x,50%);background:#151414;border-radius:100%;transform:translate(-50%,100%);
+  animation:bulle-taille var(--t,4s) ease-in infinite var(--d,0s),bulle-monte var(--t,4s) ease-in infinite var(--d,0s)}
+@keyframes bulle-taille{0%,75%{width:var(--s,4rem);height:var(--s,4rem)}100%{width:0;height:0}}
+@keyframes bulle-monte{0%{bottom:-8vh}100%{bottom:var(--h,10rem)}}
+.bitume-int{position:relative;z-index:2;height:100%;padding:4.5vh 6vw 3vh;display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center}
+.neon{font:clamp(46px,6.2vw,96px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;color:#ff8c1a}
+.neon span{opacity:.15;text-shadow:0 0 6px #ff8c1a,0 0 22px rgba(255,90,20,.7)}
+.neon .n1{opacity:1;animation:flickerI 2s linear reverse infinite}
+.neon .n2{animation:flickerLG 2s linear reverse infinite}
+.neon .n3{animation:flickerH 2s linear reverse infinite}
+.attention{margin-top:10px;color:#ff4a3d;font-size:clamp(13px,1.15vw,17px);letter-spacing:2px;text-transform:uppercase}
+.citation{font:italic clamp(14px,1.1vw,16.5px)/1.55 var(--serif);color:#a99e8a;margin-top:18px;max-width:560px}
+.coord{display:grid;gap:12px}
+.coord a{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);background:rgba(41,40,36,.6);transition:.25s}
+.coord a:hover{border-color:var(--brass);transform:translateX(4px)}
+.coord svg{width:26px;height:26px;flex:0 0 26px;stroke:currentColor;fill:none;stroke-width:1.7}
+.coord .i1{color:#ff5e14} .coord .i2{color:#14ffa7} .coord .i3{color:#ffd700}
+.coord b{display:block;font:22px/1 var(--display);letter-spacing:1px;font-weight:400;color:var(--ivory)}
+.coord span{font-size:13.5px;color:#9b917e}
+.reseaux{display:flex;gap:10px;margin-top:4px}
+.reseaux a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ivory);font:600 12px/1 var(--body);transition:.25s}
+.reseaux a:hover{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.signature{position:absolute;z-index:3;left:0;right:0;bottom:8px;text-align:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6f675a}
+@keyframes flickerI{0%{opacity:.4}5%{opacity:.5}10%{opacity:.6}15%{opacity:.85}25%{opacity:.5}30%{opacity:1}35%{opacity:.1}40%{opacity:.25}45%{opacity:.5}60%{opacity:1}70%{opacity:.85}80%{opacity:.4}90%{opacity:.5}100%{opacity:1}}
+@keyframes flickerLG{0%{opacity:.19}5%{opacity:.2}10%{opacity:.25}15%{opacity:.35}25%{opacity:.2}30%{opacity:.4}35%{opacity:.1}40%{opacity:.25}45%{opacity:.2}60%{opacity:.4}70%{opacity:.35}80%{opacity:.4}90%{opacity:.2}100%{opacity:.4}}
+@keyframes flickerH{0%{opacity:.15}5%{opacity:.2}10%{opacity:.12}15%{opacity:.2}25%{opacity:.15}30%{opacity:.4}35%{opacity:.05}40%{opacity:.12}45%{opacity:.15}60%{opacity:.3}70%{opacity:.2}80%{opacity:.3}90%{opacity:.18}100%{opacity:.3}}
 
-/* Formulaire de contact */
-#contact .panneau{width:min(560px,92vw)}
-.formulaire label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin:0 0 6px}
-.formulaire input,.formulaire textarea{width:100%;margin-bottom:16px;padding:12px 14px;border-radius:8px;
-  border:1px solid rgba(0,234,255,.35);background:rgba(0,12,22,.7);color:#eafcff;font:inherit;font-size:14px;outline:none}
-.formulaire input:focus,.formulaire textarea:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,234,255,.35)}
-.formulaire textarea{min-height:140px;resize:vertical}
-.formulaire .piege{display:none}
-.formulaire button[type=submit]{margin-top:4px}
-.resultat{min-height:1.5em;margin-top:14px;font-size:13px;line-height:1.5}
-.resultat.ok{color:#7ff5c4}
-.resultat.erreur{color:#ff9b8b}
-.resultat a{text-decoration:underline}
+/* formulaire de contact (par-dessus le bitume) */
+#formulaire{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(13,13,12,.72);backdrop-filter:blur(3px)}
+#fin.form-ouvert #formulaire{display:flex}
+.form{width:min(640px,86vw);display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:24px;background:var(--coal);border:1px solid var(--line)}
+.form .kicker{grid-column:1/-1}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--brass)}
+.champ input,.champ textarea{background:#22211e;border:1px solid var(--line);padding:11px 12px;color:var(--ivory);font:inherit;outline:none;-webkit-user-select:text;user-select:text}
+.champ input:focus,.champ textarea:focus{border-color:var(--brass)}
+.champ textarea{min-height:110px;resize:none}
+.form .actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hp{display:none}
+.form-msg{grid-column:1/-1;font-size:13px;color:#c9bea9;min-height:1em}
+.form-msg.err{color:#ff7a6b}
 
-/* ============ VISITE D'UN SITE DANS LA PAGE (le plein écran reste actif) ============ */
-.visite{position:absolute;z-index:20;inset:0;display:flex;flex-direction:column;background:#000;
-  opacity:0;pointer-events:none;transition:opacity .45s}
-.mode-visite .visite{opacity:1;pointer-events:auto}
-.visite-barre{flex:none;height:46px;display:flex;align-items:center;gap:14px;padding:0 14px;
-  background:linear-gradient(90deg,rgba(2,14,24,.97),rgba(4,20,34,.97));border-bottom:1px solid rgba(0,234,255,.45);
-  box-shadow:0 0 18px rgba(0,234,255,.18)}
-.visite-retour{display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:30px;border:1px solid var(--cyan);
-  color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
-  box-shadow:0 0 10px rgba(0,234,255,.35)}
-.visite-retour:hover,.visite-retour.appuye{background:var(--cyan);color:#00141a}
-.visite-titre{flex:1;min-width:0;font-family:Rajdhani,Montserrat,sans-serif;font-size:16px;font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;color:#cfe9ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.visite-seule{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8fb2bb;white-space:nowrap}
-.visite-seule:hover{color:var(--cyan)}
-.visite-seule{background:none;border:0;cursor:pointer;font-family:inherit}
-/* Sur la fiche, le retour se fait par l'encart de gauche : pas de bouton Accueil en plus */
-.mode-activite .accueil{opacity:0!important;pointer-events:none!important}
-.visite iframe{flex:1;width:100%;border:0;background:#000}
-@media (max-width:600px){.visite-titre{display:none}.visite-barre{justify-content:space-between}}
-/* V40 — sur ordinateur comme sur téléphone : une barre noire fine au-dessus du site visité,
-   « ← Retour » à gauche et le plein écran à droite, dans la couleur de la page visitée (plus de boutons cyan) */
-.visite{--vcoul:var(--cyan)}
-.visite[data-site="webmaster"]{--vcoul:#f2d23c}
-.visite[data-site="geants"]{--vcoul:#d8b46a}
-.visite[data-site="auteur"]{--vcoul:#f3e6cc}
-.visite[data-site="pilote"]{--vcoul:#ff4a3d}
-.visite[data-site="cafe-racer"]{--vcoul:#ff8c00}
-.visite[data-site="conferences"]{--vcoul:var(--cyan)}
-.visite[data-site="benevolat"]{--vcoul:#5fd38a}
-.visite-barre{height:30px;padding:0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
-  justify-content:space-between;background:#0d0d0f;border:0;box-shadow:none}
-.visite[data-site="auteur"] .visite-barre{background:#1d140e}
-.visite-titre,.vr-long{display:none}
-.visite-retour,.visite-seule{background:none;border:0;border-radius:0;box-shadow:none;color:var(--vcoul)}
-.visite-retour{padding:0;font-size:11.5px;gap:7px;letter-spacing:.18em}
-.visite-retour:hover,.visite-retour.appuye{background:none;color:#fff}
-.visite-seule{width:26px;height:26px;padding:0;font-size:0;display:flex;align-items:center;justify-content:center}
-.visite-seule:hover{color:#fff}
-/* icône dessinée : elle prend la couleur de la page */
-.visite-seule::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6'/%3E%3C/svg%3E") center/contain no-repeat}
-@media (orientation:landscape) and (max-height:500px){
-  .visite-barre{height:26px;padding:0 max(12px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left))}
-  .visite-retour{font-size:10.5px;gap:6px;letter-spacing:.16em}
-  .visite-seule{width:24px;height:24px}
-  .visite-seule::before{width:15px;height:15px}
-}
+/* flèches, loupe, message */
+.fleche{position:fixed;z-index:30;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);background:rgba(23,23,22,.8);
+  color:var(--brass);font:300 28px/1 var(--body);display:grid;place-items:center;transition:.25s}
+.fleche:hover{background:var(--brass);color:var(--ink)}
+#flechePrec{left:14px} #flecheSuiv{right:14px}
+.fleche.cachee{opacity:0;pointer-events:none}
+.fleche.appel{animation:appel 1.6s ease-in-out infinite}
+@keyframes appel{50%{transform:translateX(6px)}}
+#loupe{position:fixed;inset:0;z-index:150;display:none;background:#0d0d0c;cursor:zoom-out}
+#loupe.ouverte{display:grid;place-items:center}
+#loupe img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
+body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche{display:none!important}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:160;background:var(--coal);border:1px solid var(--brass);color:var(--ivory);padding:11px 22px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ============ MESSAGE CLIC DROIT ============ */
-#msg-clic-droit{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:99;max-width:90%;
-  padding:12px 22px;border:1px solid var(--cyan);border-radius:30px;background:rgba(0,0,0,.85);color:var(--cyan);
-  font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s}
-#msg-clic-droit.visible{opacity:1}
-
-/* ============ VERSION MOBILE ET TABLETTE EN PORTRAIT : affiche + 10 pastilles ============ */
-@media (orientation:portrait) and (max-width:1100px){
-  .entree{bottom:calc(env(safe-area-inset-bottom) + 5vh)}
-  .entree-accroche{font-size:11px;letter-spacing:.2em}
-  .bouton-entrer{font-size:clamp(13px,3.9vw,16px);letter-spacing:.13em;padding:15px 24px;white-space:nowrap}
-
-  .cartes{top:auto;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 16px);
-    display:grid;grid-template-columns:repeat(5,1fr);row-gap:14px;column-gap:4px;pointer-events:none}
-  .colonne{display:contents}
-  .carte,.carte[data-vignette]{height:auto;min-height:0;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;
-    transform:none!important;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-  #app:not(.mode-entree) .carte{animation:arrivee .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 55ms)}
-  .carte:hover,.carte:focus-visible{box-shadow:none;transform:none!important}
-  .carte::after{display:none}
-  .carte .carte-art,.carte[data-vignette] .carte-art{position:static;display:grid;place-items:center;
-    width:clamp(46px,13vw,64px);height:clamp(46px,13vw,64px);border-radius:50%;font-size:clamp(18px,5.4vw,26px);
-    color:var(--ton,#00eaff);background:rgb(2,14,26);border:1.5px solid color-mix(in srgb,var(--ton,#00eaff) 75%,transparent);
-    box-shadow:0 0 12px color-mix(in srgb,var(--ton,#00eaff) 60%,transparent),inset 0 0 10px color-mix(in srgb,var(--ton,#00eaff) 35%,transparent);
-    backdrop-filter:blur(4px);text-shadow:0 0 10px var(--ton,#00eaff);opacity:1;transition:transform .2s}
-  .carte:active .carte-art{transform:scale(.9)}
-  .carte-titre{position:static;display:block;font-size:clamp(9px,2.6vw,12px);line-height:1.15;letter-spacing:.03em;
-    text-shadow:0 1px 6px #000,0 0 10px #000}
-  .carte .carte-ico{display:none!important}
-  .invitation{display:none}
-  .coin{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;padding:0;width:40px;height:40px;justify-content:center;font-size:15px}
-  .coin .coin-texte{display:none}
-  .coin-gauche{left:auto;right:62px;transform:none}
-  .coin-droite{left:auto;right:12px;transform:none}
-
-  /* Affiche entière visible (titre non coupé) : calée en haut sur toute la largeur, fondu vers le noir en dessous */
-  .fondu-bas{display:none}
-  /* Affiche verticale : elle couvre tout l'écran (calée en haut, rognée de 2 % maximum sur les côtés pour ne jamais couper le nom) ;
-     sur les téléphones très allongés, le bas se fond dans une copie floutée et assombrie de l'affiche, derrière les pastilles */
-  #app{--laff:clamp(100vw, 100svh * 941 / 1672, 104vw)}
-  .bg.affiche{background-image:none!important;overflow:hidden}
-  .bg.affiche::before,.bg.affiche::after{content:"";position:absolute;pointer-events:none;background-image:var(--fond-mobile);background-repeat:no-repeat}
-  .bg.affiche::before{inset:-40px;background-position:center bottom;background-size:cover;filter:blur(16px) brightness(.45) saturate(1.15)}
-  .bg.affiche::after{inset:0;background-position:center top;background-size:var(--laff) auto;
-    -webkit-mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .72),rgba(0,0,0,.25) calc(var(--laff) * 1672 / 941 * .84),transparent calc(var(--laff) * 1672 / 941 * .88));
-            mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .72),rgba(0,0,0,.25) calc(var(--laff) * 1672 / 941 * .84),transparent calc(var(--laff) * 1672 / 941 * .88))}
-  /* Téléphones courts : l'affiche remonte juste ce qu'il faut pour que « LUC BÉNART » reste au-dessus des pastilles
-     (le haut du ciel est un peu rogné, jamais la tête) */
-  .bg.affiche::after{top:calc(-1 * clamp(0px, var(--laff) * 1672 / 941 * .67 - (100svh - 192px), var(--laff) * 1672 / 941 * .1))}
-  /* Tablettes et écrans larges : l'affiche entière, centrée, ses côtés fondus dans le flou */
-  @media (min-aspect-ratio:3/5) and (min-width:600px){
-    #app{--laff:min(100vw, (100svh - 205px) * 1.25 * 941 / 1672)}
-    .bg.affiche::after{
-      -webkit-mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .70),transparent calc(var(--laff) * 1672 / 941 * .885)),
-        linear-gradient(90deg,transparent calc(50% - var(--laff) / 2),#000 calc(50% - var(--laff) / 2 + 28px),#000 calc(50% + var(--laff) / 2 - 28px),transparent calc(50% + var(--laff) / 2));
-              mask-image:linear-gradient(180deg,#000 calc(var(--laff) * 1672 / 941 * .70),transparent calc(var(--laff) * 1672 / 941 * .885)),
-        linear-gradient(90deg,transparent calc(50% - var(--laff) / 2),#000 calc(50% - var(--laff) / 2 + 28px),#000 calc(50% + var(--laff) / 2 - 28px),transparent calc(50% + var(--laff) / 2));
-      -webkit-mask-composite:source-in;mask-composite:intersect}
-  }
-  .cartes{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);grid-template-rows:auto auto;align-content:end}
-  /* écrans courts : pastilles un peu plus petites, pour laisser voir la phrase de l'affiche */
-  @media (max-height:720px){
-    .cartes{row-gap:8px;bottom:calc(env(safe-area-inset-bottom) + 8px)}
-    .carte .carte-art,.carte[data-vignette] .carte-art{width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px);font-size:clamp(16px,4.6vw,21px)}
-    .carte,.carte[data-vignette]{gap:4px}
-  }
-  .voile{background:linear-gradient(0deg,rgba(1,5,12,.85) 0%,rgba(1,5,12,0) 28%)}
-  .fiche{left:0;right:0;top:auto;bottom:0;width:100%;padding:22px 18px calc(env(safe-area-inset-bottom) + 20px);
-    border-left:0;border-top:2px solid var(--accent);border-radius:16px 16px 0 0;transform:translateY(40px);
-    background:linear-gradient(0deg,rgba(1,8,16,.96),rgba(1,8,16,.78))}
-  .mode-activite .fiche{transform:none}
-  .fiche{padding:12px 14px calc(env(safe-area-inset-bottom) + 12px)}
-  .fiche-tag{font-size:9px;letter-spacing:.18em;margin-bottom:7px}
-  .fiche-tag::before{width:20px}
-  .fiche p{font-size:12px;line-height:1.45;margin-bottom:10px}
-  .fiche-boutons{flex-wrap:nowrap;gap:8px}
-  .bouton{flex:1;justify-content:center;padding:10px 8px;font-size:9px;letter-spacing:.08em;gap:6px;text-align:center}
-  /* Téléphone : l'accroche passe dans la fiche, centrée */
-  .accroche{display:none}
-  .fiche #ficheEnSavoirPlus{display:inline-flex;animation:appel 2.4s ease-in-out infinite}
-  .fiche-accroche{display:block;text-align:center;font-family:Rajdhani,Montserrat,sans-serif;font-weight:700;font-size:15px;line-height:1.2;color:#fff;margin:0 0 10px}
-  .accueil{display:none!important}
-
-  .panneau,#contact .panneau{width:100%;height:100%;max-height:none;border-radius:0;border:0;
-    padding:calc(env(safe-area-inset-top) + 70px) 20px calc(env(safe-area-inset-bottom) + 30px)}
-  .panneau-entete h2{font-size:28px}
-  .explo-grille{grid-template-columns:1fr;gap:22px}
-  .detail-corps{grid-template-columns:1fr;gap:20px}
-  .detail-texte p{font-size:14px}.detail-texte p:first-child{font-size:15px}
-  .detail-boutons{flex-wrap:nowrap}
-}
-
-/* Téléphone à l'horizontale : cartes plus compactes */
-@media (orientation:landscape) and (max-height:500px){
-  .colonne{top:3vh;bottom:3vh}
-  .carte{min-height:0;height:17vh;border-radius:9px}
-  .carte-titre{font-size:12px;bottom:5px;left:8px}
-  .carte-art{font-size:18px;top:8%}
-  .fiche{padding:16px 18px}
-  .fiche h2{font-size:30px;margin:8px 0}
-  .fiche p{font-size:12px;margin-bottom:12px;line-height:1.5}
-  .invitation{display:none}
-  .entree{bottom:4vh}
-  .bouton-entrer{padding:11px 24px;font-size:15px}
-
-  /* Téléphone à l'horizontale (position normale sur mobile) :
-     le fond est resserré pour que le nom ne passe pas sous les vignettes ;
-     une copie floutée de l'image bouche les côtés, pour faire croire à une seule image */
-  /* Fond resserré (V32) : l'image actuelle n'est pas assez large pour un téléphone ;
-     une copie floutée bouche les côtés. À remplacer par une image plus large (voir V34) */
-  .bg.paysage{background-image:none!important;overflow:hidden}
-  .bg.paysage::before,.bg.paysage::after{content:"";position:absolute;pointer-events:none;background-image:var(--fond-ordi);background-repeat:no-repeat}
-  .bg.paysage::before{inset:-40px;background-position:center;background-size:cover;filter:blur(16px) brightness(.55) saturate(1.15)}
-  .bg.paysage::after{inset:0;background-position:center;background-size:max(84vw, 100vh * 1672 / 941 * .98) auto;
-    -webkit-mask-image:linear-gradient(90deg,transparent 7vw,#000 13vw,#000 87vw,transparent 93vw);
-            mask-image:linear-gradient(90deg,transparent 7vw,#000 13vw,#000 87vw,transparent 93vw)}
-  /* vignettes collées aux bords de l'écran pour gagner quelques pixels */
-  .colonne-gauche{left:max(6px, env(safe-area-inset-left))}
-  .colonne-droite{right:max(6px, env(safe-area-inset-right))}
-  /* Boutons de l'accueil : plein écran en simple icône, les deux resserrés vers le centre */
-  .coin-gauche{left:43%}
-  .coin-droite{left:57%;width:36px;height:36px;padding:0;justify-content:center}
-  .coin-droite .coin-texte{display:none}
-  /* Le bouton « Accueil » ne sert plus : fiche et tableaux ont leur propre retour */
-  .accueil{display:none!important}
-  /* Fiche et accroche : un bandeau bas et compact, pour laisser voir le nom et le métier écrits sur l'image */
-  .fiche{left:3vw;bottom:3vh;width:44vw;padding:10px 14px;border-radius:0 10px 10px 0}
-  .fiche-tag{font-size:9px;letter-spacing:.18em;margin-bottom:6px}
-  .fiche-tag::before{width:20px}
-  .fiche p{font-size:11px;line-height:1.4;margin-bottom:8px}
-  .fiche .bouton{padding:7px 12px;font-size:9px;letter-spacing:.12em;gap:8px}
-  .accroche{left:auto;right:3vw;bottom:3vh;width:40vw;transform:translateY(16px)}
-  .mode-activite .accroche{transform:none}
-  .accroche p{font-size:15px;margin-bottom:9px}
-  .bouton-accroche{padding:10px 20px;font-size:10px;letter-spacing:.16em}
-}
-/* V33 — tenu à la verticale (hors écran d'entrée) : plus de pastilles, on demande de tourner l'appareil */
+/* téléphone à la verticale : on demande de tourner */
 #tournez{display:none}
 @media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){
-  #app:not(.mode-entree) ~ #tournez{display:flex}
-  #tournez{position:fixed;inset:0;z-index:98;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:30px;
-    background:radial-gradient(circle at 50% 40%, #0b2a36 0%, #02070b 70%);color:#cfe9ef;text-align:center}
-  #tournez .tz-tel{width:52px;height:90px;border:3px solid var(--cyan);border-radius:12px;position:relative;
-    box-shadow:0 0 18px rgba(0,234,255,.45);animation:tz-tourne 2.4s ease-in-out infinite}
-  #tournez .tz-tel::after{content:"";position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:var(--cyan)}
-  #tournez .tz-titre{font-family:Rajdhani,Montserrat,sans-serif;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:0}
-  #tournez .tz-texte{font-size:14px;line-height:1.5;color:#9fbac2;margin:0;max-width:300px}
-  #tournez .tz-pe{padding:12px 22px;border-radius:30px;border:1px solid var(--cyan);background:none;color:var(--cyan);
-    font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 12px rgba(0,234,255,.35);cursor:pointer}
+  #tournez{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:30px;background:var(--ink);text-align:center}
+  .tz-tel{width:52px;height:90px;border:3px solid var(--brass);border-radius:12px;position:relative;animation:tz 2.4s ease-in-out infinite}
+  .tz-tel span{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:var(--brass)}
+  .tz-titre{font:40px/1 var(--display);letter-spacing:2px}
+  .tz-sous{font-size:14px;color:var(--muted)}
 }
-@keyframes tz-tourne{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
-/* Message pour l'iPhone (il ne peut pas basculer tout seul à l'horizontale) */
-#astuceIphone{position:absolute;z-index:20;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-10px);
-  width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:30px;
-  border:1.5px solid var(--or);background:rgba(10,8,2,.82);backdrop-filter:blur(6px);color:#f6e7c4;
-  font-size:12px;line-height:1.3;box-shadow:0 0 14px rgba(232,192,106,.35);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
-#astuceIphone.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#astuceIphone .tourne{font-size:20px;color:var(--or);display:inline-block;animation:tourne 2.4s ease-in-out infinite}
-@keyframes tourne{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (orientation:landscape){#astuceIphone{display:none}}
+@keyframes tz{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#app:not(.mode-entree) .carte{opacity:1;filter:none}}
+@media (max-width:1150px) and (min-height:501px){ .menu-note{display:none} }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+/* =========================================================
+   TÉLÉPHONE À L'HORIZONTALE : pas de menu (juste le liseré), barre noire fine en haut
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 500px){
+  :root{--bande:26px;--menu:0px} .dans-cadre{--bande:0px}
+  #entete{height:3px;padding:0;background:none;border:0;backdrop-filter:none}
+  #entete::before,#entete .marque,#menu,.menu-note{display:none}
+  #progression{top:0;bottom:auto;height:3px}
+  #bandeRetour{padding:0 max(14px,env(safe-area-inset-left));font-size:.64rem}
+  .r-long{display:none} .r-court{display:inline}
+  #btnPleinEcran{top:1px;right:max(10px,env(safe-area-inset-right));width:24px;height:24px}
+  #btnPleinEcran svg{width:15px;height:15px}
+  .panneau{padding:12px max(7vw,env(safe-area-inset-left)) 10px}
+  .fleche{display:none}
+  .numero{font-size:34vh}
+  .kicker{font-size:9px;letter-spacing:3px}
+  h2{font-size:clamp(26px,10vh,40px);margin:6px 0 10px}
+  h3{font-size:clamp(18px,6vh,24px);margin:2px 0 6px}
+  .lead{font-size:13px;margin-bottom:8px}
+  .copy{font-size:12px;line-height:1.45;margin-bottom:7px}
+  .rule{margin:12px 0;width:54px}
+  .btn{padding:8px 14px;font-size:9.5px}
+  .split{gap:5vw}
+  .photo img{max-height:74vh}
+  .photo figcaption{font-size:8px;padding:5px 9px}
+  .auteur{margin-top:10px} .auteur img{width:38px;height:38px} .auteur b{font-size:17px} .auteur span{font-size:9px}
+  .encart{padding:8px 12px;margin:8px 0}
+  .carte{padding:12px 14px}
+  .chiffre{font-size:30px}
+  .court-tel{display:none}
+  /* accueil */
+  .hero{padding-top:0}
+  .logo-cr{font-size:clamp(17px,7vh,26px)}
+  .hero h1{margin:20px auto 6px}
+  .hero .rule{margin:12px auto}
+  .hero-sub{font-size:15px}
+  .hero-actions{margin-top:14px}
+  .film{bottom:10px;font-size:8px;letter-spacing:1.5px}
+  /* sélection */
+  .motos{gap:10px;margin-top:10px}
+  .moto img{aspect-ratio:16/10}
+  .moto div{padding:8px 10px 10px}
+  .moto small{font-size:8px}
+  .moto h3{font-size:17px;margin:3px 0 2px}
+  .moto .fleche-v{font-size:9px}
+  #fiche .f-txt{padding:16px 6vw}
+  #fiche h3{font-size:34px;margin:6px 0 10px}
+  #fiche .specs li{font-size:12px;padding:6px 0}
+  #fiche .note{font-size:12.5px;margin-top:8px}
+  #fiche .f-fermer{margin-top:12px}
+  /* fin */
+  .sable{height:34%;padding:10px 6vw 0}
+  .sable h2{font-size:clamp(22px,8vh,32px);margin-top:4px}
+  .bitume{height:66%}
+  .bitume-int{padding:16px 6vw 18px;gap:5vw}
+  .neon{font-size:clamp(30px,12vh,48px)}
+  .attention{font-size:10px;margin-top:6px;letter-spacing:1.5px}
+  .citation{display:none}
+  .coord{gap:6px}
+  .coord a{padding:6px 10px;gap:10px}
+  .coord svg{width:18px;height:18px;flex-basis:18px}
+  .coord b{font-size:15px} .coord span{font-size:10.5px}
+  .reseaux a{width:28px;height:28px;font-size:10px}
+  .signature{display:none}
+  .form{gap:8px;padding:12px 14px;width:min(600px,84vw)}
+  .champ{gap:3px} .champ label{font-size:8.5px}
+  .champ input,.champ textarea{padding:6px 8px;font-size:12px}
+  .champ textarea{min-height:54px}
+  .form-msg{font-size:11px}
+}
 </style>
 </head>
-
 <body>
-<div id="app" class="mode-entree">
 
-  <div class="bg" id="fondA"></div>
-  <div class="bg" id="fondB"></div>
-  <div class="fondu-bas"></div>
-  <canvas id="etoiles"></canvas>
-  <div class="voile" id="voile"></div>
-
-  <h1 class="sr-only">Luc Bénart – un univers, neuf passions, une infinité d'histoires</h1>
-
-  <!-- Écran d'entrée -->
-  <div class="entree" id="entree">
-    <button class="bouton-entrer" id="boutonEntrer" type="button">Entrer dans mon univers</button>
-    <p class="entree-accroche">Neuf univers vous attendent</p>
-  </div>
-
-  <!-- Les dix cartes (pastilles sur mobile). Chaque carte porte ses informations : image ordinateur, image mobile, lien, texte.
-       Pour ajouter l'illustration d'une carte, ajouter l'attribut data-vignette="adresse de l'image". -->
-  <nav class="cartes" id="cartes" aria-label="Les univers de Luc Bénart">
-    <div class="colonne colonne-gauche">
-      <button class="carte" data-vignette="images/cartes/carte-01-webmaster.webp" style="--pos:52%;--i:0;--ton:#00eaff"
-        data-tag="Le net + ultra" data-bouton="Découvrir le site"
-        data-lien="https://lucbenart.fr/webmaster/"
-        data-img="images/activites/ordi-webmaster.jpg"
-        data-bouton-accroche="Voir les coulisses"
-        data-accroche="Ce site, je l'ai construit de A à Z. Envie de voir comment&nbsp;?"
-        data-img-mobile="images/activites/mobile-webmaster.jpg"
-        data-haut-mobile="0.129">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-globe"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-globe"></i></span><span class="carte-nom">Webmaster</span></span>
-        <span class="sr-only carte-texte">De l'idée à l'écran : conception, identité numérique, design et développement web.</span>
-      </button>
-      <button class="carte" data-vignette="images/cartes/carte-02-geants.webp" style="--pos:50%;--i:1;--ton:#00eaff"
-        data-tag="VINTUS Légendarium" data-bouton="Entrer dans la manufacture"
-        data-lien="https://vintus.org/"
-        data-img="images/activites/ordi-geants.jpg"
-        data-bouton-accroche="Rencontrer les géants"
-        data-accroche="Comment fait-on marcher un géant de 4,20 m&nbsp;?"
-        data-img-mobile="images/activites/mobile-geants.jpg"
-        data-haut-mobile="0.144">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-theater-masks"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-theater-masks"></i></span><span class="carte-nom">Géants</span></span>
-        <span class="sr-only carte-texte">Des personnages monumentaux, des légendes vivantes et la rue transformée en théâtre.</span>
-      </button>
-      <button class="carte" data-vignette="images/cartes/carte-03-auteur.webp" style="--pos:52%;--i:2;--ton:#d5a5ff"
-        data-tag="Littérature jeunesse" data-bouton="Ouvrir le livre"
-        data-lien="https://lucbenart.fr/auteur/"
-        data-img="images/activites/ordi-auteur.jpg"
-        data-bouton-accroche="Feuilleter les histoires"
-        data-accroche="Deux livres, deux légendes : laquelle découvrirez-vous en premier&nbsp;?"
-        data-img-mobile="images/activites/mobile-auteur.jpg"
-        data-haut-mobile="0.134">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-book-open"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-book-open"></i></span><span class="carte-nom">Auteur</span></span>
-        <span class="sr-only carte-texte">Des histoires pour ouvrir les portes de l'imaginaire et accompagner les enfants dans leurs découvertes.</span>
-      </button>
-      <button class="carte" data-vignette="images/cartes/carte-04-pilote-moto.webp" style="--pos:62%;--i:3;--ton:#ff5b43"
-        data-tag="LUCKY LUC Racing · 600 cm³" data-bouton="Prendre la piste"
-        data-lien="https://lucbenart.fr/pilote/"
-        data-img="images/activites/ordi-pilote-moto.jpg"
-        data-bouton-accroche="Entrer dans le paddock"
-        data-accroche="Pourquoi un pilote ne part-il jamais sans rien essayer&nbsp;?"
-        data-img-mobile="images/activites/mobile-pilote-moto.jpg"
-        data-haut-mobile="0.135">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-flag-checkered"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-flag-checkered"></i></span><span class="carte-nom">Pilote moto</span></span>
-        <span class="sr-only carte-texte">Le goût de la piste, de la trajectoire juste et de cette liberté qui commence quand le moteur s'éveille.</span>
-      </button>
-      <button class="carte" data-vignette="images/cartes/carte-05-preparateur-moto.webp" style="--pos:42%;--i:4;--ton:#ffad54"
-        data-tag="CAFE RACER FACTORY" data-bouton="Entrer dans le garage"
-        data-lien="https://lucbenart.fr/cafe-racer/"
-        data-img="images/activites/ordi-preparateur-moto.jpg"
-        data-bouton-accroche="Le nez dans la bulle"
-        data-accroche="Savez-vous pourquoi on les appelle «&nbsp;café&nbsp;racers&nbsp;»&nbsp;?"
-        data-img-mobile="images/activites/mobile-preparateur-moto.jpg"
-        data-haut-mobile="0.138">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-tools"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-tools"></i></span><span class="carte-nom">Préparateur moto</span></span>
-        <span class="sr-only carte-texte">Mécanique, transformation et préparation à petit budget : donner du caractère à chaque machine.</span>
-      </button>
-    </div>
-    <div class="colonne colonne-droite">
-      <button class="carte" data-vignette="images/cartes/carte-06-conferencier.webp" style="--pos:62%;--i:5;--ton:#8b9cff"
-        data-tag="Vulgarisation scientifique" data-bouton="Découvrir les conférences"
-        data-lien="https://lucbenart.fr/conferences/"
-        data-img="images/activites/ordi-conferencier.jpg"
-        data-bouton-accroche="Plonger dans l'atome"
-        data-accroche="Que se passe-t-il, à l'échelle de l'atome, dans votre métier&nbsp;?"
-        data-img-mobile="images/activites/mobile-conferencier.jpg"
-        data-haut-mobile="0.143">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-atom"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-atom"></i></span><span class="carte-nom">Conférencier</span></span>
-        <span class="sr-only carte-texte">Rendre les merveilles de la science claires, captivantes et accessibles à tous.</span>
-      </button>
-      <button class="carte" data-vignette="images/cartes/carte-07-medieviste.webp" style="--pos:30%;--i:6;--ton:#d5b078"
-        data-tag="Reconstitution médiévale" data-bouton="Franchir la porte"
-        data-lien="https://cdpn.io/pen/debug/eYqgpNW"
-        data-img="images/activites/ordi-medieviste.jpg"
-        data-bouton-accroche="Remonter le temps"
-        data-accroche="Et si le Moyen Âge n'était pas celui que l'on croit&nbsp;?"
-        data-img-mobile="images/activites/mobile-medieviste.jpg"
-        data-haut-mobile="0.131">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-shield-alt"></i></span><span class="carte-nom">Médiéviste</span></span>
-        <span class="sr-only carte-texte">Explorer les savoir-faire, les récits et les imaginaires du Moyen Âge.</span>
-      </button>
-      <button class="carte" data-vignette="images/cartes/carte-08-benevolat.webp" style="--pos:55%;--i:7;--ton:#78d8a8"
-        data-tag="Développement social · HANDIANE" data-bouton="Découvrir l'engagement"
-        data-lien="https://handiane.blogspot.com/"
-        data-img="images/activites/ordi-benevolat.jpg"
-        data-bouton-accroche="Découvrir Handiane"
-        data-accroche="Comment une selle peut-elle changer la vie d'un enfant&nbsp;?"
-        data-img-mobile="images/activites/mobile-benevolat.jpg"
-        data-haut-mobile="0.129">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-hands-helping"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-hands-helping"></i></span><span class="carte-nom">Bénévolat</span></span>
-        <span class="sr-only carte-texte">Mettre l'énergie, les idées et les compétences au service des autres et du collectif.</span>
-      </button>
-      <button class="carte" data-vignette="images/cartes/carte-09-musicien.webp" style="--pos:38%;--i:8;--ton:#e5a4d5"
-        data-tag="Tout pour la musique" data-bouton="Univers en préparation"
-        data-lien=""
-        data-img="images/activites/ordi-musicien.jpg"
-        data-bouton-accroche="Écouter mon histoire"
-        data-accroche="Vingt ans de piano-bar, de New York à la Floride…"
-        data-img-mobile="images/activites/mobile-musicien.jpg"
-        data-haut-mobile="0.14">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-guitar"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-guitar"></i></span><span class="carte-nom">Musicien</span></span>
-        <span class="sr-only carte-texte">Un autre langage, d'autres rythmes, la même envie de créer et de partager.</span>
-      </button>
-      <button class="carte carte-explo" data-vignette="images/cartes/carte-10-mes-explorations.webp" style="--pos:62%;--i:9;--ton:#00eaff" data-explo="1">
-        <span class="carte-art" aria-hidden="true"><i class="fas fa-compass"></i></span>
-        <span class="carte-titre"><span class="carte-ico"><i class="fas fa-compass"></i></span><span class="carte-nom">Mes explorations</span></span>
-        <span class="sr-only carte-texte">Mes blogs, mes applications et mes passions secondaires.</span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="invitation" id="invitation"><span class="trait"></span><span>Choisissez un univers</span><span class="trait"></span></div>
-
-  <!-- Fiche d'une activité -->
-  <section class="fiche" id="fiche" aria-live="polite">
-    <div class="fiche-tag" id="ficheTag"></div>
-    <h2 id="ficheTitre" class="sr-only"></h2>
-    <p id="ficheTexte"></p>
-    <p class="fiche-accroche" id="ficheAccroche"></p>
-    <div class="fiche-boutons">
-      <button class="bouton bouton-plein" id="ficheEnSavoirPlus" type="button"><span id="ficheEnSavoirPlusTexte">En savoir plus</span><span aria-hidden="true">→</span></button>
-      <button class="bouton bouton-retour" id="ficheRetour" type="button"><span aria-hidden="true">←</span> Retour à l'accueil</button>
-    </div>
-  </section>
-
-  <!-- Accroche « En savoir plus » (centre bas, ordinateur) -->
-  <div class="accroche" id="accroche">
-    <p id="accrocheTexte"></p>
-    <button class="bouton-accroche" id="accrocheBouton" type="button"><span id="accrocheBoutonTexte">En savoir plus</span><span class="fleche" aria-hidden="true">→</span></button>
-  </div>
-
-  <button class="accueil" id="boutonAccueil" type="button"><i class="fas fa-home"></i> Accueil</button>
-
-  <button class="coin coin-gauche" id="coinContact" type="button" aria-label="M'écrire"><i class="fas fa-envelope"></i><span class="coin-texte">M'écrire</span></button>
-  <button class="coin coin-droite" id="coinPleinEcran" type="button" aria-label="Plein écran"><i class="fas fa-compress"></i><span class="coin-texte">Quitter le plein écran</span></button>
-
-
-  <!-- En savoir plus sur une activité (le texte vient des articles ci-dessous) -->
-  <div class="panneau-fond" id="detail">
-    <div class="panneau" role="dialog" aria-modal="true" aria-labelledby="detailTitre">
-      <div class="panneau-entete">
-        <h2 id="detailTitre"><small id="detailTag"></small><span id="detailNom"></span></h2>
-        <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
-      </div>
-      <div id="detailContenu"></div>
-      <div class="detail-boutons">
-        <a class="bouton bouton-plein" id="ficheLien" href="#"><span id="ficheBouton">Découvrir le site</span><span aria-hidden="true">→</span></a>
-        <button class="bouton bouton-retour" type="button" data-fermer><span aria-hidden="true">←</span> Retour à l'accueil</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== TEXTES « EN SAVOIR PLUS » : un article par activité, à modifier ici ===== -->
-  <div class="articles-details">
-
-    <article data-activite="webmaster">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>Un site web, c'est souvent la première impression que l'on donne. Je conçois des sites de A à Z, ou seulement la partie qui vous manque : l'idée, la mise en page, les images, le code, puis la mise en ligne.</p>
-        <p>Mon conseil : <em>« Ne négligez pas votre identité numérique ! »</em> Un site clair, rapide, lisible aussi bien sur ordinateur que sur téléphone, et bien référencé, fait connaître une activité mieux que n'importe quelle carte de visite.</p>
-        <p>Associations, compagnies artistiques, projets personnels : chaque site est pensé sur mesure, avec ses animations et son univers.</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Webmaster freelance</li>
-        <li>Conception, design, développement et mise en ligne</li>
-        <li>Sites adaptés à l'ordinateur et au téléphone</li>
-        <li>Réalisations : ce site, VINTUS Légendarium, la Fédération Handiane France, les mini-conférences…</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="geants">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>Avec la compagnie VINTUS Légendarium, dont je suis le directeur artistique, nous fabriquons des géants dans notre manufacture, puis nous les faisons vivre dans la rue.</p>
-        <p>Notre idée : <em>« La culture hors les murs : réinventer la rue comme le plus grand, le plus libre et le plus vivant des théâtres. »</em> Parmi eux, un géant mythique de 4,20 m et Bumbee, le transformer, haut de 2,70 m. D'autres géants sont en cours de fabrication à l'atelier.</p>
-        <p>Notre style : un steampunk où l'électricité et le numérique s'invitent, avec une touche de cyan.</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Déambulations et spectacles</li>
-        <li>Géants accompagnés de leurs marionnettistes</li>
-        <li>Création de personnages sur mesure</li>
-        <li>Basés dans le Gard, vallée du Vidourle ; déplacements partout en Europe</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="auteur">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>Pour grandir, les enfants ont besoin de développer leur imagination. Quoi de mieux qu'un livre pour les emmener dans un univers merveilleux ?</p>
-        <p>J'écris des histoires pour la jeunesse, avec l'envie d'ouvrir des portes : faire rêver, bien sûr, mais aussi éveiller la curiosité et donner le goût de comprendre le monde.</p>
-        <p>Deux livres sont déjà parus : l'album <em>« Une histoire du tonnerre »</em>, aux éditions Handiane, et <em>« La légende de Vintus »</em>, aux éditions Vintus.</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Littérature jeunesse</li>
-        <li>« Une histoire du tonnerre », éditions Handiane</li>
-        <li>« La légende de Vintus », éditions Vintus</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="pilote-moto">
-      <div class="detail-corps"><div class="detail-texte">
-        <p><em>« À partir du moment où je monte sur une moto, je suis un jeune homme. »</em></p>
-        <p>Pilote privé sous les couleurs de mon écurie, LUCKY LUC Racing, je roule en catégorie 600 cm³ : une Honda CBR 600F de 1999, puis une CBR 600FS Rossi Replica de 2001.</p>
-        <p>Ma méthode : observer les autres pilotes, secteur par secteur, et ne travailler qu'un ou deux points de pilotage à chaque séance. On progresse plus vite… mais je ne pars jamais sans rien essayer, ce serait du gâchis !</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Pilote privé, catégorie 600 cm³</li>
-        <li>Écurie LUCKY LUC Racing</li>
-        <li>Fiches techniques des motos, avant et après modifications</li>
-        <li>Blog de piste et album photo</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="preparateur-moto">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>Le café racer est né dans les années 1960, chez de jeunes Anglais qui faisaient la course de café en café. Aujourd'hui, on parle de moto « néo-rétro customisée ».</p>
-        <p>Avec CAFE RACER FACTORY, je prépare des motos à petit budget : mécanique, transformation, finitions. L'objectif est de donner à chaque machine un vrai caractère, sans se ruiner.</p>
-        <p>Chaque projet se raconte en avant/après : on voit la moto d'origine, puis ce qu'elle est devenue.</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Préparation moto à petit budget</li>
-        <li>Restauration de motos anciennes</li>
-        <li>Mécanique et transformation</li>
-        <li>Projets en avant/après</li>
-        <li>Café racers et néo-rétro</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="conferencier">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>Dans les années 80, j'ai animé de nombreuses conférences dans le cadre de l'Éducation populaire. Avec Internet, j'ai cru que les passeurs n'étaient plus utiles… Les fausses informations m'ont prouvé le contraire : j'ai repris.</p>
-        <p>Ma méthode : partir de votre métier et vous montrer ce qui s'y passe vraiment, à l'échelle de l'atome. <em>Ce que la physique quantique dit de votre métier</em>, sans équations compliquées.</p>
-        <p>À côté des conférences métiers, je propose aussi les grands sujets : l'énergie, le modèle standard des particules, la physique quantique.</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Mini-conférences courtes et vivantes</li>
-        <li>« La physique du feu », pour les pompiers, avec une exposition interactive</li>
-        <li>« La médecine et les guérisseurs quantiques »</li>
-        <li>Écoles, médiathèques, associations</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="medieviste">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>Le Moyen Âge n'est pas une époque figée : c'est un monde de savoir-faire, de récits et d'imaginaires qui nous parlent encore.</p>
-        <p>La reconstitution médiévale permet de le faire revivre : gestes, objets, costumes, histoires… pour comprendre comment on vivait, et ce qu'il nous en reste.</p>
-        <p>Le site est en cours de construction, mais vous pouvez déjà en voir un aperçu.</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Reconstitution médiévale</li>
-        <li>Savoir-faire et récits du Moyen Âge</li>
-        <li>Site en construction : un aperçu est en ligne</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="benevolat">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>Mettre son énergie, ses idées et ses compétences au service des autres : c'est le sens de mon engagement bénévole.</p>
-        <p>Je dirige la Fédération Handiane France, une association d'intérêt général. Elle met sa selle Handiane à la disposition d'une dizaine d'antennes en France, pour que les enfants en situation de handicap puissent eux aussi partir en balade.</p>
-        <p>J'accompagne les antennes au quotidien : leurs projets, leurs dossiers, leur communication.</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>Fédération Handiane France</li>
-        <li>Association d'intérêt général</li>
-        <li>10 antennes en France</li>
-        <li>La selle Handiane, pour les enfants en situation de handicap</li>
-      </ul></aside></div>
-    </article>
-
-    <article data-activite="musicien">
-      <div class="detail-corps"><div class="detail-texte">
-        <p>J'ai appris la musique à New York, où j'ai vécu six ans : le jazz, le blues et la bossa-nova, avec des séjours en Floride, à Pensacola.</p>
-        <p>Pendant vingt ans, j'ai été musicien de bar et de piano-bar : saxophoniste alto, chanteur et claviériste. J'ai aussi enseigné ces instruments, en cours particuliers et aux orphelins des Apprentis d'Auteuil.</p>
-        <p>Cet univers est en préparation sur le site. Revenez bientôt l'écouter !</p>
-      </div><aside class="detail-bref"><h3>En bref</h3><ul>
-        <li>20 ans de bar et de piano-bar</li>
-        <li>Saxophone alto, chant, claviers</li>
-        <li>Jazz, blues, bossa-nova, appris à New York</li>
-        <li>Professeur en privé et aux Apprentis d'Auteuil</li>
-      </ul></aside></div>
-    </article>
-
-  </div>
-
-  <!-- Mes explorations -->
-  <div class="panneau-fond" id="explo">
-    <div class="panneau" role="dialog" aria-modal="true" aria-labelledby="exploTitre">
-      <div class="panneau-entete">
-        <h2 id="exploTitre"><small>Au-delà des neuf univers</small>Mes explorations</h2>
-        <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
-      </div>
-      <div class="explo-grille">
-        <section>
-          <h3><i class="fas fa-feather-alt"></i> Mes blogs</h3>
-          <a href="https://cdpn.io/pen/debug/pvjRoxR"><span class="fl">→</span>Des nouvelles… mon blog</a>
-          <a class="vignette-blog" href="https://cdpn.io/pen/debug/pvjRoxR" data-titre="Mon blog"><img src="images/blogs/vignette-mon-blog.jpg" alt="Vignette du blog de Luc Bénart" loading="lazy"></a>
-          <a href="https://cdpn.io/luc-benart/debug/yLoKQvx"><span class="fl">→</span>Nouvelles de la piste, blog Racing</a>
-          <a class="vignette-blog" href="https://cdpn.io/luc-benart/debug/yLoKQvx" data-titre="Blog Lucky Luc Racing"><img src="images/blogs/vignette-blog-racing.jpg" alt="Vignette du blog Lucky Luc Racing" loading="lazy"></a>
-        </section>
-        <section>
-          <h3><i class="fas fa-th-large"></i> Mes applications</h3>
-          <a href="https://cdpn.io/pen/debug/yyeEyNj"><span class="fl">→</span>Calculatrice en neumorphisme</a>
-          <a href="https://cdpn.io/pen/debug/bNEdoKZ"><span class="fl">→</span>Calculatrice quantique</a>
-          <a href="https://cdpn.io/pen/debug/PoGLyyg"><span class="fl">→</span>Jeu d'échecs (avec Paul)</a>
-          <a href="https://cdpn.io/pen/debug/ZYQJPjO"><span class="fl">→</span>Horloge Aragog</a>
-          <a href="https://cdpn.io/pen/debug/rNyReEd"><span class="fl">→</span>Mesure ton écran</a>
-          <a href="https://cdpn.io/pen/debug/LYpPqzE"><span class="fl">→</span>Couleurs complémentaires</a>
-          <a href="https://cdpn.io/pen/debug/eYpOaKX"><span class="fl">→</span>Trouve ta couleur</a>
-          <a href="https://cdpn.io/pen/debug/GRWVwWX"><span class="fl">→</span>Avant/Après : moteur</a>
-          <a href="https://cdpn.io/pen/debug/KKLMBjP"><span class="fl">→</span>Avant/Après : Sportster</a>
-          <a href="https://cdpn.io/pen/debug/GgWpmQw"><span class="fl">→</span>Avant/Après : Motobécane</a>
-        </section>
-        <section>
-          <h3><i class="fas fa-star"></i> Mes passions</h3>
-          <a href="https://cdpn.io/pen/debug/KKmamWZ"><span class="fl">→</span>Le monde des marionnettes</a>
-          <a href="https://cdpn.io/pen/debug/dyzBMBj"><span class="fl">→</span>Album photo de 1994 à nos jours</a>
-          <a href="https://cdpn.io/pen/debug/MWpygYX"><span class="fl">→</span>Mon Sportster de 1994 à nos jours</a>
-          <a href="https://cdpn.io/pen/debug/zYZNvGL"><span class="fl">→</span>Triumph s'associe à Gibson</a>
-          <a href="https://cdpn.io/pen/debug/ExVpvZP"><span class="fl">→</span>Ma passion pour Marvel</a>
-          <a href="https://cdpn.io/luc-benart/debug/RNrddqa"><span class="fl">→</span>Le système solaire en ligne</a>
-          <a href="https://cdpn.io/pen/debug/xbZWpxx"><span class="fl">→</span>Chronologie d'Internet, de 1969 à 2026</a>
-        </section>
-        <section>
-          <h3><i class="fas fa-share-alt"></i> Me retrouver</h3>
-          <a href="https://www.linkedin.com/in/lucbenart/"><span class="fl"><i class="fab fa-linkedin-in"></i></span>LinkedIn</a>
-          <a href="https://www.youtube.com/@LucBenart"><span class="fl"><i class="fab fa-youtube"></i></span>YouTube</a>
-          <a href="https://www.facebook.com/benart.luc/"><span class="fl"><i class="fab fa-facebook-f"></i></span>Facebook</a>
-          <a href="https://codepen.io/luc-benart"><span class="fl"><i class="fab fa-codepen"></i></span>CodePen</a>
-          <a href="https://github.com/lucbenart"><span class="fl"><i class="fab fa-github"></i></span>GitHub</a>
-          <button class="lien" type="button" id="ouvrirContact"><span class="fl"><i class="fas fa-envelope"></i></span>M'écrire</button>
-        </section>
-      </div>
-    </div>
-  </div>
-
-  <!-- Visite d'un site : il s'ouvre dans la page, avec le bouton de retour toujours visible -->
-  <div class="visite" id="visite">
-    <div class="visite-barre">
-      <button class="visite-retour" id="visiteRetour" type="button"><span aria-hidden="true">←</span> Retour<span class="vr-long"> sur le site de Luc</span></button>
-      <span class="visite-titre" id="visiteTitre"></span>
-      <button class="visite-seule" id="visitePE" type="button">Quitter le plein écran</button>
-    </div>
-    <iframe id="visiteCadre" title="Site visité" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
-  </div>
-
-  <!-- Formulaire de contact (envoi par Web3Forms) -->
-  <div class="panneau-fond" id="contact">
-    <div class="panneau" role="dialog" aria-modal="true" aria-labelledby="contactTitre">
-      <div class="panneau-entete">
-        <h2 id="contactTitre"><small>Une question, un projet ?</small>M'écrire</h2>
-        <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
-      </div>
-      <form class="formulaire" id="formContact" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="469200a3-5dfa-4a31-b64d-63197b385637">
-        <input type="hidden" name="subject" value="Nouveau message depuis lucbenart.fr">
-        <input type="hidden" name="from_name" value="Site lucbenart.fr">
-        <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off">
-        <label for="cNom">Votre nom</label>
-        <input id="cNom" type="text" name="name" required autocomplete="name">
-        <label for="cMail">Votre adresse e-mail</label>
-        <input id="cMail" type="email" name="email" required autocomplete="email">
-        <label for="cMessage">Votre message</label>
-        <textarea id="cMessage" name="message" required></textarea>
-        <button class="bouton bouton-plein" type="submit" id="cEnvoyer">Envoyer <span aria-hidden="true">→</span></button>
-        <p class="resultat" id="cResultat" role="status"></p>
-      </form>
-    </div>
-  </div>
-
-</div>
-
-<div id="tournez" role="status">
-  <div class="tz-tel" aria-hidden="true"></div>
+<div id="tournez" aria-hidden="true">
+  <div class="tz-tel"><span></span></div>
   <p class="tz-titre">Tournez votre téléphone</p>
-  <p class="tz-texte">Le site de Luc Bénart se visite à l'horizontale.</p>
-  <button class="tz-pe" id="tournezPE" type="button">Plein écran</button>
+  <p class="tz-sous">Ce site se lit à l'horizontale</p>
 </div>
-<div id="astuceIphone" role="status"><span class="tourne" aria-hidden="true">📱</span><span>Astuce : tournez votre téléphone à l'horizontale, le site est encore plus beau !</span></div>
-<div id="msg-clic-droit">Merci de votre visite ! Les contenus de ce site sont protégés.</div>
+
+<!-- retour au site de Luc (en haut à gauche) et plein écran (en haut à droite), comme sur toutes les pages -->
+<a id="bandeRetour" href="https://lucbenart.fr/" target="_top">‹&nbsp; <span class="r-long">Le site de Luc Bénart</span><span class="r-court">Retour</span></a>
+<button id="btnPleinEcran" type="button" aria-label="Plein écran">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+</button>
+
+<header id="entete">
+  <a class="marque" href="#accueil"><strong>CAFÉ RACER</strong><strong>FACTORY</strong><span>CUSTOM MOTORCYCLES</span></a>
+  <nav id="menu" aria-label="Navigation">
+    <a href="#accueil">Accueil</a><a href="#projet">Le projet</a><a href="#budget">Budget</a><a href="#moto">La moto</a><a href="#preparation">Préparation</a><a href="#pieces">Pièces</a><a href="#selection">Sélection</a><a href="#fin">Contact</a>
+  </nav>
+  <span class="menu-note">Born in the past · Built for the future</span>
+  <div id="progression"><span></span></div>
+</header>
+
+<main id="piste">
+
+<!-- ================= 1. ACCUEIL ================= -->
+<section class="panneau cran" id="accueil" data-section="accueil">
+  <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/new-york-street-image.webp">
+    <source src="videos/new-york-street.mp4" type="video/mp4">
+  </video>
+  <div class="voile"></div>
+  <div class="hero">
+    <p class="kicker">Atelier de préparation · Custom motorcycles</p>
+    <h1 class="logo-cr"><span>CAFE RACER</span> FACTORY</h1>
+    <div class="rule"></div>
+    <p class="hero-sub">L'art de faire revivre les légendes mécaniques.</p>
+  </div>
+  <div class="film"><span>Est. — Workshop spirit</span><span>Born in the past · Built for the future</span></div>
+</section>
+
+<!-- ================= 2. LE PROJET ================= -->
+<section class="panneau cran" id="projet" data-section="projet">
+  <div class="contenu split">
+    <div>
+      <p class="kicker">01 / L'esprit de l'atelier</p>
+      <h2>Construire un café racer <em>à budget serré</em></h2>
+      <p class="lead">Des machines avec une âme. Des lignes intemporelles. Une passion qui se transmet.</p>
+      <p class="copy">Le café racer est une moto néo-rétro customisée, née dans les années 1960, quand de jeunes Anglais faisaient la course de café en café.</p>
+      <p class="copy">Pour éviter les surprises, je vous conseille de commencer par bien définir votre projet, afin d'en avoir une vision d'ensemble. Les étapes suivantes vous aideront à le peaufiner.</p>
+      <div class="auteur">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXfp3gSafPPDFb93HKVlXBx-_-eOrYIrudleqO5kF_URCQgjZ_29YqiCCa6pgoFIy8ZwIh4WHTMP_SVWH-cKr79hEJS_49LZhX0bhBRicYKJgJ_7RrXUfjlPoliBYiNtvQHToOirip-3dpdMzKt8mAK9YX19W-ckQ-kxK-ZDWrE0E_yoocRNpqWj2T_GQ/s254/vignette-author-cafe-racer-2.jpg" alt="">
+        <div><b>Luc Bénart</b><span>Préparateur</span></div>
+      </div>
+    </div>
+    <figure class="photo detoure">
+      <img class="zoomable" src="images/cafe-racer-factory-moto.webp" alt="Café Racer Factory — illustration de café racer">
+    </figure>
+  </div>
+  <span class="numero">01</span>
+</section>
+
+<!-- ================= 3. ÉTAPE 1 : LE BUDGET ================= -->
+<section class="panneau cran charbon" id="budget" data-section="budget">
+  <div class="contenu split inverse">
+    <div>
+      <p class="kicker">Étape 1 / Définir votre budget</p>
+      <h2>Le budget, <em>avec une marge</em></h2>
+      <p class="copy">Deux choses à garder en tête avant d'avoir un chiffre : on sous-estime souvent le coût et le travail, et on oublie forcément un élément dans le calcul. Une fois qu'on le sait, on peut tabler sur un budget avec une marge de sécurité. Il s'équilibre entre le prix de la moto de base et le travail et les pièces à prévoir dessus.</p>
+      <div class="encart">
+        <h3>Main-d'œuvre</h3>
+        <p class="copy">À prévoir : la peinture du réservoir, du cadre et des jantes par un carrossier, et la pose des pièces de sécurité, comme les commandes reculées, par un professionnel. Le coût final dépendra du genre de travaux souhaités et de la complexité du projet.</p>
+      </div>
+      <p class="copy court-tel"><strong>Planifier en même temps :</strong> comme pour le budget, on sous-estime le temps. Comptez raisonnablement <strong>6 à 12 mois</strong> pour une préparation.</p>
+    </div>
+    <figure class="photo detoure">
+      <img class="zoomable" src="images/budget-calendrier.webp" alt="Café racer — budget et planning">
+    </figure>
+  </div>
+  <span class="numero">02</span>
+</section>
+
+<!-- ================= 4. ÉTAPE 2 : CHOISIR LA MOTO ================= -->
+<section class="panneau cran" id="moto" data-section="moto">
+  <div class="contenu split">
+    <div>
+      <p class="kicker">Étape 2 / Choisir la moto</p>
+      <h2>Bien <em>choisir</em> la moto</h2>
+      <p class="copy">C'est une étape cruciale. Pour rester dans un petit budget, on part d'une base qui demande peu de modifications pour devenir un café racer. Il faut aussi qu'elle ait un petit quelque chose, un style à apporter à la préparation.</p>
+      <div class="encart"><p class="copy"><strong>Pour ma part, je privilégie les motos de la fin des années 80 et des années 90 : une base roulante, en très bon état, entre 1 000 € et 2 000 €.</strong></p></div>
+      <p class="copy">Mieux vaut mettre quelques centaines d'euros de plus à l'achat que des milliers ensuite. Pour notre sélection, nous sommes partis sur des japonaises d'après 1980 : des motos plaisir, fiables, qui font de beaux café racers.</p>
+    </div>
+    <figure class="photo">
+      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZdG-5pJphizWKovHx5t7zpALyraA7zQfRy7M4_MUJELuuQtxKmOsiXWw3tALjL1gxuv7yGeBB8AyNJEioJwKd3_-QWkS7bq1KFw7FgWTRGW02ov5LJwfbKLDiF1ACcnGrT4iv_mkTvmWSW1Ii3OWFkuJ3wxPnoU3O6r3tzJuCu8gT49xtm1RlKxY5BfA/s1000/LOW_shutterstock_486306523.jpg" alt="Café racer">
+      <figcaption>La base</figcaption>
+    </figure>
+  </div>
+  <span class="numero">03</span>
+</section>
+
+<!-- ================= 5. ÉTAPE 3 : PRÉPARATION ================= -->
+<section class="panneau cran charbon" id="preparation" data-section="preparation">
+  <div class="contenu split inverse">
+    <div>
+      <p class="kicker">Étape 3 / Préparation</p>
+      <h2>Il est temps <em>d'attaquer !</em></h2>
+      <p class="lead">Votre projet est clair, la moto est arrivée dans votre garage.</p>
+      <p class="copy">Tout commence par le démontage : on retire le plus d'éléments possible pour pouvoir nettoyer ou repeindre le cadre et les différentes pièces. Le mieux est de mettre le cadre à nu, puis de nettoyer et ranger chaque élément pour faciliter le remontage.</p>
+      <p class="copy">Prenez des photos régulièrement : vous mesurerez le chemin parcouru, et la satisfaction du travail accompli.</p>
+    </div>
+    <figure class="photo">
+      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIHB5u1IghJKkntJEOgDwCqxQ41LharEeWVNSYuKVp1oLIuHD1ZzTPrLpnSe3VQn4O30xpSHTCRUC1uffMS1CIR2PWJ6xasSdmIpyYRH74DZXJJDiXCtSJK12iAwj9FpfXqVVBurTDp_YXi0HBjGYS9dn2ZA1i6zg-JNwARPsJ8MdZ6FRgYUiv1m2KcNI/s642/cafe-racer-projet-2024.jpg" alt="Projet café racer en cours">
+      <figcaption>Projet 2024</figcaption>
+    </figure>
+  </div>
+  <span class="numero">04</span>
+</section>
+
+<!-- ================= 6. ÉTAPE 4 : PIÈCES ET MATÉRIAUX ================= -->
+<section class="panneau cran" id="pieces" data-section="pieces">
+  <div class="contenu split">
+    <div>
+      <p class="kicker">Étape 4 / Pièces et matériaux</p>
+      <h2>Réviser, <em>garder</em>, choisir</h2>
+      <p class="copy">Première chose : réviser la moto, si cela n'a pas été fait.</p>
+      <p class="copy">Avec un budget restreint, le but est de garder le plus d'éléments d'origine possible, sans nuire au look ni à la sécurité.</p>
+      <div class="carte">
+        <span class="chiffre">6 à 12 mois</span>
+        <p class="copy" style="margin:6px 0 0">le temps raisonnable d'une préparation, selon le projet.</p>
+      </div>
+    </div>
+    <figure class="photo detoure">
+      <img class="zoomable" src="images/pieces-et-materiaux.webp" alt="Café Racer Factory — pièces et matériaux">
+    </figure>
+  </div>
+  <span class="numero">05</span>
+</section>
+
+<!-- ================= 7. LA SÉLECTION ================= -->
+<section class="panneau cran charbon" id="selection" data-section="selection">
+  <div class="contenu">
+    <p class="kicker">06 / La sélection</p>
+    <h2>Quatre motos <em>pour faire votre bonheur</em></h2>
+    <p class="copy">Touchez une moto pour voir sa fiche.</p>
+    <div class="motos">
+      <button type="button" class="moto" data-fiche="0"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMcuDG41bf9frqyqqqyKRSfDyVk-WliEvXSp8npGbxpzXgpBS3YTU9yjgG2n4X1UIE1tSqlcVfT4sqDidMTm9h2MKv0BHnrkiGEyKK-o78vDC-8GswqtklbiUGvdnTC5U9ltU1Q5RrKxM1yYuKliUSFNSFjBUcrFOxqSM67BE5PpKlHiP8ouuRXUQwBOo/s799/MOTO-LISTE-1.jpg" alt=""><div><small>01 — ITALIE</small><h3>Moto Guzzi California</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="1"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMpjPoc7VLMsNQ7sf8XElNozSqX7nEA1vc0pW6yf65utQoV6bGxHkwF6UDYxe9JI9wcAVBYIGfZvKkSjkY386sVTMYafrEWh5-Yg61NgNg7wpPTS56vfI9wE-E6GoB9XjtXIpN7gtVK5Kn1W2zsKykyPejsL2arCi9-zOtWqrH62ePVETZV58MTr-G3VA/s799/MOTO-LISTE-2.jpg" alt=""><div><small>02 — ANGLETERRE</small><h3>Triumph Triton</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="2"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiF3YJm6EdbOYU1AUZ3Ck0fcbqYmTIODhWxONgRCkHzMZX2YGyZ0OfUqbG4BSWLYNoRofJ9KKVxBIXX5xGcREsBx9gCx3L7bE7zrYty0DrwsXRkFJCPzpyVASQNvLOEaIVkX5pTjuZYJh2kZsn5RtUbHwTqbty1SGx-tX5A51zVTdSLpn1NOy5BRW3z0ME/s799/MOTO-LISTE-3-2.jpg" alt=""><div><small>03 — ÉTATS-UNIS</small><h3>Harley-Davidson Sportster</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="3"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEje_EYwB5-Qznob6U_WwLldsvah_ZMkweJVNLm6cJt8-66PyM13KtBzGmtReeRek7d3FMnftnAu4UvD_MIa7JjJLba2v9FOBjWtTgPaDFnZzZMHJrSY3WIj3it4uCkCk-PXADEuC4XeHaoDxYO9pX55_AsvwTNwRR-Q1CFPx5fY9nOLBusYohrHH7nHHuw/s799/MOTO-LISTE-4.jpg" alt=""><div><small>04 — ANGLETERRE</small><h3>Triumph 865 « Gotham »</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. FIN : BITUME CHAUD ================= -->
+<section class="panneau cran" id="fin" data-section="fin">
+  <div class="sable">
+    <p class="kicker">Café Racer Factory</p>
+    <h2>Le prochain projet pourrait être le vôtre.</h2>
+  </div>
+  <div class="bitume">
+    <div class="bulles" aria-hidden="true"></div>
+    <div class="bitume-int">
+      <div>
+        <p class="neon" aria-label="Bitume chaud"><span class="n1">B</span><span class="n3">I</span><span class="n2">T</span><span class="n1">U</span><span class="n3">M</span><span class="n3">E</span>&nbsp;<span class="n2">C</span><span class="n1">H</span><span class="n2">A</span><span class="n3">U</span><span class="n3">D</span></p>
+        <p class="attention">⟁&nbsp; Attention, bitume encore chaud &nbsp;⟁</p>
+        <p class="citation">« J'ai développé un goût particulier pour le café racer depuis quelques années. Il ne s'agissait pas simplement de remettre une vieille bécane au goût du jour, mais de faire de cette moto un véritable alliée, qui reflète en partie ce que je suis : lui donner un coup de jeune tout en préservant son âme d'antan. »</p>
+      </div>
+      <div class="coord">
+        <a href="https://goo.gl/maps/K69G2Punriyzgh3o8" target="_blank" rel="noopener"><svg class="i1" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Me trouver</b><span>1, chemin de la Trivalle · 30170 Saint-Hippolyte-du-Fort</span></div></a>
+        <a href="tel:+33651026383"><svg class="i2" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>M'appeler</b><span>06 51 02 63 83</span></div></a>
+        <a href="#" id="btnContact"><svg class="i3" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg><div><b>M'écrire</b><span>Un projet, une question ? Écrivez-moi</span></div></a>
+        <div class="reseaux">
+          <a href="https://www.facebook.com/benart.luc/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.youtube.com/channel/UCHnzrQ2pInYiY5AeFqvIMeg" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+          <a href="https://www.linkedin.com/in/lucbenart/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <p class="signature">© Café Racer Factory · Luc Bénart · Born in the past, built for the future</p>
+  </div>
+
+  <div id="formulaire">
+    <form class="form" id="contactForm" novalidate>
+      <p class="kicker">Écrire à Café Racer Factory</p>
+      <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name"></div>
+      <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="champ plein"><label for="message">Votre projet</label><textarea id="message" name="message" required placeholder="Parlez-moi de votre moto et de votre idée…"></textarea></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="actions"><button class="btn primary" type="submit">Envoyer ↗</button><button class="btn form-fermer" type="button">Fermer</button></div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<button id="flechePrec" class="fleche" type="button" aria-label="Précédent">‹</button>
+<button id="flecheSuiv" class="fleche appel" type="button" aria-label="Suivant">›</button>
+
+<div id="fiche" aria-hidden="true">
+  <div class="f-img"></div>
+  <div class="f-txt">
+    <p class="kicker"></p>
+    <h3></h3>
+    <ul class="specs"></ul>
+    <p class="note"></p>
+    <button type="button" class="btn f-fermer">‹ Retour à la sélection</button>
+  </div>
+</div>
+<div id="loupe" aria-hidden="true"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- filtre « goudron » : les bulles se soudent comme du bitume qui bout -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><filter id="goudron"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="flou"/><feColorMatrix in="flou" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"/></filter></defs>
+</svg>
 
 <script>
 (function(){
-  "use strict";
-  /* Cette page chargée dans le cadre de visite (via l'ancien bouton « Retour » d'un site) : on prévient la page principale */
-  if (window.self !== window.top) { try { window.parent.postMessage('lucbenart-fermer-visite', '*'); } catch (e) {} }
-  var app = document.getElementById('app');
-  var fonds = [document.getElementById('fondA'), document.getElementById('fondB')];
-  var fondActif = 0;
-  var cartes = Array.prototype.slice.call(document.querySelectorAll('.carte'));
-  var carteActive = null;
-  var cadreCharge = false;
-  var CLE_SESSION = 'lucbenart-entre';
+  /* ---------- LES FICHES DES MOTOS ---------- */
+  const FICHES = [
+    { pays:'01 — Italie', nom:'Moto Guzzi California', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitDX7Cf8XbW-5FZhXdOh5dSR9g-FmAYzhzt39KBPz-QswMTvw_6OmwHot2Q-Qs6TAiP--_HEwmToQPtgVvUrFtX5-0G37jFmI7Z3hoLxWh5eljB0JNFLdYs2SK9EUyeucF3AM2i0irgyLUshV9y4nd9rLZ65ft7JLO7wQtvbeP6gK9z6VpiVTig_DvJxA/s640/FOND-CARD.jpg',
+      specs:['Bicylindre en V à 90°, 1 064 cm³, 4 temps','Refroidissement par air, 2 soupapes par cylindre','Injection Ø 40 mm','Boîte à 5 rapports, transmission secondaire par cardan'], note:'' },
+    { pays:'02 — Angleterre', nom:'Triumph Bonneville Triton', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh08JIS3s6vgKyjPSjxtzOkT17zBW8m_s32xbCx3eIq90bgKCg_p7N1qp8yr40dK4tP_vtVOIyjRcZtYWw57riisUcIDpU9XOE9jMvWDLv9RDML6ejnkN9VTdIN3GijCKfitcKIl1uTUe-omBDKFEqRYAUH9yf_tKpaU9jY5aHGh953ZGuXN8ThYGJhpeU/s640/FOND-CARD-2.jpg',
+      specs:['46 chevaux à 6 500 tr/min','2 soupapes par cylindre, culbutées','2 carburateurs Amal Monobloc'], note:'Triton : moteur Triumph T120 Bonneville (1958) dans un cadre de Norton Manx.' },
+    { pays:'03 — États-Unis', nom:'Harley-Davidson Sportster', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiv1et2t6T5eCY5S9Jby5xONxEadyZSBkNMkq8otsPzci2lzIjechq6mWYJReNJ7vXGjMwdPPOQmNBtApL-3c7qR7E6PsxmZnBsswTml84VS5IvlUKrxtPw-GAlxV2OKA_mg5GnyDMFnJ9nAS0lN_l8E0h8NDtZ9QvgkNOXOubq0KV3M3u5QGif49AF6iA/s640/FOND-CARD-3.jpg',
+      specs:['52 ch à 6 000 tr/min','Embrayage multidisque à bain d\'huile, soupapes culbutées','Un carburateur Keihin B83, Ø 34 mm'], note:'Bicylindre en V à 45° longitudinal, 4 temps, refroidi par air, deux soupapes par cylindre.' },
+    { pays:'04 — Angleterre', nom:'Triumph 865 « Gotham »', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-NIaYfnU6qtws8VoDpm8OPhdTAkfivXa7s2rRILJxTmzUttvlgxOCVg-a708Oxet2ea89WkzNPQrf7-ieIEwxamkBBUTcOkkUkHRUDm___yHGfcXIpk8jrrF6TQBrDE1CRGB5Ps8mxjY377EVtqdKUBd4eU2RoeMYQRh_7cSrbdfY-p-c4CGx9cpcQjw/s640/FOND-CARD-4.jpg',
+      specs:['Bicylindre parallèle, 4 temps, 865 cm³','Refroidissement combiné air / huile','2 carburateurs, 2 ACT, 4 soupapes par cylindre','Cadre double berceau en acier · réservoir 16,6 l'], note:'Hauteur de selle : 775 mm · longueur : 2 230 mm.' }
+  ];
 
-  var FOND_ORDI = getComputedStyle(document.documentElement).getPropertyValue('--fond-ordi').trim();
-  var FOND_MOBILE = getComputedStyle(document.documentElement).getPropertyValue('--fond-mobile').trim();
+  const piste = document.getElementById('piste');
+  const prec = document.getElementById('flechePrec'), suiv = document.getElementById('flecheSuiv');
+  const barre = document.querySelector('#progression span');
+  const auDoigt = matchMedia('(pointer: coarse)').matches;
+  const liensMenu = [...document.querySelectorAll('#menu a')];
+  const positionDe = el => el.getBoundingClientRect().left - piste.getBoundingClientRect().left + piste.scrollLeft;
+  const crans = () => [...piste.querySelectorAll('.cran')].map(el => Math.round(positionDe(el)));
+  const maxi = () => piste.scrollWidth - piste.clientWidth;
+  const loupe = document.getElementById('loupe'), ficheEl = document.getElementById('fiche'), finEl = document.getElementById('fin');
+  const vueOuverte = () => loupe.classList.contains('ouverte') || ficheEl.classList.contains('ouverte');
 
-  function estMobile(){ return window.matchMedia('(orientation:portrait) and (max-width:1100px)').matches; }
-
-  /* Illustration des cartes, si elle est fournie (attribut data-vignette) */
-  cartes.forEach(function(c){
-    if (c.dataset.vignette) c.style.setProperty('--vignette', 'url("' + c.dataset.vignette + '")');
-  });
-
-  /* Fondu enchaîné entre deux calques de fond.
-     haut = true : l'image est calée en haut de l'écran (la tête n'est jamais coupée) */
-  function changerFond(image, haut){
-    var suivant = fonds[1 - fondActif], actuel = fonds[fondActif];
-    var position = haut ? 'center top' : (estMobile() ? 'center bottom' : 'center center'), taille = '';
-    /* Téléphone : l'image de l'activité remonte, le nom « Luc Bénart » arrive juste en haut de l'écran
-       (data-haut-mobile = part de l'image, en haut, qui n'est que du noir) */
-    if (haut && estMobile() && carteActive && carteActive.dataset.hautMobile){
-      var f = parseFloat(carteActive.dataset.hautMobile), W = window.innerWidth, H = window.innerHeight, marge = 14;
-      var e = Math.max(W / 853, (H - marge) / (1844 * (1 - f)));
-      taille = Math.round(853 * e) + 'px auto';
-      position = Math.round((W - 853 * e) / 2) + 'px ' + Math.round(marge - f * 1844 * e) + 'px';
-    }
-    if (actuel.dataset.image === image && actuel.style.backgroundPosition === position) return;
-    suivant.style.backgroundImage = image;
-    suivant.style.backgroundPosition = position;
-    suivant.style.backgroundSize = taille;
-    suivant.dataset.image = image;
-    suivant.classList.toggle('affiche', image === FOND_MOBILE);
-    suivant.classList.toggle('paysage', image === FOND_ORDI);
-    suivant.classList.add('visible');
-    actuel.classList.remove('visible');
-    fondActif = 1 - fondActif;
-  }
-  function fondAccueil(){ changerFond(estMobile() ? FOND_MOBILE : FOND_ORDI, false); }
-
-  function mode(nom){
-    app.classList.remove('mode-entree','mode-accueil','mode-activite','mode-detail','mode-explo','mode-contact','mode-visite');
-    if (nom !== 'visite' && cadreCharge) {
-      cadreCharge = false;
-      /* le site visité est d'abord caché tout de suite, puis déchargé une fois l'accueil affiché :
-         décharger une page lourde (animations, grandes images) prenait du temps et retardait le retour */
-      var cv = document.getElementById('visiteCadre'); cv.style.visibility = 'hidden';
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){
-        if (!cadreCharge){ chargerCadre('about:blank'); cv.style.visibility = ''; }
-      }, 350); }); });
-    }
-    app.classList.add('mode-' + nom);
-  }
-
-  /* ---- Les écrans ---- */
-  function afficherEntree(){ mode('entree'); fondAccueil(); }
-  /* Plein écran ; sur téléphone, on bascule et on bloque l'écran à l'horizontale
-     (possible sur Android ; l'iPhone ne le permet pas et garde la version verticale) */
-  function estTelephone(){ return window.matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 600; }
-  function bloquerPaysage(){
-    if (!estTelephone()) return;
-    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); } catch (e) {}
-  }
-  function pleinEcran(){
-    var d = document.documentElement;
-    try {
-      if (d.requestFullscreen) d.requestFullscreen().then(bloquerPaysage).catch(function(){});
-      else if (d.webkitRequestFullscreen) { d.webkitRequestFullscreen(); setTimeout(bloquerPaysage, 300); }
-    } catch (e) {}
-  }
-  /* iPhone : un petit message propose de tourner le téléphone (une fois par visite) */
-  function estIphone(){ return /iPhone|iPod/.test(navigator.userAgent); }
-  function astuceIphone(){
-    return; /* V33 : remplacé par l'écran « Tournez votre téléphone » */
-    if (!estIphone() || !estMobile()) return;
-    try { if (sessionStorage.getItem('lucbenart-astuce')) return; sessionStorage.setItem('lucbenart-astuce', '1'); } catch (e) {}
-    var a = document.getElementById('astuceIphone');
-    setTimeout(function(){ a.classList.add('visible'); }, 1200);
-    var cacher = function(){ a.classList.remove('visible'); };
-    setTimeout(cacher, 9000);
-    a.addEventListener('click', cacher);
-    window.addEventListener('orientationchange', cacher);
-  }
-  function entrer(){
-    try { sessionStorage.setItem(CLE_SESSION, '1'); } catch (e) {}
-    pleinEcran();
-    afficherAccueil();
-    astuceIphone();
-  }
-  function afficherAccueil(){
-    visiteAReprendre = null;
-    carteActive = null;
-    document.documentElement.style.setProperty('--accent', '#00eaff');
-    mode('accueil');
-    fondAccueil();
-  }
-  function ouvrirActivite(c){
-    carteActive = c;
-    document.documentElement.style.setProperty('--accent', c.style.getPropertyValue('--ton') || '#00eaff');
-    document.getElementById('ficheTag').textContent = c.dataset.tag || '';
-    document.getElementById('ficheTitre').textContent = c.querySelector('.carte-nom').textContent;
-    document.getElementById('ficheTexte').textContent = c.querySelector('.carte-texte').textContent;
-    document.getElementById('ficheBouton').textContent = c.dataset.lien ? (c.dataset.bouton || 'Découvrir le site') : 'Univers en préparation';
-    /* Texte « En savoir plus » de l'activité */
-    document.getElementById('accrocheTexte').textContent = c.dataset.accroche || '';
-    document.getElementById('accrocheBoutonTexte').textContent = c.dataset.boutonAccroche || 'En savoir plus';
-    document.getElementById('ficheEnSavoirPlusTexte').textContent = c.dataset.boutonAccroche || 'En savoir plus';
-    document.getElementById('ficheAccroche').textContent = c.dataset.accroche || '';
-    var cle = (c.dataset.img || '').replace(/^.*ordi-|\.jpg$/g, '');
-    var article = document.querySelector('.articles-details [data-activite="' + cle + '"]');
-    document.getElementById('detailTag').textContent = c.dataset.tag || '';
-    document.getElementById('detailNom').textContent = c.querySelector('.carte-nom').textContent;
-    document.getElementById('detailContenu').innerHTML = article ? article.innerHTML : '';
-    var lien = document.getElementById('ficheLien');
-    if (c.dataset.lien){ lien.href = c.dataset.lien; lien.classList.remove('inactif'); }
-    else { lien.removeAttribute('href'); lien.classList.add('inactif'); }
-    changerFond('url("' + (estMobile() ? (c.dataset.imgMobile || c.dataset.img) : c.dataset.img) + '")', true);
-    mode('activite');
-    history.pushState({vue:'activite'}, '');
-  }
-  function ouvrirPanneau(nom){
-    var dejaPanneau = app.classList.contains('mode-explo') || app.classList.contains('mode-contact') || app.classList.contains('mode-detail');
-    mode(nom);
-    if (dejaPanneau) history.replaceState({vue:nom}, ''); else history.pushState({vue:nom}, '');
-  }
-
-  /* Ouvre un site dans la page : le plein écran reste actif et le retour est toujours là */
-  /* Chargement du cadre sans créer d'étape dans l'historique (le bouton retour du téléphone reste cohérent) */
-  var urlVisite = '', titreVisite = '', pagesInternes = 0, chargementPrevu = false, visiteAReprendre = null;
-  document.getElementById('visiteCadre').addEventListener('load', function(){
-    if (chargementPrevu){ chargementPrevu = false; return; }
-    if (app.classList.contains('mode-visite')) pagesInternes++;
-  });
-  function chargerCadre(url){
-    chargementPrevu = true;
-    var c = document.getElementById('visiteCadre');
-    try { c.contentWindow.location.replace(url); } catch (e) { c.src = url; }
-  }
-  function sitePeutSOuvrirDansLaPage(url){ return /^https:\/\/(cdpn\.io|codepen\.io|vintus\.org|lucbenart\.fr|[a-z0-9-]+\.blogspot\.com)\//.test(url); }
-  /* D'où vient la visite : depuis « Mes explorations », le retour y ramène */
-  var CLE_RETOUR = 'lucbenart-retour-explo', origineVisite = 'accueil';
-  function visiter(url, titre){
-    origineVisite = app.classList.contains('mode-explo') ? 'explo' : 'accueil';
-    try { if (origineVisite === 'explo') sessionStorage.setItem(CLE_RETOUR, String(Date.now())); else sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
-    urlVisite = url; titreVisite = titre || ''; pagesInternes = 0;
-    chargerCadre(url); cadreCharge = true;
-    document.getElementById('visiteTitre').textContent = titre || '';
-    /* couleur du texte de la barre de visite (téléphone) selon la page visitée */
-    var site = /lucbenart\.fr\/webmaster/.test(url) ? 'webmaster' : /vintus\.org/.test(url) ? 'geants' : /lucbenart\.fr\/auteur/.test(url) ? 'auteur'
-      : /lucbenart\.fr\/pilote/.test(url) ? 'pilote' : /lucbenart\.fr\/cafe-racer|XWygEZq/.test(url) ? 'cafe-racer' : /lucbenart\.fr\/conferences/.test(url) ? 'conferences'
-      : /handiane\.blogspot/.test(url) ? 'benevolat' : 'autre';
-    document.getElementById('visite').setAttribute('data-site', site);
-    mode('visite');
-  }
-  document.getElementById('ficheLien').addEventListener('click', function(e){
-    if (carteActive && carteActive.dataset.lien && sitePeutSOuvrirDansLaPage(carteActive.dataset.lien)){
-      e.preventDefault();
-      visiter(carteActive.dataset.lien, carteActive.querySelector('.carte-nom').textContent);
-    }
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.explo-grille a'), function(a){
-    a.addEventListener('click', function(e){
-      if (sitePeutSOuvrirDansLaPage(a.href)){ e.preventDefault(); visiter(a.href, a.dataset.titre || a.textContent.replace('→','').trim()); }
-    });
-  });
-  function fermerVisite(){
-    try { sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
-    if (origineVisite === 'explo'){ document.documentElement.style.setProperty('--accent', '#00eaff'); mode('explo'); fondAccueil(); }
-    else afficherAccueil();
-  }
-  /* « Retour sur le site de Luc » : si on est parti du site visité vers une autre page (blog, album photo…),
-     on revient d'abord sur ce site, exactement à l'endroit quitté (le site s'en souvient) */
-  /* réagit dès que le doigt ou la souris appuie (sans attendre le relâchement), et ignore les clics répétés */
-  var retourVerrou = 0;
-  function actionRetour(e){
-    if (e) e.preventDefault();
-    var t = Date.now(); if (t - retourVerrou < 900) return; retourVerrou = t;
-    var b = document.getElementById('visiteRetour'); b.classList.add('appuye'); setTimeout(function(){ b.classList.remove('appuye'); }, 400);
-    if (pagesInternes > 0 && urlVisite){ pagesInternes = 0; chargerCadre(urlVisite); return; }
-    fermerVisite();
-  }
-  document.getElementById('visiteRetour').addEventListener('pointerdown', actionRetour);
-  document.getElementById('visiteRetour').addEventListener('click', function(e){ e.preventDefault(); if (Date.now() - retourVerrou > 900) actionRetour(e); });
-  /* juste après un retour, on n'ouvre rien par erreur sous le doigt (2e clic « pour être sûr ») */
-  app.addEventListener('click', function(e){ if (Date.now() - retourVerrou < 700 && !e.target.closest('#visiteRetour')){ e.stopPropagation(); e.preventDefault(); } }, true);
-  /* Si un site visité renvoie vers lucbenart.fr (son propre bouton « Retour »), on ferme simplement la visite */
-  window.addEventListener('message', function(e){
-    if (e.data === 'lucbenart-fermer-visite' && app.classList.contains('mode-visite')) fermerVisite();
-    /* « Contacter Luc » depuis un site visité : le formulaire s'ouvre, et en le fermant on retourne sur ce site */
-    if (e.data === 'lucbenart-contact' && app.classList.contains('mode-visite')){
-      visiteAReprendre = { url: urlVisite, titre: titreVisite, origine: origineVisite };
-      ouvrirPanneau('contact');
-    }
-  });
-
-  /* ---- Boutons de coin ---- */
-  document.getElementById('coinContact').addEventListener('click', function(){ ouvrirPanneau('contact'); });
-  var coinPE = document.getElementById('coinPleinEcran');
-  function enPleinEcran(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
-  function majCoinPE(){
-    var dispo = document.fullscreenEnabled || document.webkitFullscreenEnabled;
-    coinPE.hidden = !dispo;   /* l'iPhone ne propose pas le plein écran : le bouton n'apparaît pas */
-    var pe = enPleinEcran();
-    coinPE.querySelector('i').className = pe ? 'fas fa-compress' : 'fas fa-expand';
-    coinPE.querySelector('.coin-texte').textContent = pe ? 'Quitter le plein écran' : 'Plein écran';
-    coinPE.setAttribute('aria-label', pe ? 'Quitter le plein écran' : 'Plein écran');
-  }
-  coinPE.addEventListener('click', function(){
-    var d = document.documentElement;
-    try {
-      if (enPleinEcran()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
-      else pleinEcran();
-    } catch (e) {}
-  });
-  /* Barre de visite : à droite, le même interrupteur de plein écran (on reste dans le site) */
-  var visitePE = document.getElementById('visitePE');
-  function majVisitePE(){
-    if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled){ visitePE.style.display = 'none'; return; }
-    visitePE.textContent = enPleinEcran() ? 'Quitter le plein écran' : 'Plein écran';
-  }
-  visitePE.addEventListener('click', function(){
-    try { if (enPleinEcran()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else pleinEcran(); } catch (e) {}
-  });
-  majVisitePE();
-  /* V33 : écran « Tournez votre téléphone » — bouton pour remettre le plein écran (Android ; caché sur iPhone) */
-  var tournezPE = document.getElementById('tournezPE');
-  function majTournezPE(){
-    var possible = document.fullscreenEnabled || document.webkitFullscreenEnabled;
-    tournezPE.style.display = (possible && !enPleinEcran()) ? '' : 'none';
-  }
-  tournezPE.addEventListener('click', function(){ pleinEcran(); });
-  majTournezPE();
-  document.addEventListener('fullscreenchange', majTournezPE);
-  document.addEventListener('webkitfullscreenchange', majTournezPE);
-  document.addEventListener('fullscreenchange', majVisitePE);
-  document.addEventListener('webkitfullscreenchange', majVisitePE);
-  document.addEventListener('fullscreenchange', majCoinPE);
-  document.addEventListener('webkitfullscreenchange', majCoinPE);
-  majCoinPE();
-
-  /* ---- Clics ---- */
-  document.getElementById('boutonEntrer').addEventListener('click', entrer);
-  cartes.forEach(function(c){
-    c.addEventListener('click', function(){
-      if (c.dataset.explo){ ouvrirPanneau('explo'); return; }
-      /* Accès direct : la vignette ouvre tout de suite la page de l'activité (la fiche ne sert plus qu'aux univers sans page) */
-      if (c.dataset.lien && sitePeutSOuvrirDansLaPage(c.dataset.lien)){
-        carteActive = c;
-        visiter(c.dataset.lien, c.querySelector('.carte-nom').textContent);
-        history.pushState({vue:'visite'}, '');
-        return;
-      }
-      if (c.dataset.lien){ window.location.href = c.dataset.lien; return; }
-      ouvrirActivite(c);
-    });
-  });
-  function reprendreVisite(){
-    if (!visiteAReprendre || !app.classList.contains('mode-contact')) return false;
-    var v = visiteAReprendre; visiteAReprendre = null;
-    visiter(v.url, v.titre); origineVisite = v.origine;
-    return true;
-  }
-  function retour(){
-    if (visiteAReprendre && app.classList.contains('mode-contact')){ if (history.state && history.state.vue) history.back(); else reprendreVisite(); return; }
-    if (history.state && history.state.vue) history.back(); else afficherAccueil();
-  }
-  document.getElementById('ficheRetour').addEventListener('click', retour);
-  /* « En savoir plus » : le tableau remplace la fiche ; en le fermant, on revient à l'accueil */
-  function ouvrirDetail(){
-    mode('detail'); history.replaceState({vue:'detail'}, '');
-    var p = document.querySelector('#detail .panneau'); if (p) p.scrollTop = 0;
-  }
-  document.getElementById('ficheEnSavoirPlus').addEventListener('click', ouvrirDetail);
-  document.getElementById('accrocheBouton').addEventListener('click', ouvrirDetail);
-  document.getElementById('boutonAccueil').addEventListener('click', retour);
-  document.getElementById('ouvrirContact').addEventListener('click', function(){ ouvrirPanneau('contact'); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-fermer]'), function(b){ b.addEventListener('click', retour); });
-  Array.prototype.forEach.call(document.querySelectorAll('.panneau-fond'), function(p){
-    p.addEventListener('click', function(e){ if (e.target === p) retour(); });
-  });
-  /* Bouton « retour » du téléphone ou du navigateur : revient à l'accueil du site */
-  window.addEventListener('popstate', function(){
-    if (app.classList.contains('mode-entree')) return;
-    if (app.classList.contains('mode-visite')){ fermerVisite(); if (origineVisite === 'explo') history.pushState({vue:'explo'}, ''); return; }
-    if (reprendreVisite()){ history.pushState({vue:'visite'}, ''); return; }
-    afficherAccueil();
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !app.classList.contains('mode-accueil') && !app.classList.contains('mode-entree') && !app.classList.contains('mode-visite')) retour();
-  });
-  /* Un clic sur l'image de l'activité (hors fiche) ramène aussi à l'accueil */
-  app.addEventListener('click', function(e){
-    if (app.classList.contains('mode-activite') && (e.target === app || e.target.classList.contains('bg') || e.target.id === 'etoiles' || e.target.id === 'cartes')) retour();
-  });
-
-  /* Changement d'orientation ou de taille : on garde l'écran en cours */
-  window.addEventListener('resize', function(){
-    if ((app.classList.contains('mode-activite') || app.classList.contains('mode-detail')) && carteActive){
-      changerFond('url("' + (estMobile() ? (carteActive.dataset.imgMobile || carteActive.dataset.img) : carteActive.dataset.img) + '")', true);
-    } else if (!app.classList.contains('mode-activite') && !app.classList.contains('mode-detail')){
-      fondAccueil();
-    }
-  });
-
-  /* Démarrage : toujours l'écran d'entrée (le clic sur « Entrer » remet le plein écran),
-     sauf au retour d'un blog ou d'une appli de « Mes explorations » qui a quitté la page : on revient sur ce panneau,
-     et le premier toucher remet le plein écran */
-  var retourExplo = false;
-  try { var tRetour = +sessionStorage.getItem(CLE_RETOUR); retourExplo = tRetour && (Date.now() - tRetour < 3 * 3600 * 1000); sessionStorage.removeItem(CLE_RETOUR); } catch (e) {}
-  if (window.self !== window.top) retourExplo = false;
-  if (retourExplo){
-    afficherAccueil(); ouvrirPanneau('explo');
-    var remettrePE = function(){
-      document.removeEventListener('pointerup', remettrePE, true);
-      var d = document.documentElement;
-      try { if (!enPleinEcran()) pleinEcran(); } catch (e) {}
+  // glissement doux (ordinateur) ; au doigt, défilement natif qui se cale sur chaque écran
+  let cible = piste.scrollLeft, anim = null;
+  function glisserVers(x){
+    cible = Math.round(Math.max(0, Math.min(maxi(), x)));
+    if (auDoigt){ piste.scrollTo({left:cible, behavior:'smooth'}); return; }
+    if (anim) return;
+    const pas = () => {
+      const ecart = cible - piste.scrollLeft;
+      if (Math.abs(ecart) <= 2){ piste.scrollLeft = cible; anim = null; return; }
+      piste.scrollLeft += Math.sign(ecart) * Math.max(2, Math.abs(ecart) * .2);
+      anim = requestAnimationFrame(pas);
     };
-    document.addEventListener('pointerup', remettrePE, true);
-  } else {
-    afficherEntree();
+    anim = requestAnimationFrame(pas);
+  }
+  function suivant(sens){
+    const x = anim ? cible : piste.scrollLeft, liste = crans();
+    const dest = sens > 0 ? liste.find(p => p > x + 8) : [...liste].reverse().find(p => p < x - 8);
+    glisserVers(dest !== undefined ? dest : (sens > 0 ? maxi() : 0));
   }
 
-  /* Préchargement discret des grandes images des activités */
-  window.addEventListener('load', function(){
-    setTimeout(function(){
-      cartes.forEach(function(c){
-        [c.dataset.img, c.dataset.imgMobile, c.dataset.vignette].forEach(function(src){
-          if (src){ var im = new Image(); im.decoding = 'async'; im.src = src; }
-        });
-      });
-    }, 800);
-  });
-
-  /* ---- Formulaire de contact (Web3Forms) ---- */
-  var form = document.getElementById('formContact');
-  var resultat = document.getElementById('cResultat');
-  var envoyer = document.getElementById('cEnvoyer');
-  form.addEventListener('submit', function(e){
+  // molette : un cran = un écran entier
+  let moletteLibre = true;
+  piste.addEventListener('wheel', e => {
+    if (vueOuverte()) return;
     e.preventDefault();
-    var texteBouton = envoyer.innerHTML;
-    envoyer.disabled = true;
-    envoyer.textContent = 'Envoi en cours…';
-    resultat.className = 'resultat';
-    resultat.textContent = '';
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
-    .then(function(r){ return r.json().catch(function(){ return { success:false, message:'Réponse illisible du service (' + r.status + ')' }; }); })
-    .then(function(data){
-      if (data && data.success){
-        resultat.className = 'resultat ok';
-        resultat.textContent = 'Merci ! Votre message est bien parti, je vous réponds dès que possible.';
-        form.reset();
-      } else {
-        resultat.className = 'resultat erreur';
-        resultat.innerHTML = 'Le message n\'a pas pu partir' + (data && data.message ? ' (' + String(data.message).replace(/[<>&]/g,'') + ')' : '') +
-          '. Vous pouvez aussi m\'écrire directement : <a href="mailto:lucbenart@gmail.com">lucbenart@gmail.com</a>';
-      }
-    })
-    .catch(function(){
-      resultat.className = 'resultat erreur';
-      resultat.innerHTML = 'Connexion impossible pour le moment. Vous pouvez m\'écrire directement : <a href="mailto:lucbenart@gmail.com">lucbenart@gmail.com</a>';
-    })
-    .then(function(){ envoyer.disabled = false; envoyer.innerHTML = texteBouton; });
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!moletteLibre || Math.abs(d) < 4) return;
+    moletteLibre = false; suivant(d > 0 ? 1 : -1);
+    setTimeout(() => moletteLibre = true, 650);
+  }, {passive:false});
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ fermerLoupe(); fermerFiche(); finEl.classList.remove('form-ouvert'); }
+    if (vueOuverte()) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+    if (['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); suivant(-1); }
+    if (e.key === 'Home') glisserVers(0);
+    if (e.key === 'End') glisserVers(maxi());
+  });
+  prec.addEventListener('click', () => suivant(-1));
+  suiv.addEventListener('click', () => suivant(1));
+
+  // liens internes : on glisse jusqu'à l'écran
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'btnContact') return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el || !piste.contains(el)) return;
+    e.preventDefault(); glisserVers(positionDe(el));
   });
 
-  /* Clic droit désactivé, avec un message courtois */
-  var msg = document.getElementById('msg-clic-droit'), minuterie;
-  document.addEventListener('contextmenu', function(e){
-    if (e.target.closest && e.target.closest('input, textarea')) return;
-    e.preventDefault();
-    msg.classList.add('visible');
-    clearTimeout(minuterie);
-    minuterie = setTimeout(function(){ msg.classList.remove('visible'); }, 2500);
+  // liseré de progression, menu actif, flèches
+  const sections = [...piste.querySelectorAll('[data-section]')];
+  function majInterface(){
+    const x = piste.scrollLeft, m = maxi();
+    barre.style.width = (m > 0 ? x / m * 100 : 0) + '%';
+    prec.classList.toggle('cachee', x < 10); suiv.classList.toggle('cachee', x > m - 10);
+    if (x > 10) suiv.classList.remove('appel');
+    const milieu = x + piste.clientWidth * .4; let active = 'accueil';
+    sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
+    liensMenu.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + active));
+  }
+  piste.addEventListener('scroll', majInterface, {passive:true});
+  addEventListener('resize', majInterface);
+  majInterface();
+
+  function vuePlein(){ document.body.classList.toggle('vue-plein', vueOuverte()); }
+
+  // image cliquée : en grand, tout l'écran ; on referme d'une touche
+  const loupeImg = loupe.querySelector('img');
+  document.querySelectorAll('img.zoomable').forEach(img => img.addEventListener('click', () => {
+    loupeImg.src = img.currentSrc || img.src; loupeImg.alt = img.alt;
+    loupe.classList.add('ouverte'); loupe.setAttribute('aria-hidden','false'); vuePlein();
+  }));
+  function fermerLoupe(){ loupe.classList.remove('ouverte'); loupe.setAttribute('aria-hidden','true'); vuePlein(); }
+  loupe.addEventListener('click', fermerLoupe);
+
+  // fiches des motos
+  const fImg = ficheEl.querySelector('.f-img'), fK = ficheEl.querySelector('.kicker'), fH = ficheEl.querySelector('h3'), fS = ficheEl.querySelector('.specs'), fN = ficheEl.querySelector('.note');
+  document.querySelectorAll('[data-fiche]').forEach(b => b.addEventListener('click', () => {
+    const f = FICHES[+b.dataset.fiche];
+    fImg.style.backgroundImage = `url("${f.img}")`; fK.textContent = f.pays; fH.textContent = f.nom;
+    fS.innerHTML = f.specs.map(s => `<li>${s}</li>`).join(''); fN.textContent = f.note; fN.style.display = f.note ? '' : 'none';
+    ficheEl.classList.add('ouverte'); ficheEl.setAttribute('aria-hidden','false'); vuePlein();
+  }));
+  function fermerFiche(){ ficheEl.classList.remove('ouverte'); ficheEl.setAttribute('aria-hidden','true'); vuePlein(); }
+  ficheEl.querySelector('.f-fermer').addEventListener('click', fermerFiche);
+  ficheEl.querySelector('.f-img').addEventListener('click', fermerFiche);
+
+  // bitume chaud : les bulles de goudron (positions et rythmes au hasard)
+  const bulles = document.querySelector('.bulles');
+  for (let i = 0; i < 90; i++){
+    const b = document.createElement('span'); b.className = 'bulle';
+    const r = (a, z) => a + Math.random() * (z - a);
+    b.style.cssText = `--s:${r(3,7.5)}vh;--h:${r(7,14)}vh;--x:${r(-5,105)}%;--t:${r(2,4)}s;--d:${-r(2,4)}s`;
+    bulles.appendChild(b);
+  }
+
+  // formulaire : « M'écrire » l'ouvre par-dessus le bitume
+  document.getElementById('btnContact').addEventListener('click', e => { e.preventDefault(); finEl.classList.add('form-ouvert'); });
+  finEl.querySelector('.form-fermer').addEventListener('click', () => finEl.classList.remove('form-ouvert'));
+  document.getElementById('formulaire').addEventListener('click', e => { if (e.target.id === 'formulaire') finEl.classList.remove('form-ouvert'); });
+
+  // ---------- FORMULAIRE DE CONTACT (Web3Forms ; secours : messagerie) ----------
+  const WEB3FORMS_CLE = '469200a3-5dfa-4a31-b64d-63197b385637', EMAIL_CONTACT = 'contact@lucbenart.fr';
+  const form = document.getElementById('contactForm'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const f = form, btn = f.querySelector('button[type=submit]');
+    msg.classList.remove('err');
+    if (!f.nom.value.trim() || !f.email.value.trim() || !f.message.value.trim()){ msg.classList.add('err'); msg.textContent = 'Merci de remplir votre nom, votre e-mail et votre message.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){ msg.classList.add('err'); msg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+    if (f.botcheck.checked) return;
+    const viaMessagerie = () => { memoriser();
+      location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Projet moto — Café Racer Factory')}&body=${encodeURIComponent(`Nom : ${f.nom.value}\nE-mail : ${f.email.value}\n\n${f.message.value}`)}`; };
+    btn.disabled = true; msg.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body: JSON.stringify({ access_key: WEB3FORMS_CLE, subject: 'Projet moto — Café Racer Factory — ' + f.nom.value, from_name: 'Site Luc Bénart — Café Racer Factory',
+          Nom: f.nom.value, email: f.email.value, Message: f.message.value, botcheck: '' }) });
+      const res = await r.json();
+      if (r.ok && res.success){ f.reset(); msg.textContent = 'Merci ! Votre message est bien parti, je vous réponds rapidement.'; }
+      else throw new Error(res.message || 'erreur');
+    } catch(err){
+      msg.classList.add('err');
+      msg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="mailSecours" style="text-decoration:underline">Envoyer plutôt par votre messagerie</a>.';
+      document.getElementById('mailSecours').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
+    } finally { btn.disabled = false; }
   });
 
-  /* Poussière d'étoiles légère (s'arrête quand l'onglet est caché) */
-  (function(){
-    var c = document.getElementById('etoiles'), ctx = c.getContext('2d');
-    var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var w, h, pts = [], raf;
-    function taille(){
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      pts = [];
-      var n = Math.min(220, Math.round(w * h / 6500));
-      for (var i = 0; i < n; i++) pts.push({x:Math.random()*w, y:Math.random()*h, v:.1+Math.random()*.3, r:1.3+Math.random()*2.2, a:.7+Math.random()*.3, s:Math.random()*6.3});
+  // plein écran
+  document.getElementById('btnPleinEcran').addEventListener('click', () => {
+    const d = document, el = d.documentElement;
+    try {
+      if (!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } catch(err){}
+  });
+
+  // retour exactement à l'endroit quitté (lien sortant, messagerie…)
+  const CLE_POS = 'cafe-racer-position';
+  const memoriser = () => { try { sessionStorage.setItem(CLE_POS, JSON.stringify({x:piste.scrollLeft, t:Date.now()})); } catch(err){} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href'); if (h.startsWith('#') || a.id === 'bandeRetour') return;
+    memoriser();
+  }, true);
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_POS) || 'null');
+    if (p && Date.now() - p.t < 3*3600*1000){
+      const remettre = () => { piste.style.scrollSnapType = 'none'; piste.scrollLeft = p.x; cible = p.x; majInterface(); setTimeout(() => piste.style.scrollSnapType = '', 300); };
+      remettre(); addEventListener('load', remettre);
     }
-    function dessin(){
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < pts.length; i++){
-        var p = pts[i];
-        p.s += .04;   /* léger scintillement */
-        var a = p.a * (.65 + .35 * Math.sin(p.s));
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,222,140,' + a + ')';
-        ctx.shadowColor = 'rgba(255,190,60,1)'; ctx.shadowBlur = 10; ctx.fill();
-        if (p.r > 2.6){   /* les plus grosses brillent en petite étoile */
-          ctx.strokeStyle = 'rgba(255,235,170,' + (a * .8) + ')'; ctx.lineWidth = .8;
-          ctx.beginPath(); ctx.moveTo(p.x - p.r * 3, p.y); ctx.lineTo(p.x + p.r * 3, p.y);
-          ctx.moveTo(p.x, p.y - p.r * 3); ctx.lineTo(p.x, p.y + p.r * 3); ctx.stroke();
-        }
-        p.y -= p.v; if (p.y < 0){ p.y = h; p.x = Math.random() * w; }
-      }
-      if (!reduit) raf = requestAnimationFrame(dessin);
-    }
-    taille(); dessin();
-    window.addEventListener('resize', function(){ cancelAnimationFrame(raf); taille(); dessin(); });
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) cancelAnimationFrame(raf); else dessin(); });
-  })();
+    sessionStorage.removeItem(CLE_POS);
+  } catch(err){}
+
+  // vidéo : si elle ne charge pas, le fond sombre reste
+  const v = document.querySelector('#accueil video');
+  if (v){
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted','');
+    const lancer = () => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    lancer(); v.addEventListener('canplay', lancer, {once:true});
+    // si le navigateur a bloqué la lecture automatique : elle démarre au premier geste
+    ['pointerdown','touchstart','keydown','wheel'].forEach(ev => addEventListener(ev, () => { if (v.paused) lancer(); }, {once:true, passive:true}));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && v.paused) lancer(); });
+  }
+
+  // clic droit : message courtois
+  const toastEl = document.getElementById('toast'); let toastT;
+  document.addEventListener('contextmenu', e => { e.preventDefault(); toastEl.textContent = 'Le clic droit est désactivé sur ce site. Merci de votre compréhension !'; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); });
 })();
 </script>
 </body>
