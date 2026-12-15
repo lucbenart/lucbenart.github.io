@@ -17,9 +17,10 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/bebas-neue/bebas-neue.css">
 <link rel="stylesheet" href="../commun/polices/playfair-display/playfair-display.css">
 <link rel="stylesheet" href="../commun/polices/roboto-condensed/roboto-condensed.css">
+<link rel="stylesheet" href="../commun/polices/racing-sans-one/racing-sans-one.css">
 <style>
 /* =========================================================
-   CAFÉ RACER FACTORY — V1
+   CAFÉ RACER FACTORY — V4 (sans boutons à l'accueil, téléphone 06 51 02 63 83)
    Charte « atelier » : noir charbon, laiton, rouge sombre, ivoire — Bebas Neue / Playfair Display / Roboto Condensed
    Panorama horizontal, un écran entier à la fois (mêmes repères que les autres pages de lucbenart.fr)
    ========================================================= */
@@ -76,7 +77,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .numero{position:absolute;right:4vw;bottom:2vh;font:clamp(110px,19vw,240px)/.8 var(--display);color:rgba(184,138,77,.1);pointer-events:none;z-index:1}
 
 /* typographie de la charte */
-.kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--brass)}
+.kicker{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--brass)}
 h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1px}
 h2{font-size:clamp(42px,5.4vw,76px);line-height:.92;margin:12px 0 20px}
 h2 em{font-style:normal;color:var(--brass)}
@@ -92,13 +93,21 @@ h3{font-size:clamp(26px,2.4vw,34px);line-height:.95;margin:4px 0 10px}
 
 /* ---------- 1. ACCUEIL (vidéo) ---------- */
 #accueil{padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 30%,#494033 0,#171716 58%)}
-#accueil video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.18) contrast(1.05);opacity:.65}
-#accueil .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,12,.78),rgba(13,13,12,.32) 50%,rgba(13,13,12,.68)),linear-gradient(0deg,var(--ink),transparent 30%,rgba(0,0,0,.2))}
+#accueil video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#accueil .voile{position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,23,22,.75),transparent 22%)}
 .hero{position:relative;z-index:2;text-align:center;padding:calc(var(--menu) + 2vh) 24px 0;max-width:1000px;animation:monte .9s both}
-.hero h1{font:clamp(64px,11.5vw,160px)/.82 var(--display);letter-spacing:2px;margin:22px 0 16px;text-shadow:0 6px 40px #000}
-.hero h1 span{display:block;color:var(--brass)}
-.hero .rule{margin:24px auto}
-.hero-sub{font:italic clamp(18px,2.1vw,27px) var(--serif);color:#e1d6c1}
+.hero h1{margin:44px auto 16px}
+.hero>.kicker{color:#f0d6a8;text-shadow:0 1px 3px #000,0 0 12px #000}
+/* le logo d'origine (page CodePen) : Racing Sans One, losange sable, « CAFE RACER » orange entre deux doubles filets à pastilles */
+.logo-cr{font:400 clamp(30px,3.4vw,46px)/1 'Racing Sans One',cursive;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-align:center;
+  text-shadow:#000 1px 0 10px;display:grid;position:relative;isolation:isolate;max-inline-size:max-content}
+.logo-cr::before{content:"";position:absolute;top:-20%;left:0;width:100%;height:140%;background:#c4b090;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);z-index:-1}
+.logo-cr span{font-size:2em;font-style:oblique;color:darkorange;margin:.45rem 5px;padding-block:.25rem;position:relative;
+  border-top:4px double #32302f;border-bottom:4px double #32302f;text-shadow:#000 1px 0 10px}
+.logo-cr span::before,.logo-cr span::after{content:"";position:absolute;left:calc(50% - .5rem);width:.75rem;height:.75rem;background:#c4b090;border:2px solid #32302f;border-radius:100%;box-shadow:0 0 0 2px #c4b090}
+.logo-cr span::before{top:-8px} .logo-cr span::after{bottom:-8px}
+.hero .rule{margin:34px auto 22px}
+.hero-sub{font:italic clamp(18px,2.1vw,27px) var(--serif);color:#fff4e2;text-shadow:0 2px 12px #000,0 0 4px #000}
 .hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}
 .film{position:absolute;z-index:2;bottom:24px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#c0b49d;font-size:10px;letter-spacing:2px;text-transform:uppercase}
 @keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -254,7 +263,8 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .court-tel{display:none}
   /* accueil */
   .hero{padding-top:0}
-  .hero h1{font-size:clamp(48px,21vh,84px);margin:10px 0 8px}
+  .logo-cr{font-size:clamp(17px,7vh,26px)}
+  .hero h1{margin:20px auto 6px}
   .hero .rule{margin:12px auto}
   .hero-sub{font-size:15px}
   .hero-actions{margin-top:14px}
@@ -320,19 +330,15 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 
 <!-- ================= 1. ACCUEIL ================= -->
 <section class="panneau cran" id="accueil" data-section="accueil">
-  <video autoplay muted loop playsinline preload="auto" poster="">
+  <video autoplay muted loop playsinline webkit-playsinline preload="auto">
     <source src="videos/new-york-street.mp4" type="video/mp4">
   </video>
   <div class="voile"></div>
   <div class="hero">
     <p class="kicker">Atelier de préparation · Custom motorcycles</p>
-    <h1>CAFÉ RACER <span>FACTORY</span></h1>
+    <h1 class="logo-cr"><span>CAFE RACER</span> FACTORY</h1>
     <div class="rule"></div>
     <p class="hero-sub">L'art de faire revivre les légendes mécaniques.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#selection">Découvrir les motos</a>
-      <a class="btn" href="#fin">Parler de votre projet</a>
-    </div>
   </div>
   <div class="film"><span>Est. — Workshop spirit</span><span>Born in the past · Built for the future</span></div>
 </section>
@@ -467,7 +473,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       </div>
       <div class="coord">
         <a href="https://goo.gl/maps/K69G2Punriyzgh3o8" target="_blank" rel="noopener"><svg class="i1" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Me trouver</b><span>1, chemin de la Trivalle · 30170 Saint-Hippolyte-du-Fort</span></div></a>
-        <a href="tel:+33665648540"><svg class="i2" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>M'appeler</b><span>06 65 64 85 40</span></div></a>
+        <a href="tel:+33651026383"><svg class="i2" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>M'appeler</b><span>06 51 02 63 83</span></div></a>
         <a href="#" id="btnContact"><svg class="i3" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg><div><b>M'écrire</b><span>Un projet, une question ? Écrivez-moi</span></div></a>
         <div class="reseaux">
           <a href="https://www.facebook.com/benart.luc/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
@@ -695,7 +701,14 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 
   // vidéo : si elle ne charge pas, le fond sombre reste
   const v = document.querySelector('#accueil video');
-  if (v){ v.addEventListener('error', () => v.style.display = 'none', true); v.play && v.play().catch(()=>{}); }
+  if (v){
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted','');
+    const lancer = () => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    lancer(); v.addEventListener('canplay', lancer, {once:true});
+    // si le navigateur a bloqué la lecture automatique : elle démarre au premier geste
+    ['pointerdown','touchstart','keydown','wheel'].forEach(ev => addEventListener(ev, () => { if (v.paused) lancer(); }, {once:true, passive:true}));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && v.paused) lancer(); });
+  }
 
   // clic droit : message courtois
   const toastEl = document.getElementById('toast'); let toastT;
