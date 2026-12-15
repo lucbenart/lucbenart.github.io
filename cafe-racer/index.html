@@ -14,13 +14,17 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <meta property="og:description" content="Construction d'un café racer à budget serré">
 <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgo3Po6QqRjoCSMOeiRUZEn_8TTx6mxl_xzdos9P1xirHPHbLQWXdgVgXP7hXXsHZew0mGPD4UiWPS8KkEWl4jrJSuew9mpiq0yoXePSUWRPzApxUWDFI3ORXe016-K3psLupF6gKgLasyAQuQm6BbAkzngk0dxG-7Pyb1ZHvgJxIearfD_igcarkoz9wU/s1446/IMG-OG-CAFE-RACER-2024-II.jpg">
 <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirq53k3e7OJFCaO1V3Kj6cHUP6SWqXFYf49v43cl95xyKo9sYQOZSMfiRKLwQD8YFAUXZJoSGSBRiOVs63rxarp2gZk_g5VQ1fJsBy5WjYmhGCxmNDlDoF2wTfX4EYzaFjJnLbs8UcHzz4YXO65V2MsjobqmID3jYaW7BL0g14SICzzp-cGHXFnnN_tiM/s604/ICON-CAFE-RACER-2024.png">
+<link rel="preload" href="../commun/polices/racing-sans-one/racing-sans-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/bebas-neue/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/playfair-display/playfair-display-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/roboto-condensed/roboto-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../commun/polices/bebas-neue/bebas-neue.css">
 <link rel="stylesheet" href="../commun/polices/playfair-display/playfair-display.css">
 <link rel="stylesheet" href="../commun/polices/roboto-condensed/roboto-condensed.css">
 <link rel="stylesheet" href="../commun/polices/racing-sans-one/racing-sans-one.css">
 <style>
 /* =========================================================
-   CAFÉ RACER FACTORY — V8 (illustrations détourées écrans 1, 2 et 5)
+   CAFÉ RACER FACTORY — V9 (ouverture à l'iris, polices préchargées, images chargées à l'approche)
    Charte « atelier » : noir charbon, laiton, rouge sombre, ivoire — Bebas Neue / Playfair Display / Roboto Condensed
    Panorama horizontal, un écran entier à la fois (mêmes repères que les autres pages de lucbenart.fr)
    ========================================================= */
@@ -219,6 +223,21 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:160;background:var(--coal);border:1px solid var(--brass);color:var(--ivory);padding:11px 22px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ouverture à l'iris, façon film des années 30 : l'écran reste noir le temps que les polices arrivent,
+   puis un rond s'ouvre depuis le centre (avec le léger tremblé d'un vieux projecteur) */
+@property --iris{syntax:'<length>';inherits:false;initial-value:0px}
+#iris{position:fixed;inset:0;z-index:190;pointer-events:none;background:#0b0a09;
+  -webkit-mask:radial-gradient(circle at 50% 52%,transparent var(--iris),#000 calc(var(--iris) + 2px));
+          mask:radial-gradient(circle at 50% 52%,transparent var(--iris),#000 calc(var(--iris) + 2px))}
+#iris::after{content:"";position:absolute;inset:0;opacity:.18;
+  background:repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.06) 0 1px,transparent 1px 3px)}
+#iris.ouvre{animation:iris-ouvre 1.7s cubic-bezier(.55,.05,.3,1) forwards}
+#iris.fini{display:none}
+@keyframes iris-ouvre{
+  0%{--iris:0px} 12%{--iris:22px} 22%{--iris:20px} 35%{--iris:9vmax} 100%{--iris:120vmax}
+}
+@media (prefers-reduced-motion:reduce){ #iris{display:none} }
+
 /* téléphone à la verticale : on demande de tourner */
 #tournez{display:none}
 @media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){
@@ -307,6 +326,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 </head>
 <body>
 
+<div id="iris" aria-hidden="true"></div>
 <div id="tournez" aria-hidden="true">
   <div class="tz-tel"><span></span></div>
   <p class="tz-titre">Tournez votre téléphone</p>
@@ -355,12 +375,12 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <p class="copy">Le café racer est une moto néo-rétro customisée, née dans les années 1960, quand de jeunes Anglais faisaient la course de café en café.</p>
       <p class="copy">Pour éviter les surprises, je vous conseille de commencer par bien définir votre projet, afin d'en avoir une vision d'ensemble. Les étapes suivantes vous aideront à le peaufiner.</p>
       <div class="auteur">
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXfp3gSafPPDFb93HKVlXBx-_-eOrYIrudleqO5kF_URCQgjZ_29YqiCCa6pgoFIy8ZwIh4WHTMP_SVWH-cKr79hEJS_49LZhX0bhBRicYKJgJ_7RrXUfjlPoliBYiNtvQHToOirip-3dpdMzKt8mAK9YX19W-ckQ-kxK-ZDWrE0E_yoocRNpqWj2T_GQ/s254/vignette-author-cafe-racer-2.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXfp3gSafPPDFb93HKVlXBx-_-eOrYIrudleqO5kF_URCQgjZ_29YqiCCa6pgoFIy8ZwIh4WHTMP_SVWH-cKr79hEJS_49LZhX0bhBRicYKJgJ_7RrXUfjlPoliBYiNtvQHToOirip-3dpdMzKt8mAK9YX19W-ckQ-kxK-ZDWrE0E_yoocRNpqWj2T_GQ/s254/vignette-author-cafe-racer-2.jpg" alt="">
         <div><b>Luc Bénart</b><span>Préparateur</span></div>
       </div>
     </div>
     <figure class="photo detoure">
-      <img class="zoomable" src="images/cafe-racer-factory-moto.webp" alt="Café Racer Factory — illustration de café racer">
+      <img class="zoomable" loading="lazy" decoding="async" src="images/cafe-racer-factory-moto.webp" alt="Café Racer Factory — illustration de café racer">
     </figure>
   </div>
   <span class="numero">01</span>
@@ -380,7 +400,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <p class="copy court-tel"><strong>Planifier en même temps :</strong> comme pour le budget, on sous-estime le temps. Comptez raisonnablement <strong>6 à 12 mois</strong> pour une préparation.</p>
     </div>
     <figure class="photo detoure">
-      <img class="zoomable" src="images/budget-calendrier.webp" alt="Café racer — budget et planning">
+      <img class="zoomable" loading="lazy" decoding="async" src="images/budget-calendrier.webp" alt="Café racer — budget et planning">
     </figure>
   </div>
   <span class="numero">02</span>
@@ -397,7 +417,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <p class="copy">Mieux vaut mettre quelques centaines d'euros de plus à l'achat que des milliers ensuite. Pour notre sélection, nous sommes partis sur des japonaises d'après 1980 : des motos plaisir, fiables, qui font de beaux café racers.</p>
     </div>
     <figure class="photo">
-      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZdG-5pJphizWKovHx5t7zpALyraA7zQfRy7M4_MUJELuuQtxKmOsiXWw3tALjL1gxuv7yGeBB8AyNJEioJwKd3_-QWkS7bq1KFw7FgWTRGW02ov5LJwfbKLDiF1ACcnGrT4iv_mkTvmWSW1Ii3OWFkuJ3wxPnoU3O6r3tzJuCu8gT49xtm1RlKxY5BfA/s1000/LOW_shutterstock_486306523.jpg" alt="Café racer">
+      <img class="zoomable" loading="lazy" decoding="async" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZdG-5pJphizWKovHx5t7zpALyraA7zQfRy7M4_MUJELuuQtxKmOsiXWw3tALjL1gxuv7yGeBB8AyNJEioJwKd3_-QWkS7bq1KFw7FgWTRGW02ov5LJwfbKLDiF1ACcnGrT4iv_mkTvmWSW1Ii3OWFkuJ3wxPnoU3O6r3tzJuCu8gT49xtm1RlKxY5BfA/s1000/LOW_shutterstock_486306523.jpg" alt="Café racer">
       <figcaption>La base</figcaption>
     </figure>
   </div>
@@ -415,7 +435,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <p class="copy">Prenez des photos régulièrement : vous mesurerez le chemin parcouru, et la satisfaction du travail accompli.</p>
     </div>
     <figure class="photo">
-      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIHB5u1IghJKkntJEOgDwCqxQ41LharEeWVNSYuKVp1oLIuHD1ZzTPrLpnSe3VQn4O30xpSHTCRUC1uffMS1CIR2PWJ6xasSdmIpyYRH74DZXJJDiXCtSJK12iAwj9FpfXqVVBurTDp_YXi0HBjGYS9dn2ZA1i6zg-JNwARPsJ8MdZ6FRgYUiv1m2KcNI/s642/cafe-racer-projet-2024.jpg" alt="Projet café racer en cours">
+      <img class="zoomable" loading="lazy" decoding="async" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIHB5u1IghJKkntJEOgDwCqxQ41LharEeWVNSYuKVp1oLIuHD1ZzTPrLpnSe3VQn4O30xpSHTCRUC1uffMS1CIR2PWJ6xasSdmIpyYRH74DZXJJDiXCtSJK12iAwj9FpfXqVVBurTDp_YXi0HBjGYS9dn2ZA1i6zg-JNwARPsJ8MdZ6FRgYUiv1m2KcNI/s642/cafe-racer-projet-2024.jpg" alt="Projet café racer en cours">
       <figcaption>Projet 2024</figcaption>
     </figure>
   </div>
@@ -436,7 +456,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       </div>
     </div>
     <figure class="photo detoure">
-      <img class="zoomable" src="images/pieces-et-materiaux.webp" alt="Café Racer Factory — pièces et matériaux">
+      <img class="zoomable" loading="lazy" decoding="async" src="images/pieces-et-materiaux.webp" alt="Café Racer Factory — pièces et matériaux">
     </figure>
   </div>
   <span class="numero">05</span>
@@ -449,10 +469,10 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
     <h2>Quatre motos <em>pour faire votre bonheur</em></h2>
     <p class="copy">Touchez une moto pour voir sa fiche.</p>
     <div class="motos">
-      <button type="button" class="moto" data-fiche="0"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMcuDG41bf9frqyqqqyKRSfDyVk-WliEvXSp8npGbxpzXgpBS3YTU9yjgG2n4X1UIE1tSqlcVfT4sqDidMTm9h2MKv0BHnrkiGEyKK-o78vDC-8GswqtklbiUGvdnTC5U9ltU1Q5RrKxM1yYuKliUSFNSFjBUcrFOxqSM67BE5PpKlHiP8ouuRXUQwBOo/s799/MOTO-LISTE-1.jpg" alt=""><div><small>01 — ITALIE</small><h3>Moto Guzzi California</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
-      <button type="button" class="moto" data-fiche="1"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMpjPoc7VLMsNQ7sf8XElNozSqX7nEA1vc0pW6yf65utQoV6bGxHkwF6UDYxe9JI9wcAVBYIGfZvKkSjkY386sVTMYafrEWh5-Yg61NgNg7wpPTS56vfI9wE-E6GoB9XjtXIpN7gtVK5Kn1W2zsKykyPejsL2arCi9-zOtWqrH62ePVETZV58MTr-G3VA/s799/MOTO-LISTE-2.jpg" alt=""><div><small>02 — ANGLETERRE</small><h3>Triumph Triton</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
-      <button type="button" class="moto" data-fiche="2"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiF3YJm6EdbOYU1AUZ3Ck0fcbqYmTIODhWxONgRCkHzMZX2YGyZ0OfUqbG4BSWLYNoRofJ9KKVxBIXX5xGcREsBx9gCx3L7bE7zrYty0DrwsXRkFJCPzpyVASQNvLOEaIVkX5pTjuZYJh2kZsn5RtUbHwTqbty1SGx-tX5A51zVTdSLpn1NOy5BRW3z0ME/s799/MOTO-LISTE-3-2.jpg" alt=""><div><small>03 — ÉTATS-UNIS</small><h3>Harley-Davidson Sportster</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
-      <button type="button" class="moto" data-fiche="3"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEje_EYwB5-Qznob6U_WwLldsvah_ZMkweJVNLm6cJt8-66PyM13KtBzGmtReeRek7d3FMnftnAu4UvD_MIa7JjJLba2v9FOBjWtTgPaDFnZzZMHJrSY3WIj3it4uCkCk-PXADEuC4XeHaoDxYO9pX55_AsvwTNwRR-Q1CFPx5fY9nOLBusYohrHH7nHHuw/s799/MOTO-LISTE-4.jpg" alt=""><div><small>04 — ANGLETERRE</small><h3>Triumph 865 « Gotham »</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="0"><img loading="lazy" decoding="async" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMcuDG41bf9frqyqqqyKRSfDyVk-WliEvXSp8npGbxpzXgpBS3YTU9yjgG2n4X1UIE1tSqlcVfT4sqDidMTm9h2MKv0BHnrkiGEyKK-o78vDC-8GswqtklbiUGvdnTC5U9ltU1Q5RrKxM1yYuKliUSFNSFjBUcrFOxqSM67BE5PpKlHiP8ouuRXUQwBOo/s799/MOTO-LISTE-1.jpg" alt=""><div><small>01 — ITALIE</small><h3>Moto Guzzi California</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="1"><img loading="lazy" decoding="async" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMpjPoc7VLMsNQ7sf8XElNozSqX7nEA1vc0pW6yf65utQoV6bGxHkwF6UDYxe9JI9wcAVBYIGfZvKkSjkY386sVTMYafrEWh5-Yg61NgNg7wpPTS56vfI9wE-E6GoB9XjtXIpN7gtVK5Kn1W2zsKykyPejsL2arCi9-zOtWqrH62ePVETZV58MTr-G3VA/s799/MOTO-LISTE-2.jpg" alt=""><div><small>02 — ANGLETERRE</small><h3>Triumph Triton</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="2"><img loading="lazy" decoding="async" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiF3YJm6EdbOYU1AUZ3Ck0fcbqYmTIODhWxONgRCkHzMZX2YGyZ0OfUqbG4BSWLYNoRofJ9KKVxBIXX5xGcREsBx9gCx3L7bE7zrYty0DrwsXRkFJCPzpyVASQNvLOEaIVkX5pTjuZYJh2kZsn5RtUbHwTqbty1SGx-tX5A51zVTdSLpn1NOy5BRW3z0ME/s799/MOTO-LISTE-3-2.jpg" alt=""><div><small>03 — ÉTATS-UNIS</small><h3>Harley-Davidson Sportster</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="3"><img loading="lazy" decoding="async" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEje_EYwB5-Qznob6U_WwLldsvah_ZMkweJVNLm6cJt8-66PyM13KtBzGmtReeRek7d3FMnftnAu4UvD_MIa7JjJLba2v9FOBjWtTgPaDFnZzZMHJrSY3WIj3it4uCkCk-PXADEuC4XeHaoDxYO9pX55_AsvwTNwRR-Q1CFPx5fY9nOLBusYohrHH7nHHuw/s799/MOTO-LISTE-4.jpg" alt=""><div><small>04 — ANGLETERRE</small><h3>Triumph 865 « Gotham »</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
     </div>
   </div>
 </section>
@@ -605,6 +625,9 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
     const milieu = x + piste.clientWidth * .4; let active = 'accueil';
     sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
     liensMenu.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + active));
+    // images : on charge l'écran affiché et le suivant, pas tout d'un coup
+    const ici = Math.round(x / Math.max(1, piste.clientWidth));
+    [ici, ici + 1].forEach(i => { const sec = sections[i]; if (sec) sec.querySelectorAll('img[loading="lazy"]').forEach(im => im.loading = 'eager'); });
   }
   piste.addEventListener('scroll', majInterface, {passive:true});
   addEventListener('resize', majInterface);
@@ -708,6 +731,16 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
     // si le navigateur a bloqué la lecture automatique : elle démarre au premier geste
     ['pointerdown','touchstart','keydown','wheel'].forEach(ev => addEventListener(ev, () => { if (v.paused) lancer(); }, {once:true, passive:true}));
     document.addEventListener('visibilitychange', () => { if (!document.hidden && v.paused) lancer(); });
+  }
+
+  // ouverture à l'iris : dès que les polices sont là (2,5 s au plus), le rond s'ouvre
+  const iris = document.getElementById('iris');
+  if (iris){
+    let parti = false;
+    const ouvrir = () => { if (parti) return; parti = true;
+      requestAnimationFrame(() => { iris.classList.add('ouvre'); iris.addEventListener('animationend', () => iris.classList.add('fini'), {once:true}); setTimeout(() => iris.classList.add('fini'), 2600); }); };
+    (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 2500))]) : Promise.resolve()).then(ouvrir);
+    setTimeout(ouvrir, 3000);
   }
 
   // clic droit : message courtois
