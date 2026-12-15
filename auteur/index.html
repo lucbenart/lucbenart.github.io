@@ -94,13 +94,13 @@ p{font-size:clamp(.95rem,1.15vw,1.08rem);line-height:1.65;margin-bottom:.8em}
 #accueil{padding:0;align-items:stretch;justify-content:flex-start}
 #accueil .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
 #accueil .vigne{top:calc(var(--bande) + var(--menu) - 10px);right:-1vw;width:min(26vw,40vh)}
-.accroche{position:relative;z-index:2;margin:calc(var(--menu) + 9vh) 0 0 clamp(28px,6vw,110px);max-width:min(620px,46vw)}
-.accroche h1{font:700 clamp(2.5rem,4.3vw,4.3rem)/1.08 var(--f-main);color:#4a3426;transform:rotate(-4deg);transform-origin:left bottom;margin-bottom:.45em}
+.accroche{position:relative;z-index:2;margin:calc(var(--menu) + 15vh) 0 0 clamp(28px,6vw,110px);max-width:min(680px,48vw)}
+.accroche h1{font:700 clamp(2.9rem,5vw,5rem)/1.08 var(--f-main);color:#4a3426;transform:rotate(-4deg);transform-origin:left bottom;margin-bottom:.45em}
 .accroche h1 span{display:block}
 .accroche h1 span:nth-child(1){margin-left:.35em}
 .accroche h1 span:nth-child(2){margin-left:.8em}
 .accroche h1::after{content:"";display:block;width:62%;height:12px;margin:.15em 0 0 1.4em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C50 3 120 1 198 6' fill='none' stroke='%23AD4939' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.accroche-texte{margin:0 0 1.1em 2em;width:min(400px,30vw)}
+.accroche-texte{margin:0 0 1.1em 2em;width:min(460px,33vw)}
 .accroche-texte img{width:100%;height:auto;
   /* halo crème + légère ombre : le texte se détache du paysage */
   filter:drop-shadow(0 0 2px rgba(251,244,228,.95)) drop-shadow(0 0 6px rgba(251,244,228,.9)) drop-shadow(1px 2px 2px rgba(60,40,20,.35))}
@@ -112,19 +112,27 @@ p{font-size:clamp(.95rem,1.15vw,1.08rem);line-height:1.65;margin-bottom:.8em}
 .parchemin:hover{transform:rotate(-3deg) translateY(-2px)}
 .accroche::before{content:"";position:absolute;inset:-40px -60px -40px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(245,235,215,.85),rgba(245,235,215,0));pointer-events:none}
 /* le dirigeable : penché vers l'avant (vers le titre), il flotte et avance doucement */
-.dirigeable{position:absolute;z-index:2;left:calc(60vw - 21.4vh);top:calc(var(--menu) + 5vh);height:62vh;aspect-ratio:900/1306;pointer-events:none;
-  transform-origin:50% 50%;animation:voyage 12s cubic-bezier(.45,.05,.35,1) .4s both}
-.dirigeable img{width:100%;height:100%;object-fit:contain;transform:rotate(-11deg);transform-origin:50% 40%;animation:flotte 9s ease-in-out 12.4s infinite;filter:drop-shadow(0 18px 14px rgba(60,40,20,.18))}
+.dirigeable{position:absolute;z-index:2;left:calc(66vw - 21.4vh);top:calc(var(--menu) + 5vh);height:62vh;aspect-ratio:900/1306;pointer-events:none;
+  transform-origin:50% 50%;animation:voyage 12s cubic-bezier(.45,.05,.35,1) .4s both,derive 18s ease-in-out 12.4s infinite}
+.dirigeable img{width:100%;height:100%;object-fit:contain;transform:rotate(-11deg);transform-origin:50% 40%;animation:flotte 7s ease-in-out 12.4s infinite;filter:drop-shadow(0 18px 14px rgba(60,40,20,.18))}
 /* au départ : à droite, deux fois plus gros, le haut du ballon passe sous la barre du menu ;
    il glisse vers le centre en rétrécissant de moitié : on dirait qu'il s'éloigne */
 @keyframes voyage{
   from{transform:translate(22vw,28vh) scale(2)}
   to{transform:none}
 }
-/* arrivé au centre, il flotte tout doucement */
+/* arrivé au centre, il flotte (monte, descend, tangue un peu)… */
 @keyframes flotte{
   0%,100%{transform:translate(0,0) rotate(-11deg)}
-  50%{transform:translate(-4px,-6px) rotate(-12deg)}
+  25%{transform:translate(-3px,-2.4vh) rotate(-12.8deg)}
+  50%{transform:translate(2px,-.6vh) rotate(-10deg)}
+  75%{transform:translate(-2px,-2.8vh) rotate(-12.2deg)}
+}
+/* … et dérive lentement de gauche à droite */
+@keyframes derive{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(2.5vw)}
+  75%{transform:translateX(-2.5vw)}
 }
 @media (prefers-reduced-motion: reduce){ .dirigeable,.dirigeable img{animation:none} }
 
@@ -238,6 +246,7 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
 .form-msg{grid-column:1/-1;margin:0!important;font-size:.9rem;min-height:1.2em;color:#ffe7a8!important}
 .form-msg.err{color:#ffb4a0!important}
 .contact button[disabled]{opacity:.6;cursor:wait}
+.voir-fin,.fin-boutons,.form-titre,.form-fermer{display:none}
 .signature{position:absolute;z-index:2;right:24px;bottom:12px;font-size:.78rem;color:var(--encre)}
 
 /* ---------- flèches, loupe, toast ---------- */
@@ -297,9 +306,9 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   .bouton{padding:6px 12px;font-size:.75rem}
   /* accueil */
   #accueil .vigne{top:-6px;width:24vh}
-  .accroche{margin:19vh 0 0 6vw;max-width:48vw}
-  .accroche h1{font-size:clamp(1.4rem,8.3vh,2.1rem);margin-bottom:.25em}
-  .accroche-texte{margin:0 0 .8em 1.4em;width:min(250px,30vw)}
+  .accroche{margin:24vh 0 0 6vw;max-width:50vw}
+  .accroche h1{font-size:clamp(1.6rem,10.5vh,2.6rem);margin-bottom:.35em}
+  .accroche-texte{margin:0 0 .8em 1.4em;width:min(290px,34vw)}
   .parchemin{font-size:.55rem;width:118px;margin-left:1.6em;gap:4px}
   .accroche p{max-width:40vw}
   .dirigeable{top:5vh;height:62vh;left:calc(66vw - 21.4vh)}
@@ -361,6 +370,38 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   .contact textarea{min-height:46px}
   .form-msg{font-size:11px}
   .fleche{width:38px;height:38px;margin-top:-19px;font-size:22px}
+  /* V32 — Une histoire du tonnerre : boutons reportés sur la dernière page */
+  #tonnerre .boutons{display:none}
+  .voir-fin{display:block;margin-top:4px!important;font-size:11px!important;font-style:italic;font-weight:600;color:var(--rouge)}
+  /* V32 — Mon atelier : parchemin réduit au titre, il ne couvre plus le visage */
+  .atelier-texte{left:3%;top:4%;width:27%}
+  .atelier-parchemin p:not(.sur-titre):not(.main){display:none}
+  .atelier-parchemin .sur-titre{font-size:.6rem}
+  .atelier-parchemin h2{font-size:1rem}
+  .atelier-parchemin .main{font-size:.72rem}
+  /* V32 — Fin : titre, puis trois boutons sur une ligne en bas ; le formulaire s'ouvre par « Contact » */
+  .fin-texte{top:7vh}
+  .fin-texte .contact{display:none}
+  .fin-boutons{display:flex;position:absolute;z-index:3;left:0;right:0;bottom:7vh;justify-content:center;gap:12px}
+  .fin-boutons .bouton{padding:8px 14px;font-size:.78rem}
+  .bouton.clair{background:rgba(255,248,235,.92);color:var(--rouge)}
+  .signature{bottom:6px;font-size:.62rem;color:#f3e6cc}
+  #fin.form-ouvert .fin-texte{inset:0;transform:none;width:auto;top:0;left:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,14,30,.45);z-index:5}
+  #fin.form-ouvert .fin-texte>h2,#fin.form-ouvert .fin-texte>p{display:none}
+  #fin.form-ouvert .contact{display:grid;width:min(560px,78vw);margin:0;background:rgba(14,22,46,.62);backdrop-filter:blur(3px)}
+  #fin.form-ouvert .fin-boutons{display:none}
+  .form-titre{display:block;grid-column:1/-1;margin:0!important;font:600 1rem/1 var(--f-main);color:#fff4df;text-align:center}
+  .contact-bas a.clair{display:none}
+  .form-fermer{display:inline-flex}
+  /* V32 — albums : dessin en plein écran, légende posée en bas avec une ombre ; pas de flèches ni de croix,
+     on change de dessin au doigt et on ferme d'une touche */
+  #album{padding:0;background:#120d09}
+  #album img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border:0;box-shadow:none}
+  .album-legende{position:absolute;left:0;right:0;bottom:0;margin:0;padding:22px 8vw 10px;font-size:1rem;color:#fff4df;
+    text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8);background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+  .album-fermer,.album-prec,.album-suiv{display:none}
+  .album-num{top:8px;left:12px;font-size:.7rem;color:#f3e6cc;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 }
 </style>
 </head>
@@ -400,7 +441,6 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   <div class="accroche">
     <h1><span>Des histoires,</span><span>des dessins,</span><span>des mondes à découvrir.</span></h1>
     <p class="accroche-texte"><img src="images/sous-titre-bienvenue.webp" alt="Bienvenue dans mon univers, où l'imagination prend son envol et les dessins racontent des histoires…" width="1000" height="248"></p>
-    <a class="parchemin" href="#livres">Découvrir mon univers <span>›</span></a>
   </div>
 </section>
 
@@ -449,6 +489,7 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
         <!-- MONTANTS DE LA CAMPAGNE : à mettre à jour ici -->
         <div class="jauge" data-recolte="680" data-objectif="4000"><span></span></div>
         <p class="jauge-texte"><b>680 €</b> récoltés sur 4 000 €</p>
+        <p class="voir-fin">Pour soutenir ou découvrir le projet : voir en fin de site</p>
       </div>
       <div class="boutons">
         <a class="bouton" href="https://www.helloasso.com/associations/federation-handiane-france/collectes/histoire-du-tonnerre" target="_blank" rel="noopener">Soutenir la campagne <span>›</span></a>
@@ -529,6 +570,7 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
     <h2>Entrez dans mon histoire…</h2>
     <p>Pour parler d'un livre, d'une illustration ou d'un projet, écrivez-moi.</p>
     <form class="contact" id="contactForm" novalidate>
+      <p class="form-titre">Écrire à Luc</p>
       <input name="nom" placeholder="Votre nom" required autocomplete="name">
       <input name="email" type="email" placeholder="Votre e-mail" required autocomplete="email">
       <textarea name="message" placeholder="Votre message" required></textarea>
@@ -536,9 +578,15 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       <div class="contact-bas">
         <button class="bouton" type="submit">Envoyer à Luc ›</button>
         <a class="bouton clair" href="#accueil">Revenir au début</a>
+        <button class="bouton clair form-fermer" type="button">Fermer</button>
       </div>
       <p class="form-msg" id="formMsg" role="status"></p>
     </form>
+  </div>
+  <div class="fin-boutons">
+    <a class="bouton" href="https://www.helloasso.com/associations/federation-handiane-france/collectes/histoire-du-tonnerre" target="_blank" rel="noopener">Soutenir la campagne <span>›</span></a>
+    <a class="bouton ocre" href="https://cdpn.io/pen/debug/dyWeqqj">Découvrir le projet <span>›</span></a>
+    <button class="bouton clair" type="button" id="btnContact">Contact <span>›</span></button>
   </div>
   <p class="signature">© Luc Bénart — Auteur &amp; illustrateur</p>
 </section>
@@ -668,7 +716,6 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       { src:'images/albums/vintus-sauve-saint-hippolyte.webp', legende:'Planche de croquis : Sauve et Saint-Hippolyte-du-Fort' }
     ],
     croquis: [
-      { src:'images/albums/croquis-gilgamesh.webp', legende:'Guerrier' },
       { src:'images/albums/croquis-portrait-guerrier.webp', legende:'Portrait de guerrier, de trois-quarts et de face' },
       { src:'images/albums/croquis-guerrier-geant.webp', legende:'Croquis de guerrier géant' },
       { src:'images/albums/croquis-guerrier-geant-plan-couleur.webp', legende:'Essai : guerrier géant (couleur numérique)' },
@@ -688,14 +735,21 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   albumEl.querySelector('.album-fermer').addEventListener('click', fermerAlbum);
   albumEl.querySelector('.album-prec').addEventListener('click', () => montrer(aI-1));
   albumEl.querySelector('.album-suiv').addEventListener('click', () => montrer(aI+1));
-  albumEl.addEventListener('click', e => { if (e.target === albumEl) fermerAlbum(); });
+  const telephone = matchMedia('(orientation: landscape) and (max-height: 500px)');
+  let glisse = false;
+  albumEl.addEventListener('click', e => { if (glisse) { glisse = false; return; } if (e.target === albumEl || telephone.matches) fermerAlbum(); });
+  /* page de fin (téléphone) : « Contact » ouvre le formulaire par-dessus l'image */
+  const finEl = document.getElementById('fin');
+  document.getElementById('btnContact').addEventListener('click', () => finEl.classList.add('form-ouvert'));
+  finEl.querySelector('.form-fermer').addEventListener('click', () => finEl.classList.remove('form-ouvert'));
+  finEl.querySelector('.fin-texte').addEventListener('click', e => { if (e.target.classList.contains('fin-texte')) finEl.classList.remove('form-ouvert'); });
   document.addEventListener('keydown', e => { if (!albumEl.classList.contains('ouvert')) return;
     if (e.key === 'Escape') fermerAlbum(); if (e.key === 'ArrowRight') montrer(aI+1); if (e.key === 'ArrowLeft') montrer(aI-1); });
   let moletteAlbum = true;
   albumEl.addEventListener('wheel', e => { e.preventDefault(); if (!moletteAlbum || aListe.length < 2) return; moletteAlbum = false; montrer(aI + ((e.deltaY || e.deltaX) > 0 ? 1 : -1)); setTimeout(() => moletteAlbum = true, 450); }, {passive:false});
   let tx = null;
   albumEl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
-  albumEl.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40 && aListe.length > 1) montrer(aI + (dx < 0 ? 1 : -1)); tx = null; });
+  albumEl.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) { glisse = true; setTimeout(() => glisse = false, 400); if (aListe.length > 1) montrer(aI + (dx < 0 ? 1 : -1)); } tx = null; });
 
   // ---------- FORMULAIRE DE CONTACT (Web3Forms ; secours : messagerie) ----------
   const WEB3FORMS_CLE = '469200a3-5dfa-4a31-b64d-63197b385637', EMAIL_CONTACT = 'contact@lucbenart.fr';
