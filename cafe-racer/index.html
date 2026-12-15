@@ -20,7 +20,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/racing-sans-one/racing-sans-one.css">
 <style>
 /* =========================================================
-   CAFÉ RACER FACTORY — V5 (vidéo allégée 0,5 Mo + image d'attente)
+   CAFÉ RACER FACTORY — V7 (illustrations détourées écrans 1 et 5)
    Charte « atelier » : noir charbon, laiton, rouge sombre, ivoire — Bebas Neue / Playfair Display / Roboto Condensed
    Panorama horizontal, un écran entier à la fois (mêmes repères que les autres pages de lucbenart.fr)
    ========================================================= */
@@ -118,6 +118,8 @@ h3{font-size:clamp(26px,2.4vw,34px);line-height:.95;margin:4px 0 10px}
 .photo{position:relative;margin:0}
 .photo img{width:100%;max-height:min(66vh,620px);object-fit:cover;border:1px solid var(--line);box-shadow:0 30px 60px -25px #000;cursor:zoom-in}
 .photo.entiere img{object-fit:contain;background:#0f0f0e}
+/* illustrations détourées : posées directement sur le fond, sans cadre */
+.photo.detoure img{object-fit:contain;border:0;box-shadow:none;background:none;max-height:min(70vh,640px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 .photo figcaption{position:absolute;left:-1px;bottom:-1px;background:var(--ink);padding:8px 14px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass);border:1px solid var(--line)}
 .auteur{display:flex;align-items:center;gap:12px;margin-top:22px}
 .auteur img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--brass)}
@@ -331,7 +333,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 <!-- ================= 1. ACCUEIL ================= -->
 <section class="panneau cran" id="accueil" data-section="accueil">
   <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/new-york-street-image.webp">
-    <source src="videos/new-york-street-leger.mp4" type="video/mp4">
+    <source src="videos/new-york-street.mp4" type="video/mp4">
   </video>
   <div class="voile"></div>
   <div class="hero">
@@ -357,8 +359,8 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
         <div><b>Luc Bénart</b><span>Préparateur</span></div>
       </div>
     </div>
-    <figure class="photo entiere">
-      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkzfnh0kdjHmd2WpYnxTMnAW9k0pRz_bftwUYmPbg7Frc5sc4_d4U7l7EtIiGpAxtHU155puW66SIbjwuIv4IEYv6SG-B61SzS3rlC_pXWBwd-KDjj5z2d8Sa-DdrLXUxoztZU-EM9bKCaQaVhjA-llHRLIdKR4C9tlIFCYe-TCfI8artSQyib3Q5HARo/s852/ICONE-BANDEAU.png" alt="Café racer">
+    <figure class="photo detoure">
+      <img class="zoomable" src="images/cafe-racer-factory-moto.webp" alt="Café Racer Factory — illustration de café racer">
     </figure>
   </div>
   <span class="numero">01</span>
@@ -434,9 +436,8 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
         <p class="copy" style="margin:6px 0 0">le temps raisonnable d'une préparation, selon le projet.</p>
       </div>
     </div>
-    <figure class="photo entiere">
-      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRnpmZWCW9ONibb78Exa8FIZclfV56YljuhX7SgHQxOlMCWt_mLrQAybJJxFGK1pQt_HmhJSBuMtY0iIXnVHwWoenbbkWK6jG1k0U-DPxOqGYHmHhMxetDWq6Utg0YdE8A_vRxiGdYxGlGQSxWKlof3oU8Ah2qq_B5lMBgIcnoNrm55786ohRE2ufnCp0/s999/IMAGE-CHAPITRE.png" alt="Pièces et matériaux">
-      <figcaption>Pièces · matériaux</figcaption>
+    <figure class="photo detoure">
+      <img class="zoomable" src="images/pieces-et-materiaux.webp" alt="Café Racer Factory — pièces et matériaux">
     </figure>
   </div>
   <span class="numero">05</span>
