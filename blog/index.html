@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14171c">
+<title>Le blog de Luc Bénart — sciences, pseudo-sciences et idées reçues</title>
+<meta name="description" content="Analyse critique des sciences, des pseudo-sciences et des idées reçues pour mieux distinguer le vrai du faux.">
+<meta name="author" content="Luc Bénart">
+<meta property="og:title" content="Le blog de Luc Bénart">
+<meta property="og:description" content="Sciences, pseudo-sciences et idées reçues : démêler le vrai du faux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucbenart.fr/blog/">
+<meta property="og:image" content="https://lucbenart.fr/blog/images/accueil-blog.jpg">
+<link rel="canonical" href="https://lucbenart.fr/blog/">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+
+/* ===== Charte du blog ===== */
+:root{
+  --fond:#14171c; --encart:#1e232b; --filet:#2c323b;
+  --texte:#e8e2d6; --texte-doux:#b9b2a5; --discret:#8d96a1; --blanc:#f4efe6;
+  --orange:#f8955c; --science:#6fc7e8; --sante:#8fd6a4; --societe:#f8955c;
+  --titre:"Cormorant Garamond",Georgia,serif; --lecture:"Source Serif 4",Georgia,serif; --carnet:"IBM Plex Mono",Consolas,monospace;
+  --u:min(1vw,1.78vh);            /* unité qui suit le plus petit côté de l'écran 16:9 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--fond);color:var(--texte)}
+body{font-family:var(--lecture);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{display:none}
+::selection{background:#f8955c33}
+a{color:inherit;text-decoration:none}
+
+/* ===== Le panorama : un écran entier à la fois ===== */
+#piste{position:fixed;inset:0;display:flex;transition:transform .9s cubic-bezier(.65,0,.25,1);will-change:transform}
+.ecran{flex:0 0 100vw;height:100%;position:relative;display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*7) calc(var(--u)*8) calc(var(--u)*6)}
+.cadre{width:100%;max-width:calc(var(--u)*150);max-height:100%}
+
+/* liseré de progression, boutons discrets */
+#progres{position:fixed;left:0;top:0;height:3px;background:var(--orange);width:0;z-index:20;transition:width .9s cubic-bezier(.65,0,.25,1)}
+.btn-coin{position:fixed;top:calc(var(--u)*1.6);z-index:21;display:flex;align-items:center;gap:.5em;font:calc(var(--u)*1.35)/1 var(--carnet);color:var(--texte-doux);
+  background:rgba(20,23,28,.55);border:1px solid var(--filet);border-radius:999px;padding:.6em 1em;cursor:pointer;transition:color .3s,border-color .3s}
+.btn-coin:hover{color:var(--orange);border-color:var(--orange)}
+#retour{left:calc(var(--u)*1.6)} #pleinEcran{right:calc(var(--u)*1.6)}
+.btn-coin svg{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2}
+#numero{position:fixed;right:calc(var(--u)*2);bottom:calc(var(--u)*1.6);z-index:21;font:calc(var(--u)*1.2) var(--carnet);color:var(--discret)}
+.fleche{position:fixed;top:50%;transform:translateY(-50%);z-index:21;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;border:1px solid var(--filet);
+  background:rgba(20,23,28,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--texte-doux);transition:opacity .4s,color .3s,border-color .3s}
+.fleche:hover{color:var(--orange);border-color:var(--orange)} .fleche svg{width:45%;height:45%;stroke:currentColor;fill:none;stroke-width:2}
+#gauche{left:calc(var(--u)*1.6)} #droite{right:calc(var(--u)*1.6)} .fleche.cache{opacity:0;pointer-events:none}
+
+/* ===== Écran 1 : couverture ===== */
+#couverture{padding:0}
+#couverture .fond{position:absolute;inset:0;background-size:cover;background-position:center;
+  background-image:linear-gradient(180deg,rgba(20,23,28,.15) 0%,rgba(20,23,28,.35) 45%,var(--fond) 100%),url(images/accueil-blog.webp)}
+#couverture .texte{position:absolute;left:0;right:0;bottom:calc(var(--u)*9);text-align:center;padding:0 calc(var(--u)*6)}
+.surtitre{font:calc(var(--u)*1.5)/1.4 var(--carnet);color:var(--science);letter-spacing:.12em;text-transform:uppercase;margin-bottom:calc(var(--u)*1.4)}
+h1{font:italic 500 calc(var(--u)*8)/1 var(--titre);color:var(--blanc);text-shadow:0 .05em .4em rgba(0,0,0,.6)}
+.sous-titre{font:italic 400 calc(var(--u)*2.4)/1.4 var(--lecture);color:var(--texte);margin-top:calc(var(--u)*1.6);text-shadow:0 .1em .5em rgba(0,0,0,.7)}
+.invite{margin-top:calc(var(--u)*3);font:calc(var(--u)*1.3) var(--carnet);color:var(--texte-doux);display:inline-flex;align-items:center;gap:.6em;animation:respire 2.6s ease-in-out infinite}
+@keyframes respire{50%{transform:translateX(.6em);color:var(--orange)}}
+
+/* ===== Écrans de texte : des colonnes comme un livre ===== */
+.rubrique{font:calc(var(--u)*1.35)/1.4 var(--carnet);letter-spacing:.1em;text-transform:uppercase;color:var(--science);margin-bottom:calc(var(--u)*1)}
+h2{font:italic 500 calc(var(--u)*5)/1.05 var(--titre);color:var(--blanc);margin-bottom:calc(var(--u)*2.4)}
+.colonnes{column-count:2;column-gap:calc(var(--u)*6);column-fill:balance}
+.colonnes p,.colonnes .exergue,.colonnes .questions{font-size:calc(var(--u)*1.95);line-height:1.62;margin-bottom:1em;text-align:justify;hyphens:auto;color:#ddd6c9}
+.colonnes .chapo{font-size:calc(var(--u)*2.3);font-style:italic;color:var(--blanc);text-align:left;line-height:1.45}
+.exergue{border-left:3px solid var(--orange);background:var(--encart);padding:.8em 1.1em;font-weight:600;color:var(--blanc)!important;text-align:left!important;break-inside:avoid}
+.questions{font-style:italic;color:var(--blanc)!important;text-align:left!important}
+.afis{border:1px solid var(--filet);background:var(--encart);padding:.9em 1.1em;break-inside:avoid}
+.afis b{color:var(--orange);font-weight:600}
+.signature{font:italic calc(var(--u)*2)/1.4 var(--lecture);color:var(--orange);text-align:right;margin-top:.6em}
+
+/* ===== Écrans d'articles : cartes ===== */
+.entete-rubrique{display:flex;align-items:baseline;justify-content:space-between;gap:2em;margin-bottom:calc(var(--u)*2.6)}
+.entete-rubrique h2{margin:0}
+.entete-rubrique .compte{font:calc(var(--u)*1.35) var(--carnet);color:var(--discret)}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.carte{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(var(--u)*13);background:var(--encart);border:1px solid var(--filet);
+  border-top:3px solid var(--c);padding:calc(var(--u)*1.8) calc(var(--u)*2);transition:transform .35s,border-color .35s,background .35s}
+a.carte:hover{transform:translateY(-4px);border-color:var(--c);background:#232934}
+.carte .meta{font:calc(var(--u)*1.2)/1.4 var(--carnet);color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.carte .titre-carte{font:italic 500 calc(var(--u)*2.7)/1.1 var(--titre);color:var(--blanc);margin:calc(var(--u)*1) 0}
+.carte .lire{font:calc(var(--u)*1.25) var(--carnet);color:var(--texte-doux)}
+a.carte:hover .lire{color:var(--c)}
+.carte.a-venir{opacity:.55;border-top-style:dashed}
+.carte.a-venir .lire{font-style:italic}
+.sciences{--c:var(--science)} .sante{--c:var(--sante)} .societe{--c:var(--societe)}
+
+/* ===== Dernier écran ===== */
+.fin{text-align:center}
+.fin blockquote{font:italic 500 calc(var(--u)*4)/1.2 var(--titre);color:var(--blanc);max-width:calc(var(--u)*110);margin:0 auto calc(var(--u)*1.5)}
+.fin .auteur{font:calc(var(--u)*1.5) var(--carnet);color:var(--orange);margin-bottom:calc(var(--u)*4)}
+.liens{display:flex;justify-content:center;gap:calc(var(--u)*2.4);flex-wrap:wrap;margin-bottom:calc(var(--u)*3)}
+.liens a{font:calc(var(--u)*1.4) var(--carnet);color:var(--texte-doux);border:1px solid var(--filet);border-radius:999px;padding:.7em 1.3em;transition:color .3s,border-color .3s}
+.liens a:hover{color:var(--orange);border-color:var(--orange)}
+.mentions{font:calc(var(--u)*1.2)/1.7 var(--carnet);color:var(--discret)}
+
+/* message du clic droit */
+#toast{position:fixed;left:50%;bottom:calc(var(--u)*4);transform:translate(-50%,1em);opacity:0;z-index:30;background:var(--encart);border:1px solid var(--orange);color:var(--texte);
+  font:calc(var(--u)*1.4)/1.4 var(--lecture);padding:.8em 1.4em;border-radius:8px;transition:opacity .4s,transform .4s;pointer-events:none;text-align:center}
+#toast.vu{opacity:1;transform:translate(-50%,0)}
+
+/* téléphone tenu droit : on invite à tourner (lecture à l'horizontale) */
+#tourner{position:fixed;inset:0;z-index:40;background:var(--fond);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;text-align:center;padding:2em}
+#tourner svg{width:64px;height:64px;stroke:var(--orange);fill:none;stroke-width:1.5;animation:pivote 2.4s ease-in-out infinite}
+@keyframes pivote{0%,20%{transform:rotate(0)}50%,70%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#tourner p{font:italic 1.3rem/1.4 var(--lecture);color:var(--texte)}
+#tourner button{font:1rem var(--carnet);color:var(--fond);background:var(--orange);border:0;border-radius:999px;padding:.8em 1.6em;cursor:pointer}
+@media (orientation:portrait) and (hover:none){#tourner{display:flex}}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<div id="progres"></div>
+<a class="btn-coin" id="retour" href="https://lucbenart.fr/" aria-label="Retour au site de Luc Bénart">
+  <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>Le site de Luc</span></a>
+<button class="btn-coin" id="pleinEcran" aria-label="Plein écran">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Plein écran</span></button>
+<div class="fleche cache" id="gauche" aria-label="Écran précédent"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+<div class="fleche" id="droite" aria-label="Écran suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+<div id="numero"></div>
+
+<main id="piste">
+
+  <!-- 1. Couverture -->
+  <section class="ecran" id="couverture">
+    <div class="fond"></div>
+    <div class="texte">
+      <div class="surtitre">Sciences · Santé · Culture et société</div>
+      <h1>Le blog de Luc Bénart</h1>
+      <p class="sous-titre">Sciences, pseudo-sciences et idées reçues : démêler le vrai du faux.</p>
+      <div class="invite">Faites défiler <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </div>
+  </section>
+
+  <!-- 2. Pourquoi ce blog ? -->
+  <section class="ecran">
+    <div class="cadre">
+      <div class="rubrique">Pourquoi ce blog ?</div>
+      <h2>Le vrai défi, c'est la désinformation</h2>
+      <div class="colonnes">
+        <p class="chapo">Dans notre société, prendre des décisions éclairées suppose de s'appuyer sur des connaissances fiables.</p>
+        <p>Le défi n'est plus seulement de combler les lacunes en matière de savoir scientifique, mais aussi et surtout d'apprendre à distinguer le vrai du faux. Longtemps, la vulgarisation scientifique a reposé sur l'idée que le principal obstacle résidait dans un manque de connaissances du public.</p>
+        <p class="exergue">Pourtant, comme l'ont souligné de nombreux travaux en sciences sociales, l'enjeu majeur est désormais ailleurs : il réside dans la désinformation.</p>
+        <p>Nous évoluons dans une « société post-vérité », où les faits sont fréquemment déformés, relativisés, voire ignorés au profit de récits trompeurs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Une double ambition -->
+  <section class="ecran">
+    <div class="cadre">
+      <div class="rubrique">Une double ambition</div>
+      <h2>Analyser, et répondre</h2>
+      <div class="colonnes">
+        <p>D'une part, ce blog propose de surveiller et d'analyser les contenus diffusés sur les sites, les plateformes et les réseaux sociaux, qu'ils émanent des médias traditionnels, de sources alternatives ou plus simplement de mon environnement quotidien (amis, famille, conversations informelles), afin de pouvoir répondre de manière argumentée aux fausses informations.</p>
+        <p class="afis">Je suis membre de l'<b>Association française pour l'information scientifique (AFIS)</b>, qui œuvre à promouvoir la science et à défendre ses valeurs face aux détournements, aux usages abusifs et aux entreprises relevant du charlatanisme.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Comprendre -->
+  <section class="ecran">
+    <div class="cadre">
+      <div class="rubrique">Une double ambition</div>
+      <h2>Pourquoi l'illusion séduit-elle ?</h2>
+      <div class="colonnes">
+        <p>D'autre part, ce blog vise à mieux comprendre les mécanismes psychologiques et sociaux qui conduisent certaines personnes à privilégier les pseudo-sciences, les fictions ou les fausses nouvelles.</p>
+        <p class="questions">Pourquoi la réalité apparaît-elle parfois moins séduisante que l'illusion ? Qu'est-ce qui explique l'adhésion à des récits alternatifs, en particulier chez des personnes sensibles aux biais cognitifs ou aux logiques dogmatiques ?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Sciences -->
+  <section class="ecran">
+    <div class="cadre">
+      <div class="entete-rubrique"><h2 style="color:var(--science)">Sciences</h2><span class="compte">5 articles</span></div>
+      <div class="cartes">
+        <a class="carte sciences" href="https://cdpn.io/pen/debug/WbQRXzb"><div class="meta">Sciences</div><div class="titre-carte">Faits ou fiction ?</div><div class="lire">Lire l'article →</div></a>
+        <a class="carte sciences" href="https://cdpn.io/pen/debug/EaVWjBP"><div class="meta">Sciences</div><div class="titre-carte">Les biais cognitifs</div><div class="lire">Lire l'article →</div></a>
+        <a class="carte sciences" href="https://cdpn.io/pen/debug/Qwjpjpe"><div class="meta">Sciences</div><div class="titre-carte">Vérité ou opinion ?</div><div class="lire">Lire l'article →</div></a>
+        <a class="carte sciences" href="https://cdpn.io/pen/debug/NPGpGxJ"><div class="meta">Sciences · Volet I · nov. 2024</div><div class="titre-carte">La quantique est partout… et c'est bien le problème</div><div class="lire">Lire l'article →</div></a>
+        <a class="carte sciences" href="https://cdpn.io/pen/debug/EagggBR"><div class="meta">Sciences · Volet II · mars 2026</div><div class="titre-carte">La quantique est partout, volet II</div><div class="lire">Lire l'article →</div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Santé -->
+  <section class="ecran">
+    <div class="cadre">
+      <div class="entete-rubrique"><h2 style="color:var(--sante)">Santé</h2><span class="compte">4 articles</span></div>
+      <div class="cartes">
+        <a class="carte sante" href="https://cdpn.io/pen/debug/myeRxLv"><div class="meta">Santé</div><div class="titre-carte">Les ondes rendent-elles malade ?</div><div class="lire">Lire l'article →</div></a>
+        <a class="carte sante" href="https://cdpn.io/pen/debug/JoYEQmp"><div class="meta">Santé</div><div class="titre-carte">Antenne 4G et vaches malades !</div><div class="lire">Lire l'article →</div></a>
+        <a class="carte sante" href="cerveau-des-enfants/"><div class="meta">Santé</div><div class="titre-carte">Les ondes électromagnétiques et le cerveau des enfants</div><div class="lire">Lire l'article →</div></a>
+        <a class="carte sante" href="https://cdpn.io/pen/debug/RNpWeEe"><div class="meta">Santé</div><div class="titre-carte">Cancers en altitude : le coût caché des heures de vol</div><div class="lire">Lire l'article →</div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Culture et société -->
+  <section class="ecran">
+    <div class="cadre">
+      <div class="entete-rubrique"><h2 style="color:var(--societe)">Culture et société</h2><span class="compte">1 article · 2 à venir</span></div>
+      <div class="cartes">
+        <a class="carte societe" href="https://cdpn.io/pen/debug/PwZBKvj"><div class="meta">Culture et société</div><div class="titre-carte">L'obsolescence programmée</div><div class="lire">Lire l'article →</div></a>
+        <div class="carte societe a-venir"><div class="meta">À venir</div><div class="titre-carte">Une actrice invente le Wi-Fi</div><div class="lire">Bientôt en ligne</div></div>
+        <div class="carte societe a-venir"><div class="meta">À venir</div><div class="titre-carte">Un drapeau suisse sur la Lune ?</div><div class="lire">Bientôt en ligne</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Fin -->
+  <section class="ecran">
+    <div class="cadre fin">
+      <blockquote>« Explorons, ensemble, les facettes complexes de l'information et de la désinformation pour cultiver un esprit critique aiguisé. »</blockquote>
+      <div class="auteur">Luc Bénart</div>
+      <div class="liens">
+        <a href="https://lucbenart.fr/conferences/">Les conférences</a>
+        <a href="mailto:contact@lucbenart.fr?subject=Le%20blog">Me contacter</a>
+        <a href="https://www.youtube.com/@LucBenart">YouTube</a>
+        <a href="https://www.facebook.com/benart.luc/">Facebook</a>
+        <a href="https://www.linkedin.com/in/lucbenart/">LinkedIn</a>
+      </div>
+      <p class="mentions">Articles libres de droits : vous pouvez les lire, les partager et les utiliser librement, en citant la source si possible.<br>© 2000-<span id="annee">2026</span> Luc Bénart · membre de l'AFIS</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast">Le clic droit est désactivé sur ce site. Merci de votre compréhension.</div>
+
+<div id="tourner">
+  <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+  <p>Ce blog se lit à l'horizontale.<br>Tournez votre téléphone.</p>
+  <button id="tournerBtn">Plein écran</button>
+</div>
+
+<script>
+(function(){
+  const piste = document.getElementById('piste'), ecrans = [...document.querySelectorAll('.ecran')], N = ecrans.length;
+  const progres = document.getElementById('progres'), numero = document.getElementById('numero');
+  const gauche = document.getElementById('gauche'), droite = document.getElementById('droite');
+  let i = 0, verrou = 0;
+  document.getElementById('annee').textContent = new Date().getFullYear();
+
+  // reprendre là où l'on était (retour depuis un article)
+  const lu = parseInt((location.hash.match(/ecran-(\d+)/) || [])[1] || sessionStorage.getItem('blog-ecran') || '1', 10);
+  i = Math.min(N - 1, Math.max(0, lu - 1));
+
+  function aller(n, sansAnim){
+    i = Math.max(0, Math.min(N - 1, n));
+    if (sansAnim){ piste.style.transition = 'none'; progres.style.transition = 'none'; }
+    piste.style.transform = `translateX(${-i*100}vw)`;
+    progres.style.width = (N > 1 ? i/(N - 1)*100 : 100) + '%';
+    numero.textContent = (i + 1) + ' / ' + N;
+    gauche.classList.toggle('cache', i === 0); droite.classList.toggle('cache', i === N - 1);
+    history.replaceState(null, '', '#ecran-' + (i + 1)); sessionStorage.setItem('blog-ecran', i + 1);
+    if (sansAnim) requestAnimationFrame(() => { piste.style.transition = ''; progres.style.transition = ''; });
+  }
+  const suivant = () => aller(i + 1), precedent = () => aller(i - 1);
+  aller(i, true);
+
+  // molette : un cran = un écran entier
+  addEventListener('wheel', e => { e.preventDefault(); const t = Date.now(); if (t - verrou < 750) return;
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(d) < 4) return; verrou = t; d > 0 ? suivant() : precedent(); }, {passive:false});
+  // clavier
+  addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(); }
+    if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); precedent(); }
+    if (e.key === 'Home') aller(0); if (e.key === 'End') aller(N - 1);
+  });
+  // doigt : glisser
+  let x0 = null, y0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    const d = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(d) > 40) d < 0 ? suivant() : precedent(); x0 = null; }, {passive:true});
+  gauche.onclick = precedent; droite.onclick = suivant;
+
+  // plein écran
+  const pe = () => { const d = document.documentElement;
+    if (!document.fullscreenElement){ (d.requestFullscreen || d.webkitRequestFullscreen || (()=>{})).call(d);
+      try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(()=>{}); } catch(e){} }
+    else (document.exitFullscreen || document.webkitExitFullscreen).call(document); };
+  document.getElementById('pleinEcran').onclick = pe; document.getElementById('tournerBtn').onclick = pe;
+
+  // clic droit : message courtois
+  const toast = document.getElementById('toast'); let tt;
+  addEventListener('contextmenu', e => { e.preventDefault(); toast.classList.add('vu'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('vu'), 2600); });
+  addEventListener('resize', () => aller(i, true));
+})();
+</script>
+</body>
+</html>

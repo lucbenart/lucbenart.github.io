@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14171c">
+<title>Les ondes électromagnétiques et le cerveau des enfants — Le blog de Luc Bénart</title>
+<meta name="description" content="Ondes des téléphones et du Wi-Fi : que disent vraiment les études sur le cerveau des adultes, des jeunes animaux et des enfants ?">
+<meta name="author" content="Luc Bénart">
+<meta property="og:title" content="Les ondes électromagnétiques et le cerveau des enfants">
+<meta property="og:description" content="Que disent vraiment les études ? Neuf travaux passés au crible.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lucbenart.fr/blog/cerveau-des-enfants/">
+<style>
+
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+
+/* ===== Charte du blog ===== */
+:root{
+  --fond:#14171c; --encart:#1e232b; --filet:#2c323b;
+  --texte:#e8e2d6; --texte-doux:#b9b2a5; --discret:#8d96a1; --blanc:#f4efe6;
+  --orange:#f8955c; --science:#6fc7e8; --sante:#8fd6a4; --societe:#f8955c;
+  --titre:"Cormorant Garamond",Georgia,serif; --lecture:"Source Serif 4",Georgia,serif; --carnet:"IBM Plex Mono",Consolas,monospace;
+  --u:min(1vw,1.78vh);            /* unité qui suit le plus petit côté de l'écran 16:9 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--fond);color:var(--texte)}
+body{font-family:var(--lecture);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{display:none}
+::selection{background:#f8955c33}
+a{color:inherit;text-decoration:none}
+
+/* ===== Le panorama : un écran entier à la fois ===== */
+#piste{position:fixed;inset:0;display:flex;transition:transform .9s cubic-bezier(.65,0,.25,1);will-change:transform}
+.ecran{flex:0 0 100vw;height:100%;position:relative;display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*7) calc(var(--u)*8) calc(var(--u)*6)}
+.cadre{width:100%;max-width:calc(var(--u)*150);max-height:100%}
+
+/* liseré de progression, boutons discrets */
+#progres{position:fixed;left:0;top:0;height:3px;background:var(--orange);width:0;z-index:20;transition:width .9s cubic-bezier(.65,0,.25,1)}
+.btn-coin{position:fixed;top:calc(var(--u)*1.6);z-index:21;display:flex;align-items:center;gap:.5em;font:calc(var(--u)*1.35)/1 var(--carnet);color:var(--texte-doux);
+  background:rgba(20,23,28,.55);border:1px solid var(--filet);border-radius:999px;padding:.6em 1em;cursor:pointer;transition:color .3s,border-color .3s}
+.btn-coin:hover{color:var(--orange);border-color:var(--orange)}
+#retour{left:calc(var(--u)*1.6)} #pleinEcran{right:calc(var(--u)*1.6)}
+.btn-coin svg{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2}
+#numero{position:fixed;right:calc(var(--u)*2);bottom:calc(var(--u)*1.6);z-index:21;font:calc(var(--u)*1.2) var(--carnet);color:var(--discret)}
+.fleche{position:fixed;top:50%;transform:translateY(-50%);z-index:21;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;border:1px solid var(--filet);
+  background:rgba(20,23,28,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--texte-doux);transition:opacity .4s,color .3s,border-color .3s}
+.fleche:hover{color:var(--orange);border-color:var(--orange)} .fleche svg{width:45%;height:45%;stroke:currentColor;fill:none;stroke-width:2}
+#gauche{left:calc(var(--u)*1.6)} #droite{right:calc(var(--u)*1.6)} .fleche.cache{opacity:0;pointer-events:none}
+
+
+:root{--c:var(--sante);
+  --marge:6vw;                       /* marge gauche et droite d'un écran */
+  --gout:calc(var(--marge)*2);       /* espace entre les deux colonnes = deux marges : chaque écran fait pile 100vw */
+  --haut:calc(var(--u)*8.5); --bas:calc(var(--u)*7)}
+
+/* ===== Couverture de l'article ===== */
+#couverture{padding:calc(var(--u)*7) calc(var(--u)*8) calc(var(--u)*6)}
+.couv{display:grid;grid-template-columns:1.15fr 1fr;gap:calc(var(--u)*6);align-items:center;width:100%;max-width:calc(var(--u)*150)}
+.rubrique{font:calc(var(--u)*1.35)/1 var(--carnet);color:var(--c);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:.8em}
+.rubrique::before{content:"";width:2.4em;height:1px;background:var(--c)}
+.couv h1{font:500 calc(var(--u)*5.2)/1.02 var(--titre);color:var(--blanc);margin:.45em 0 .4em;letter-spacing:-.01em}
+.couv h1 em{color:var(--c)}
+.chapo{font:italic calc(var(--u)*2.05)/1.55 var(--lecture);color:var(--texte-doux);max-width:32em}
+.date{font:calc(var(--u)*1.2)/1.6 var(--carnet);color:var(--discret);margin-top:2.2em}
+.couv figure{position:relative;aspect-ratio:4/5;height:62vh;max-width:100%;justify-self:center;border-radius:4px;overflow:hidden;background:var(--encart);border:1px solid var(--filet)}
+.couv figure img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block}
+.couv figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.invite{font:calc(var(--u)*1.25) var(--carnet);color:var(--discret);margin-top:2.6em}
+.invite b{color:var(--c);font-weight:400}
+
+/* ===== Le livre : le texte coule en colonnes, deux par écran ===== */
+#livre{flex:0 0 auto;height:100%;position:relative}
+#texte{position:absolute;left:var(--marge);top:var(--haut);height:calc(100% - var(--haut) - var(--bas));
+  width:calc(100vw - var(--marge)*2);column-count:2;column-gap:var(--gout);column-fill:auto;
+  font-size:calc(var(--u)*1.72);line-height:1.62;color:var(--texte);hyphens:auto;-webkit-hyphens:auto;text-align:justify}
+#texte p{margin:0 0 .85em;orphans:3;widows:3}
+#texte h2{font:500 calc(var(--u)*3.6)/1.08 var(--titre);color:var(--blanc);margin:.2em 0 .55em;break-after:avoid;text-align:left}
+#texte h3{font:500 calc(var(--u)*2.5)/1.15 var(--titre);color:var(--c);margin:1.1em 0 .45em;break-after:avoid;text-align:left}
+#texte h3:first-child,#texte h2:first-child{margin-top:0}
+#texte a{color:var(--c);border-bottom:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+#texte b{font-weight:600;color:var(--blanc)}
+.lettrine::first-letter{float:left;font:500 4.1em/.82 var(--titre);color:var(--c);margin:.06em .1em 0 0}
+.voix{font-style:italic;color:var(--texte-doux);border-left:2px solid var(--filet);padding-left:1em;text-align:left}
+.exergue{font:italic 1.32em/1.4 var(--titre)!important;color:var(--blanc);text-align:left!important;border-top:1px solid var(--c);border-bottom:1px solid var(--c);padding:.7em 0;margin:1em 0!important;break-inside:avoid}
+#texte figure{break-inside:avoid;margin:.3em 0 1.1em;aspect-ratio:16/10;max-height:42%;width:100%;border-radius:3px;overflow:hidden;background:var(--encart);border:1px solid var(--filet)}
+#texte figure img{width:100%;height:100%;object-fit:cover;display:block}
+#texte figure.petite{width:62%;margin-left:auto;margin-right:auto}           /* petites images : on évite de trop les agrandir */
+#texte figure.schema{aspect-ratio:4/3;width:72%;margin-left:auto;margin-right:auto;background:#fff}
+#texte figure.schema img{object-fit:contain}
+#texte figure.portrait{aspect-ratio:auto;height:88%;max-height:88%;background:var(--encart)}
+#texte figure.portrait img{object-fit:contain}
+ul.faits,ol.alternatives{margin:0 0 .9em;padding:0;list-style:none}
+ul.faits li{position:relative;padding-left:1.2em;margin-bottom:.55em;text-align:left}
+ul.faits li::before{content:"";position:absolute;left:0;top:.62em;width:.45em;height:.45em;border-radius:50%;background:var(--c)}
+ol.alternatives{counter-reset:alt}
+ol.alternatives li{counter-increment:alt;padding-left:1.8em;position:relative;margin-bottom:.25em}
+ol.alternatives li::before{content:counter(alt);position:absolute;left:0;font:.8em/1.9 var(--carnet);color:var(--c)}
+.ref{font:.72em var(--carnet);color:var(--c);white-space:nowrap}
+.encadre,.renvoi{background:var(--encart);border:1px solid var(--filet);border-radius:4px;padding:.9em 1.1em;text-align:left!important;break-inside:avoid;font-size:.94em}
+.encadre b{color:var(--c)!important}
+.verdict{background:var(--encart);border:1px solid var(--c);border-radius:4px;padding:1.1em 1.3em .5em;margin:1.2em 0;break-inside:avoid;text-align:left}
+.verdict p{margin:0 0 .6em!important}
+.verdict-titre{font:calc(var(--u)*1.25)/1 var(--carnet);color:var(--c);letter-spacing:.16em;text-transform:uppercase;margin-bottom:1em!important}
+.verdict-chute{font:italic 1.2em/1.35 var(--titre);color:var(--blanc);border-top:1px solid var(--filet);padding-top:.6em}
+.sources-titre{break-before:column}
+.sources p{font:calc(var(--u)*1.18)/1.45 var(--carnet);color:var(--texte-doux);text-align:left;margin-bottom:.8em}
+.sources p b{color:var(--c);font-weight:400}
+.sources .groupe{color:var(--blanc);letter-spacing:.12em;text-transform:uppercase;font-size:calc(var(--u)*1.15);margin-top:1.2em}
+.sources a{word-break:break-word}
+/* filet vertical entre les deux colonnes */
+#texte{column-rule:1px solid var(--filet)}
+/* folio en bas de chaque page */
+.folio{position:absolute;bottom:calc(var(--u)*2.6);font:calc(var(--u)*1.1) var(--carnet);color:var(--discret)}
+
+/* ===== Écran de fin ===== */
+#fin .cadre{text-align:center;max-width:calc(var(--u)*90)}
+#fin h2{font:500 calc(var(--u)*4.2)/1.1 var(--titre);color:var(--blanc);margin:.5em 0 .8em}
+#fin .liens{display:flex;gap:calc(var(--u)*2);justify-content:center;flex-wrap:wrap}
+#fin .liens a{font:calc(var(--u)*1.4) var(--carnet);border:1px solid var(--filet);border-radius:999px;padding:.8em 1.4em;color:var(--texte);transition:.3s}
+#fin .liens a:hover{color:var(--c);border-color:var(--c)}
+#fin .mentions{margin-top:3em;font:calc(var(--u)*1.15)/1.7 var(--carnet);color:var(--discret)}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--u)*4);transform:translate(-50%,1em);opacity:0;z-index:30;background:var(--encart);border:1px solid var(--orange);color:var(--texte);
+  font:calc(var(--u)*1.4)/1.4 var(--lecture);padding:.9em 1.4em;border-radius:6px;transition:.4s;pointer-events:none}
+#toast.vu{opacity:1;transform:translate(-50%,0)}
+#tourner{position:fixed;inset:0;z-index:40;background:var(--fond);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;text-align:center;padding:2em}
+#tourner svg{width:64px;height:64px;stroke:var(--orange);fill:none;stroke-width:1.5;animation:pivote 2.4s ease-in-out infinite}
+@keyframes pivote{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#tourner p{font:italic 1.3rem/1.4 var(--lecture);color:var(--texte)}
+#tourner button{font:1rem var(--carnet);color:var(--fond);background:var(--orange);border:0;border-radius:999px;padding:.8em 1.6em;cursor:pointer}
+@media (orientation:portrait) and (hover:none){#tourner{display:flex}}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<div id="progres"></div>
+<a class="btn-coin" id="retour" href="../" aria-label="Retour au blog">
+  <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>Le blog</span></a>
+<button class="btn-coin" id="pleinEcran" aria-label="Plein écran">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Plein écran</span></button>
+<div class="fleche cache" id="gauche" aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+<div class="fleche" id="droite" aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+<div id="numero"></div>
+
+<main id="piste">
+
+  <section class="ecran" id="couverture">
+    <div class="couv">
+      <div>
+        <div class="rubrique">Santé</div>
+        <h1>Les ondes électromagnétiques et le cerveau <em>des enfants</em></h1>
+        <p class="chapo">Téléphones, Wi-Fi, antennes : que disent vraiment les études sur le cerveau des adultes, des jeunes animaux… et des tout-petits ?</p>
+        <p class="date">Luc Bénart · 7 janvier 2026 · revu en décembre 2026<br>Neuf études passées au crible</p>
+        <p class="invite">Tournez les pages <b>→</b> molette, flèches ou glisser</p>
+      </div>
+      <figure><img src="../images/parent-telephone-bebe.webp" alt="Une mère regarde son téléphone, son bébé sur les genoux"></figure>
+    </div>
+  </section>
+
+  <section id="livre">
+    <div id="texte">
+<p class="lettrine">Depuis une vingtaine d'années, les téléphones mobiles sont devenus omniprésents dans notre quotidien. Cette révolution technologique s'est accompagnée d'une inquiétude persistante : ces ondes électromagnétiques pourraient-elles altérer notre cerveau ou notre santé ?</p>
+<p>Cette question est d'autant plus sensible qu'elle touche à l'invisible et au vital, deux ingrédients parfaits pour nourrir à la fois la curiosité scientifique et les peurs collectives.</p>
+<p class="voix">« Mon travail s'appuie sur l'analyse détaillée de neuf études expérimentales consacrées aux champs électromagnétiques, essentiellement ceux de la téléphonie mobile. Je n'ai trouvé dans ce corpus aucune étude spécifiquement consacrée au Wi-Fi. Les références sont toutes citées en fin d'article. »</p>
+
+<h3>Le Wi-Fi et le GSM : quelle différence ?</h3>
+<p>Le Wi-Fi et la téléphonie mobile (GSM, 4G, 5G) utilisent la même famille d'ondes : des micro-ondes, des ondes électromagnétiques non ionisantes, c'est-à-dire trop peu énergétiques pour casser les molécules. Les téléphones mobiles émettent entre 700 MHz et 3,5 GHz environ selon les générations ; le Wi-Fi, à 2,4 GHz, 5 GHz et désormais 6 GHz.</p>
+<p>La vraie différence n'est donc pas la nature de l'onde, mais la puissance et la distance : une box Wi-Fi émet faiblement à quelques mètres de nous, un téléphone émet tout contre la tête, une antenne relais émet plus fort, mais loin.</p>
+
+<h3>Ce que disent les travaux chez l'adulte</h3>
+<figure><img src="../images/electrosensible-dessin.webp" alt="Dessin : un homme accablé, entouré d'appareils électriques et d'éclairs"></figure>
+<p>Si l'on observe l'ensemble des travaux réalisés à ce jour chez l'adulte, dont le cerveau est pleinement formé et myélinisé, le constat est remarquablement stable : aucune étude robuste n'a démontré d'effet nocif reproductible des ondes de téléphones mobiles aux niveaux d'exposition habituels.</p>
+<p>Des milliers de mesures, d'expériences en laboratoire et de suivis de population ont été menés dans de nombreux pays, sans établir de lien clair entre l'exposition courante aux ondes et des lésions cérébrales, des troubles neurologiques ou une baisse mesurable des fonctions cognitives.</p>
+<p>Ce résultat peut sembler contre-intuitif à l'ère des polémiques sur la 5G ou des témoignages d'« électrosensibilité ». Il faut pourtant distinguer deux réalités.</p>
+<figure class="petite"><img src="../images/electrosensible.webp" alt="Une femme se tient la tête dans les mains"></figure>
+<p>D'un côté, les champs non ionisants émis par nos appareils sont trop faibles pour endommager directement les tissus cérébraux ou modifier durablement le fonctionnement des neurones chez l'adulte. De l'autre, des personnes rapportent bel et bien des symptômes réels — maux de tête, fatigue, anxiété, troubles du sommeil — qu'elles attribuent aux ondes.</p>
+
+<h3>Ces symptômes relèvent plutôt d'un effet nocebo</h3>
+<p>La recherche en psychologie et en médecine environnementale montre que, dans la majorité des cas étudiés, ces symptômes relèvent d'un effet nocebo : le contraire de l'effet placebo. Croire qu'une chose est nocive suffit à déclencher de vrais symptômes, même si elle n'a aucun effet par elle-même — une pilule de sucre ou de l'eau salée, par exemple.</p>
+<p>Quand on se croit exposé à un danger invisible, le corps peut produire des manifestations bien réelles de stress ou d'inconfort, même en l'absence d'exposition. Autrement dit, la souffrance est authentique, mais sa cause n'est pas l'onde : c'est la croyance qu'elle est nocive.</p>
+<figure class="petite"><img src="../images/download6.webp" alt="Une femme crie, entourée d'éclats de verre"></figure>
+<p class="renvoi">J'ai consacré deux articles détaillés à ce sujet : <a href="https://cdpn.io/pen/debug/myeRxLv">« Les ondes rendent-elles malade ? »</a> et <a href="https://cdpn.io/pen/debug/JoYEQmp">« Antenne 4G et vaches malades ! »</a>.</p>
+
+<h2>Et les cerveaux en développement ?</h2>
+<p>C'est sur ce contraste que repose le débat public : si les ondes courantes semblent inoffensives pour le cerveau adulte, qu'en est-il des cerveaux encore en construction ?</p>
+<p>Le cerveau d'un bébé n'est pas une version miniature de celui d'un adulte : c'est un organe en chantier permanent, où les connexions entre neurones se multiplient et où se déroule un processus clé, la myélinisation. La myéline est une gaine protectrice et isolante qui entoure peu à peu les fibres nerveuses.</p>
+<p class="exergue">La myélinisation accélère et synchronise la transmission des signaux nerveux, tout en protégeant les neurones des interférences de leur environnement.</p>
+<figure class="schema"><img src="../images/schema-myeline.webp" alt="Schéma d'un neurone et de sa gaine de myéline"></figure>
+<p>La vitesse de l'influx nerveux dépend de la myéline : elle permet de coordonner l'arrivée des signaux de différents neurones et limite les interférences entre neurones, et entre les neurones et le milieu qui les entoure.</p>
+<p>Chez l'être humain, la myélinisation commence avant la naissance et se poursuit jusqu'à l'adolescence. Le cerveau du nourrisson est donc à la fois extraordinairement plastique… et plus sensible aux influences de son environnement.</p>
+<figure class="petite"><img src="../images/image-bebe-1.webp" alt="Un bébé dans les bras d'un adulte qui tient un téléphone"></figure>
+<p>C'est cette immaturité qui a poussé plusieurs équipes à étudier l'effet des champs électromagnétiques chez les jeunes animaux et chez les nourrissons.</p>
+
+<h3>Chez l'animal</h3>
+<p>Certaines expériences ont mis en évidence des modifications de l'activité neuronale, des marqueurs de stress cellulaire ou des variations dans certaines régions du cerveau après une exposition prolongée. Ces résultats ont nourri l'hypothèse d'une sensibilité accrue du cerveau en développement.</p>
+<figure><img src="../images/souris-labo.webp" alt="Une chercheuse observe deux rats blancs dans une cage de verre"></figure>
+<ul class="faits">
+<li>Une exposition de rats nouveau-nés à des champs <b>basse fréquence</b> a modifié la densité de neurones dans plusieurs régions du cerveau <span class="ref">[3]</span>.</li>
+<li>À 1 850 MHz, juste après la naissance, des souris ont montré des changements dans les synapses des circuits de l'audition, sans perte d'audition mesurable <span class="ref">[4]</span>.</li>
+<li>À 835 MHz pendant douze semaines, des souris ont montré une dégradation de la myéline dans le cortex et un comportement hyperactif <span class="ref">[5]</span>.</li>
+<li>À 2,1 GHz pendant trois mois, des rats ont montré un stress oxydatif et des altérations de la myéline <span class="ref">[6]</span>.</li>
+<li>À 900 MHz, de jeunes rats ont montré des altérations de la myéline dans la moelle épinière <span class="ref">[7]</span>.</li>
+</ul>
+<p class="encadre"><b>À garder en tête :</b> dans plusieurs de ces expériences, les animaux recevaient tout le corps exposé plusieurs heures par jour, à des doses bien supérieures à celles de la vie courante. Les études de souris à 835 et 1 850 MHz utilisaient par exemple 4 W/kg, soit cinquante fois la limite fixée pour l'exposition du corps entier du public (0,08 W/kg).</p>
+
+<h3>Chez l'humain</h3>
+<p>Les données sont très limitées — ce qui se comprend, voir ma note personnelle en fin d'article. Quelques cohortes, c'est-à-dire des groupes de personnes suivies dans la durée, ont observé des enfants exposés pendant la grossesse.</p>
+<figure class="petite"><img src="../images/image-bebe-2.webp" alt="Un bébé au biberon, un téléphone à côté"></figure>
+<p>Attention à un piège : ces cohortes ne mesuraient pas les ondes des téléphones, mais les <b>champs magnétiques basse fréquence</b> du courant électrique (appareils ménagers, câbles), avec un petit appareil porté par les futures mères.</p>
+<ul class="faits">
+<li>Une cohorte a relevé une association entre l'exposition de la mère pendant la grossesse et le risque de TDAH (trouble du déficit de l'attention, avec ou sans hyperactivité) chez l'enfant <span class="ref">[8]</span>.</li>
+<li>La même équipe a relevé une association avec l'obésité de l'enfant, suivi jusqu'à 13 ans <span class="ref">[9]</span>.</li>
+</ul>
+<p>Une association n'est pas une cause : ces liens statistiques peuvent venir de facteurs confondants, comme le milieu social, le temps d'écran, le sommeil, le stress des parents ou d'autres pollutions.</p>
+
+<h3>Les méta-analyses</h3>
+<p>Une revue combinant plusieurs études a suggéré que l'exposition des parents aux champs électromagnétiques serait associée à un risque accru d'anomalies du développement chez l'enfant, avec des marqueurs biologiques comme le stress oxydatif ou des dommages à l'ADN, sans que le lien de cause à effet soit établi. La plupart des organismes sanitaires internationaux jugent utile de poursuivre les recherches sur les tout premiers âges de la vie.</p>
+<figure class="portrait"><img src="../images/das-2.webp" alt="Les valeurs de DAS pour la tête, le tronc et les membres"></figure>
+<p>Le véritable enjeu n'est pas seulement de savoir si les ondes « attaquent » le cerveau des bébés, mais de comprendre comment un cerveau en pleine construction interagit avec son environnement technologique.</p>
+
+<h2>Conclusion</h2>
+<p>Dans ce contexte, l'approche la plus raisonnable reste une précaution mesurée : limiter les expositions des tout-petits, sans sombrer dans la peur, et continuer à étudier rigoureusement ces questions.</p>
+
+<div class="verdict"><p class="verdict-titre">Le verdict</p>
+<p><b>Chez l'adulte :</b> aucun effet nocif démontré aux niveaux d'exposition courants.</p>
+<p><b>Chez le jeune animal :</b> des effets observés, mais à des doses bien plus fortes que dans la vie réelle.</p>
+<p><b>Chez l'enfant :</b> quelques associations statistiques, avec des champs basse fréquence, sans lien de cause établi.</p>
+<p class="verdict-chute">Ni panique, ni insouciance : une précaution mesurée.</p></div>
+
+<h3>Note personnelle</h3>
+<p>S'il existe beaucoup plus d'études sur le cerveau des animaux que sur celui des humains, ce n'est pas parce que la science privilégie les animaux : c'est parce que notre système de recherche accepte encore pour eux ce que nous refusons catégoriquement pour nous-mêmes.</p>
+<figure class="petite"><img src="../images/souris-1.webp" alt="Illustration : une souris de laboratoire"></figure>
+<p>Pour comprendre comment un cerveau réagit à une exposition, il faut parfois soumettre un organisme à des conditions contrôlées, puis analyser ses tissus en profondeur. Une telle démarche serait impensable et moralement scandaleuse chez l'être humain, a fortiori chez un nourrisson. Elle devient pourtant « tolérable » dès qu'il s'agit d'animaux de laboratoire.</p>
+<p>Cette réalité met en lumière une contradiction : nous voulons des réponses sur les risques pour notre santé, mais nous déléguons la prise de risque, et souvent la souffrance, à d'autres êtres vivants. Je regrette profondément que ces connaissances se construisent encore sur le dos des animaux. Leur sacrifice n'est pas anodin, et il devrait nous pousser à investir bien davantage dans les méthodes alternatives :</p>
+<ol class="alternatives"><li>les cultures de cellules ;</li><li>les organoïdes cérébraux ;</li><li>les simulations numériques ;</li><li>l'imagerie avancée.</li></ol>
+<p>afin de réduire, et un jour de supprimer, cette dépendance à l'expérimentation animale. Tant que ce changement n'aura pas lieu, il restera tragiquement plus « facile » d'exposer des rats ou des souris que des humains — ce qui explique pourquoi notre compréhension des effets biologiques des ondes repose surtout sur des modèles animaux.</p>
+
+<h2 class="sources-titre">Références</h2>
+<div class="sources">
+<p class="groupe">Études chez l'animal</p>
+<p><b>1.</b> Inflammation et stress oxydatif dans le cerveau de rats exposés à 900 MHz avant et après la naissance. <a href="https://pubmed.ncbi.nlm.nih.gov/36997060/">PubMed, 2023</a></p>
+<p><b>2.</b> Effets d'une exposition prénatale et postnatale sur le comportement et les protéines des synapses (SHANK3, NLGN3) dans l'hippocampe et l'amygdale de rats. <a href="https://pubmed.ncbi.nlm.nih.gov/35364275/">PubMed, 2022</a></p>
+<p><b>3.</b> Altérations de la structure du cerveau après une exposition néonatale à des champs basse fréquence. <a href="https://pubmed.ncbi.nlm.nih.gov/38967459/">PubMed, 2024</a></p>
+<p><b>4.</b> Kim et al. Une exposition précoce à 1 850 MHz modifie les circuits auditifs de souris nouveau-nées. <a href="https://pubmed.ncbi.nlm.nih.gov/30674958/">Scientific Reports, 2019</a></p>
+<p><b>5.</b> Kim et al. Une exposition prolongée à 835 MHz induit hyperactivité, autophagie et démyélinisation dans le cortex de souris. <a href="https://pubmed.ncbi.nlm.nih.gov/28106136/">Scientific Reports, 2017</a></p>
+<p><b>6.</b> Sharma et al. Exposition à 2 100 MHz : stress oxydatif, inflammation et démyélinisation dans le cerveau de rats. <a href="https://doi.org/10.1016/j.etap.2022.103903">Environmental Toxicology and Pharmacology, 2022</a></p>
+<p><b>7.</b> Altérations de la myéline et de l'état antioxydant dans la moelle épinière de jeunes rats exposés à 900 MHz. <a href="https://pubmed.ncbi.nlm.nih.gov/26708410/">PubMed, 2016</a></p>
+<p class="groupe">Études chez l'humain</p>
+<p><b>8.</b> Li et al. Exposition de la mère aux champs magnétiques pendant la grossesse et risque de TDAH chez l'enfant. Cette étude a fait l'objet d'un retrait suivi d'une version corrigée dans la même revue. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7093768/">JAMA Network Open, 2020</a></p>
+<p><b>9.</b> Li et al. Exposition aux champs magnétiques pendant la grossesse et risque d'obésité de l'enfant : 733 enfants suivis jusqu'à 13 ans. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3406339/">Scientific Reports, 2012</a></p>
+</div>
+<span id="finTexte"></span>
+
+    </div>
+  </section>
+
+  <section class="ecran" id="fin">
+    <div class="cadre">
+      <div class="rubrique" style="justify-content:center">Fin de l'article</div>
+      <h2>Merci de votre lecture.</h2>
+      <div class="liens">
+        <a href="../">← Tous les articles</a>
+        <a href="https://lucbenart.fr/">Le site de Luc</a>
+        <a href="mailto:contact@lucbenart.fr">Écrire à Luc</a>
+      </div>
+      <p class="mentions">Article libre de droits : lisez-le, partagez-le, utilisez-le librement, en citant la source si possible.<br>© <span id="annee">2026</span> Luc Bénart · membre de l'AFIS</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast">Le clic droit est désactivé sur ce site. Merci de votre compréhension.</div>
+<div id="tourner">
+  <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+  <p>Ce blog se lit à l'horizontale.<br>Tournez votre téléphone.</p>
+  <button id="tournerBtn">Plein écran</button>
+</div>
+
+<script>
+(function(){
+  const piste = document.getElementById('piste'), livre = document.getElementById('livre'), texte = document.getElementById('texte');
+  const progres = document.getElementById('progres'), numero = document.getElementById('numero');
+  const gauche = document.getElementById('gauche'), droite = document.getElementById('droite');
+  const CLE = 'article-cerveau-enfants';
+  let i = 0, N = 1, pages = 1, verrou = 0;
+  document.getElementById('annee').textContent = new Date().getFullYear();
+
+  // mise en pages : on compte les écrans que remplissent les colonnes
+  function paginer(){
+    livre.style.width = '100vw';
+    const L = innerWidth;
+    pages = Math.max(1, Math.ceil((texte.scrollWidth - 2) / L));
+    livre.style.width = (pages * 100) + 'vw';
+    livre.querySelectorAll('.folio').forEach(f => f.remove());
+    for (let p = 0; p < pages; p++){
+      const f = document.createElement('div'); f.className = 'folio';
+      f.style.left = 'calc(' + (p*100) + 'vw + var(--marge))'; f.textContent = 'page ' + (p + 1) + ' / ' + pages;
+      livre.appendChild(f);
+    }
+    N = pages + 2;
+  }
+
+  function aller(n, sansAnim){
+    i = Math.max(0, Math.min(N - 1, n));
+    if (sansAnim){ piste.style.transition = 'none'; progres.style.transition = 'none'; }
+    piste.style.transform = `translateX(${-i*100}vw)`;
+    progres.style.width = (N > 1 ? i/(N - 1)*100 : 100) + '%';
+    numero.textContent = (i + 1) + ' / ' + N;
+    gauche.classList.toggle('cache', i === 0); droite.classList.toggle('cache', i === N - 1);
+    history.replaceState(null, '', '#ecran-' + (i + 1)); sessionStorage.setItem(CLE, i + 1);
+    if (sansAnim) requestAnimationFrame(() => { piste.style.transition = ''; progres.style.transition = ''; });
+  }
+  const suivant = () => aller(i + 1), precedent = () => aller(i - 1);
+
+  function demarrer(){
+    paginer();
+    const lu = parseInt((location.hash.match(/ecran-(\d+)/) || [])[1] || sessionStorage.getItem(CLE) || '1', 10);
+    aller(lu - 1, true);
+  }
+  demarrer();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { paginer(); aller(i, true); });
+
+  addEventListener('wheel', e => { e.preventDefault(); const t = Date.now(); if (t - verrou < 750) return;
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(d) < 4) return; verrou = t; d > 0 ? suivant() : precedent(); }, {passive:false});
+  addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(); }
+    if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); precedent(); }
+    if (e.key === 'Home') aller(0); if (e.key === 'End') aller(N - 1);
+  });
+  let x0 = null, y0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    const d = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(d) > 40) d < 0 ? suivant() : precedent(); x0 = null; }, {passive:true});
+  gauche.onclick = precedent; droite.onclick = suivant;
+
+  const pe = () => { const d = document.documentElement;
+    if (!document.fullscreenElement){ (d.requestFullscreen || d.webkitRequestFullscreen || (()=>{})).call(d);
+      try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(()=>{}); } catch(e){} }
+    else (document.exitFullscreen || document.webkitExitFullscreen).call(document); };
+  document.getElementById('pleinEcran').onclick = pe; document.getElementById('tournerBtn').onclick = pe;
+
+  const toast = document.getElementById('toast'); let tt;
+  addEventListener('contextmenu', e => { e.preventDefault(); toast.classList.add('vu'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('vu'), 2600); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const ratio = i / Math.max(1, N - 1); paginer(); aller(Math.round(ratio * (N - 1)), true); }, 150); });
+})();
+</script>
+</body>
+</html>
