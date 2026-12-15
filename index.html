@@ -575,7 +575,7 @@ a{color:inherit;text-decoration:none}
       </button>
       <button class="carte" data-vignette="images/cartes/carte-05-preparateur-moto.webp" style="--pos:42%;--i:4;--ton:#ffad54"
         data-tag="CAFE RACER FACTORY" data-bouton="Entrer dans le garage"
-        data-lien="https://cdpn.io/pen/debug/XWygEZq?authentication_hash=VGrWNpaqyoeM"
+        data-lien="https://lucbenart.fr/cafe-racer/"
         data-img="images/activites/ordi-preparateur-moto.jpg"
         data-bouton-accroche="Le nez dans la bulle"
         data-accroche="Savez-vous pourquoi on les appelle «&nbsp;café&nbsp;racers&nbsp;»&nbsp;?"
@@ -1059,7 +1059,7 @@ a{color:inherit;text-decoration:none}
     document.getElementById('visiteTitre').textContent = titre || '';
     /* couleur du texte de la barre de visite (téléphone) selon la page visitée */
     var site = /lucbenart\.fr\/webmaster/.test(url) ? 'webmaster' : /vintus\.org/.test(url) ? 'geants' : /lucbenart\.fr\/auteur/.test(url) ? 'auteur'
-      : /lucbenart\.fr\/pilote/.test(url) ? 'pilote' : /XWygEZq/.test(url) ? 'cafe-racer' : /lucbenart\.fr\/conferences/.test(url) ? 'conferences'
+      : /lucbenart\.fr\/pilote/.test(url) ? 'pilote' : /lucbenart\.fr\/cafe-racer|XWygEZq/.test(url) ? 'cafe-racer' : /lucbenart\.fr\/conferences/.test(url) ? 'conferences'
       : /handiane\.blogspot/.test(url) ? 'benevolat' : 'autre';
     document.getElementById('visite').setAttribute('data-site', site);
     mode('visite');
