@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Ouverte depuis lucbenart.fr (dans le cadre de visite) : la barre du site fournit le retour et le plein écran */
+try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
+</script>
+<meta name="theme-color" content="#171716">
+<title>Café Racer Factory — Luc Bénart, préparateur moto</title>
+<meta name="description" content="Café Racer Factory : construction d'un café racer à budget serré, préparation et restauration de motos par Luc Bénart.">
+<meta property="og:title" content="Café Racer Factory">
+<meta property="og:description" content="Construction d'un café racer à budget serré">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgo3Po6QqRjoCSMOeiRUZEn_8TTx6mxl_xzdos9P1xirHPHbLQWXdgVgXP7hXXsHZew0mGPD4UiWPS8KkEWl4jrJSuew9mpiq0yoXePSUWRPzApxUWDFI3ORXe016-K3psLupF6gKgLasyAQuQm6BbAkzngk0dxG-7Pyb1ZHvgJxIearfD_igcarkoz9wU/s1446/IMG-OG-CAFE-RACER-2024-II.jpg">
+<link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirq53k3e7OJFCaO1V3Kj6cHUP6SWqXFYf49v43cl95xyKo9sYQOZSMfiRKLwQD8YFAUXZJoSGSBRiOVs63rxarp2gZk_g5VQ1fJsBy5WjYmhGCxmNDlDoF2wTfX4EYzaFjJnLbs8UcHzz4YXO65V2MsjobqmID3jYaW7BL0g14SICzzp-cGHXFnnN_tiM/s604/ICON-CAFE-RACER-2024.png">
+<link rel="stylesheet" href="../commun/polices/bebas-neue/bebas-neue.css">
+<link rel="stylesheet" href="../commun/polices/playfair-display/playfair-display.css">
+<link rel="stylesheet" href="../commun/polices/roboto-condensed/roboto-condensed.css">
+<style>
+/* =========================================================
+   CAFÉ RACER FACTORY — V1
+   Charte « atelier » : noir charbon, laiton, rouge sombre, ivoire — Bebas Neue / Playfair Display / Roboto Condensed
+   Panorama horizontal, un écran entier à la fois (mêmes repères que les autres pages de lucbenart.fr)
+   ========================================================= */
+:root{
+  --ink:#171716; --coal:#292824; --brass:#B88A4D; --red:#8C3027; --ivory:#D5C9AE; --muted:#9c927f; --line:rgba(213,201,174,.19);
+  --serif:'Playfair Display',Georgia,serif; --display:'Bebas Neue',Impact,sans-serif; --body:'Roboto Condensed',Arial,sans-serif;
+  --bande:30px; --menu:76px;
+}
+.dans-cadre{ --bande:0px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+body{font-family:var(--body);color:var(--ivory);line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- repères communs à toutes les pages ---------- */
+#bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
+  background:#0d0d0c;color:var(--brass);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+#bandeRetour:hover{color:var(--ivory)}
+.dans-cadre #bandeRetour,.dans-cadre #btnPleinEcran{display:none}
+#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;color:var(--brass);display:grid;place-items:center}
+#btnPleinEcran svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.r-court{display:none}
+
+/* en-tête (ordinateur) : marque + menu, liseré rouge/laiton */
+#entete{position:fixed;top:var(--bande);left:0;right:0;height:var(--menu);z-index:40;display:flex;align-items:center;gap:34px;
+  padding:0 5vw;background:rgba(23,23,22,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#entete::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--red) 0 22%,var(--brass) 22% 24%,transparent 24%)}
+.marque{display:flex;flex-direction:column;line-height:.9;min-width:170px}
+.marque strong{font:26px/.85 var(--display);letter-spacing:1.8px;font-weight:400}
+.marque span{font-size:9.5px;letter-spacing:4px;color:var(--brass);margin-top:6px}
+#menu{display:flex;gap:clamp(14px,2vw,32px);margin-left:auto}
+#menu a{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#c3b9a5;position:relative;padding:8px 0;white-space:nowrap}
+#menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--red);transition:width .25s}
+#menu a:hover,#menu a.actif{color:var(--ivory)}
+#menu a:hover::after,#menu a.actif::after{width:100%}
+.menu-note{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+#progression{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+#progression span{display:block;height:100%;width:0;background:var(--red)}
+
+/* ---------- le panorama ---------- */
+#piste{position:fixed;left:0;right:0;bottom:0;top:var(--bande);display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none}
+@media (pointer:coarse){ #piste{scroll-snap-type:x mandatory} }
+.cran{scroll-snap-align:start;scroll-snap-stop:always}
+.panneau{position:relative;flex:0 0 100vw;width:100vw;height:100%;overflow:hidden;
+  padding:calc(var(--menu) + 4vh) 6vw 5vh;display:flex;align-items:safe center;justify-content:center;
+  background:radial-gradient(ellipse at 80% 15%,rgba(184,138,77,.13),transparent 55%),var(--ink)}
+.panneau.charbon{background:radial-gradient(ellipse at 15% 85%,rgba(184,138,77,.12),transparent 55%),var(--coal)}
+.contenu{position:relative;z-index:2;width:100%;max-width:1280px}
+.numero{position:absolute;right:4vw;bottom:2vh;font:clamp(110px,19vw,240px)/.8 var(--display);color:rgba(184,138,77,.1);pointer-events:none;z-index:1}
+
+/* typographie de la charte */
+.kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--brass)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1px}
+h2{font-size:clamp(42px,5.4vw,76px);line-height:.92;margin:12px 0 20px}
+h2 em{font-style:normal;color:var(--brass)}
+h3{font-size:clamp(26px,2.4vw,34px);line-height:.95;margin:4px 0 10px}
+.lead{font:italic clamp(17px,1.5vw,21px)/1.5 var(--serif);color:#d9cdb6;max-width:640px;margin-bottom:14px}
+.copy{color:#b9af9d;font-size:clamp(14.5px,1.1vw,16.5px);max-width:620px;margin-bottom:12px}
+.copy strong{color:var(--ivory)}
+.rule{width:74px;height:3px;background:var(--red);margin:22px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:1px solid var(--brass);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;transition:.25s;color:var(--ivory)}
+.btn.primary{background:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--brass);border-color:var(--brass);color:var(--ink);transform:translateY(-2px)}
+
+/* ---------- 1. ACCUEIL (vidéo) ---------- */
+#accueil{padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 30%,#494033 0,#171716 58%)}
+#accueil video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.18) contrast(1.05);opacity:.65}
+#accueil .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,12,.78),rgba(13,13,12,.32) 50%,rgba(13,13,12,.68)),linear-gradient(0deg,var(--ink),transparent 30%,rgba(0,0,0,.2))}
+.hero{position:relative;z-index:2;text-align:center;padding:calc(var(--menu) + 2vh) 24px 0;max-width:1000px;animation:monte .9s both}
+.hero h1{font:clamp(64px,11.5vw,160px)/.82 var(--display);letter-spacing:2px;margin:22px 0 16px;text-shadow:0 6px 40px #000}
+.hero h1 span{display:block;color:var(--brass)}
+.hero .rule{margin:24px auto}
+.hero-sub{font:italic clamp(18px,2.1vw,27px) var(--serif);color:#e1d6c1}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+.film{position:absolute;z-index:2;bottom:24px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#c0b49d;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- écrans texte + image ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center}
+.split.inverse>:first-child{order:2}
+.photo{position:relative;margin:0}
+.photo img{width:100%;max-height:min(66vh,620px);object-fit:cover;border:1px solid var(--line);box-shadow:0 30px 60px -25px #000;cursor:zoom-in}
+.photo.entiere img{object-fit:contain;background:#0f0f0e}
+.photo figcaption{position:absolute;left:-1px;bottom:-1px;background:var(--ink);padding:8px 14px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass);border:1px solid var(--line)}
+.auteur{display:flex;align-items:center;gap:12px;margin-top:22px}
+.auteur img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--brass)}
+.auteur b{display:block;font:22px/1 var(--display);letter-spacing:1px;font-weight:400}
+.auteur span{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass)}
+.encart{border-left:3px solid var(--red);background:rgba(41,40,36,.85);padding:14px 18px;margin:14px 0;max-width:620px}
+.encart .copy{margin:0}
+.carte{background:var(--coal);border:1px solid var(--line);padding:22px 24px;position:relative;overflow:hidden}
+.carte::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(184,138,77,.18),transparent 60%);pointer-events:none}
+.carte>*{position:relative}
+.chiffre{font:clamp(40px,4vw,56px)/1 var(--display);color:var(--brass)}
+
+/* ---------- 7. LA SÉLECTION ---------- */
+.motos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.moto{position:relative;background:var(--coal);border:1px solid var(--line);overflow:hidden;text-align:left;transition:.3s;display:flex;flex-direction:column}
+.moto img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .3s,transform .5s}
+.moto div{padding:14px 16px 16px}
+.moto small{font-size:10px;letter-spacing:2px;color:var(--brass)}
+.moto h3{font-size:clamp(22px,1.9vw,28px);margin:6px 0 4px}
+.moto .fleche-v{color:var(--brass);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.moto:hover{border-color:var(--brass);transform:translateY(-5px)}
+.moto:hover img{filter:none;transform:scale(1.04)}
+
+/* fiche moto (plein écran) */
+#fiche{position:fixed;inset:0;z-index:150;display:none;background:var(--ink)}
+#fiche.ouverte{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#fiche .f-img{background:#000 center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+#fiche .f-txt{padding:clamp(24px,6vh,70px) 5vw;display:flex;flex-direction:column;justify-content:center}
+#fiche h3{font-size:clamp(40px,4.6vw,72px);margin:12px 0 18px}
+#fiche .specs{list-style:none;border-top:1px solid var(--line)}
+#fiche .specs li{padding:10px 0;border-bottom:1px solid var(--line);color:#c9bea9;font-size:clamp(14px,1.15vw,17px)}
+#fiche .note{font:italic clamp(15px,1.25vw,18px)/1.5 var(--serif);color:#e1d6c1;margin-top:16px}
+#fiche .f-fermer{margin-top:24px;align-self:flex-start}
+
+/* ---------- 8. FIN : BITUME CHAUD ---------- */
+#fin{padding:0;display:block;background:#c4b090}
+.sable{position:absolute;left:0;right:0;top:0;height:38%;padding:calc(var(--menu) + 2.5vh) 6vw 0;color:#211d18;text-align:center}
+.sable .kicker{color:var(--red)}
+.sable h2{color:#171716;font-size:clamp(34px,4.4vw,64px);margin:8px 0 0}
+.bitume{position:absolute;left:0;right:0;bottom:0;height:62%;background:#151414}
+.bulles{position:absolute;top:0;left:0;right:0;height:1rem;background:#151414;filter:url(#goudron)}
+.bulle{position:absolute;left:var(--x,50%);background:#151414;border-radius:100%;transform:translate(-50%,100%);
+  animation:bulle-taille var(--t,4s) ease-in infinite var(--d,0s),bulle-monte var(--t,4s) ease-in infinite var(--d,0s)}
+@keyframes bulle-taille{0%,75%{width:var(--s,4rem);height:var(--s,4rem)}100%{width:0;height:0}}
+@keyframes bulle-monte{0%{bottom:-8vh}100%{bottom:var(--h,10rem)}}
+.bitume-int{position:relative;z-index:2;height:100%;padding:4.5vh 6vw 3vh;display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center}
+.neon{font:clamp(46px,6.2vw,96px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;color:#ff8c1a}
+.neon span{opacity:.15;text-shadow:0 0 6px #ff8c1a,0 0 22px rgba(255,90,20,.7)}
+.neon .n1{opacity:1;animation:flickerI 2s linear reverse infinite}
+.neon .n2{animation:flickerLG 2s linear reverse infinite}
+.neon .n3{animation:flickerH 2s linear reverse infinite}
+.attention{margin-top:10px;color:#ff4a3d;font-size:clamp(13px,1.15vw,17px);letter-spacing:2px;text-transform:uppercase}
+.citation{font:italic clamp(14px,1.1vw,16.5px)/1.55 var(--serif);color:#a99e8a;margin-top:18px;max-width:560px}
+.coord{display:grid;gap:12px}
+.coord a{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);background:rgba(41,40,36,.6);transition:.25s}
+.coord a:hover{border-color:var(--brass);transform:translateX(4px)}
+.coord svg{width:26px;height:26px;flex:0 0 26px;stroke:currentColor;fill:none;stroke-width:1.7}
+.coord .i1{color:#ff5e14} .coord .i2{color:#14ffa7} .coord .i3{color:#ffd700}
+.coord b{display:block;font:22px/1 var(--display);letter-spacing:1px;font-weight:400;color:var(--ivory)}
+.coord span{font-size:13.5px;color:#9b917e}
+.reseaux{display:flex;gap:10px;margin-top:4px}
+.reseaux a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ivory);font:600 12px/1 var(--body);transition:.25s}
+.reseaux a:hover{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.signature{position:absolute;z-index:3;left:0;right:0;bottom:8px;text-align:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6f675a}
+@keyframes flickerI{0%{opacity:.4}5%{opacity:.5}10%{opacity:.6}15%{opacity:.85}25%{opacity:.5}30%{opacity:1}35%{opacity:.1}40%{opacity:.25}45%{opacity:.5}60%{opacity:1}70%{opacity:.85}80%{opacity:.4}90%{opacity:.5}100%{opacity:1}}
+@keyframes flickerLG{0%{opacity:.19}5%{opacity:.2}10%{opacity:.25}15%{opacity:.35}25%{opacity:.2}30%{opacity:.4}35%{opacity:.1}40%{opacity:.25}45%{opacity:.2}60%{opacity:.4}70%{opacity:.35}80%{opacity:.4}90%{opacity:.2}100%{opacity:.4}}
+@keyframes flickerH{0%{opacity:.15}5%{opacity:.2}10%{opacity:.12}15%{opacity:.2}25%{opacity:.15}30%{opacity:.4}35%{opacity:.05}40%{opacity:.12}45%{opacity:.15}60%{opacity:.3}70%{opacity:.2}80%{opacity:.3}90%{opacity:.18}100%{opacity:.3}}
+
+/* formulaire de contact (par-dessus le bitume) */
+#formulaire{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(13,13,12,.72);backdrop-filter:blur(3px)}
+#fin.form-ouvert #formulaire{display:flex}
+.form{width:min(640px,86vw);display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:24px;background:var(--coal);border:1px solid var(--line)}
+.form .kicker{grid-column:1/-1}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--brass)}
+.champ input,.champ textarea{background:#22211e;border:1px solid var(--line);padding:11px 12px;color:var(--ivory);font:inherit;outline:none;-webkit-user-select:text;user-select:text}
+.champ input:focus,.champ textarea:focus{border-color:var(--brass)}
+.champ textarea{min-height:110px;resize:none}
+.form .actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hp{display:none}
+.form-msg{grid-column:1/-1;font-size:13px;color:#c9bea9;min-height:1em}
+.form-msg.err{color:#ff7a6b}
+
+/* flèches, loupe, message */
+.fleche{position:fixed;z-index:30;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);background:rgba(23,23,22,.8);
+  color:var(--brass);font:300 28px/1 var(--body);display:grid;place-items:center;transition:.25s}
+.fleche:hover{background:var(--brass);color:var(--ink)}
+#flechePrec{left:14px} #flecheSuiv{right:14px}
+.fleche.cachee{opacity:0;pointer-events:none}
+.fleche.appel{animation:appel 1.6s ease-in-out infinite}
+@keyframes appel{50%{transform:translateX(6px)}}
+#loupe{position:fixed;inset:0;z-index:150;display:none;background:#0d0d0c;cursor:zoom-out}
+#loupe.ouverte{display:grid;place-items:center}
+#loupe img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
+body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche{display:none!important}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:160;background:var(--coal);border:1px solid var(--brass);color:var(--ivory);padding:11px 22px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* téléphone à la verticale : on demande de tourner */
+#tournez{display:none}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){
+  #tournez{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:30px;background:var(--ink);text-align:center}
+  .tz-tel{width:52px;height:90px;border:3px solid var(--brass);border-radius:12px;position:relative;animation:tz 2.4s ease-in-out infinite}
+  .tz-tel span{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:var(--brass)}
+  .tz-titre{font:40px/1 var(--display);letter-spacing:2px}
+  .tz-sous{font-size:14px;color:var(--muted)}
+}
+@keyframes tz{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+
+@media (max-width:1150px) and (min-height:501px){ .menu-note{display:none} }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+/* =========================================================
+   TÉLÉPHONE À L'HORIZONTALE : pas de menu (juste le liseré), barre noire fine en haut
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 500px){
+  :root{--bande:26px;--menu:0px} .dans-cadre{--bande:0px}
+  #entete{height:3px;padding:0;background:none;border:0;backdrop-filter:none}
+  #entete::before,#entete .marque,#menu,.menu-note{display:none}
+  #progression{top:0;bottom:auto;height:3px}
+  #bandeRetour{padding:0 max(14px,env(safe-area-inset-left));font-size:.64rem}
+  .r-long{display:none} .r-court{display:inline}
+  #btnPleinEcran{top:1px;right:max(10px,env(safe-area-inset-right));width:24px;height:24px}
+  #btnPleinEcran svg{width:15px;height:15px}
+  .panneau{padding:12px max(7vw,env(safe-area-inset-left)) 10px}
+  .fleche{display:none}
+  .numero{font-size:34vh}
+  .kicker{font-size:9px;letter-spacing:3px}
+  h2{font-size:clamp(26px,10vh,40px);margin:6px 0 10px}
+  h3{font-size:clamp(18px,6vh,24px);margin:2px 0 6px}
+  .lead{font-size:13px;margin-bottom:8px}
+  .copy{font-size:12px;line-height:1.45;margin-bottom:7px}
+  .rule{margin:12px 0;width:54px}
+  .btn{padding:8px 14px;font-size:9.5px}
+  .split{gap:5vw}
+  .photo img{max-height:74vh}
+  .photo figcaption{font-size:8px;padding:5px 9px}
+  .auteur{margin-top:10px} .auteur img{width:38px;height:38px} .auteur b{font-size:17px} .auteur span{font-size:9px}
+  .encart{padding:8px 12px;margin:8px 0}
+  .carte{padding:12px 14px}
+  .chiffre{font-size:30px}
+  .court-tel{display:none}
+  /* accueil */
+  .hero{padding-top:0}
+  .hero h1{font-size:clamp(48px,21vh,84px);margin:10px 0 8px}
+  .hero .rule{margin:12px auto}
+  .hero-sub{font-size:15px}
+  .hero-actions{margin-top:14px}
+  .film{bottom:10px;font-size:8px;letter-spacing:1.5px}
+  /* sélection */
+  .motos{gap:10px;margin-top:10px}
+  .moto img{aspect-ratio:16/10}
+  .moto div{padding:8px 10px 10px}
+  .moto small{font-size:8px}
+  .moto h3{font-size:17px;margin:3px 0 2px}
+  .moto .fleche-v{font-size:9px}
+  #fiche .f-txt{padding:16px 6vw}
+  #fiche h3{font-size:34px;margin:6px 0 10px}
+  #fiche .specs li{font-size:12px;padding:6px 0}
+  #fiche .note{font-size:12.5px;margin-top:8px}
+  #fiche .f-fermer{margin-top:12px}
+  /* fin */
+  .sable{height:34%;padding:10px 6vw 0}
+  .sable h2{font-size:clamp(22px,8vh,32px);margin-top:4px}
+  .bitume{height:66%}
+  .bitume-int{padding:16px 6vw 18px;gap:5vw}
+  .neon{font-size:clamp(30px,12vh,48px)}
+  .attention{font-size:10px;margin-top:6px;letter-spacing:1.5px}
+  .citation{display:none}
+  .coord{gap:6px}
+  .coord a{padding:6px 10px;gap:10px}
+  .coord svg{width:18px;height:18px;flex-basis:18px}
+  .coord b{font-size:15px} .coord span{font-size:10.5px}
+  .reseaux a{width:28px;height:28px;font-size:10px}
+  .signature{display:none}
+  .form{gap:8px;padding:12px 14px;width:min(600px,84vw)}
+  .champ{gap:3px} .champ label{font-size:8.5px}
+  .champ input,.champ textarea{padding:6px 8px;font-size:12px}
+  .champ textarea{min-height:54px}
+  .form-msg{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div id="tournez" aria-hidden="true">
+  <div class="tz-tel"><span></span></div>
+  <p class="tz-titre">Tournez votre téléphone</p>
+  <p class="tz-sous">Ce site se lit à l'horizontale</p>
+</div>
+
+<!-- retour au site de Luc (en haut à gauche) et plein écran (en haut à droite), comme sur toutes les pages -->
+<a id="bandeRetour" href="https://lucbenart.fr/" target="_top">‹&nbsp; <span class="r-long">Le site de Luc Bénart</span><span class="r-court">Retour</span></a>
+<button id="btnPleinEcran" type="button" aria-label="Plein écran">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+</button>
+
+<header id="entete">
+  <a class="marque" href="#accueil"><strong>CAFÉ RACER</strong><strong>FACTORY</strong><span>CUSTOM MOTORCYCLES</span></a>
+  <nav id="menu" aria-label="Navigation">
+    <a href="#accueil">Accueil</a><a href="#projet">Le projet</a><a href="#budget">Budget</a><a href="#moto">La moto</a><a href="#preparation">Préparation</a><a href="#pieces">Pièces</a><a href="#selection">Sélection</a><a href="#fin">Contact</a>
+  </nav>
+  <span class="menu-note">Born in the past · Built for the future</span>
+  <div id="progression"><span></span></div>
+</header>
+
+<main id="piste">
+
+<!-- ================= 1. ACCUEIL ================= -->
+<section class="panneau cran" id="accueil" data-section="accueil">
+  <video autoplay muted loop playsinline preload="auto" poster="">
+    <source src="videos/new-york-street.mp4" type="video/mp4">
+  </video>
+  <div class="voile"></div>
+  <div class="hero">
+    <p class="kicker">Atelier de préparation · Custom motorcycles</p>
+    <h1>CAFÉ RACER <span>FACTORY</span></h1>
+    <div class="rule"></div>
+    <p class="hero-sub">L'art de faire revivre les légendes mécaniques.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#selection">Découvrir les motos</a>
+      <a class="btn" href="#fin">Parler de votre projet</a>
+    </div>
+  </div>
+  <div class="film"><span>Est. — Workshop spirit</span><span>Born in the past · Built for the future</span></div>
+</section>
+
+<!-- ================= 2. LE PROJET ================= -->
+<section class="panneau cran" id="projet" data-section="projet">
+  <div class="contenu split">
+    <div>
+      <p class="kicker">01 / L'esprit de l'atelier</p>
+      <h2>Construire un café racer <em>à budget serré</em></h2>
+      <p class="lead">Des machines avec une âme. Des lignes intemporelles. Une passion qui se transmet.</p>
+      <p class="copy">Le café racer est une moto néo-rétro customisée, née dans les années 1960, quand de jeunes Anglais faisaient la course de café en café.</p>
+      <p class="copy">Pour éviter les surprises, je vous conseille de commencer par bien définir votre projet, afin d'en avoir une vision d'ensemble. Les étapes suivantes vous aideront à le peaufiner.</p>
+      <div class="auteur">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXfp3gSafPPDFb93HKVlXBx-_-eOrYIrudleqO5kF_URCQgjZ_29YqiCCa6pgoFIy8ZwIh4WHTMP_SVWH-cKr79hEJS_49LZhX0bhBRicYKJgJ_7RrXUfjlPoliBYiNtvQHToOirip-3dpdMzKt8mAK9YX19W-ckQ-kxK-ZDWrE0E_yoocRNpqWj2T_GQ/s254/vignette-author-cafe-racer-2.jpg" alt="">
+        <div><b>Luc Bénart</b><span>Préparateur</span></div>
+      </div>
+    </div>
+    <figure class="photo entiere">
+      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkzfnh0kdjHmd2WpYnxTMnAW9k0pRz_bftwUYmPbg7Frc5sc4_d4U7l7EtIiGpAxtHU155puW66SIbjwuIv4IEYv6SG-B61SzS3rlC_pXWBwd-KDjj5z2d8Sa-DdrLXUxoztZU-EM9bKCaQaVhjA-llHRLIdKR4C9tlIFCYe-TCfI8artSQyib3Q5HARo/s852/ICONE-BANDEAU.png" alt="Café racer">
+    </figure>
+  </div>
+  <span class="numero">01</span>
+</section>
+
+<!-- ================= 3. ÉTAPE 1 : LE BUDGET ================= -->
+<section class="panneau cran charbon" id="budget" data-section="budget">
+  <div class="contenu split inverse">
+    <div>
+      <p class="kicker">Étape 1 / Définir votre budget</p>
+      <h2>Le budget, <em>avec une marge</em></h2>
+      <p class="copy">Deux choses à garder en tête avant d'avoir un chiffre : on sous-estime souvent le coût et le travail, et on oublie forcément un élément dans le calcul. Une fois qu'on le sait, on peut tabler sur un budget avec une marge de sécurité. Il s'équilibre entre le prix de la moto de base et le travail et les pièces à prévoir dessus.</p>
+      <div class="encart">
+        <h3>Main-d'œuvre</h3>
+        <p class="copy">À prévoir : la peinture du réservoir, du cadre et des jantes par un carrossier, et la pose des pièces de sécurité, comme les commandes reculées, par un professionnel. Le coût final dépendra du genre de travaux souhaités et de la complexité du projet.</p>
+      </div>
+      <p class="copy court-tel"><strong>Planifier en même temps :</strong> comme pour le budget, on sous-estime le temps. Comptez raisonnablement <strong>6 à 12 mois</strong> pour une préparation.</p>
+    </div>
+    <figure class="photo entiere">
+      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvDa2-RZMhzGwqM1F9ExsGXgE-_DOjdYB-_OMtuEEjSRdyZx_dRj3x3e-ptcflrikT3SIog0AKjoL3JYLUbgsmPzhhLB8hyKcARIbES1CNmbi3G4cn8m6QFL0HuIvuJXUaNk2Swtkihn4STzCqaFW4Jq2DSxWbSgsXwnJWySDTHMUKFO6gmwXWVwB1mlw/s999/IMAGE-CHAPITRE-II.png" alt="Planifier la préparation">
+      <figcaption>Budget · planning</figcaption>
+    </figure>
+  </div>
+  <span class="numero">02</span>
+</section>
+
+<!-- ================= 4. ÉTAPE 2 : CHOISIR LA MOTO ================= -->
+<section class="panneau cran" id="moto" data-section="moto">
+  <div class="contenu split">
+    <div>
+      <p class="kicker">Étape 2 / Choisir la moto</p>
+      <h2>Bien <em>choisir</em> la moto</h2>
+      <p class="copy">C'est une étape cruciale. Pour rester dans un petit budget, on part d'une base qui demande peu de modifications pour devenir un café racer. Il faut aussi qu'elle ait un petit quelque chose, un style à apporter à la préparation.</p>
+      <div class="encart"><p class="copy"><strong>Pour ma part, je privilégie les motos de la fin des années 80 et des années 90 : une base roulante, en très bon état, entre 1 000 € et 2 000 €.</strong></p></div>
+      <p class="copy">Mieux vaut mettre quelques centaines d'euros de plus à l'achat que des milliers ensuite. Pour notre sélection, nous sommes partis sur des japonaises d'après 1980 : des motos plaisir, fiables, qui font de beaux café racers.</p>
+    </div>
+    <figure class="photo">
+      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZdG-5pJphizWKovHx5t7zpALyraA7zQfRy7M4_MUJELuuQtxKmOsiXWw3tALjL1gxuv7yGeBB8AyNJEioJwKd3_-QWkS7bq1KFw7FgWTRGW02ov5LJwfbKLDiF1ACcnGrT4iv_mkTvmWSW1Ii3OWFkuJ3wxPnoU3O6r3tzJuCu8gT49xtm1RlKxY5BfA/s1000/LOW_shutterstock_486306523.jpg" alt="Café racer">
+      <figcaption>La base</figcaption>
+    </figure>
+  </div>
+  <span class="numero">03</span>
+</section>
+
+<!-- ================= 5. ÉTAPE 3 : PRÉPARATION ================= -->
+<section class="panneau cran charbon" id="preparation" data-section="preparation">
+  <div class="contenu split inverse">
+    <div>
+      <p class="kicker">Étape 3 / Préparation</p>
+      <h2>Il est temps <em>d'attaquer !</em></h2>
+      <p class="lead">Votre projet est clair, la moto est arrivée dans votre garage.</p>
+      <p class="copy">Tout commence par le démontage : on retire le plus d'éléments possible pour pouvoir nettoyer ou repeindre le cadre et les différentes pièces. Le mieux est de mettre le cadre à nu, puis de nettoyer et ranger chaque élément pour faciliter le remontage.</p>
+      <p class="copy">Prenez des photos régulièrement : vous mesurerez le chemin parcouru, et la satisfaction du travail accompli.</p>
+    </div>
+    <figure class="photo">
+      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIHB5u1IghJKkntJEOgDwCqxQ41LharEeWVNSYuKVp1oLIuHD1ZzTPrLpnSe3VQn4O30xpSHTCRUC1uffMS1CIR2PWJ6xasSdmIpyYRH74DZXJJDiXCtSJK12iAwj9FpfXqVVBurTDp_YXi0HBjGYS9dn2ZA1i6zg-JNwARPsJ8MdZ6FRgYUiv1m2KcNI/s642/cafe-racer-projet-2024.jpg" alt="Projet café racer en cours">
+      <figcaption>Projet 2024</figcaption>
+    </figure>
+  </div>
+  <span class="numero">04</span>
+</section>
+
+<!-- ================= 6. ÉTAPE 4 : PIÈCES ET MATÉRIAUX ================= -->
+<section class="panneau cran" id="pieces" data-section="pieces">
+  <div class="contenu split">
+    <div>
+      <p class="kicker">Étape 4 / Pièces et matériaux</p>
+      <h2>Réviser, <em>garder</em>, choisir</h2>
+      <p class="copy">Première chose : réviser la moto, si cela n'a pas été fait.</p>
+      <p class="copy">Avec un budget restreint, le but est de garder le plus d'éléments d'origine possible, sans nuire au look ni à la sécurité.</p>
+      <div class="carte">
+        <span class="chiffre">6 à 12 mois</span>
+        <p class="copy" style="margin:6px 0 0">le temps raisonnable d'une préparation, selon le projet.</p>
+      </div>
+    </div>
+    <figure class="photo entiere">
+      <img class="zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRnpmZWCW9ONibb78Exa8FIZclfV56YljuhX7SgHQxOlMCWt_mLrQAybJJxFGK1pQt_HmhJSBuMtY0iIXnVHwWoenbbkWK6jG1k0U-DPxOqGYHmHhMxetDWq6Utg0YdE8A_vRxiGdYxGlGQSxWKlof3oU8Ah2qq_B5lMBgIcnoNrm55786ohRE2ufnCp0/s999/IMAGE-CHAPITRE.png" alt="Pièces et matériaux">
+      <figcaption>Pièces · matériaux</figcaption>
+    </figure>
+  </div>
+  <span class="numero">05</span>
+</section>
+
+<!-- ================= 7. LA SÉLECTION ================= -->
+<section class="panneau cran charbon" id="selection" data-section="selection">
+  <div class="contenu">
+    <p class="kicker">06 / La sélection</p>
+    <h2>Quatre motos <em>pour faire votre bonheur</em></h2>
+    <p class="copy">Touchez une moto pour voir sa fiche.</p>
+    <div class="motos">
+      <button type="button" class="moto" data-fiche="0"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMcuDG41bf9frqyqqqyKRSfDyVk-WliEvXSp8npGbxpzXgpBS3YTU9yjgG2n4X1UIE1tSqlcVfT4sqDidMTm9h2MKv0BHnrkiGEyKK-o78vDC-8GswqtklbiUGvdnTC5U9ltU1Q5RrKxM1yYuKliUSFNSFjBUcrFOxqSM67BE5PpKlHiP8ouuRXUQwBOo/s799/MOTO-LISTE-1.jpg" alt=""><div><small>01 — ITALIE</small><h3>Moto Guzzi California</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="1"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMpjPoc7VLMsNQ7sf8XElNozSqX7nEA1vc0pW6yf65utQoV6bGxHkwF6UDYxe9JI9wcAVBYIGfZvKkSjkY386sVTMYafrEWh5-Yg61NgNg7wpPTS56vfI9wE-E6GoB9XjtXIpN7gtVK5Kn1W2zsKykyPejsL2arCi9-zOtWqrH62ePVETZV58MTr-G3VA/s799/MOTO-LISTE-2.jpg" alt=""><div><small>02 — ANGLETERRE</small><h3>Triumph Triton</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="2"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiF3YJm6EdbOYU1AUZ3Ck0fcbqYmTIODhWxONgRCkHzMZX2YGyZ0OfUqbG4BSWLYNoRofJ9KKVxBIXX5xGcREsBx9gCx3L7bE7zrYty0DrwsXRkFJCPzpyVASQNvLOEaIVkX5pTjuZYJh2kZsn5RtUbHwTqbty1SGx-tX5A51zVTdSLpn1NOy5BRW3z0ME/s799/MOTO-LISTE-3-2.jpg" alt=""><div><small>03 — ÉTATS-UNIS</small><h3>Harley-Davidson Sportster</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+      <button type="button" class="moto" data-fiche="3"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEje_EYwB5-Qznob6U_WwLldsvah_ZMkweJVNLm6cJt8-66PyM13KtBzGmtReeRek7d3FMnftnAu4UvD_MIa7JjJLba2v9FOBjWtTgPaDFnZzZMHJrSY3WIj3it4uCkCk-PXADEuC4XeHaoDxYO9pX55_AsvwTNwRR-Q1CFPx5fY9nOLBusYohrHH7nHHuw/s799/MOTO-LISTE-4.jpg" alt=""><div><small>04 — ANGLETERRE</small><h3>Triumph 865 « Gotham »</h3><span class="fleche-v">Voir la fiche ↗</span></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. FIN : BITUME CHAUD ================= -->
+<section class="panneau cran" id="fin" data-section="fin">
+  <div class="sable">
+    <p class="kicker">Café Racer Factory</p>
+    <h2>Le prochain projet pourrait être le vôtre.</h2>
+  </div>
+  <div class="bitume">
+    <div class="bulles" aria-hidden="true"></div>
+    <div class="bitume-int">
+      <div>
+        <p class="neon" aria-label="Bitume chaud"><span class="n1">B</span><span class="n3">I</span><span class="n2">T</span><span class="n1">U</span><span class="n3">M</span><span class="n3">E</span>&nbsp;<span class="n2">C</span><span class="n1">H</span><span class="n2">A</span><span class="n3">U</span><span class="n3">D</span></p>
+        <p class="attention">⟁&nbsp; Attention, bitume encore chaud &nbsp;⟁</p>
+        <p class="citation">« J'ai développé un goût particulier pour le café racer depuis quelques années. Il ne s'agissait pas simplement de remettre une vieille bécane au goût du jour, mais de faire de cette moto un véritable alliée, qui reflète en partie ce que je suis : lui donner un coup de jeune tout en préservant son âme d'antan. »</p>
+      </div>
+      <div class="coord">
+        <a href="https://goo.gl/maps/K69G2Punriyzgh3o8" target="_blank" rel="noopener"><svg class="i1" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Me trouver</b><span>1, chemin de la Trivalle · 30170 Saint-Hippolyte-du-Fort</span></div></a>
+        <a href="tel:+33665648540"><svg class="i2" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>M'appeler</b><span>06 65 64 85 40</span></div></a>
+        <a href="#" id="btnContact"><svg class="i3" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg><div><b>M'écrire</b><span>Un projet, une question ? Écrivez-moi</span></div></a>
+        <div class="reseaux">
+          <a href="https://www.facebook.com/benart.luc/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.youtube.com/channel/UCHnzrQ2pInYiY5AeFqvIMeg" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+          <a href="https://www.linkedin.com/in/lucbenart/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <p class="signature">© Café Racer Factory · Luc Bénart · Born in the past, built for the future</p>
+  </div>
+
+  <div id="formulaire">
+    <form class="form" id="contactForm" novalidate>
+      <p class="kicker">Écrire à Café Racer Factory</p>
+      <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name"></div>
+      <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="champ plein"><label for="message">Votre projet</label><textarea id="message" name="message" required placeholder="Parlez-moi de votre moto et de votre idée…"></textarea></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="actions"><button class="btn primary" type="submit">Envoyer ↗</button><button class="btn form-fermer" type="button">Fermer</button></div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<button id="flechePrec" class="fleche" type="button" aria-label="Précédent">‹</button>
+<button id="flecheSuiv" class="fleche appel" type="button" aria-label="Suivant">›</button>
+
+<div id="fiche" aria-hidden="true">
+  <div class="f-img"></div>
+  <div class="f-txt">
+    <p class="kicker"></p>
+    <h3></h3>
+    <ul class="specs"></ul>
+    <p class="note"></p>
+    <button type="button" class="btn f-fermer">‹ Retour à la sélection</button>
+  </div>
+</div>
+<div id="loupe" aria-hidden="true"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- filtre « goudron » : les bulles se soudent comme du bitume qui bout -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><filter id="goudron"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="flou"/><feColorMatrix in="flou" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"/></filter></defs>
+</svg>
+
+<script>
+(function(){
+  /* ---------- LES FICHES DES MOTOS ---------- */
+  const FICHES = [
+    { pays:'01 — Italie', nom:'Moto Guzzi California', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitDX7Cf8XbW-5FZhXdOh5dSR9g-FmAYzhzt39KBPz-QswMTvw_6OmwHot2Q-Qs6TAiP--_HEwmToQPtgVvUrFtX5-0G37jFmI7Z3hoLxWh5eljB0JNFLdYs2SK9EUyeucF3AM2i0irgyLUshV9y4nd9rLZ65ft7JLO7wQtvbeP6gK9z6VpiVTig_DvJxA/s640/FOND-CARD.jpg',
+      specs:['Bicylindre en V à 90°, 1 064 cm³, 4 temps','Refroidissement par air, 2 soupapes par cylindre','Injection Ø 40 mm','Boîte à 5 rapports, transmission secondaire par cardan'], note:'' },
+    { pays:'02 — Angleterre', nom:'Triumph Bonneville Triton', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh08JIS3s6vgKyjPSjxtzOkT17zBW8m_s32xbCx3eIq90bgKCg_p7N1qp8yr40dK4tP_vtVOIyjRcZtYWw57riisUcIDpU9XOE9jMvWDLv9RDML6ejnkN9VTdIN3GijCKfitcKIl1uTUe-omBDKFEqRYAUH9yf_tKpaU9jY5aHGh953ZGuXN8ThYGJhpeU/s640/FOND-CARD-2.jpg',
+      specs:['46 chevaux à 6 500 tr/min','2 soupapes par cylindre, culbutées','2 carburateurs Amal Monobloc'], note:'Triton : moteur Triumph T120 Bonneville (1958) dans un cadre de Norton Manx.' },
+    { pays:'03 — États-Unis', nom:'Harley-Davidson Sportster', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiv1et2t6T5eCY5S9Jby5xONxEadyZSBkNMkq8otsPzci2lzIjechq6mWYJReNJ7vXGjMwdPPOQmNBtApL-3c7qR7E6PsxmZnBsswTml84VS5IvlUKrxtPw-GAlxV2OKA_mg5GnyDMFnJ9nAS0lN_l8E0h8NDtZ9QvgkNOXOubq0KV3M3u5QGif49AF6iA/s640/FOND-CARD-3.jpg',
+      specs:['52 ch à 6 000 tr/min','Embrayage multidisque à bain d\'huile, soupapes culbutées','Un carburateur Keihin B83, Ø 34 mm'], note:'Bicylindre en V à 45° longitudinal, 4 temps, refroidi par air, deux soupapes par cylindre.' },
+    { pays:'04 — Angleterre', nom:'Triumph 865 « Gotham »', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-NIaYfnU6qtws8VoDpm8OPhdTAkfivXa7s2rRILJxTmzUttvlgxOCVg-a708Oxet2ea89WkzNPQrf7-ieIEwxamkBBUTcOkkUkHRUDm___yHGfcXIpk8jrrF6TQBrDE1CRGB5Ps8mxjY377EVtqdKUBd4eU2RoeMYQRh_7cSrbdfY-p-c4CGx9cpcQjw/s640/FOND-CARD-4.jpg',
+      specs:['Bicylindre parallèle, 4 temps, 865 cm³','Refroidissement combiné air / huile','2 carburateurs, 2 ACT, 4 soupapes par cylindre','Cadre double berceau en acier · réservoir 16,6 l'], note:'Hauteur de selle : 775 mm · longueur : 2 230 mm.' }
+  ];
+
+  const piste = document.getElementById('piste');
+  const prec = document.getElementById('flechePrec'), suiv = document.getElementById('flecheSuiv');
+  const barre = document.querySelector('#progression span');
+  const auDoigt = matchMedia('(pointer: coarse)').matches;
+  const liensMenu = [...document.querySelectorAll('#menu a')];
+  const positionDe = el => el.getBoundingClientRect().left - piste.getBoundingClientRect().left + piste.scrollLeft;
+  const crans = () => [...piste.querySelectorAll('.cran')].map(el => Math.round(positionDe(el)));
+  const maxi = () => piste.scrollWidth - piste.clientWidth;
+  const loupe = document.getElementById('loupe'), ficheEl = document.getElementById('fiche'), finEl = document.getElementById('fin');
+  const vueOuverte = () => loupe.classList.contains('ouverte') || ficheEl.classList.contains('ouverte');
+
+  // glissement doux (ordinateur) ; au doigt, défilement natif qui se cale sur chaque écran
+  let cible = piste.scrollLeft, anim = null;
+  function glisserVers(x){
+    cible = Math.round(Math.max(0, Math.min(maxi(), x)));
+    if (auDoigt){ piste.scrollTo({left:cible, behavior:'smooth'}); return; }
+    if (anim) return;
+    const pas = () => {
+      const ecart = cible - piste.scrollLeft;
+      if (Math.abs(ecart) <= 2){ piste.scrollLeft = cible; anim = null; return; }
+      piste.scrollLeft += Math.sign(ecart) * Math.max(2, Math.abs(ecart) * .2);
+      anim = requestAnimationFrame(pas);
+    };
+    anim = requestAnimationFrame(pas);
+  }
+  function suivant(sens){
+    const x = anim ? cible : piste.scrollLeft, liste = crans();
+    const dest = sens > 0 ? liste.find(p => p > x + 8) : [...liste].reverse().find(p => p < x - 8);
+    glisserVers(dest !== undefined ? dest : (sens > 0 ? maxi() : 0));
+  }
+
+  // molette : un cran = un écran entier
+  let moletteLibre = true;
+  piste.addEventListener('wheel', e => {
+    if (vueOuverte()) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!moletteLibre || Math.abs(d) < 4) return;
+    moletteLibre = false; suivant(d > 0 ? 1 : -1);
+    setTimeout(() => moletteLibre = true, 650);
+  }, {passive:false});
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ fermerLoupe(); fermerFiche(); finEl.classList.remove('form-ouvert'); }
+    if (vueOuverte()) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+    if (['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); suivant(-1); }
+    if (e.key === 'Home') glisserVers(0);
+    if (e.key === 'End') glisserVers(maxi());
+  });
+  prec.addEventListener('click', () => suivant(-1));
+  suiv.addEventListener('click', () => suivant(1));
+
+  // liens internes : on glisse jusqu'à l'écran
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'btnContact') return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el || !piste.contains(el)) return;
+    e.preventDefault(); glisserVers(positionDe(el));
+  });
+
+  // liseré de progression, menu actif, flèches
+  const sections = [...piste.querySelectorAll('[data-section]')];
+  function majInterface(){
+    const x = piste.scrollLeft, m = maxi();
+    barre.style.width = (m > 0 ? x / m * 100 : 0) + '%';
+    prec.classList.toggle('cachee', x < 10); suiv.classList.toggle('cachee', x > m - 10);
+    if (x > 10) suiv.classList.remove('appel');
+    const milieu = x + piste.clientWidth * .4; let active = 'accueil';
+    sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
+    liensMenu.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + active));
+  }
+  piste.addEventListener('scroll', majInterface, {passive:true});
+  addEventListener('resize', majInterface);
+  majInterface();
+
+  function vuePlein(){ document.body.classList.toggle('vue-plein', vueOuverte()); }
+
+  // image cliquée : en grand, tout l'écran ; on referme d'une touche
+  const loupeImg = loupe.querySelector('img');
+  document.querySelectorAll('img.zoomable').forEach(img => img.addEventListener('click', () => {
+    loupeImg.src = img.currentSrc || img.src; loupeImg.alt = img.alt;
+    loupe.classList.add('ouverte'); loupe.setAttribute('aria-hidden','false'); vuePlein();
+  }));
+  function fermerLoupe(){ loupe.classList.remove('ouverte'); loupe.setAttribute('aria-hidden','true'); vuePlein(); }
+  loupe.addEventListener('click', fermerLoupe);
+
+  // fiches des motos
+  const fImg = ficheEl.querySelector('.f-img'), fK = ficheEl.querySelector('.kicker'), fH = ficheEl.querySelector('h3'), fS = ficheEl.querySelector('.specs'), fN = ficheEl.querySelector('.note');
+  document.querySelectorAll('[data-fiche]').forEach(b => b.addEventListener('click', () => {
+    const f = FICHES[+b.dataset.fiche];
+    fImg.style.backgroundImage = `url("${f.img}")`; fK.textContent = f.pays; fH.textContent = f.nom;
+    fS.innerHTML = f.specs.map(s => `<li>${s}</li>`).join(''); fN.textContent = f.note; fN.style.display = f.note ? '' : 'none';
+    ficheEl.classList.add('ouverte'); ficheEl.setAttribute('aria-hidden','false'); vuePlein();
+  }));
+  function fermerFiche(){ ficheEl.classList.remove('ouverte'); ficheEl.setAttribute('aria-hidden','true'); vuePlein(); }
+  ficheEl.querySelector('.f-fermer').addEventListener('click', fermerFiche);
+  ficheEl.querySelector('.f-img').addEventListener('click', fermerFiche);
+
+  // bitume chaud : les bulles de goudron (positions et rythmes au hasard)
+  const bulles = document.querySelector('.bulles');
+  for (let i = 0; i < 90; i++){
+    const b = document.createElement('span'); b.className = 'bulle';
+    const r = (a, z) => a + Math.random() * (z - a);
+    b.style.cssText = `--s:${r(3,7.5)}vh;--h:${r(7,14)}vh;--x:${r(-5,105)}%;--t:${r(2,4)}s;--d:${-r(2,4)}s`;
+    bulles.appendChild(b);
+  }
+
+  // formulaire : « M'écrire » l'ouvre par-dessus le bitume
+  document.getElementById('btnContact').addEventListener('click', e => { e.preventDefault(); finEl.classList.add('form-ouvert'); });
+  finEl.querySelector('.form-fermer').addEventListener('click', () => finEl.classList.remove('form-ouvert'));
+  document.getElementById('formulaire').addEventListener('click', e => { if (e.target.id === 'formulaire') finEl.classList.remove('form-ouvert'); });
+
+  // ---------- FORMULAIRE DE CONTACT (Web3Forms ; secours : messagerie) ----------
+  const WEB3FORMS_CLE = '469200a3-5dfa-4a31-b64d-63197b385637', EMAIL_CONTACT = 'contact@lucbenart.fr';
+  const form = document.getElementById('contactForm'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const f = form, btn = f.querySelector('button[type=submit]');
+    msg.classList.remove('err');
+    if (!f.nom.value.trim() || !f.email.value.trim() || !f.message.value.trim()){ msg.classList.add('err'); msg.textContent = 'Merci de remplir votre nom, votre e-mail et votre message.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){ msg.classList.add('err'); msg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+    if (f.botcheck.checked) return;
+    const viaMessagerie = () => { memoriser();
+      location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Projet moto — Café Racer Factory')}&body=${encodeURIComponent(`Nom : ${f.nom.value}\nE-mail : ${f.email.value}\n\n${f.message.value}`)}`; };
+    btn.disabled = true; msg.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body: JSON.stringify({ access_key: WEB3FORMS_CLE, subject: 'Projet moto — Café Racer Factory — ' + f.nom.value, from_name: 'Site Luc Bénart — Café Racer Factory',
+          Nom: f.nom.value, email: f.email.value, Message: f.message.value, botcheck: '' }) });
+      const res = await r.json();
+      if (r.ok && res.success){ f.reset(); msg.textContent = 'Merci ! Votre message est bien parti, je vous réponds rapidement.'; }
+      else throw new Error(res.message || 'erreur');
+    } catch(err){
+      msg.classList.add('err');
+      msg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="mailSecours" style="text-decoration:underline">Envoyer plutôt par votre messagerie</a>.';
+      document.getElementById('mailSecours').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
+    } finally { btn.disabled = false; }
+  });
+
+  // plein écran
+  document.getElementById('btnPleinEcran').addEventListener('click', () => {
+    const d = document, el = d.documentElement;
+    try {
+      if (!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } catch(err){}
+  });
+
+  // retour exactement à l'endroit quitté (lien sortant, messagerie…)
+  const CLE_POS = 'cafe-racer-position';
+  const memoriser = () => { try { sessionStorage.setItem(CLE_POS, JSON.stringify({x:piste.scrollLeft, t:Date.now()})); } catch(err){} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href'); if (h.startsWith('#') || a.id === 'bandeRetour') return;
+    memoriser();
+  }, true);
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_POS) || 'null');
+    if (p && Date.now() - p.t < 3*3600*1000){
+      const remettre = () => { piste.style.scrollSnapType = 'none'; piste.scrollLeft = p.x; cible = p.x; majInterface(); setTimeout(() => piste.style.scrollSnapType = '', 300); };
+      remettre(); addEventListener('load', remettre);
+    }
+    sessionStorage.removeItem(CLE_POS);
+  } catch(err){}
+
+  // vidéo : si elle ne charge pas, le fond sombre reste
+  const v = document.querySelector('#accueil video');
+  if (v){ v.addEventListener('error', () => v.style.display = 'none', true); v.play && v.play().catch(()=>{}); }
+
+  // clic droit : message courtois
+  const toastEl = document.getElementById('toast'); let toastT;
+  document.addEventListener('contextmenu', e => { e.preventDefault(); toastEl.textContent = 'Le clic droit est désactivé sur ce site. Merci de votre compréhension !'; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); });
+})();
+</script>
+</body>
+</html>
