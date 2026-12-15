@@ -20,7 +20,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/racing-sans-one/racing-sans-one.css">
 <style>
 /* =========================================================
-   CAFÉ RACER FACTORY — V4 (sans boutons à l'accueil, téléphone 06 51 02 63 83)
+   CAFÉ RACER FACTORY — V5 (vidéo allégée 0,5 Mo + image d'attente)
    Charte « atelier » : noir charbon, laiton, rouge sombre, ivoire — Bebas Neue / Playfair Display / Roboto Condensed
    Panorama horizontal, un écran entier à la fois (mêmes repères que les autres pages de lucbenart.fr)
    ========================================================= */
@@ -42,10 +42,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- repères communs à toutes les pages ---------- */
 #bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
-  background:#0d0d0c;color:var(--brass);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
-#bandeRetour:hover{color:var(--ivory)}
+  background:#0d0d0c;color:#ff8c00;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+#bandeRetour:hover{color:#fff}
 .dans-cadre #bandeRetour,.dans-cadre #btnPleinEcran{display:none}
-#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;color:var(--brass);display:grid;place-items:center}
+#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;color:#ff8c00;display:grid;place-items:center}
 #btnPleinEcran svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .r-court{display:none}
 
@@ -330,8 +330,8 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 
 <!-- ================= 1. ACCUEIL ================= -->
 <section class="panneau cran" id="accueil" data-section="accueil">
-  <video autoplay muted loop playsinline webkit-playsinline preload="auto">
-    <source src="videos/new-york-street.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/new-york-street-image.webp">
+    <source src="videos/new-york-street-leger.mp4" type="video/mp4">
   </video>
   <div class="voile"></div>
   <div class="hero">
