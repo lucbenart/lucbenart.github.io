@@ -32,20 +32,31 @@
     };
     anim = requestAnimationFrame(pas);
   }
+  // Une page entière à la fois : on avance (ou recule) d'un écran, en s'arrêtant sur le début
+  // de la dernière carte qui tient dans cet écran (jamais de carte coupée)
   function suivant(sens) {
-    const x = anim ? cible : piste.scrollLeft;
+    const x = anim ? cible : piste.scrollLeft, W = piste.clientWidth;
     const liste = crans();
-    const dest = sens > 0 ? liste.find((p) => p > x + 8) : [...liste].reverse().find((p) => p < x - 8);
+    let dest;
+    if (sens > 0) {
+      const dansLEcran = liste.filter((p) => p > x + 8 && p <= x + W + 8);
+      dest = dansLEcran.length ? Math.max(...dansLEcran) : liste.find((p) => p > x + 8);
+    } else {
+      const dansLEcran = liste.filter((p) => p < x - 8 && p >= x - W - 8);
+      dest = dansLEcran.length ? Math.min(...dansLEcran) : [...liste].reverse().find((p) => p < x - 8);
+    }
     glisserVers(dest !== undefined ? dest : (sens > 0 ? maxi() : 0));
   }
 
-  // Molette : on défile à l'horizontale
+  // Molette : un cran = une page entière (ordinateur comme téléphone)
+  let moletteLibre = true;
   piste.addEventListener("wheel", (e) => {
     if (document.getElementById("loupe").classList.contains("ouverte")) return;
     const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     e.preventDefault();
-    if (!anim) cible = piste.scrollLeft;
-    glisserVers(cible + d * (e.deltaMode === 1 ? 40 : 1.4));
+    if (!moletteLibre || Math.abs(d) < 4) return;
+    moletteLibre = false; suivant(d > 0 ? 1 : -1);
+    setTimeout(() => (moletteLibre = true), 650);
   }, { passive: false });
 
   // Clavier
