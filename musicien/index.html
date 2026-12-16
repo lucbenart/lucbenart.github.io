@@ -18,7 +18,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/lora/lora.css">
 <style>
 /* =========================================================
-   LUC ROADMAN — THE SOUND NEVER STOPS — V9 « Vintage Soul · Modern Groove » (vidéo New York pleine à l'accueil, 2 morceaux, vumètres sur le son ; photos recadrées 16:9 ; 3 morceaux rockabilly + lecteur seventies soul-funk, vidéo d'accueil ralentie ×2, V9)
+   LUC ROADMAN — THE SOUND NEVER STOPS — V10 « Vintage Soul · Modern Groove » (vidéo New York pleine à l'accueil, 2 morceaux, vumètres sur le son ; photos recadrées 16:9 ; 3 morceaux rockabilly + lecteur seventies soul-funk, vidéo d'accueil ralentie ×2 ; Lucky Power On à l'accueil, disque qui ne tourne qu'en lecture, V10)
    Amérique des années 50 à 70, modernisée : noir café, crème vintage, rouge Cadillac, cuivre, vert olive, or vinyle
    Abril Fatface (affiches de club) · Yellowtail (néon) · Josefin Sans (étiquettes) · Lora (texte)
    ========================================================= */
@@ -113,8 +113,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);box-shadow:0 30px 60px #000c,inset 0 0 0 2px #000;animation:tourne 6s linear infinite}
 .disque::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,#ffffff14 60deg,transparent 80deg 220deg,#ffffff10 240deg,transparent 260deg)}
 .etiquette{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#1b1410 0 6%,var(--cadillac) 6.5% 100%);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 3px var(--or)}
-.etiquette p{font:400 clamp(12px,1.25vw,20px)/1 var(--neon);color:var(--creme);transform:translateY(-38%)}
-.etiquette small{position:absolute;bottom:20%;font:700 clamp(6px,.5vw,8px)/1 var(--etiq);letter-spacing:2px;color:var(--or)}
+.etiquette p{position:absolute;top:19%;left:0;right:0;font:400 clamp(12px,1.25vw,20px)/1 var(--neon);color:var(--creme)}
+.etiquette small{position:absolute;bottom:21%;left:8%;right:8%;text-align:center;white-space:nowrap;font:700 clamp(6px,.5vw,8px)/1 var(--etiq);letter-spacing:clamp(.8px,.12vw,2px);color:var(--or)}
 @keyframes tourne{to{transform:rotate(360deg)}}
 .disque.pause{animation-play-state:paused}
 .affiche-pied{position:absolute;z-index:3;left:6vw;right:6vw;bottom:2.4vh;display:flex;justify-content:space-between;font:600 9.5px/1 var(--etiq);letter-spacing:3px;text-transform:uppercase;color:#9c8b70}
@@ -437,11 +437,11 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <p class="programme"><span>Jazz</span><b>★</b><span>Blues</span><b>★</b><span>Soul</span><b>★</b><span>Funk</span><b>★</b><span>Rockabilly</span></p>
       <div class="play">
         <button type="button" id="btnPlay" aria-label="Écouter"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button>
-        <span><b>Play</b><em id="titrePiste" style="font-style:normal">The Thrill Is Gone</em></span>
+        <span><b>Play</b><em id="titrePiste" style="font-style:normal">Lucky Power On</em></span>
         <div class="vu" aria-hidden="true"><i></i><i></i></div>
       </div>
     </div>
-    <div class="disque" id="disque" aria-hidden="true"><div class="etiquette"><p>Luc Roadman</p><small>NEW YORK · 33 ⅓</small></div></div>
+    <div class="disque pause" id="disque" aria-hidden="true"><div class="etiquette"><p>Luc Roadman</p><small>NEW YORK · 33 ⅓</small></div></div>
   </div>
   <div class="affiche-pied"><span>Saxophone · Voix · Clavier · Guitare</span><span>From New York with soul</span></div>
 </section>
@@ -507,7 +507,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
           <button type="button" class="pp" id="soulPP" aria-label="Lecture / pause"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button>
         </div>
         <ol class="pistes-soul">
-          <li><button type="button" data-src="audio/lucky-power-on.mp3" data-titre="Lucky Power On"><span>01</span>Lucky Power On</button></li>
+          <li><button type="button" data-src="audio/lucky-power-on.mp3" data-titre="Lucky Power On" class="active"><span>01</span>Lucky Power On</button></li>
           <!-- PROCHAIN MORCEAU : copier la ligne ci-dessus, changer le fichier, le titre et mettre 02 -->
         </ol>
       </div>
@@ -577,11 +577,11 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
         <p class="etiq">Listening room</p>
         <h3>Un extrait <em>à écouter</em></h3>
         <ol class="pistes">
-          <li><button type="button" data-src="audio/the-thrill-is-gone.mp3" class="active"><span>A1</span>The Thrill Is Gone</button></li>
-          <li><button type="button" data-src="audio/sweet-home-chicago.mp3"><span>A2</span>Sweet Home Chicago</button></li>
+          <!-- MIS DE CÔTÉ (son à refaire) : <li><button type="button" data-src="audio/the-thrill-is-gone.mp3"><span>A1</span>The Thrill Is Gone</button></li> -->
+          <li><button type="button" data-src="audio/sweet-home-chicago.mp3"><span>A1</span>Sweet Home Chicago</button></li>
         </ol>
         <div class="vu" aria-hidden="true"><i></i><i></i></div>
-        <audio controls preload="none" id="lecteur" src="audio/the-thrill-is-gone.mp3"></audio>
+        <audio controls preload="none" id="lecteur" src="audio/lucky-power-on.mp3"></audio>
         <small>Luc Roadman · enregistrements live</small>
       </div>
     </div>
@@ -752,7 +752,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   lecteur.addEventListener('play', () => { brancher(); if (ctx && ctx.state === 'suspended') ctx.resume(); animer(); disque.classList.remove('pause');
     btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
     pistes.forEach(b => b.classList.toggle('joue', b.classList.contains('active'))); });
-  lecteur.addEventListener('pause', () => { btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>'; pistes.forEach(b => b.classList.remove('joue')); });
+  lecteur.addEventListener('pause', () => { disque.classList.add('pause'); btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>'; pistes.forEach(b => b.classList.remove('joue')); });
   lecteur.addEventListener('ended', () => { const b = pistes.find(b => b.classList.contains('active')); const li = b && b.closest('li').nextElementSibling; if (li) choisir(li.querySelector('button'), true); });
 
   // ---------- lecteur soul & funk ----------
