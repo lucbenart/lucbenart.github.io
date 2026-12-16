@@ -325,6 +325,7 @@ a{color:inherit;text-decoration:none}
 .visite[data-site="cafe-racer"]{--vcoul:#ff8c00}
 .visite[data-site="conferences"]{--vcoul:var(--cyan)}
 .visite[data-site="benevolat"]{--vcoul:#5fd38a}
+.visite[data-site="musicien"]{--vcoul:#d4a94a}
 .visite-barre{height:30px;padding:0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
   justify-content:space-between;background:#0d0d0f;border:0;box-shadow:none}
 .visite[data-site="auteur"] .visite-barre{background:#1d140e}
@@ -628,8 +629,8 @@ a{color:inherit;text-decoration:none}
         <span class="sr-only carte-texte">Mettre l'énergie, les idées et les compétences au service des autres et du collectif.</span>
       </button>
       <button class="carte" data-vignette="images/cartes/carte-09-musicien.webp" style="--pos:38%;--i:8;--ton:#e5a4d5"
-        data-tag="Tout pour la musique" data-bouton="Univers en préparation"
-        data-lien=""
+        data-tag="LUC ROADMAN · Vintage Soul, Modern Groove" data-bouton="Entrer dans le club"
+        data-lien="https://lucbenart.fr/musicien/"
         data-img="images/activites/ordi-musicien.jpg"
         data-bouton-accroche="Écouter mon histoire"
         data-accroche="Vingt ans de piano-bar, de New York à la Floride…"
@@ -797,11 +798,11 @@ a{color:inherit;text-decoration:none}
     <article data-activite="musicien">
       <div class="detail-corps"><div class="detail-texte">
         <p>J'ai appris la musique à New York, où j'ai vécu six ans : le jazz, le blues et la bossa-nova, avec des séjours en Floride, à Pensacola.</p>
-        <p>Pendant vingt ans, j'ai été musicien de bar et de piano-bar : saxophoniste alto, chanteur et claviériste. J'ai aussi enseigné ces instruments, en cours particuliers et aux orphelins des Apprentis d'Auteuil.</p>
-        <p>Cet univers est en préparation sur le site. Revenez bientôt l'écouter !</p>
+        <p>Pendant vingt ans, j'ai été musicien de bar et de piano-bar : saxophoniste alto et ténor, chanteur, claviériste et guitariste. J'ai aussi enseigné ces instruments, en cours particuliers et aux orphelins des Apprentis d'Auteuil.</p>
+        <p>Sur scène, je suis Luc Roadman : jazz, blues, bossa-nova, soul, funk et rockabilly, en solo ou en groupe.</p>
       </div><aside class="detail-bref"><h3>En bref</h3><ul>
         <li>20 ans de bar et de piano-bar</li>
-        <li>Saxophone alto, chant, claviers</li>
+        <li>Saxophones alto et ténor, chant, claviers, guitare</li>
         <li>Jazz, blues, bossa-nova, appris à New York</li>
         <li>Professeur en privé et aux Apprentis d'Auteuil</li>
       </ul></aside></div>
@@ -1064,7 +1065,7 @@ a{color:inherit;text-decoration:none}
     /* couleur du texte de la barre de visite (téléphone) selon la page visitée */
     var site = /lucbenart\.fr\/webmaster/.test(url) ? 'webmaster' : /vintus\.org/.test(url) ? 'geants' : /lucbenart\.fr\/auteur/.test(url) ? 'auteur'
       : /lucbenart\.fr\/pilote/.test(url) ? 'pilote' : /lucbenart\.fr\/cafe-racer|XWygEZq/.test(url) ? 'cafe-racer' : /lucbenart\.fr\/conferences/.test(url) ? 'conferences'
-      : /handiane\.blogspot/.test(url) ? 'benevolat' : 'autre';
+      : /handiane\.blogspot/.test(url) ? 'benevolat' : /lucbenart\.fr\/musicien/.test(url) ? 'musicien' : 'autre';
     document.getElementById('visite').setAttribute('data-site', site);
     mode('visite');
   }
