@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
+</script>
+<meta name="theme-color" content="#1b1410">
+<title>Luc Roadman — The Sound Never Stops · Vintage Soul, Modern Groove</title>
+<meta name="description" content="Luc Roadman, musicien multi-instrumentiste : saxophones alto et ténor, chant, clavier et guitare. Jazz, blues, soul, funk et rockabilly, rapportés de six années à New York.">
+<link rel="preload" href="../commun/polices/abril-fatface/abril-fatface-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/yellowtail/yellowtail-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/josefin-sans/josefin-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../commun/polices/abril-fatface/abril-fatface.css">
+<link rel="stylesheet" href="../commun/polices/yellowtail/yellowtail.css">
+<link rel="stylesheet" href="../commun/polices/josefin-sans/josefin-sans.css">
+<link rel="stylesheet" href="../commun/polices/lora/lora.css">
+<style>
+/* =========================================================
+   LUC ROADMAN — THE SOUND NEVER STOPS — V9 « Vintage Soul · Modern Groove » (vidéo New York pleine à l'accueil, 2 morceaux, vumètres sur le son ; photos recadrées 16:9 ; 3 morceaux rockabilly + lecteur seventies soul-funk, vidéo d'accueil ralentie ×2, V9)
+   Amérique des années 50 à 70, modernisée : noir café, crème vintage, rouge Cadillac, cuivre, vert olive, or vinyle
+   Abril Fatface (affiches de club) · Yellowtail (néon) · Josefin Sans (étiquettes) · Lora (texte)
+   ========================================================= */
+:root{
+  --cafe:#1b1410; --cafe2:#241a14; --creme:#efe3c8; --cadillac:#b3202a; --cuivre:#b87333; --olive:#6b7a3a; --or:#d4a94a; --gris:#b9a98e; --ligne:#efe3c822;
+  --affiche:'Abril Fatface',Georgia,serif; --neon:'Yellowtail',cursive; --etiq:'Josefin Sans',Arial,sans-serif; --texte:'Lora',Georgia,serif;
+  --bande:30px; --menu:66px;
+}
+.dans-cadre{ --bande:0px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--cafe);scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+body{font-family:var(--texte);color:var(--creme);line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* grain argentique */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- repères communs ---------- */
+#bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
+  background:#120d0a;color:var(--or);font:600 .72rem/1 var(--etiq);letter-spacing:.22em;text-transform:uppercase}
+#bandeRetour:hover{color:#fff}
+.dans-cadre #bandeRetour,.dans-cadre #btnPleinEcran{display:none}
+#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;color:var(--or);display:grid;place-items:center}
+#btnPleinEcran svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.r-court{display:none}
+
+/* menu : la façade d'un vieil ampli (molettes chromées) */
+#entete{position:fixed;top:var(--bande);left:0;right:0;height:var(--menu);z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw;
+  background:linear-gradient(#2c211a,#1e1612);border-bottom:2px solid var(--cuivre);box-shadow:0 6px 20px #0008}
+#entete::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 5px);pointer-events:none}
+.marque{position:relative;display:flex;align-items:baseline;gap:10px}
+.marque b{font:400 30px/1 var(--neon);color:var(--creme);text-shadow:0 0 8px #ff4a3d88}
+.marque span{font:700 9px/1 var(--etiq);letter-spacing:3px;color:var(--or)}
+#menu{position:relative;display:flex;gap:clamp(10px,1.8vw,26px);align-items:center}
+#menu a{display:flex;flex-direction:column;align-items:center;gap:5px;font:600 9.5px/1 var(--etiq);letter-spacing:1.5px;text-transform:uppercase;color:#cdbb9c}
+#menu a::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#c9c9c9 18%,#6d6d6d 55%,#2a2a2a 100%);
+  box-shadow:0 2px 4px #000a,inset 0 0 0 2px #0005;transition:transform .4s;transform:rotate(-120deg)}
+#menu a::after{content:"";position:absolute;width:2px;height:8px;margin-top:3px;background:#111;transform-origin:50% 8px;transform:rotate(-120deg);transition:transform .4s;display:none}
+#menu a:hover::before,#menu a.actif::before{transform:rotate(30deg)}
+#menu a.actif{color:var(--or)}
+#menu a.actif::before{box-shadow:0 0 0 2px var(--or),0 0 12px #d4a94a88}
+#progression{position:absolute;left:0;right:0;bottom:-2px;height:2px}
+#progression span{display:block;height:100%;width:0;background:var(--cadillac)}
+
+/* ---------- panorama ---------- */
+#piste{position:fixed;left:0;right:0;bottom:0;top:var(--bande);display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none}
+@media (pointer:coarse){ #piste{scroll-snap-type:x mandatory} }
+.cran{scroll-snap-align:start;scroll-snap-stop:always}
+.panneau{position:relative;flex:0 0 100vw;width:100vw;height:100%;overflow:hidden;padding:calc(var(--menu) + 4vh) 7vw 5vh;display:flex;align-items:safe center;justify-content:center;background:var(--cafe)}
+.contenu{position:relative;z-index:2;width:100%;max-width:1320px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
+.etiq{font:700 10.5px/1.3 var(--etiq);letter-spacing:3px;text-transform:uppercase;color:var(--or)}
+.panneau h2{font:400 clamp(46px,6vw,96px)/.95 var(--affiche);margin:14px 0 18px}
+.lead{font:italic 400 clamp(17px,1.45vw,21px)/1.5 var(--texte);color:#f3e9d4;margin-bottom:12px}
+.copy{color:#d2c4a8;font-size:clamp(14px,1.05vw,16px);margin-bottom:10px;max-width:620px}
+.bouton{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;background:var(--cadillac);color:var(--creme);font:700 12px/1 var(--etiq);letter-spacing:2px;text-transform:uppercase;border-radius:3px;box-shadow:0 4px 0 #6f1218;transition:.2s}
+.bouton:hover{transform:translateY(-2px);box-shadow:0 6px 0 #6f1218}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.voile{position:absolute;inset:0;z-index:1}
+.photo{position:relative;margin:0}
+.photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+
+/* ---------- 1. AFFICHE DE CONCERT ---------- */
+#accueil{padding:calc(var(--menu) + 3vh) 6vw 4vh;background:#140f0c}
+#accueil .voile{background:linear-gradient(90deg,#140f0cb8 0,#140f0c70 38%,transparent 62%),linear-gradient(0deg,#140f0c99,transparent 22%)}
+#accueil video{filter:sepia(.15) saturate(.95) contrast(1.03)}
+.affiche{position:relative;z-index:2;width:100%;max-width:1320px;height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4vw;align-items:center}
+.cadre-affiche{position:relative;border:3px solid var(--creme);outline:1px solid var(--creme);outline-offset:6px;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,40px);background:#1b1410cc;backdrop-filter:blur(2px)}
+.ce-soir{display:flex;align-items:center;gap:14px;font:700 11px/1 var(--etiq);letter-spacing:5px;color:var(--or)}
+.ce-soir::before,.ce-soir::after{content:"";flex:1;height:1px;background:var(--or)}
+.nom-neon{font:400 clamp(70px,9.6vw,150px)/1 var(--neon);color:#fff3f0;margin:2vh 0 .5vh;transform:rotate(-4deg);transform-origin:left;
+  text-shadow:0 0 4px #fff,0 0 10px #ff4a3d,0 0 22px #ff2a1d,0 0 44px #b3202a,0 0 80px #b3202a}
+.nom-neon.eteint{color:#5a2a26;text-shadow:none}
+.nom-neon.allume{animation:neon 2.2s steps(1) both}
+@keyframes neon{0%,8%,14%,30%{color:#5a2a26;text-shadow:none}6%,12%,20%,34%,100%{color:#fff3f0;text-shadow:0 0 4px #fff,0 0 10px #ff4a3d,0 0 22px #ff2a1d,0 0 44px #b3202a,0 0 80px #b3202a}}
+.slogan{font:400 clamp(24px,2.7vw,42px)/1 var(--affiche);letter-spacing:.06em;text-transform:uppercase;color:var(--creme)}
+.sous-slogan{font:700 clamp(11px,1vw,14px)/1 var(--etiq);letter-spacing:.42em;text-transform:uppercase;color:var(--or);margin:12px 0 2.4vh}
+.programme{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 clamp(11px,.95vw,13px)/1 var(--etiq);letter-spacing:2px;text-transform:uppercase;color:#d8c9ab;border-top:1px solid var(--ligne);padding-top:2vh}
+.programme b{color:var(--cadillac)}
+.play{display:flex;align-items:center;gap:14px;margin-top:2.6vh}
+.play button{width:58px;height:58px;border-radius:50%;background:var(--cadillac);display:grid;place-items:center;box-shadow:0 0 0 4px #b3202a44,0 0 24px #b3202a88;transition:.2s}
+.play button svg{width:22px;height:22px;fill:var(--creme);margin-left:3px}
+.play button:hover{transform:scale(1.06)}
+.play span{font:600 11px/1.4 var(--etiq);letter-spacing:2px;text-transform:uppercase;color:#cdbb9c}
+.play span b{display:block;color:var(--creme);font-size:13px}
+/* étiquette de vinyle qui tourne */
+.disque{position:relative;justify-self:center;width:min(30vw,52vh);aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);box-shadow:0 30px 60px #000c,inset 0 0 0 2px #000;animation:tourne 6s linear infinite}
+.disque::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,#ffffff14 60deg,transparent 80deg 220deg,#ffffff10 240deg,transparent 260deg)}
+.etiquette{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#1b1410 0 6%,var(--cadillac) 6.5% 100%);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 3px var(--or)}
+.etiquette p{font:400 clamp(12px,1.25vw,20px)/1 var(--neon);color:var(--creme);transform:translateY(-38%)}
+.etiquette small{position:absolute;bottom:20%;font:700 clamp(6px,.5vw,8px)/1 var(--etiq);letter-spacing:2px;color:var(--or)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.disque.pause{animation-play-state:paused}
+.affiche-pied{position:absolute;z-index:3;left:6vw;right:6vw;bottom:2.4vh;display:flex;justify-content:space-between;font:600 9.5px/1 var(--etiq);letter-spacing:3px;text-transform:uppercase;color:#9c8b70}
+
+/* vumètres (qui bougent avec le son) */
+.vu{display:flex;gap:10px}
+.vu i{position:relative;display:block;width:70px;height:38px;border-radius:6px 6px 2px 2px;background:linear-gradient(#f4e7c4,#d9c79b);border:2px solid #6b5a3e;overflow:hidden}
+.vu i::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:16px;border-top:2px solid #b3202a55;border-radius:50% 50% 0 0}
+.vu i::after{content:"";position:absolute;left:50%;bottom:2px;width:2px;height:30px;background:#222;transform-origin:bottom;transform:rotate(var(--a,-45deg));transition:transform .12s}
+
+/* ---------- 2. CARNET DE ROUTE ---------- */
+#artiste{background:#2a2017}
+#artiste .papier{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%,#efe3c80d,transparent 60%),repeating-linear-gradient(0deg,transparent 0 31px,#efe3c80a 31px 32px)}
+.polaroid{position:relative;background:#f4ead3;padding:14px 14px 54px;box-shadow:0 20px 40px #000a;transform:rotate(-3deg);max-width:620px;justify-self:center}
+.polaroid img{aspect-ratio:16/9;width:100%;object-fit:cover;filter:sepia(.35) contrast(1.05);cursor:zoom-in}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 26px/1 var(--neon);color:#3a2a20}
+.tampon{position:absolute;right:-26px;top:-22px;width:110px;height:110px;border-radius:50%;border:3px double var(--cadillac);color:var(--cadillac);display:grid;place-items:center;text-align:center;
+  font:700 11px/1.2 var(--etiq);letter-spacing:2px;transform:rotate(14deg);background:#f4ead3cc}
+.tampon b{display:block;font:400 30px/1 var(--affiche);letter-spacing:0}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3vh;border-top:1px dashed #efe3c844}
+.chiffres div{padding-top:14px}
+.chiffres strong{display:block;font:400 clamp(40px,4vw,62px)/1 var(--affiche);color:var(--or)}
+.chiffres span{font:600 10px/1.3 var(--etiq);letter-spacing:1.5px;text-transform:uppercase;color:var(--gris)}
+
+/* ---------- 3. JAZZ & BLUES : club des années 50 ---------- */
+#jazz .voile{background:linear-gradient(90deg,#120c08f2 0,#120c08cc 50%,#120c0899),radial-gradient(ellipse at 80% 20%,#d4a94a22,transparent 60%)}
+#jazz video{filter:sepia(.5) saturate(.8) brightness(.85)}
+#jazz h2 em{font-style:normal;color:var(--or)}
+.cuivre{border:1px solid #b8733366;background:#1b1410bb;padding:18px 20px;margin-top:2vh}
+.cuivre .etiq{color:var(--cuivre)}
+.mini-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-photos figure{aspect-ratio:3/4;border:6px solid #1b1410;outline:1px solid #d4a94a66;box-shadow:0 18px 30px #000b}
+.mini-photos figure:nth-child(1){transform:rotate(-2deg)} .mini-photos figure:nth-child(2){transform:rotate(2deg) translateY(4vh)}
+.mini-photos img{filter:sepia(.3) contrast(1.05)}
+
+/* ---------- 4. SOUL & FUNK : années 70 ---------- */
+#soul{background:#2b1a10}
+#soul .rayures{position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 52%,#c9622a 52% 58%,#d98c2b 58% 64%,#e3b23c 64% 70%,var(--olive) 70% 76%,transparent 76%)}
+#soul .soleil{position:absolute;right:-8vw;bottom:-18vh;width:52vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e3b23c55,transparent 65%)}
+#soul h2{font-style:italic;letter-spacing:-.5px}
+#soul h2 em{font-style:inherit;color:#e3b23c}
+.funk-photo{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;border:5px solid #e3b23c;box-shadow:12px 12px 0 #c9622a}
+.funk-photo img{filter:saturate(1.15) sepia(.15)}
+.mini45{flex:none;border-radius:50%;background:radial-gradient(circle,#2b1a10 0 9%,#e3b23c 10% 30%,#111 31%),repeating-radial-gradient(circle,#111 0 2px,#262626 2px 4px);box-shadow:0 0 0 3px #2b1a10,0 4px 10px #0008}
+.platine{margin-top:3vh;max-width:560px;border-radius:14px;padding:12px;background:repeating-linear-gradient(92deg,#5a3418 0 7px,#6b3f1e 7px 11px,#4e2c14 11px 19px);border:2px solid #2b1a10;box-shadow:6px 6px 0 var(--olive),inset 0 0 0 2px #e3b23c55}
+.platine-haut{display:flex;align-items:center;gap:14px}
+.platine .mini45{width:64px;height:64px}
+.platine .mini45::after{display:none}
+.platine.en-lecture .mini45{animation:tourne 1.8s linear infinite}
+.ecran{flex:1;min-width:0;background:linear-gradient(#2a1608,#1a0d05);border-radius:8px;padding:8px 12px;box-shadow:inset 0 2px 8px #000c;border:1px solid #e3b23c44}
+.ecran b{display:block;font:700 9px/1 var(--etiq);letter-spacing:2.5px;text-transform:uppercase;color:#d98c2b}
+.ecran-titre{display:block;font:400 italic clamp(18px,1.7vw,26px)/1.15 var(--affiche);color:#ffb347;text-shadow:0 0 8px #ff8c0088;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 6px}
+.barre{height:6px;border-radius:3px;background:#ffffff1a;cursor:pointer;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9622a,#e3b23c)}
+.temps{display:block;font:600 10px/1 var(--etiq);letter-spacing:1.5px;color:#d98c2b;margin-top:5px}
+.pp{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f6dc97,#e3b23c 45%,#b9781f);box-shadow:0 4px 0 #6b3f1e,0 6px 12px #0008;transition:.15s}
+.pp:active{transform:translateY(3px);box-shadow:0 1px 0 #6b3f1e}
+.pp svg{width:22px;height:22px;fill:#2b1a10}
+.pistes-soul{list-style:none;display:grid;gap:5px;margin-top:10px}
+.pistes-soul button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:7px 12px;border-radius:30px;background:#2b1a10cc;border:1px solid #e3b23c66;font:700 12px/1.2 var(--etiq);letter-spacing:1.5px;text-transform:uppercase;color:#f6dc97;transition:.2s}
+.pistes-soul button span{color:#d98c2b;font-size:10px}
+.pistes-soul button:hover{border-color:#e3b23c;background:#2b1a10}
+.pistes-soul button.joue{background:linear-gradient(90deg,#c9622a,#d98c2b 55%,#e3b23c);color:#2b1a10;border-color:transparent}
+.pistes-soul button.joue span{color:#2b1a10}
+.pistes-soul button.joue::after{content:"♪";margin-left:auto;animation:note .8s ease-in-out infinite alternate}
+.pastilles{display:flex;flex-wrap:wrap;gap:8px;margin-top:2vh}
+.pastilles span{padding:7px 14px;border-radius:30px;border:2px solid #e3b23c;font:700 11px/1 var(--etiq);letter-spacing:2px;text-transform:uppercase;color:#f6dc97}
+
+/* ---------- 5. ROCKABILLY : le diner américain ---------- */
+#rock{background:#efe3c8;color:#1b1410}
+#rock .damier{position:absolute;left:0;right:0;bottom:0;height:22%;background:conic-gradient(#1b1410 25%,#efe3c8 0 50%,#1b1410 0 75%,#efe3c8 0) 0 0/56px 56px;opacity:.9;
+  -webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+#rock .chrome{position:absolute;left:0;right:0;top:calc(var(--menu) + 1vh);height:10px;background:linear-gradient(#fff,#9aa,#eee,#778);opacity:.8}
+#rock .etiq{color:var(--cadillac)}
+#rock h2{color:#1b1410}
+#rock h2 em{font:400 1.15em/1 var(--neon);color:var(--cadillac);display:inline-block;transform:rotate(-4deg)}
+#rock .copy{color:#3d2e22}
+.selecteur{margin-top:3vh;max-width:560px;background:linear-gradient(#fdfaf2,#e9dcc0);border:4px solid #f4f4f4;border-radius:14px;padding:12px 14px 14px;box-shadow:0 0 0 2px #9aa4a8,0 14px 26px #0003}
+.sel-titre{font:600 11px/1 var(--etiq);letter-spacing:3px;text-transform:uppercase;color:var(--cadillac);text-align:center;margin-bottom:10px}
+.pistes-rock{list-style:none;display:grid;gap:7px}
+.pistes-rock button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:7px 12px 7px 7px;background:#fffdf6;border:1px solid #c9b48f;border-top:4px solid var(--cadillac);border-radius:4px;font:600 13px/1.2 var(--etiq);letter-spacing:1.5px;text-transform:uppercase;color:#1b1410;transition:.2s}
+.pistes-rock button span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cadillac);color:var(--creme);font-size:11px;letter-spacing:0;box-shadow:inset 0 0 0 2px #f4f4f4}
+.pistes-rock button:hover{background:#fff;transform:translateX(4px)}
+.pistes-rock button.joue{background:var(--cadillac);color:var(--creme);border-color:#7c141b}
+.pistes-rock button.joue span{background:var(--creme);color:var(--cadillac)}
+.pistes-rock button.joue::after{content:"♪";margin-left:auto;animation:note .8s ease-in-out infinite alternate}
+@keyframes note{to{transform:translateY(-4px)}}
+.enseigne{position:relative;justify-self:center;background:var(--cadillac);color:var(--creme);border-radius:22px;padding:22px 26px 26px;border:5px solid #f4f4f4;box-shadow:0 0 0 3px #b3202a,0 24px 40px #0006;transform:rotate(2deg);max-width:520px}
+.enseigne img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:10px;border:3px solid #f4f4f4;cursor:zoom-in}
+.enseigne p{font:400 clamp(30px,3vw,46px)/1 var(--neon);text-align:center;margin-top:10px;text-shadow:0 0 10px #fff8}
+
+/* ---------- 6. LIVE : affiches de concerts ---------- */
+#live{background:#221812}
+#live .voile{background:linear-gradient(#221812ee,#221812cc)}
+#live video{filter:sepia(.5) brightness(.7)}
+.affiches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:2vh}
+.poster{position:relative;background:var(--creme);color:#1b1410;padding:20px 20px 22px;text-align:center;box-shadow:0 18px 30px #000b;transition:.3s}
+.poster:nth-child(1){transform:rotate(-1.5deg)} .poster:nth-child(2){background:var(--cadillac);color:var(--creme);transform:rotate(1deg)} .poster:nth-child(3){background:var(--olive);color:var(--creme);transform:rotate(-.5deg)}
+.poster:hover{transform:rotate(0) translateY(-6px)}
+.poster .etiq{color:inherit;opacity:.75}
+.poster h3{font:400 clamp(30px,2.8vw,44px)/1 var(--affiche);margin:8px 0}
+.poster p{font-size:14px;line-height:1.45}
+.poster small{display:block;margin-top:10px;font:700 10px/1.3 var(--etiq);letter-spacing:2px;border-top:1px dashed currentColor;padding-top:8px}
+.note-live{margin-top:2.6vh;color:var(--gris);font-style:italic}
+
+/* ---------- 7. MÉDIAS : jukebox ---------- */
+#medias .voile{background:linear-gradient(90deg,#140f0cf0,#140f0cd0 55%,#140f0cb0)}
+#medias video{filter:sepia(.3) brightness(.8)}
+.jukebox{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.vinyles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pochette{position:relative;aspect-ratio:1;cursor:zoom-in}
+.pochette .v{position:absolute;inset:4% -18% 4% 30%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#202020 2px 4px);transition:transform .6s;z-index:0}
+.pochette .v::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--cadillac);box-shadow:inset 0 0 0 2px var(--or)}
+.pochette img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;box-shadow:0 10px 20px #000a;border:2px solid #efe3c833}
+.pochette:hover .v{transform:translateX(18%) rotate(200deg)}
+.pochette.sans-zoom{cursor:default}
+.ecoute{background:#1b1410e6;border:2px solid var(--cuivre);border-radius:16px 16px 6px 6px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.ecoute h3{font:400 clamp(30px,2.8vw,46px)/1 var(--affiche)}
+.ecoute h3 em{font-style:normal;color:var(--or)}
+.ecoute audio{width:100%;margin-top:auto;filter:sepia(.5)}
+.pistes{list-style:none;display:grid;gap:6px}
+.pistes button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:9px 12px;border:1px solid var(--ligne);border-radius:4px;font:600 12px/1.2 var(--etiq);letter-spacing:1.5px;text-transform:uppercase;color:#d8c9ab;transition:.2s}
+.pistes button span{color:var(--or);font-size:10px}
+.pistes button:hover,.pistes button.active{border-color:var(--or);color:var(--creme);background:#d4a94a14}
+.pistes button.joue span::after{content:" ♪";color:var(--cadillac)}
+.ecoute small{font:600 10px/1 var(--etiq);letter-spacing:2px;color:var(--gris);text-transform:uppercase}
+
+/* ---------- 8. BOOKING : billet de spectacle ---------- */
+#contact{background:#140f0c}
+.billet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 210px;max-width:1080px;margin:0 auto;background:var(--creme);color:#1b1410;border-radius:10px;box-shadow:0 30px 60px #000c}
+.billet::before,.billet::after{content:"";position:absolute;right:198px;width:24px;height:24px;border-radius:50%;background:#140f0c}
+.billet::before{top:-12px} .billet::after{bottom:-12px}
+.billet-corps{padding:clamp(20px,3.6vh,40px) clamp(22px,3vw,46px);border-right:2px dashed #1b141066}
+.billet .etiq{color:var(--cadillac)}
+.billet h2{color:#1b1410;font-size:clamp(42px,5.2vw,82px);margin:10px 0 12px}
+.billet h2 em{font:400 1.1em/1 var(--neon);color:var(--cadillac)}
+.billet .copy{color:#3d2e22}
+.billet-infos{display:flex;gap:26px;flex-wrap:wrap;margin-top:2vh;font:700 12px/1.4 var(--etiq);letter-spacing:1.5px;text-transform:uppercase}
+.billet-infos span{display:block;font-size:9.5px;color:#7a6650;letter-spacing:2px}
+.billet-infos a:hover{color:var(--cadillac)}
+.talon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+.talon b{font:400 44px/1 var(--affiche);color:var(--cadillac)}
+.talon span{font:700 10px/1.4 var(--etiq);letter-spacing:2px;text-transform:uppercase}
+.code-barres{width:120px;height:44px;background:repeating-linear-gradient(90deg,#1b1410 0 2px,transparent 2px 4px,#1b1410 4px 7px,transparent 7px 9px,#1b1410 9px 10px,transparent 10px 13px)}
+.signature{position:absolute;z-index:3;left:7vw;right:7vw;bottom:2.4vh;display:flex;justify-content:space-between;font:600 9.5px/1 var(--etiq);letter-spacing:3px;text-transform:uppercase;color:#7d6c55}
+#formulaire{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:#0d0907cc;backdrop-filter:blur(3px)}
+#contact.form-ouvert #formulaire{display:flex}
+.form{width:min(640px,86vw);display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:24px;background:var(--cafe2);border:2px solid var(--cuivre);border-radius:8px}
+.form .etiq{grid-column:1/-1}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.plein{grid-column:1/-1}
+.champ label{font:600 10px/1 var(--etiq);letter-spacing:2px;text-transform:uppercase;color:var(--gris)}
+.champ input,.champ textarea{background:#140f0c;border:1px solid var(--ligne);padding:11px 12px;color:var(--creme);font:inherit;outline:none;border-radius:3px;-webkit-user-select:text;user-select:text}
+.champ input:focus,.champ textarea:focus{border-color:var(--or)}
+.champ textarea{min-height:110px;resize:none}
+.form .actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bouton.clair{background:none;color:var(--creme);border:1px solid var(--ligne);box-shadow:none}
+.hp{display:none}
+.form-msg{grid-column:1/-1;font-size:13px;color:#d2c4a8;min-height:1em}
+.form-msg.err{color:#ff8f7a}
+
+/* flèches, loupe, message */
+.fleche{position:fixed;z-index:30;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:2px solid var(--or);background:#1b1410cc;
+  color:var(--or);font:300 28px/1 var(--etiq);display:grid;place-items:center;transition:.25s}
+.fleche:hover{background:var(--or);color:#1b1410}
+#flechePrec{left:14px} #flecheSuiv{right:14px}
+.fleche.cachee{opacity:0;pointer-events:none}
+.fleche.appel{animation:appel 1.6s ease-in-out infinite}
+@keyframes appel{50%{transform:translateX(6px)}}
+#loupe{position:fixed;inset:0;z-index:150;display:none;background:#0d0907;cursor:zoom-out}
+#loupe.ouverte{display:grid;place-items:center}
+#loupe img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
+body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche{display:none!important}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:160;background:var(--cafe2);border:1px solid var(--or);color:var(--creme);padding:11px 22px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ouverture : noir, puis le néon s'allume */
+#noir{position:fixed;inset:0;z-index:190;background:#0b0806;pointer-events:none;transition:opacity .9s ease .2s}
+#noir.ouvre{opacity:0}
+#noir.fini{display:none}
+
+/* téléphone vertical */
+#tournez{display:none}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){
+  #tournez{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:30px;background:var(--cafe);text-align:center}
+  .tz-tel{width:52px;height:90px;border:3px solid var(--or);border-radius:12px;position:relative;animation:tz 2.4s ease-in-out infinite}
+  .tz-tel span{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:var(--or)}
+  .tz-titre{font:400 34px/1.1 var(--affiche)}
+  .tz-sous{font-size:14px;color:var(--gris)}
+}
+@keyframes tz{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+/* =========================================================
+   TÉLÉPHONE À L'HORIZONTALE
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 500px){
+  :root{--bande:26px;--menu:0px} .dans-cadre{--bande:0px}
+  #entete{height:3px;padding:0;background:none;border:0;box-shadow:none}
+  #entete::before,#entete .marque,#menu{display:none}
+  #progression{top:0;bottom:auto;height:3px}
+  #bandeRetour{padding:0 max(14px,env(safe-area-inset-left));font-size:.62rem}
+  .r-long{display:none} .r-court{display:inline}
+  #btnPleinEcran{top:1px;right:max(10px,env(safe-area-inset-right));width:24px;height:24px}
+  #btnPleinEcran svg{width:15px;height:15px}
+  .panneau{padding:12px max(7vw,env(safe-area-inset-left)) 10px}
+  .fleche{display:none}
+  .etiq{font-size:8.5px;letter-spacing:2px}
+  .panneau h2{font-size:clamp(26px,10vh,40px);margin:6px 0 8px}
+  .lead{font-size:12.5px;margin-bottom:6px}
+  .copy{font-size:11.5px;line-height:1.45;margin-bottom:6px}
+  .court-tel{display:none}
+  .bouton{padding:8px 14px;font-size:10px}
+  /* affiche */
+  #accueil{padding:10px 6vw 8px}
+  .affiche{gap:4vw}
+  .cadre-affiche{padding:10px 16px;outline-offset:4px}
+  .ce-soir{font-size:8px;letter-spacing:3px}
+  .nom-neon{font-size:clamp(44px,17vh,70px);margin:4px 0 0}
+  .slogan{font-size:17px}
+  .sous-slogan{font-size:8.5px;margin:6px 0 8px}
+  .programme{font-size:8.5px;gap:3px 10px;padding-top:6px}
+  .play{margin-top:8px;gap:10px}
+  .play button{width:38px;height:38px}
+  .play button svg{width:15px;height:15px}
+  .play span{font-size:8.5px} .play span b{font-size:10px}
+  .disque{width:min(32vw,66vh)}
+  .affiche-pied{display:none}
+  /* carnet */
+  .polaroid{padding:8px 8px 34px} .polaroid figcaption{font-size:17px;bottom:7px}
+  .tampon{width:70px;height:70px;font-size:7px;right:-12px;top:-14px} .tampon b{font-size:18px}
+  .chiffres{margin-top:8px} .chiffres div{padding-top:6px} .chiffres strong{font-size:26px} .chiffres span{font-size:7.5px}
+  /* univers */
+  .cuivre{padding:8px 12px;margin-top:6px}
+  .mini-photos{gap:8px;max-height:calc(100vh - var(--bande) - 40px)}
+  .mini-photos figure{border-width:4px;height:calc(100vh - var(--bande) - 70px);aspect-ratio:auto}
+  .funk-photo{border-width:3px;box-shadow:7px 7px 0 #c9622a;border-radius:18px}
+  .pastilles{gap:5px;margin-top:6px} .pastilles span{font-size:8px;padding:5px 9px}
+  #soul .copy{display:none}
+  .platine{margin-top:8px;padding:6px 8px;box-shadow:4px 4px 0 var(--olive)}
+  .platine-haut{gap:8px} .platine .mini45{width:40px;height:40px}
+  .ecran{padding:4px 8px} .ecran b{font-size:7px} .ecran-titre{font-size:15px;margin:2px 0 3px} .temps{font-size:8px;margin-top:2px}
+  .pp{width:38px;height:38px} .pp svg{width:16px;height:16px}
+  .pistes-soul{margin-top:5px;gap:3px} .pistes-soul button{padding:3px 10px;font-size:9.5px}
+  #rock .damier{background-size:34px 34px;height:16%}
+  .enseigne{padding:10px 12px 12px;border-width:3px;border-radius:14px}
+  .enseigne img{aspect-ratio:auto;height:calc(100vh - var(--bande) - 130px)}
+  .enseigne p{font-size:22px;margin-top:4px}
+  #rock .copy{display:none}
+  .selecteur{margin-top:8px;padding:6px 8px 8px;border-width:3px}
+  .sel-titre{font-size:9px;margin-bottom:5px}
+  .pistes-rock{gap:4px}
+  .pistes-rock button{padding:3px 8px 3px 4px;font-size:10px;gap:8px;border-top-width:3px}
+  .pistes-rock button span{width:22px;height:22px;font-size:9px}
+  /* live */
+  .affiches{gap:10px;margin-top:6px}
+  .poster{padding:10px 12px}
+  .poster h3{font-size:20px;margin:4px 0}
+  .poster p{font-size:11px}
+  .poster small{font-size:7.5px;margin-top:5px;padding-top:5px}
+  .note-live{font-size:10.5px;margin-top:8px}
+  /* médias */
+  .jukebox{gap:10px}
+  .vinyles{gap:8px}
+  .ecoute{padding:10px 12px;gap:4px}
+  .ecoute h3{font-size:22px}
+  .ecoute .copy{display:none}
+  .pistes{gap:4px} .pistes button{padding:5px 8px;font-size:9.5px}
+  /* billet */
+  .billet{grid-template-columns:minmax(0,1fr) 120px}
+  .billet::before,.billet::after{right:108px;width:18px;height:18px}
+  .billet::before{top:-9px} .billet::after{bottom:-9px}
+  .billet-corps{padding:12px 18px}
+  .billet h2{font-size:clamp(26px,11vh,42px);margin:4px 0 6px}
+  .billet-infos{gap:14px;font-size:10px;margin-top:6px}
+  .talon{padding:10px;gap:6px} .talon b{font-size:24px} .talon span{font-size:7.5px} .code-barres{width:80px;height:26px}
+  .signature{display:none}
+  .form{gap:8px;padding:12px 14px;width:min(600px,84vw)}
+  .champ{gap:3px} .champ label{font-size:8.5px}
+  .champ input,.champ textarea{padding:6px 8px;font-size:12px}
+  .champ textarea{min-height:54px}
+  .form-msg{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="noir" aria-hidden="true"></div>
+
+<div id="tournez" aria-hidden="true">
+  <div class="tz-tel"><span></span></div>
+  <p class="tz-titre">Tournez votre téléphone</p>
+  <p class="tz-sous">Ce site se lit à l'horizontale</p>
+</div>
+
+<a id="bandeRetour" href="https://lucbenart.fr/" target="_top">‹&nbsp; <span class="r-long">Le site de Luc Bénart</span><span class="r-court">Retour</span></a>
+<button id="btnPleinEcran" type="button" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+
+<header id="entete">
+  <a class="marque" href="#accueil"><b>Luc Roadman</b><span>THE SOUND NEVER STOPS</span></a>
+  <nav id="menu" aria-label="Navigation">
+    <a href="#accueil">Affiche</a><a href="#artiste">Carnet</a><a href="#jazz">Jazz &amp; blues</a><a href="#soul">Soul &amp; funk</a><a href="#rock">Rockabilly</a><a href="#live">Live</a><a href="#medias">Jukebox</a><a href="#contact">Booking</a>
+  </nav>
+  <div id="progression"><span></span></div>
+</header>
+
+<main id="piste">
+
+<!-- ================= 1. L'AFFICHE ================= -->
+<section class="panneau cran" id="accueil" data-section="accueil">
+  <!-- AFFICHE À VENIR : l'image générée remplacera la vidéo (images/affiche-luc-roadman.webp) -->
+  <video class="vid" id="vidAccueil" data-vitesse="0.5" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/new-york-6-ans-image.webp"><source src="videos/new-york-6-ans.mp4" type="video/mp4"></video>
+  <div class="voile"></div>
+  <div class="affiche">
+    <div class="cadre-affiche">
+      <p class="ce-soir">LIVE · TONIGHT</p>
+      <h1 class="nom-neon eteint">Luc Roadman</h1>
+      <p class="slogan">The Sound Never Stops</p>
+      <p class="sous-slogan">Vintage Soul · Modern Groove</p>
+      <p class="programme"><span>Jazz</span><b>★</b><span>Blues</span><b>★</b><span>Soul</span><b>★</b><span>Funk</span><b>★</b><span>Rockabilly</span></p>
+      <div class="play">
+        <button type="button" id="btnPlay" aria-label="Écouter"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button>
+        <span><b>Play</b><em id="titrePiste" style="font-style:normal">The Thrill Is Gone</em></span>
+        <div class="vu" aria-hidden="true"><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="disque" id="disque" aria-hidden="true"><div class="etiquette"><p>Luc Roadman</p><small>NEW YORK · 33 ⅓</small></div></div>
+  </div>
+  <div class="affiche-pied"><span>Saxophone · Voix · Clavier · Guitare</span><span>From New York with soul</span></div>
+</section>
+
+<!-- ================= 2. CARNET DE ROUTE ================= -->
+<section class="panneau cran" id="artiste" data-section="artiste">
+  <div class="papier"></div>
+  <div class="contenu deux">
+    <figure class="polaroid">
+      <img class="zoomable" loading="lazy" decoding="async" src="images/new-york-lucky-et-jean-pierre.webp" alt="Lucky et Jean-Pierre à New York">
+      <figcaption>New York — Lucky &amp; Jean-Pierre</figcaption>
+      <div class="tampon">USA<b>6</b>YEARS</div>
+    </figure>
+    <div>
+      <p class="etiq">Carnet de route · souvenirs des USA</p>
+      <h2>Un voyage musical</h2>
+      <p class="lead">Six années à New York, avec des passages en Floride. Dans les valises du retour : le jazz, le blues, la soul et le rock'n'roll.</p>
+      <p class="copy">Des clubs, des piano-bars, des rencontres. Puis la route en France, de la Normandie aux saisons du Sud-Est, en solo ou en groupe.</p>
+      <p class="copy court-tel">En parallèle de la scène, la transmission : cours particuliers, et accompagnement des jeunes des Apprentis d'Auteuil.</p>
+      <div class="chiffres"><div><strong>06</strong><span>années à New York</span></div><div><strong>20</strong><span>ans de bars &amp; piano-bars</span></div><div><strong>05</strong><span>voix &amp; instruments</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. JAZZ & BLUES ================= -->
+<section class="panneau cran fond-video" id="jazz" data-section="jazz">
+  <video class="vid fond" muted loop playsinline webkit-playsinline preload="none" poster="videos/club-new-york-image.webp"><source src="videos/club-new-york.mp4" type="video/mp4"></video>
+  <div class="voile"></div>
+  <div class="contenu deux">
+    <div>
+      <p class="etiq">Univers 01 · Club de jazz, années 50</p>
+      <h2>Jazz <em>&amp;</em> blues</h2>
+      <p class="lead">Clubs enfumés, cuivre, bois sombre et lumière chaude.</p>
+      <p class="copy">Le souffle du saxophone, l'improvisation, le feeling avant tout. Les standards appris dans les clubs new-yorkais, la bossa nova pour les soirs d'été.</p>
+      <div class="cuivre"><p class="etiq">Au programme</p><p class="copy" style="margin:6px 0 0">Standards de jazz · blues · bossa nova · ballades au saxophone alto et ténor</p></div>
+    </div>
+    <div class="mini-photos">
+      <figure class="photo"><img class="zoomable" loading="lazy" decoding="async" src="images/bar-avenir-saxophone.webp" alt="Luc au saxophone" style="object-position:50% 35%"></figure>
+      <figure class="photo"><img class="zoomable" loading="lazy" decoding="async" src="images/bar-avenir-clavier-chapeau.webp" alt="Luc au clavier" style="object-position:45% 40%"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. SOUL & FUNK ================= -->
+<section class="panneau cran" id="soul" data-section="soul">
+  <div class="rayures"></div><div class="soleil"></div>
+  <div class="contenu deux">
+    <div>
+      <p class="etiq" style="color:#e3b23c">Univers 02 · Scène des années 70</p>
+      <h2>Soul <em>&amp;</em> funk</h2>
+      <p class="lead">Couleurs seventies, groove, mouvement et énergie.</p>
+      <p class="copy">Une voix, une émotion, une présence. Le rhythm &amp; blues qui prend aux tripes et la basse dans les jambes : la piste de danse ne reste jamais vide longtemps.</p>
+      <div class="pastilles"><span>Soul</span><span>Funk</span><span>Rhythm &amp; blues</span><span>Groove</span></div>
+      <div class="platine" id="platine">
+        <div class="platine-haut">
+          <span class="mini45"></span>
+          <div class="ecran">
+            <b>Soul · Funk · 45 tours</b>
+            <span class="ecran-titre" id="soulTitre">Lucky Power On</span>
+            <div class="barre" id="soulBarre"><i></i></div>
+            <span class="temps" id="soulTemps">0:00</span>
+          </div>
+          <button type="button" class="pp" id="soulPP" aria-label="Lecture / pause"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button>
+        </div>
+        <ol class="pistes-soul">
+          <li><button type="button" data-src="audio/lucky-power-on.mp3" data-titre="Lucky Power On"><span>01</span>Lucky Power On</button></li>
+          <!-- PROCHAIN MORCEAU : copier la ligne ci-dessus, changer le fichier, le titre et mettre 02 -->
+        </ol>
+      </div>
+    </div>
+    <figure class="funk-photo photo"><img class="zoomable" loading="lazy" decoding="async" src="images/bad-fingers.webp" alt="Le groupe Bad Fingers"></figure>
+  </div>
+</section>
+
+<!-- ================= 5. ROCKABILLY ================= -->
+<section class="panneau cran" id="rock" data-section="rock">
+  <div class="chrome"></div><div class="damier"></div>
+  <div class="contenu deux">
+    <div>
+      <p class="etiq">Univers 03 · Diner américain &amp; rock'n'roll</p>
+      <h2>Rocka<em>billy</em></h2>
+      <p class="lead" style="color:#3d2e22">Rouge, crème, chrome, néons et esprit fifties.</p>
+      <p class="copy">Le retour du swing et de l'électricité : guitare, saxophone qui rugit et rythme qui fait taper du pied. Comme un juke-box de diner un samedi soir.</p>
+      <div class="selecteur">
+        <p class="sel-titre">Juke-box du diner · Luc Roadman</p>
+        <ol class="pistes-rock">
+          <li><button type="button" data-src="audio/rockabilly-energy.mp3"><span>B1</span>Rockabilly Energy</button></li>
+          <li><button type="button" data-src="audio/sweetheart.mp3"><span>B2</span>Sweetheart · 50's Rock'n'Roll</button></li>
+          <li><button type="button" data-src="audio/jam.mp3"><span>B3</span>The Jam</button></li>
+        </ol>
+      </div>
+    </div>
+    <div class="enseigne">
+      <img class="zoomable" loading="lazy" decoding="async" src="images/bar-avenir-on-danse.webp" alt="On danse au Bar de l'Avenir">
+      <p>Let's rock!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. LIVE ================= -->
+<section class="panneau cran" id="live" data-section="live">
+  <div class="contenu">
+    <p class="etiq">Live · affiches &amp; programmation</p>
+    <h2>Votre scène, mon terrain</h2>
+    <div class="affiches">
+      <article class="poster"><p class="etiq">Formule 01 · Solo</p><h3>Voix &amp; clavier</h3><p>Élégante et chaleureuse : piano-bars, restaurants, cocktails et soirées privées.</p><small>CHANT · CLAVIER · SAXOPHONE</small></article>
+      <article class="poster"><p class="etiq">Formule 02 · Acoustic</p><h3>Voix &amp; guitare</h3><p>Proche du public, souple et conviviale, entre groove, blues et chansons revisitées.</p><small>CHANT · GUITARE · SAXOPHONE</small></article>
+      <article class="poster"><p class="etiq">Formule 03 · Band</p><h3>En groupe</h3><p>Une énergie collective pour faire monter la température et installer une vraie ambiance live.</p><small>FORMATION ADAPTÉE AU PROJET</small></article>
+    </div>
+    <p class="note-live">Alto ou ténor, clavier ou guitare : les couleurs et les formats se combinent selon vos envies.</p>
+  </div>
+</section>
+
+<!-- ================= 7. JUKEBOX ================= -->
+<section class="panneau cran fond-video" id="medias" data-section="medias">
+  <video class="vid fond" muted loop playsinline webkit-playsinline preload="none" poster="videos/vinyle-image.webp"><source src="videos/vinyle.mp4" type="video/mp4"></video>
+  <div class="voile"></div>
+  <div class="contenu">
+    <p class="etiq">Jukebox · vinyles &amp; bandes magnétiques</p>
+    <h2>Don't just read. Listen.</h2>
+    <div class="jukebox">
+      <div class="vinyles">
+        <div class="pochette"><span class="v"></span><img class="zoomable" loading="lazy" decoding="async" src="images/bar-avenir-piano-chant.webp" alt="Piano-bar en plein air" style="object-position:40% 40%"></div>
+        <div class="pochette"><span class="v"></span><img class="zoomable" loading="lazy" decoding="async" src="images/repetition-studio.webp" alt="En répétition" style="object-position:80% 45%"></div>
+        <div class="pochette"><span class="v"></span><img class="zoomable" loading="lazy" decoding="async" src="images/bar-avenir-saxophone.webp" alt="Saxophone au Bar de l'Avenir" style="object-position:45% 30%"></div>
+        <div class="pochette"><span class="v"></span><img class="zoomable" loading="lazy" decoding="async" src="images/bad-fingers.webp" alt="Bad Fingers" style="object-position:80% 40%"></div>
+        <div class="pochette"><span class="v"></span><img class="zoomable" loading="lazy" decoding="async" src="images/bar-avenir-clavier-chapeau.webp" alt="Clavier au chapeau" style="object-position:45% 35%"></div>
+        <div class="pochette"><span class="v"></span><img class="zoomable" loading="lazy" decoding="async" src="images/bar-avenir-on-danse.webp" alt="On danse" style="object-position:25% 50%"></div>
+        <div class="pochette"><span class="v"></span><img class="zoomable" loading="lazy" decoding="async" src="images/terrasse-sax-guitare.webp" alt="Sax et guitare en terrasse" style="object-position:35% 40%"></div>
+        <div class="pochette sans-zoom"><span class="v"></span><img loading="lazy" decoding="async" src="images/terrasse-tenor.webp" alt="Ténor en terrasse" style="object-position:50% 30%"></div>
+      </div>
+      <div class="ecoute">
+        <p class="etiq">Listening room</p>
+        <h3>Un extrait <em>à écouter</em></h3>
+        <ol class="pistes">
+          <li><button type="button" data-src="audio/the-thrill-is-gone.mp3" class="active"><span>A1</span>The Thrill Is Gone</button></li>
+          <li><button type="button" data-src="audio/sweet-home-chicago.mp3"><span>A2</span>Sweet Home Chicago</button></li>
+        </ol>
+        <div class="vu" aria-hidden="true"><i></i><i></i></div>
+        <audio controls preload="none" id="lecteur" src="audio/the-thrill-is-gone.mp3"></audio>
+        <small>Luc Roadman · enregistrements live</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. BOOKING ================= -->
+<section class="panneau cran" id="contact" data-section="contact">
+  <div class="contenu">
+    <div class="billet">
+      <div class="billet-corps">
+        <p class="etiq">Admit one · Booking &amp; contact</p>
+        <h2>Let's make <em>some noise</em></h2>
+        <p class="copy">Un concert, un événement privé, une programmation de saison ou une collaboration ? Parlons de votre projet.</p>
+        <div class="billet-infos">
+          <a href="tel:+33651026383"><span>Téléphone</span>06 51 02 63 83</a>
+          <a href="#" class="ouvrir-form"><span>E-mail</span>contact@lucbenart.fr</a>
+        </div>
+      </div>
+      <div class="talon">
+        <span>Admit one</span><b>N° 08</b>
+        <a class="bouton ouvrir-form" href="#">Réserver ↗</a>
+        <div class="code-barres" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div class="signature"><span>© Luc Roadman — Vintage soul · Modern groove</span><span>The sound never stops</span></div>
+
+  <div id="formulaire">
+    <form class="form" id="contactForm" novalidate>
+      <p class="etiq">Booking — écrire à Luc Roadman</p>
+      <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name"></div>
+      <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="champ plein"><label for="message">Votre événement</label><textarea id="message" name="message" required placeholder="Date, lieu, type de soirée, formule souhaitée…"></textarea></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="actions"><button class="bouton" type="submit">Envoyer ↗</button><button class="bouton clair form-fermer" type="button">Fermer</button></div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<button id="flechePrec" class="fleche" type="button" aria-label="Précédent">‹</button>
+<button id="flecheSuiv" class="fleche appel" type="button" aria-label="Suivant">›</button>
+<div id="loupe" aria-hidden="true"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const piste = document.getElementById('piste');
+  const prec = document.getElementById('flechePrec'), suiv = document.getElementById('flecheSuiv');
+  const barre = document.querySelector('#progression span');
+  const auDoigt = matchMedia('(pointer: coarse)').matches;
+  const liensMenu = [...document.querySelectorAll('#menu a')];
+  const positionDe = el => el.getBoundingClientRect().left - piste.getBoundingClientRect().left + piste.scrollLeft;
+  const crans = () => [...piste.querySelectorAll('.cran')].map(el => Math.round(positionDe(el)));
+  const maxi = () => piste.scrollWidth - piste.clientWidth;
+  const loupe = document.getElementById('loupe'), contactEl = document.getElementById('contact');
+  const vueOuverte = () => loupe.classList.contains('ouverte');
+  const toastEl = document.getElementById('toast'); let toastT;
+  const toast = t => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); };
+
+  let cible = piste.scrollLeft, anim = null;
+  function glisserVers(x){
+    cible = Math.round(Math.max(0, Math.min(maxi(), x)));
+    if (auDoigt){ piste.scrollTo({left:cible, behavior:'smooth'}); return; }
+    if (anim) return;
+    const pas = () => { const ecart = cible - piste.scrollLeft;
+      if (Math.abs(ecart) <= 2){ piste.scrollLeft = cible; anim = null; return; }
+      piste.scrollLeft += Math.sign(ecart) * Math.max(2, Math.abs(ecart) * .2); anim = requestAnimationFrame(pas); };
+    anim = requestAnimationFrame(pas);
+  }
+  function suivant(sens){
+    const x = anim ? cible : piste.scrollLeft, liste = crans();
+    const dest = sens > 0 ? liste.find(p => p > x + 8) : [...liste].reverse().find(p => p < x - 8);
+    glisserVers(dest !== undefined ? dest : (sens > 0 ? maxi() : 0));
+  }
+  let moletteLibre = true;
+  piste.addEventListener('wheel', e => {
+    if (vueOuverte()) return; e.preventDefault();
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!moletteLibre || Math.abs(d) < 4) return;
+    moletteLibre = false; suivant(d > 0 ? 1 : -1); setTimeout(() => moletteLibre = true, 650);
+  }, {passive:false});
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ fermerLoupe(); contactEl.classList.remove('form-ouvert'); }
+    if (vueOuverte()) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+    if (['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); suivant(-1); }
+    if (e.key === 'Home') glisserVers(0);
+    if (e.key === 'End') glisserVers(maxi());
+  });
+  prec.addEventListener('click', () => suivant(-1));
+  suiv.addEventListener('click', () => suivant(1));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('ouvrir-form')) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el || !piste.contains(el)) return;
+    e.preventDefault(); glisserVers(positionDe(el));
+  });
+
+  const sections = [...piste.querySelectorAll('[data-section]')];
+  function majInterface(){
+    const x = piste.scrollLeft, m = maxi();
+    barre.style.width = (m > 0 ? x / m * 100 : 0) + '%';
+    prec.classList.toggle('cachee', x < 10); suiv.classList.toggle('cachee', x > m - 10);
+    if (x > 10) suiv.classList.remove('appel');
+    const milieu = x + piste.clientWidth * .4; let active = 'accueil';
+    sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
+    liensMenu.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + active));
+    const ici = Math.round(x / Math.max(1, piste.clientWidth));
+    [ici, ici + 1].forEach(i => { const sec = sections[i]; if (sec) sec.querySelectorAll('img[loading="lazy"]').forEach(im => im.loading = 'eager'); });
+    // vidéos d'ambiance : chargées à l'approche, lues seulement sur leur écran
+    sections.forEach((sec, i) => { const fv = sec.querySelector('video.fond'); if (!fv) return;
+      if (Math.abs(i - ici) <= 1 && fv.preload !== 'auto') fv.preload = 'auto';
+      if (i === ici && fv.paused){ fv.muted = true; const pr = fv.play(); if (pr && pr.catch) pr.catch(()=>{}); }
+      if (i !== ici && !fv.paused) fv.pause(); });
+  }
+  piste.addEventListener('scroll', majInterface, {passive:true});
+  addEventListener('resize', majInterface);
+  majInterface();
+
+  function vuePlein(){ document.body.classList.toggle('vue-plein', vueOuverte()); }
+  const loupeImg = loupe.querySelector('img');
+  document.addEventListener('click', e => { const img = e.target.closest('img.zoomable'); if (!img) return; loupeImg.src = img.currentSrc || img.src; loupe.classList.add('ouverte'); vuePlein(); });
+  function fermerLoupe(){ loupe.classList.remove('ouverte'); vuePlein(); }
+  loupe.addEventListener('click', fermerLoupe);
+
+  // ---------- bouton PLAY, pistes et vumètres qui réagissent au son ----------
+  const lecteur = document.getElementById('lecteur'), disque = document.getElementById('disque'), titre = document.getElementById('titrePiste');
+  const pistes = [...document.querySelectorAll('.pistes button, .pistes-rock button, .pistes-soul button')];
+  const aiguilles = [...document.querySelectorAll('.vu i')];
+  const btnPlay = document.getElementById('btnPlay');
+  let ctx = null, anaG = null, anaD = null, boucle = null;
+  function brancher(){
+    if (ctx || location.protocol === 'file:') return;   // ouvert d'un double-clic : le navigateur couperait le son, on garde des vumètres simulés
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ctx.createMediaElementSource(lecteur), sep = ctx.createChannelSplitter(2);
+      anaG = ctx.createAnalyser(); anaD = ctx.createAnalyser(); anaG.fftSize = anaD.fftSize = 512;
+      src.connect(ctx.destination); src.connect(sep); sep.connect(anaG, 0); sep.connect(anaD, 1);
+    } catch(err){ ctx = null; }
+  }
+  const buf = new Uint8Array(512);
+  const niveau = a => { a.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i++){ const v = Math.abs(buf[i] - 128); if (v > m) m = v; } return m / 128; };
+  function animer(){
+    cancelAnimationFrame(boucle);
+    const tick = () => {
+      if (lecteur.paused){ aiguilles.forEach(a => a.style.setProperty('--a','-45deg')); return; }
+      const g = anaG ? niveau(anaG) : Math.random(), d = anaD ? niveau(anaD) : Math.random();
+      aiguilles.forEach((a, i) => a.style.setProperty('--a', (-45 + Math.min(1, (i % 2 ? d : g) * 1.3) * 90) + 'deg'));
+      boucle = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  function choisir(btn, lancer){
+    pistes.forEach(b => b.classList.toggle('active', b === btn));
+    if (lecteur.getAttribute('src') !== btn.dataset.src){ lecteur.src = btn.dataset.src; }
+    titre.textContent = btn.dataset.titre || btn.textContent.replace(/^[AB]\d/, '').trim();
+    if (lancer){ brancher(); if (ctx && ctx.state === 'suspended') ctx.resume(); lecteur.play().catch(()=>{}); }
+  }
+  pistes.forEach(b => b.addEventListener('click', () => { if (b.classList.contains('joue')) lecteur.pause(); else choisir(b, true); }));
+  btnPlay.addEventListener('click', () => {
+    brancher(); if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (lecteur.paused) lecteur.play().catch(()=>{}); else lecteur.pause();
+  });
+  lecteur.addEventListener('play', () => { brancher(); if (ctx && ctx.state === 'suspended') ctx.resume(); animer(); disque.classList.remove('pause');
+    btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+    pistes.forEach(b => b.classList.toggle('joue', b.classList.contains('active'))); });
+  lecteur.addEventListener('pause', () => { btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>'; pistes.forEach(b => b.classList.remove('joue')); });
+  lecteur.addEventListener('ended', () => { const b = pistes.find(b => b.classList.contains('active')); const li = b && b.closest('li').nextElementSibling; if (li) choisir(li.querySelector('button'), true); });
+
+  // ---------- lecteur soul & funk ----------
+  const platine = document.getElementById('platine'), soulPP = document.getElementById('soulPP'), soulBarre = document.getElementById('soulBarre'), soulTemps = document.getElementById('soulTemps'), soulTitre = document.getElementById('soulTitre');
+  const soulPistes = [...platine.querySelectorAll('.pistes-soul button')];
+  const surSoul = () => soulPistes.some(b => lecteur.getAttribute('src') === b.dataset.src);
+  const mmss = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
+  function majPlatine(){
+    const actif = surSoul(), joue = actif && !lecteur.paused;
+    platine.classList.toggle('en-lecture', joue);
+    soulPP.innerHTML = joue ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
+    if (actif){
+      soulBarre.firstElementChild.style.width = (lecteur.duration ? lecteur.currentTime / lecteur.duration * 100 : 0) + '%';
+      soulTemps.textContent = mmss(lecteur.currentTime) + ' / ' + mmss(lecteur.duration);
+      const b = soulPistes.find(b => lecteur.getAttribute('src') === b.dataset.src); if (b) soulTitre.textContent = b.dataset.titre;
+    } else { soulBarre.firstElementChild.style.width = '0%'; soulTemps.textContent = '0:00'; }
+  }
+  ['play','pause','timeupdate','loadedmetadata','ended','emptied'].forEach(ev => lecteur.addEventListener(ev, majPlatine));
+  soulPP.addEventListener('click', () => {
+    if (surSoul() && !lecteur.paused) { lecteur.pause(); return; }
+    if (surSoul()) { lecteur.play().catch(()=>{}); return; }
+    choisir(soulPistes[0], true);
+  });
+  soulBarre.addEventListener('click', e => { if (!surSoul() || !lecteur.duration) return; const r = soulBarre.getBoundingClientRect(); lecteur.currentTime = (e.clientX - r.left) / r.width * lecteur.duration; });
+
+  // ---------- formulaire ----------
+  document.querySelectorAll('.ouvrir-form').forEach(b => b.addEventListener('click', e => { e.preventDefault(); contactEl.classList.add('form-ouvert'); }));
+  contactEl.querySelector('.form-fermer').addEventListener('click', () => contactEl.classList.remove('form-ouvert'));
+  document.getElementById('formulaire').addEventListener('click', e => { if (e.target.id === 'formulaire') contactEl.classList.remove('form-ouvert'); });
+  const WEB3FORMS_CLE = '469200a3-5dfa-4a31-b64d-63197b385637', EMAIL_CONTACT = 'contact@lucbenart.fr';
+  const form = document.getElementById('contactForm'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const f = form, btn = f.querySelector('button[type=submit]');
+    msg.classList.remove('err');
+    if (!f.nom.value.trim() || !f.email.value.trim() || !f.message.value.trim()){ msg.classList.add('err'); msg.textContent = 'Merci de remplir votre nom, votre e-mail et votre message.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){ msg.classList.add('err'); msg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+    if (f.botcheck.checked) return;
+    const viaMessagerie = () => { memoriser(); location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Booking — Luc Roadman')}&body=${encodeURIComponent(`Nom : ${f.nom.value}\nE-mail : ${f.email.value}\n\n${f.message.value}`)}`; };
+    btn.disabled = true; msg.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body: JSON.stringify({ access_key: WEB3FORMS_CLE, subject: 'Booking — Luc Roadman — ' + f.nom.value, from_name: 'Site Luc Bénart — page musicien', Nom: f.nom.value, email: f.email.value, Message: f.message.value, botcheck: '' }) });
+      const res = await r.json();
+      if (r.ok && res.success){ f.reset(); msg.textContent = 'Merci ! Votre message est bien parti, je vous réponds rapidement.'; } else throw new Error(res.message || 'erreur');
+    } catch(err){
+      msg.classList.add('err'); msg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="mailSecours" style="text-decoration:underline">Envoyer plutôt par votre messagerie</a>.';
+      document.getElementById('mailSecours').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
+    } finally { btn.disabled = false; }
+  });
+
+  document.getElementById('btnPleinEcran').addEventListener('click', () => {
+    const d = document, el = d.documentElement;
+    try { if (!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el); else (d.exitFullscreen || d.webkitExitFullscreen).call(d); } catch(err){}
+  });
+
+  const CLE_POS = 'musicien-position';
+  const memoriser = () => { try { sessionStorage.setItem(CLE_POS, JSON.stringify({x:piste.scrollLeft, t:Date.now()})); } catch(err){} };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (h.startsWith('#') || a.id === 'bandeRetour') return; memoriser(); }, true);
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_POS) || 'null');
+    if (p && Date.now() - p.t < 3*3600*1000){
+      const remettre = () => { piste.style.scrollSnapType = 'none'; piste.scrollLeft = p.x; cible = p.x; majInterface(); setTimeout(() => piste.style.scrollSnapType = '', 300); };
+      remettre(); addEventListener('load', remettre);
+    }
+    sessionStorage.removeItem(CLE_POS);
+  } catch(err){}
+
+  // vidéo de l'affiche
+  const v = document.querySelector('#accueil video');
+  if (v){ v.muted = true;
+    const vitesse = () => { v.defaultPlaybackRate = v.playbackRate = parseFloat(v.dataset.vitesse) || 1; };   // vidéo ralentie (0.5 = deux fois plus lente)
+    vitesse(); ['loadedmetadata','play'].forEach(ev => v.addEventListener(ev, vitesse));
+    const lancer = () => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    lancer(); v.addEventListener('canplay', lancer, {once:true});
+    ['pointerdown','touchstart','keydown','wheel'].forEach(ev => addEventListener(ev, () => { if (v.paused) lancer(); }, {once:true, passive:true})); }
+
+  // ouverture : l'écran noir s'efface, puis le néon du nom grésille et s'allume
+  const noir = document.getElementById('noir'), neon = document.querySelector('.nom-neon'); let parti = false;
+  const ouvrir = () => { if (parti) return; parti = true;
+    requestAnimationFrame(() => { noir.classList.add('ouvre'); setTimeout(() => { neon.classList.remove('eteint'); neon.classList.add('allume'); }, 700); setTimeout(() => noir.classList.add('fini'), 1300); }); };
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 2500))]) : Promise.resolve()).then(ouvrir);
+  setTimeout(ouvrir, 3000);
+
+  document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le clic droit est désactivé sur ce site. Merci de votre compréhension !'); });
+})();
+</script>
+</body>
+</html>
