@@ -323,7 +323,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- TÉLÉPHONE À L'HORIZONTALE ---------- */
-@media (orientation: landscape) and (max-height: 500px){
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
   /* l'entrée et la couverture gardent leur image plein écran */
   .site-header .wrap{height:48px}
   .hero{min-height:0}
@@ -492,6 +492,16 @@ body{-webkit-user-select:none;user-select:none}
   .photo-fin{width:100%}
 }
 
+
+/* V36 — ordinateur avec une fenêtre peu haute (ou ouverte dans le cadre de la page d'accueil) :
+   les écrans de texte se réduisent un peu pour ne jamais déborder ; les téléphones gardent leur mise en page */
+@media (pointer: fine) and (max-height: 700px){
+  .m-carte > *, .panneau.sec > .wrap{zoom:var(--z,1)}
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
+  .m-carte > *, #contact .wrap, #apropos .about-grid > div:first-child{zoom:var(--z,1)}
+  #contact .wrap{width:calc(84vw / var(--z,1));max-width:none}
+}
 /* flèches */
 .fleche{position:fixed;top:calc(50% + (var(--bande) + var(--menu)) / 2);z-index:42;width:46px;height:46px;margin-top:-23px;border-radius:50%;
   border:1.5px solid var(--cyan);background:rgba(3,8,16,.75);color:var(--cyan);font:600 28px/1 var(--ff-title);padding:0 0 4px;cursor:pointer;
@@ -527,7 +537,7 @@ body{-webkit-user-select:none;user-select:none}
 @keyframes tz-tourne{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 
 /* ---------- TÉLÉPHONE À L'HORIZONTALE : pas de menu (juste le liseré), retour et plein écran en petits boutons ---------- */
-@media (orientation: landscape) and (max-height: 500px){
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
   :root,.dans-cadre{ --bande:0px; --menu:0px; }
   .site-header{height:3px;background:none!important;border:0!important;backdrop-filter:none!important}
   .site-header .wrap{display:none}
@@ -596,7 +606,7 @@ body{-webkit-user-select:none;user-select:none}
 .resa-box .m-close{top:12px;right:12px}
 .resa-bas{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .resa-merci{font-family:var(--ff-title);font-size:1.3rem;color:var(--cyan);text-align:center;padding:30px 0}
-@media (orientation: landscape) and (max-height: 500px){
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
   .resa{padding:8px 7vw}
   .resa-box{padding:16px 20px 14px}
   .resa-box h3{font-size:1.2rem;margin:4px 0 10px}
@@ -606,7 +616,7 @@ body{-webkit-user-select:none;user-select:none}
 }
 
 /* ---------- V33 — téléphone couché : tout tient dans l'écran ---------- */
-@media (orientation: landscape) and (max-height: 500px){
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
   /* la note du vote s'arrête à « … m'est transmis et comptabilisé. » */
   .note-suite{display:none}
   /* mini-conférences : sans icône ni ligne « Pour les… », texte plus petit, « 👍 Ça m'intéresse » en simple lien */
@@ -630,7 +640,7 @@ body{-webkit-user-select:none;user-select:none}
   #apropos .about-visual{position:absolute;top:0;right:0;bottom:0;width:34vw;max-height:none;max-width:none;margin:0;border-radius:0;border:0;aspect-ratio:auto}
   #apropos .about-visual img{object-position:30% 50%}
 }
-@media (orientation: landscape) and (max-height: 360px){
+@media (orientation: landscape) and (max-height: 360px) and (pointer: coarse){
   #apropos .sec-head h2{font-size:1.2rem!important;margin:0 0 2px!important}
   #apropos .sec-head .num{font-size:.7rem}
   #apropos .formats div{padding:3px 5px}
@@ -640,7 +650,7 @@ body{-webkit-user-select:none;user-select:none}
 :root{ --bande:0px; }
 #btnPleinEcran{top:17px;right:14px;width:34px;height:34px}
 #btnPleinEcran svg{width:17px;height:17px}
-@media (orientation: landscape) and (max-height: 500px){
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
   #btnPleinEcran{top:6px;right:max(8px,env(safe-area-inset-right));width:32px;height:32px}
 }
 </style>
@@ -1959,6 +1969,10 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
   } catch(err){}
 })();
 
+</script>
+<script>
+/* V36 — facteur de réduction des écrans de texte selon la hauteur de la fenêtre (ordinateur) */
+(function(){ function z(){ var tel = matchMedia('(pointer: coarse)').matches; document.documentElement.style.setProperty('--z', Math.max(.6, Math.min(1, innerHeight / (tel ? 390 : 700))).toFixed(3)); } z(); addEventListener('resize', z); })();
 </script>
 </body>
 </html>
