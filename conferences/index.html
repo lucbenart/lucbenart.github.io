@@ -441,7 +441,14 @@ body{-webkit-user-select:none;user-select:none}
 /* une « page » = un écran entier ; les cartes sont dimensionnées par le script pour remplir l'écran sans carte coupée */
 .page{flex:0 0 100vw;width:100vw;height:100%;display:flex;gap:var(--ecart);padding:calc(var(--menu) + 3vh) var(--marge) 4vh;align-items:stretch}
 :root{--marge:6vw;--ecart:22px}
-.page-incomplete{justify-content:center}
+.page-incomplete,.page-seule{justify-content:center}
+/* V36 — démarche sur ordinateur : un texte par écran large, en grand */
+.page-seule{align-items:center}
+.page-seule .m-carte{min-height:58%;max-height:100%;padding:clamp(28px,4vh,56px) clamp(36px,4vw,72px)}
+.page-seule .m-carte h3{font-size:clamp(1.8rem,2.6vw,2.7rem);line-height:1.2}
+.page-seule .m-carte p,.page-seule .m-carte .metiers li{font-size:clamp(1.05rem,1.25vw,1.3rem);line-height:1.6}
+.page-seule .m-carte .kicker{font-size:.9rem}
+.page-seule .m-carte-citation .quote{font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1.45}
 .rail-mini .page{align-items:center}
 .rail-mini .page > .rail-titre{align-self:stretch}
 .rail-demarche{background:radial-gradient(ellipse at 50% 120%,rgba(0,177,226,.14),transparent 60%),linear-gradient(120deg,#081421,#0c1928 55%,#09121d)}
@@ -497,6 +504,7 @@ body{-webkit-user-select:none;user-select:none}
    les écrans de texte se réduisent un peu pour ne jamais déborder ; les téléphones gardent leur mise en page */
 @media (pointer: fine) and (max-height: 700px){
   .m-carte > *, .panneau.sec > .wrap{zoom:var(--z,1)}
+  .page-seule .m-carte > *{zoom:1}
 }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
   .m-carte > *, #contact .wrap, #apropos .about-grid > div:first-child{zoom:var(--z,1)}
@@ -1780,8 +1788,8 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
 
   // ---------- PAGES : les cartes de chaque file sont réparties en écrans entiers, sans carte coupée ----------
   const RAILS = [
-    { el: document.querySelector('.rail-demarche'), min: 340, titre: () => 0 },
-    { el: document.querySelector('.rail-conf'),     min: 340, titre: () => 1 },
+    { el: document.querySelector('.rail-demarche'), min: 340, titre: () => 0, seul: 980 },
+    { el: document.querySelector('.rail-conf'),     min: 340, titre: () => 1, seul: 4000, format: 16/9 },
     { el: document.querySelector('.rail-mini'),     min: 260, titre: n => n >= 4 ? 2 : 1 }
   ];
   RAILS.forEach(r => {
@@ -1795,8 +1803,10 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
     const ecart = parseFloat(css.getPropertyValue('--ecart')) || 22;
     const U = W - 2 * marge;
     RAILS.forEach(r => {
-      const n = Math.max(1, Math.floor((U + ecart) / (r.min + ecart)));
-      const w = (U - (n - 1) * ecart) / n;
+      // V36 — sur ordinateur : un texte de la démarche ou une conférence = un écran large ; les métiers restent groupés
+      const seul = r.seul && !auDoigt;
+      const n = seul ? 1 : Math.max(1, Math.floor((U + ecart) / (r.min + ecart)));
+      const w = seul ? Math.min(U, r.seul) : (U - (n - 1) * ecart) / n;
       const larg = k => (w * k + ecart * (k - 1)) + 'px';
       const blocs = [];
       const kt = r.titreEl ? Math.min(n, Math.max(1, r.titre(n))) : 0;
@@ -1806,11 +1816,25 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
       const cachees = r.items().filter(it => it.classList.contains('hidden'));
       r.el.querySelectorAll('.page').forEach(pg => pg.remove());
       let page = null, place = 0;
+      // V37 — sur ordinateur, les cartes groupées sont réparties également entre les écrans (pas de carte seule à la fin)
+      const equilibre = !seul && !auDoigt;
+      let nbPages = 0; { let pl = n + 1; blocs.forEach(b => { if (pl + b.k > n){ nbPages++; pl = 0; } pl += b.k; }); }
+      let reste = blocs.reduce((a, b) => a + b.k, 0), pagesRestantes = nbPages, cap = n;
       blocs.forEach(b => {
-        if (!page || place + b.k > n){ page = document.createElement('div'); page.className = 'page cran'; r.el.appendChild(page); place = 0; }
+        if (equilibre && (!page || place + b.k > cap)){ cap = Math.min(n, Math.max(b.k, Math.ceil(reste / Math.max(1, pagesRestantes)))); pagesRestantes--; }
+        reste -= b.k;
+        if (!page || place + b.k > cap){ page = document.createElement('div'); page.className = 'page cran' + (seul ? ' page-seule' : ''); r.el.appendChild(page); place = 0; }
         page.appendChild(b.el); place += b.k;
       });
+      r.el.querySelectorAll('.page').forEach(pg => { if ([...pg.children].reduce((a, c) => a + (c.classList.contains('hidden') ? 0 : 1), 0) && !seul && cap < n) pg.classList.add('page-incomplete'); });
       if (page && place < n && blocs.length > place) page.classList.add('page-incomplete');
+      // V37 — conférences sur ordinateur : chaque carte au format 16/9, aussi grande que l'écran le permet
+      if (seul && r.format){
+        const pg = r.el.querySelector('.page'), cs = getComputedStyle(pg);
+        const h = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const lf = Math.min(U, h * r.format);
+        r.items().forEach(it => { it.style.width = lf + 'px'; it.style.height = (lf / r.format) + 'px'; });
+      }
       if (page) cachees.forEach(it => page.appendChild(it));   // les vignettes filtrées restent dans la file, cachées
     });
     if (typeof cardAnims !== 'undefined') cardAnims.forEach(an => an.resize());
