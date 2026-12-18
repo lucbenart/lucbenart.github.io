@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#000000">
-<title>Le feu nucléaire — v8</title>
+<title>Le feu nucléaire — v21</title>
 <style>
 /* =========================================================
    LE FEU NUCLÉAIRE — PAGE DE PRÉSENTATION (conférence) — v1
@@ -25,6 +25,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .9s ease}
 .slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* bas des images assombri : les titres restent lisibles sur les images pleine largeur */
+.cap.cap-plein{background:linear-gradient(transparent 55%,rgba(0,0,0,.45));padding-top:4vh}
+.cap.cap-plein h1,.cap.cap-plein .ligne{text-shadow:0 0 18px #000,0 0 6px #000}
+.slide canvas.scene.plein{position:absolute;inset:0;width:100%;height:100%}
+.slide .voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 55%,rgba(0,0,0,.75) 100%)}
 .slide canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .slide canvas.scene{position:absolute;left:0;right:0;top:20vh;bottom:0;width:100%;height:80vh}
 
@@ -35,15 +40,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .slide.on .cap h1{opacity:1;transform:none} .slide.on .cap h2{opacity:1}
 .titre-conf h1{font-size:5.2rem;letter-spacing:.08em;text-transform:uppercase;color:#ffcf9a}
 .titre-conf h2{color:#e8dccf;font-style:normal;letter-spacing:.06em}
+/* diapo titre : l'image agrandie se fond dans le noir (pas de bord carré visible) + signature */
+.slide .bg.fondu{-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 96%);mask-image:radial-gradient(closest-side,#000 66%,transparent 96%);filter:contrast(1.15) brightness(1.04)}
+.titre-conf.cap{padding-bottom:4vh}
+.cap .signe{font-family:var(--titre);font-size:1.4rem;line-height:1.2;margin-top:.3em;text-shadow:0 0 18px #000;opacity:0;transition:opacity 1.2s 1.6s}
+.cap .signe.s0{color:#ffcf9a;margin-top:.9em;letter-spacing:.04em} .cap .signe.s1,.cap .signe.s2,.cap .signe.s3{color:#d8c8b8;font-style:italic}
+.titre-conf.cap h1{font-size:4.6rem}
+.slide.on .cap .signe{opacity:1}
 [data-s]{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
 [data-s].vu{opacity:1;transform:none}
 .lignes{display:grid;margin-top:.5em}
 .lignes > *{grid-area:1/1}
 .ligne{font-family:var(--titre);font-size:2.3rem;line-height:1.2;color:#f0e4d6;text-shadow:0 0 18px #000}
+/* images : dès la 1re phrase, le titre s'efface et les phrases prennent sa place, en grand, en bas (l'image reste dégagée) */
+.cap.remplace{padding-bottom:3.5vh}
+.cap.remplace h1{transition:opacity .6s}
+.cap.remplace.etape h1{display:none}
+.cap.remplace:not(.etape) .lignes{display:none}
+.cap.remplace.etape .lignes{margin-top:0}
+.cap.remplace .ligne.L1{font-size:3.6rem;line-height:1.1} .cap.remplace .ligne.L2{font-size:3rem;line-height:1.12} .cap.remplace .ligne.L3{font-size:2.6rem;line-height:1.15}
 .ligne b{color:#ffcf9a;font-weight:400}
 
 /* --- titre des scènes animées --- */
-.sc-head{position:absolute;left:0;right:0;top:0;height:20vh;padding:0 4vw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;pointer-events:none}
+.sc-head{position:absolute;left:0;right:0;top:0;min-height:20vh;padding:2.2vh 4vw 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;z-index:2;pointer-events:none}
 .sc-head h1{font-family:var(--titre);font-weight:400;font-size:3.1rem;line-height:1.1}
 .sc-head p{font-family:var(--titre);font-style:italic;color:#ffcf9a;font-size:2.1rem;line-height:1.2}
 .sc-head .lignes p{color:#f0e4d6}
@@ -119,6 +138,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* --- fin --- */
 .fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3vh}
 .fin h1{font-family:var(--titre);font-weight:400;font-size:4rem;color:#ffcf9a}
+.merci h1{font-size:6rem}
+.merci .ligne{font-family:var(--titre);font-size:2.6rem;margin:0}
+.merci .ligne.sur{font-style:italic;color:#d8c8b8}
+.merci .applau{font-family:var(--titre);font-size:5rem;color:#ffcf9a;text-shadow:0 0 30px rgba(255,170,90,.6)}
+/* liste des diapos (touche L) pour revenir vite sur une diapo pendant les questions */
+#liste{position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.94);display:none;padding:3vh 3vw;overflow:hidden;columns:3;column-gap:3vw}
+#liste.on{display:block}
+#liste button{display:block;width:100%;text-align:left;background:none;border:0;color:#f3ece4;font:inherit;font-size:1.25rem;padding:.25em .4em;border-radius:8px;cursor:pointer;break-inside:avoid}
+#liste button:hover,#liste button.ici{background:rgba(255,207,154,.18);color:#ffcf9a}
+#liste b{color:#ffcf9a;display:inline-block;min-width:3.6em}
+.encadre{position:absolute;top:3vh;right:1.5vw;width:28vw;hyphens:none;z-index:3;padding:1.1em 1.3em;border:2px solid #ffcf9a;border-radius:18px;background:rgba(12,8,4,.82);
+  font-family:var(--titre);font-size:1.55rem;line-height:1.25;color:#f0e4d6;text-align:center;box-shadow:0 0 40px rgba(255,160,80,.25)}
+.encadre b{display:block;color:#ffcf9a;font-weight:400;font-size:1.15em;margin-bottom:.3em} .encadre span{color:#ffcf9a}
+.fin .esprit p{font-family:var(--titre);font-style:italic;font-size:1.4rem;line-height:1.3;color:#d8c8b8}
+.conclusion.cap h1{font-size:4.6rem;color:#ffcf9a}
 .qrs{display:flex;gap:6vw}
 .qrs figure{display:flex;flex-direction:column;align-items:center;gap:12px}
 .qrs .qrbox{background:#fff;padding:.4rem;border-radius:.4rem;width:30vh;height:30vh}
@@ -130,7 +164,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #noir{position:fixed;inset:0;background:#000;z-index:50;opacity:0;pointer-events:none;transition:opacity .6s}
 #noir.on{opacity:1;pointer-events:auto}
 #prog{position:fixed;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--orange),#ffcf9a);z-index:40;transition:width .6s;opacity:.55}
-#num{position:fixed;right:12px;bottom:8px;font-size:.72rem;color:rgba(255,255,255,.28);z-index:40}
+#num{position:fixed;right:14px;bottom:8px;font-size:.95rem;color:rgba(255,255,255,.42);z-index:40}
 #voyant{position:absolute;top:14px;right:14px;width:9px;height:9px;border-radius:50%;background:#3ee6ff;box-shadow:0 0 8px #3ee6ff;animation:clign 1.6s ease-in-out infinite}
 @keyframes clign{0%,100%{opacity:.15}50%{opacity:.9}}
 #depart{cursor:none}
@@ -144,6 +178,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #aide td:first-child{color:#ffcf9a;text-align:right;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:120;background:rgba(20,12,6,.95);border:1px solid var(--orange);padding:10px 20px;border-radius:30px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* E = hν → E = ν → ν = E : l'équation qu'on lit sans calculer */
+.equ-diapo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;text-align:center}
+.equ-diapo h1{font-family:var(--titre);font-weight:400;font-size:7vh;color:#f3ece4;line-height:1.1;padding:0 4vw}
+.equ{position:relative;width:100%;height:24vh;font:italic 22vh "Times New Roman",serif;color:#fff}
+.equ .g{position:absolute;left:0;top:0;line-height:1;white-space:nowrap;text-shadow:0 0 4vh rgba(255,200,120,.35)}
+.equ .gH{color:#ffcf7a}
+.equ .equ-h{position:absolute;top:102%;left:0;white-space:nowrap;font:4.4vh/1.25 "Segoe UI",system-ui,sans-serif;font-style:normal;color:#ffcf7a;transform:translateX(-50%)}
+.equ-diapo .lignes{display:grid;min-height:14vh;padding:0 5vw;margin-top:6vh}
+.equ-diapo .lignes > *{grid-area:1/1}
+.equ-diapo .ligne{font-family:var(--titre);font-style:italic;font-size:5.4vh;color:#f0e4d6;line-height:1.2}
+.equ-diapo .ligne.cache{opacity:0 !important}
 </style>
 </head>
 <body>
@@ -154,6 +199,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <i id="reseau" title="relais interactif connecté"></i><div id="micro">● micro</div>
 
 
+<div id="liste"></div>
 <div id="aide">
   <p style="color:#ffcf9a;font-size:1.3rem">Commandes</p>
   <table>
@@ -162,7 +208,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <tr><td>B ou .</td><td>écran noir (pour que la salle vous regarde)</td></tr>
     <tr><td>F</td><td>plein écran</td></tr>
     <tr><td>M</td><td>couper / remettre le son</td></tr>
-    <tr><td>Début · Fin</td><td>première · dernière diapo</td></tr>
+    <tr><td>Début · Fin</td><td>première · dernière diapo (Fin = les QR codes)</td></tr>
+    <tr><td>L</td><td>liste des diapos : cliquer pour y aller (pratique pendant les questions)</td></tr>
+    <tr><td>chiffres puis Entrée</td><td>aller directement à un numéro (ex. 4 2 Entrée → n° 42 : chaque phrase a son numéro)</td></tr>
     <tr><td>A · S</td><td>sondage : ajouter une main levée « air » · « sol »</td></tr>
     <tr><td>V</td><td>applaudimètre (micro de l'ordinateur) : marche / arrêt</td></tr>
     <tr><td>H</td><td>afficher / fermer cette aide</td></tr>
@@ -447,7 +495,7 @@ function sceneActivation(a,o){
         const X = v => bx+bw*(.06+.88*v), Y = v => by+bh*(.08+.84*v);
         c.strokeStyle = '#7fe9ff'; c.lineWidth = 2.5; c.beginPath(); for (let v=0; v<=1.001; v+=.01) v?c.lineTo(X(v),Y(E(v))):c.moveTo(X(v),Y(E(v))); c.stroke();
         c.fillStyle = 'rgba(232,241,255,.8)'; c.font = `${Math.round(Math.max(MINPX(), Math.min(TXT,1.25)*Math.max(10,bh*.055)))}px "Segoe UI", sans-serif`;
-        c.fillText('bois + oxygène', X(.0), Y(.44)); c.fillText('le soleil ressort', X(.6), Y(.97)); c.fillText('la barrière', X(.4), Y(.08));
+        c.fillText('bois + oxygène', X(.0), Y(.44)); c.textAlign = 'right'; c.fillText('le soleil ressort', bx+bw*.97, Y(.97)); c.textAlign = 'left'; c.fillText('la barrière', X(.4), Y(.08));
         c.strokeStyle = 'rgba(255,170,90,.8)'; c.lineWidth = 1.2; c.setLineDash([3,3]); c.beginPath(); c.moveTo(X(.48),Y(E(.48))); c.lineTo(X(.48),Y(.58)); c.stroke(); c.setLineDash([]);
         // la bille
         if (ball.mode === 'basin'){ ball.x = .2 + Math.sin(t*3.2)*(.04+.2*Math.min(1,temp/300)); overT += dt; if (temp>=300 && overT>1.6){ ball.mode = 'over'; ball.p = ball.x; overT = 0; } }
@@ -461,19 +509,20 @@ function sceneActivation(a,o){
 
 /* ---------- ÉTAPE 3 : la combustion (réaction en chaîne) ---------- */
 function sceneCombustion(a,o){
-  let u = 10, mols = [], powder = [], flashes = [], lowAir = false, rate = 0, evts = 0, acc = 0;
+  let u = 10, mols = [], powder = [], flashes = [], mousse = [], mousseT = 0, lowAir = false, rate = 0, evts = 0, acc = 0;
   const cnt = {CO2:0,H2O:0,CO:0,C4:0};
   const stats = document.createElement('div'); stats.className = 'x-stats';
-  uiButtons(o.ui,['Air normal','Manque d\'air'],i => { lowAir = i===1; },0);
+  uiButtons(o.ui,['Air normal','Manque d\'air'],i => { if (i===1 && !lowAir) mousseT = 2.4; lowAir = i===1; },0);
   uiButtons(o.ui,['Projeter de la poudre','Rallumer'],i => { if (i===0) spray(); else ignite(); });
   o.ui.appendChild(stats);
   const tip = document.createElement('div'); tip.className = 'x-tip'; a.canvas.parentNode.appendChild(tip);
   o.signal.addEventListener('abort',() => tip.remove());
   const add = (k,x,y,extra={}) => mols.push({k,x,y,vx:rand(-30,30),vy:rand(-30,30),ang:rand(TAU),va:rand(-1.5,1.5),l:0,...extra});
   const fuels = ['CH4','CH4','H2','CO'];
-  function ignite(){ for (let i=0;i<5;i++) add(Math.random()<.5?'OH':'Hr', a.w*rand(.3,.7), a.h*rand(.55,.8)); }
+  let relances = 0;
+  function ignite(){ relances++; for (let i=0;i<5;i++) add(Math.random()<.5?'OH':'Hr', a.w*rand(.3,.7), a.h*rand(.55,.8)); }
   function spray(n=70){ for (let i=0;i<n;i++) powder.push({x:rand(.05,.95)*a.w, y:-rand(0,a.h*.3), vy:rand(60,120), vx:rand(-15,15), l:0}); }
-  a.ext = { spray, ignite };
+  a.ext = { spray, ignite, intensite: () => Math.min(1, rate/6), relances: () => relances };
   a.canvas.addEventListener('mousemove', e => { const [x,y] = canvasPos(a.canvas,e); let hit = null;
     for (const m of mols) if (Math.hypot(m.x-x,m.y-y) < u*1.8){ hit = m; break; }
     if (hit){ tip.style.display = 'block'; tip.style.left = x+14+'px'; tip.style.top = y+10+'px'; tip.innerHTML = `<b>${MOLS[hit.k].name}</b><br>${MOLS[hit.k].info}`; } else tip.style.display = 'none'; }, {signal:o.signal});
@@ -513,10 +562,19 @@ function sceneCombustion(a,o){
             else if (f.k==='CO'){ add('CO',f.x,f.y,{prod:true}); cnt.CO++; }
             flashes.push({x:f.x,y:f.y,l:.5}); }
           break; } }
-      // poudre : capture les radicaux
-      c.globalAlpha = .85; c.fillStyle = '#f2d7ff';
+      // mousse (étouffement) : elle arrive en nappe de gauche à droite, tombe en morceaux et s'efface à mi-hauteur
+      if (mousseT > 0){ const avant = mousseT; mousseT -= dt; const xs = (1 - mousseT/2.4)*w;
+        for (let q=0;q<Math.ceil(dt*45);q++) mousse.push({x:xs+rand(-u*3,u*3), y:-rand(u,u*4), vx:rand(-6,6), vy:rand(90,130), r:rand(1.6,2.6)*u, l:0, div:rand(.5,1.4), b:Array.from({length:6},()=>[rand(-1,1),rand(-.6,.6),rand(.35,.6)])}); }
+      for (let i=mousse.length-1;i>=0;i--){ const m = mousse[i]; m.l += dt; m.x += m.vx*dt; m.y += m.vy*dt; m.vy += 18*dt;
+        if (m.l > m.div && m.r > u*.9){ m.div = 99; const n = 2; for (let q=0;q<n;q++) mousse.push({x:m.x+rand(-m.r,m.r)*.5, y:m.y, vx:rand(-25,25), vy:m.vy*rand(.9,1.2), r:m.r*.62, l:m.l, div:m.l+rand(.4,1), b:m.b.map(v=>[v[0]*rand(.8,1.2),v[1],v[2]])}); mousse.splice(i,1); continue; }
+        const al = Math.max(0, Math.min(1, (h*.55 - m.y)/(h*.2))); if (al <= 0 && m.y > h*.3){ mousse.splice(i,1); continue; }
+        for (const [bx,by,br] of m.b){ c.globalAlpha = .9*al; c.fillStyle = '#eef3f8'; c.beginPath(); c.arc(m.x+bx*m.r, m.y+by*m.r, br*m.r, 0, TAU); c.fill();
+          c.strokeStyle = 'rgba(150,170,195,.7)'; c.lineWidth = 1.5; c.stroke(); c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.arc(m.x+bx*m.r-br*m.r*.3, m.y+by*m.r-br*m.r*.3, br*m.r*.25, 0, TAU); c.fill(); } }
+      c.globalAlpha = 1;
+      // poudre : capture les radicaux (grains bien visibles)
       for (let i=powder.length-1;i>=0;i--){ const p = powder[i]; p.l += dt; p.x += p.vx*dt; p.y += p.vy*dt; if (p.y>h+10||p.l>6){ powder.splice(i,1); continue; }
-        c.fillRect(p.x-2,p.y-2,4,4); for (const r of rads) if (!r.dead && Math.hypot(r.x-p.x,r.y-p.y) < u*2.4){ r.dead = true; flashes.push({x:r.x,y:r.y,l:.6,col:1}); } }
+        c.globalCompositeOperation = 'lighter'; dot(c, glow(235,210,255), p.x, p.y, u*1.6, .55); c.globalCompositeOperation = 'source-over';
+        c.globalAlpha = .95; c.fillStyle = '#f6eaff'; c.beginPath(); c.arc(p.x, p.y, u*.32, 0, TAU); c.fill(); c.globalAlpha = 1; for (const r of rads) if (!r.dead && Math.hypot(r.x-p.x,r.y-p.y) < u*2.4){ r.dead = true; flashes.push({x:r.x,y:r.y,l:.6,col:1}); } }
       mols = mols.filter(m => !m.dead && m.y > -u*4 && !(m.prod && m.l>9) && !((m.k==='CO2'||m.k==='H2O') && m.l>7));
       if (mols.filter(m => MOLS[m.k].rad).length > 26){ const r = mols.find(m => MOLS[m.k].rad); r.dead = true; mols = mols.filter(m => !m.dead); }
       // dessin
@@ -533,7 +591,7 @@ function sceneCombustion(a,o){
 /* ---------- ÉTAPE 4 : la lumière (le saut quantique) ---------- */
 function sceneLumiere(a,o){
   const EM = [ {n:'Le bleu de la flamme', l:431, d:'à la base de la flamme'}, {n:'Le vert-bleu', l:516, d:'au cœur de la flamme'}, {n:'Le jaune', l:589, d:'donné par les sels minéraux du bois'} ];
-  let em = 0, tempC = 1000, u = 10, state = 'excited', st = 0, hitter = null, photons = [], lines = {}, auto = 0;
+  let em = 0, tempC = 1000, u = 10, state = 'excited', st = 0, hitter = null, photons = [], lines = {}, auto = 0, saut = 0;
   const info = document.createElement('div'); info.className = 'x-info';
   o.ui.insertAdjacentHTML('beforeend','<div class="x-label">Qui émet la lumière ?</div>');
   uiButtons(o.ui, EM.map(e => e.n), i => { em = i; kick(); }, 0);
@@ -563,14 +621,14 @@ function sceneLumiere(a,o){
       if (hitter){ hitter.p += dt*1.1; const k = Math.min(1,hitter.p), hx = L.x-u*2 + (gx0-u*4.4-(L.x-u*2))*easeOut(k), hy = (yE+yG)/2;
         drawAtom(c,'O',hx,hy,u*2.2);
         if (k>=1){ hitter = null; state = 'down'; st = 0; } }
-      if (state==='down'){ drawAtom(c,'O',gx0-u*4.4,(yE+yG)/2,u*2.2); st += dt; const k = Math.min(1,st/.15); ey = yE+(yG-yE)*k;
-        if (k>=1){ state = 'ground'; st = 0; photons.push({x:ex, y:(yE+yG)/2, l:E.l}); lines[E.l] = Math.min(1,(lines[E.l]||0)+.25); } }
+      if (state==='down'){ drawAtom(c,'O',gx0-u*4.4,(yE+yG)/2,u*2.2); st += dt; ey = yE; // saut quantique : aucun état intermédiaire, l'électron est en haut… puis d'un coup en bas
+        if (st>=.35){ state = 'ground'; st = 0; saut = 1; photons.push({x:ex, y:yG, l:E.l}); lines[E.l] = Math.min(1,(lines[E.l]||0)+.25); } }
       else if (state==='ground'){ drawAtom(c,'O',gx0-u*4.4,(yE+yG)/2,u*2.2,Math.max(0,1-st)); st += dt; ey = yG; eAl = Math.max(0,1-st);
         if (st>1.1){ state = 'excited'; st = 0; } }
       else if (state==='excited'){ st += dt; eAl = Math.min(1,st*2); auto += dt; if (auto>2.2){ auto = 0; kick(); } }
       c.fillStyle = 'rgba(232,241,255,.75)'; c.textAlign = 'center';
       c.fillText(state==='ground' ? 'carbone et oxygène liés' : 'carbone chargé de soleil', gx0-u*2.2, (yE+yG)/2+u*3.2); c.textAlign = 'left';
-      if (state==='down'){ c.strokeStyle = 'rgba(255,220,140,.5)'; c.setLineDash([3,3]); c.beginPath(); c.moveTo(ex,yG); c.lineTo(ex,yE); c.stroke(); c.setLineDash([]); }
+      if (saut > 0){ c.globalCompositeOperation = 'lighter'; dot(c,glow(255,240,200),ex,yG,u*6*(1.4-saut),saut); dot(c,glow(120,220,255),ex,yE,u*5*(1.4-saut),saut*.5); c.globalCompositeOperation = 'source-over'; saut = Math.max(0, saut - dt*2.5); }
       c.globalCompositeOperation = 'lighter'; dot(c,glow(120,220,255),ex,ey,u*3.2,.95*eAl); c.globalCompositeOperation = 'source-over';
       c.globalAlpha = eAl; c.fillStyle = '#dff8ff'; c.beginPath(); c.arc(ex,ey,u*.45,0,TAU); c.fill(); c.globalAlpha = 1;
       // photons émis
@@ -638,17 +696,19 @@ function sceneSoleil(a,o){
       // feuille
       const [lx,ly] = G.leaf, R = G.leafR;
       c.save(); c.translate(lx,ly); c.rotate(-.35);
-      const lg = c.createRadialGradient(-R*.2,-R*.1,R*.1,0,0,R*1.1); lg.addColorStop(0,'rgba(90,190,90,.55)'); lg.addColorStop(1,'rgba(20,80,40,.35)');
-      c.fillStyle = lg; c.beginPath(); c.moveTo(-R*1.15,0); c.quadraticCurveTo(0,-R*.85,R*1.15,0); c.quadraticCurveTo(0,R*.85,-R*1.15,0); c.fill();
-      c.strokeStyle = 'rgba(150,230,150,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-R*1.15,0); c.lineTo(R*1.15,0); c.stroke();
-      for (let i=-3;i<=3;i++){ if (!i) continue; c.beginPath(); c.moveTo(i*R*.28,0); c.lineTo(i*R*.28+R*.18,(i%2?-1:1)*R*.38); c.stroke(); }
+      if (typeof PHOTO_FEUILLE !== 'undefined' && PHOTO_FEUILLE.complete && PHOTO_FEUILLE.naturalWidth){
+        // photo de la feuille (pointe vers le soleil), fondue dans le noir ; le bout de branche part à droite
+        const k = R*2.7/1285; c.globalCompositeOperation = 'screen'; c.globalAlpha = .92;
+        c.drawImage(PHOTO_FEUILLE, -755*k, -454*k, 1672*k, 941*k); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
+      else { const lg = c.createRadialGradient(-R*.2,-R*.1,R*.1,0,0,R*1.1); lg.addColorStop(0,'rgba(90,190,90,.55)'); lg.addColorStop(1,'rgba(20,80,40,.35)');
+      c.fillStyle = lg; c.beginPath(); c.moveTo(-R*1.15,0); c.quadraticCurveTo(0,-R*.85,R*1.15,0); c.quadraticCurveTo(0,R*.85,-R*1.15,0); c.fill(); }
       c.restore();
       // le bois qui se remplit
       const [wx,wy] = G.wood, ww = G.woodW, wh = u*5;
       c.fillStyle = 'rgba(90,55,25,.55)'; c.strokeStyle = 'rgba(160,110,60,.5)'; c.beginPath(); c.roundRect(wx-ww/2,wy-wh/2,ww,wh,wh/2); c.fill(); c.stroke();
       c.fillStyle = 'rgba(232,241,255,.75)'; c.font = `${Math.round(Math.max(MINPX(), TXT*Math.max(11,u*1.05)))}px "Segoe UI", sans-serif`; c.textAlign = 'center';
       c.fillText('le bois : une réserve de soleil', wx, wy+wh/2+u*1.8); c.fillText('oxygène rendu à l\'air', G.air[0], G.air[1]-u*2.5);
-      c.fillText('la feuille', lx, ly-R*.75); c.textAlign = 'left';
+      c.fillText('la feuille', lx-R*.3, ly-R*1.05); c.textAlign = 'left';
       // photons
       for (let i=photons.length-1;i>=0;i--){ const ph = photons[i]; ph.p += dt*.7; const k = Math.min(1,ph.p);
         const x = ph.x+(ph.tx-ph.x)*k, y = ph.y+(ph.ty-ph.y)*k, ang = Math.atan2(ph.ty-ph.y,ph.tx-ph.x);
@@ -809,17 +869,30 @@ function dessinBuche(c, x, y, lw, lh, t=0){
   c.strokeStyle = '#3a2210'; c.lineWidth = Math.max(2,lh*.03); c.beginPath(); c.ellipse(ex,y,lh*.25,lh/2,0,0,TAU); c.stroke();
 }
 
+// photo réaliste de la bûche (recadrée sur la bûche seule) ; dessin de secours si elle n'est pas chargée
+const PHOTO_BUCHE = new Image(); PHOTO_BUCHE.src = 'images/buche-leger-2027.webp';
+const PHOTO_FEUILLE = new Image(); PHOTO_FEUILLE.src = 'images/feuille-leger-2027.webp';
+const PHOTO_MAIN = new Image(); PHOTO_MAIN.src = 'images/main-detouree-leger-2027.webp';
+const PHOTO_MAIN_ROUGE = new Image(); PHOTO_MAIN_ROUGE.src = 'images/main-rouge-leger-2027.webp';
+const BUCHE_CROP = {x:20, y:388, w:1640, h:500, coupe:(1551-20)/1640};
+const BUCHE_RATIO = BUCHE_CROP.w/BUCHE_CROP.h;
+function photoBuche(c, x, y, lw, lh){
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  if (PHOTO_BUCHE.complete && PHOTO_BUCHE.naturalWidth){ const K = BUCHE_CROP; c.drawImage(PHOTO_BUCHE, K.x, K.y, K.w, K.h, x-lw/2, y-lh/2, lw, lh); }
+  else dessinBuche(c, x, y, lw, lh);
+}
+
 // La bûche immobile ? — une bûche, puis une loupe où les atomes vibrent
 function sceneBuche(a){
   let atoms = [], u = 10, L = {}, lens = {};
   const types = ['C','C','O','C','H','C','O','H','C'];
   return {
-    resize(w,h){ L = {x:w*.3, y:h*.55, w:Math.min(w*.44,h*1.15)}; L.h = L.w*.32;
+    resize(w,h){ L = {x:w*.3, y:h*.55, w:Math.min(w*.46,h*1.2)}; L.h = L.w/BUCHE_RATIO;
       lens = {x:w*.73, y:h*.47, r:Math.min(w*.21,h*.42)}; u = lens.r/7; atoms = [];
       for (let i=-3;i<=3;i++) for (let j=-3;j<=3;j++){ const x = lens.x+i*u*1.9+(j%2)*u*.95, y = lens.y+j*u*1.65;
         if (Math.hypot(x-lens.x,y-lens.y) < lens.r*.86) atoms.push({t:types[(i*7+j*3+40)%types.length], x, y, ph:rand(TAU)}); } },
     step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
-      dessinBuche(c, L.x, L.y, L.w, L.h);
+      photoBuche(c, L.x, L.y, L.w, L.h);
       if (STEP < 1) return;
       a.sinceStep = (a.sinceStep||0)+dt; const k = Math.min(1,a.sinceStep/1.2);
       const hx = L.x+L.w*.18, hy = L.y-L.h*.2;
@@ -831,6 +904,343 @@ function sceneBuche(a){
       for (const p of atoms){ const x = p.x+Math.sin(t*7+p.ph)*vib+gauss()*vib*.25, y = p.y+Math.cos(t*6.3+p.ph*1.3)*vib;
         c.globalCompositeOperation = 'lighter'; dot(c,glow(255,180,90),x,y,u*2.2,.25*k); c.globalCompositeOperation = 'source-over'; drawAtom(c,p.t,x,y,u*1.5,k); }
       c.restore(); c.globalAlpha = k; c.strokeStyle = 'rgba(255,207,154,.85)'; c.lineWidth = 3; c.beginPath(); c.arc(lens.x,lens.y,lens.r,0,TAU); c.stroke(); c.globalAlpha = 1;
+    } };
+}
+
+// Pourquoi l'oxygène rebondit ? — deux nuages d'électrons qui se repoussent ; assez rapide, l'oxygène passe et s'accroche
+function sceneRebond(a){
+  let u = 10, R = 50, K = 1, Cx = 0, Y = 0, o = null, flash = 0, lie = 0, vuStep = -1;
+  const RAP = 6, ph = [];
+  function lance(){ const rapide = STEP >= RAP; o = {x: -u*4, v: Math.sqrt(K*R)*(rapide ? 1.9 : .62), rapide}; lie = 0; }
+  function nuage(c, x, y, rr, al, t, sens){
+    c.globalCompositeOperation = 'lighter'; dot(c, glow(110,190,255), x, y, rr*2.6, al); c.globalCompositeOperation = 'source-over';
+    c.strokeStyle = '#cfeaff'; c.lineWidth = Math.max(2, u*.12); c.lineCap = 'round'; c.globalAlpha = Math.min(1, .45 + al);
+    for (let k=0;k<6;k++){ const an = t*.6*sens + k*TAU/6, px = x+Math.cos(an)*rr*.82, py = y+Math.sin(an)*rr*.82;
+      c.beginPath(); c.moveTo(px-u*.28, py); c.lineTo(px+u*.28, py); c.stroke(); }
+    c.globalAlpha = 1; c.lineCap = 'butt'; }
+  return {
+    resize(w,h){ u = Math.min(w,h)/15; R = u*2.9; Cx = w*.62; Y = h*.5; const vLent = w*.24; K = Math.pow(vLent/.62, 2)/R; lance(); },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
+      if (STEP !== vuStep){ const avant = vuStep; vuStep = STEP; if (avant >= 0 && (STEP >= RAP) !== o.rapide) lance(); }
+      if (lie > 0){ lie += dt; o.x = Cx - u*2.1; if (lie > 2.6) lance(); }
+      else { const d = Cx - o.x; if (d < 2*R) o.v -= K*(2*R-d)/R*dt; o.x += o.v*dt;
+        if (Cx - o.x < u*2.3){ lie = dt; flash = 1; o.v = 0; }
+        if (o.x < -u*6 && o.v < 0) lance(); }
+      const d = Cx - o.x, chev = lie > 0 ? 0 : Math.max(0, 2*R - d)/R;
+      if (lie > 0){ const k = Math.min(1, lie/.4);
+        c.globalCompositeOperation = 'lighter'; dot(c, glow(255,190,110), (Cx+o.x)/2, Y, R*4.2, .35*k); c.globalCompositeOperation = 'source-over';
+        nuage(c, (Cx+o.x)/2, Y, R*1.35, .25, t, 1); }
+      else { nuage(c, Cx, Y, R, .4 + .5*chev, t, 1); nuage(c, o.x, Y, R, .4 + .5*chev, t, -1);
+        if (chev > 0){ c.globalCompositeOperation = 'lighter'; dot(c, glow(190,230,255), Cx - d/2, Y, R*(1+chev), .6*chev); c.globalCompositeOperation = 'source-over'; } }
+      // photons virtuels : ils surgissent entre les nuages, le temps de repousser… et disparaissent
+      const prox = lie === 0 ? Math.max(0, Math.min(1, (2.8*R - d)/(1.4*R))) : 0;
+      if (STEP >= 2 && prox > 0 && Math.random() < dt*14*prox){
+        const yy = Y + gauss()*R*.45; ph.push({x0:o.x + u*1.3, x1:Cx - u*1.4, y:yy, l:0, m:rand(.3,.5), dir:Math.random()<.5?1:-1}); }
+      c.globalCompositeOperation = 'lighter';
+      for (let i=ph.length-1;i>=0;i--){ const p = ph[i]; p.l += dt; if (p.l > p.m){ ph.splice(i,1); continue; }
+        const k = p.l/p.m, al = Math.sin(k*Math.PI), x0 = Math.min(p.x0,p.x1), x1 = Math.max(p.x0,p.x1), L = x1 - x0;
+        c.strokeStyle = '#fff3c4'; c.lineWidth = Math.max(2, u*.09); c.globalAlpha = al; c.beginPath();
+        for (let s=0;s<=24;s++){ const q = s/24, x = x0 + L*q, y = p.y + Math.sin(q*Math.max(2, L/(u*.9))*Math.PI - p.l*40*p.dir)*u*.28*Math.sin(q*Math.PI); s ? c.lineTo(x,y) : c.moveTo(x,y); }
+        c.stroke(); dot(c, glow(255,230,150), (x0+x1)/2, p.y, u*1.6, al*.6); }
+      c.globalAlpha = 1;
+      // Pauli : au contact, les nuages ne peuvent pas s'interpénétrer
+      if (STEP >= 4 && lie === 0 && chev > .15){ const xm = (Cx + o.x)/2, k = Math.min(1, chev*1.4);
+        c.strokeStyle = 'rgba(200,160,255,1)'; c.globalAlpha = .8*k; c.lineWidth = Math.max(3, u*.16);
+        c.beginPath(); c.moveTo(xm, Y - R*.95); c.lineTo(xm, Y + R*.95); c.stroke(); dot(c, glow(190,140,255), xm, Y, R*1.6, .45*k); c.globalAlpha = 1; }
+      c.globalCompositeOperation = 'source-over';
+      // traînée de vitesse derrière l'oxygène
+      if (lie === 0 && Math.abs(o.v) > 1){ const dir = Math.sign(o.v), L = Math.min(R*2.2, Math.abs(o.v)*.22);
+        c.strokeStyle = 'rgba(255,150,150,.55)'; c.lineWidth = Math.max(2, u*.1);
+        for (const dy of [-u*.7, 0, u*.7]){ c.beginPath(); c.moveTo(o.x - dir*u*1.6, Y+dy); c.lineTo(o.x - dir*(u*1.6+L*(dy?0.7:1)), Y+dy); c.stroke(); } }
+      drawAtom(c, 'C', Cx, Y, u*2.6); drawAtom(c, 'O', o.x, Y, u*2.4);
+      if (flash > 0){ c.globalCompositeOperation = 'lighter'; dot(c, glow(255,210,130), (Cx+o.x)/2, Y, u*3 + u*16*(1-flash), flash); c.globalCompositeOperation = 'source-over'; flash = Math.max(0, flash - dt*1.4); }
+      const m = MINPX(), lx = Math.max(w*.1, Math.min(w*.9, o.x));
+      txt(c, 'carbone', Cx + (lie>0 ? u*1.2 : 0), Y + R*1.25 + m*.9, 1, '#d7dde8');
+      txt(c, lie > 0 ? 'accroché au carbone !' : (o.rapide ? 'oxygène rapide' : 'oxygène lent'), lie > 0 ? (Cx+o.x)/2 : lx, Y - R*1.25 - m*.6, 1, lie > 0 ? '#ffd27a' : '#ff9a9a');
+      txt(c, STEP >= 4 && STEP < RAP ? 'Pauli : pas deux électrons dans le même état' : (STEP >= 2 && STEP < RAP ? 'photons virtuels : la force électromagnétique' : '–  –  –   les nuages d\'électrons se repoussent'), w*.5, h*.94, 1, STEP >= 4 && STEP < RAP ? '#d6b8ff' : (STEP >= 2 && STEP < RAP ? '#ffe9a8' : '#9fd4ff'));
+    } };
+}
+
+/* ===== orbitales de l'hydrogène (vraies densités), reprises de l'atome du site ===== */
+const ORB = {
+  '1s':{ R:r=>Math.exp(-r),            Y:c=>1,         Y2max:1, rmax:9,  scale:1/3.3 },
+  '2s':{ R:r=>(2-r)*Math.exp(-r/2),    Y:c=>1,         Y2max:1, rmax:22, scale:1/10.5 },
+  '2p':{ R:r=>r*Math.exp(-r/2),        Y:c=>c,         Y2max:1, rmax:20, scale:1/9.5 },
+  '3d':{ R:r=>r*r*Math.exp(-r/3),      Y:c=>3*c*c-1,   Y2max:4, rmax:34, scale:1/16 }
+};
+// taille affichée : le nuage grandit avec le niveau d'énergie (agrandissement adouci pour rester lisible)
+const ORB_TAILLE = {'1s':.6, '2s':.8, '2p':.8, '3d':.92};
+const ORB_NOM = {'1s':['niveau 1','orbitale 1s'], '2s':['niveau 2','orbitale 2s'], '2p':['niveau 2','orbitale 2p'], '3d':['niveau 3','orbitale 3d']};
+for (const k in ORB){ const o = ORB[k], N = 1600; o.cdf = new Float32Array(N); let acc = 0;
+  for (let i=0;i<N;i++){ const r=(i+.5)/N*o.rmax, R=o.R(r); acc += r*r*R*R; o.cdf[i]=acc; }
+  for (let i=0;i<N;i++) o.cdf[i]/=acc; }
+function sampleOrbital(key, n){
+  const o = ORB[key], N = o.cdf.length, pos = new Float32Array(n*3), sign = new Int8Array(n);
+  for (let i=0;i<n;i++){ const u = Math.random(); let lo=0, hi=N-1;
+    while (lo<hi){ const m=(lo+hi)>>1; if (o.cdf[m]<u) lo=m+1; else hi=m; }
+    const r = (lo+Math.random())/N*o.rmax; let c, y; do { c = Math.random()*2-1; y = o.Y(c); } while (Math.random()*o.Y2max > y*y);
+    const ph = Math.random()*TAU, s = Math.sqrt(1-c*c);
+    pos[i*3] = r*s*Math.cos(ph)*o.scale; pos[i*3+1] = r*c*o.scale; pos[i*3+2] = r*s*Math.sin(ph)*o.scale;
+    sign[i] = (o.R(r)*o.Y(c)) >= 0 ? 1 : -1; }
+  return {pos, sign, n};
+}
+// point net pour les électrons : cœur plein, bord court (au lieu d'un halo qui bave)
+function pointe(r,g,b){ const s = 32, c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.25,`rgba(${r},${g},${b},1)`);
+  gr.addColorStop(.55,`rgba(${r},${g},${b},.55)`); gr.addColorStop(.8,`rgba(${r},${g},${b},.08)`); gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+  x.fillStyle = gr; x.fillRect(0,0,s,s); return c; }
+function sphereSpr(col){ const s = 64, c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+  const g = x.createRadialGradient(s*.36,s*.34,s*.04,s*.5,s*.5,s*.5); g.addColorStop(0,'#fff'); g.addColorStop(.35,col); g.addColorStop(1,'#140804');
+  x.fillStyle = g; x.beginPath(); x.arc(s/2,s/2,s/2-1,0,TAU); x.fill(); return c; }
+
+// Qu'est-ce qu'un atome ? — le noyau minuscule et le nuage d'électrons (nuage de probabilité), qui tourne lentement
+function sceneAtome(a){
+  const N = MOBILE ? 5000 : 14000; let pools = null, cur = '1s', morph = 1, R = 100, cx = 0, cy = 0, rotY = 0, choix = null, vuStep = -1, G = ORB_TAILLE['1s'];
+  const parStep = s => s >= 5 ? '3d' : s >= 4 ? '2p' : s >= 3 ? '2s' : '1s';
+  // boutons pour changer de niveau à la main, sans avancer dans la conférence
+  if (a.opts && a.opts.ui){ a.opts.ui.innerHTML = `<div class="x-label">Niveau d'énergie</div><div class="x-btns">${['1s','2s','2p','3d'].map(k => `<button type="button" data-orb="${k}">${ORB_NOM[k][0].replace('niveau ','')} · ${k}</button>`).join('')}</div>`;
+    a.opts.ui.querySelectorAll('button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); choix = b.dataset.orb; })); }
+  const P = new Float32Array(N*3), F = new Float32Array(N*3), T = new Float32Array(N*3), S = new Int8Array(N);
+  const sprC = pointe(92,232,255), sprV = pointe(162,107,255), sprP = sphereSpr('#ff7a3d'), sprN = sphereSpr('#8fb4ff');
+  const nuc = Array.from({length:12}, (_,i) => { const v = [gauss(),gauss(),gauss()], l = Math.hypot(...v)||1, r = Math.cbrt(Math.random())*.1; return {x:v[0]/l*r, y:v[1]/l*r, z:v[2]/l*r, p:i%2}; });
+  function cible(i,k){ const p = pools[k], j = (Math.random()*p.n)|0; T[i*3]=p.pos[j*3]; T[i*3+1]=p.pos[j*3+1]; T[i*3+2]=p.pos[j*3+2]; S[i]=p.sign[j]; }
+  return {
+    resize(w,h){ R = Math.min(w*.3, h*.42); cx = w*.36; cy = h*.5;
+      if (!pools){ pools = {}; for (const k in ORB) pools[k] = sampleOrbital(k,N*2); for (let i=0;i<N;i++) cible(i,'1s'); P.set(T); } },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
+      if (STEP !== vuStep){ vuStep = STEP; choix = null; }
+      const k = choix || parStep(STEP);
+      if (k !== cur){ cur = k; morph = 0; F.set(P); for (let i=0;i<N;i++) cible(i,k); }
+      G += (ORB_TAILLE[cur] - G)*Math.min(1, dt*2.2);
+      if (a.opts && a.opts.ui) a.opts.ui.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.orb === cur));
+      if (morph < 1){ morph = Math.min(1, morph+dt/1.6); const e = easeIO(morph); for (let i=0;i<N*3;i++) P[i] = F[i]+(T[i]-F[i])*e; }
+      else for (let n=0, m=Math.round(N*.012); n<m; n++){ const i = (Math.random()*N)|0; cible(i,cur); P[i*3]=T[i*3]; P[i*3+1]=T[i*3+1]; P[i*3+2]=T[i*3+2]; }
+      rotY += dt*.3; const cY = Math.cos(rotY), sY = Math.sin(rotY), cX = Math.cos(.38), sX = Math.sin(.38);
+      const proj = (x,y,z) => { const x1 = x*cY+z*sY, z1 = -x*sY+z*cY, y1 = y*cX-z1*sX, z2 = y*sX+z1*cX, s = 1/(1-z2*.22); return [cx+x1*R*s, cy-y1*R*s, s, z2]; };
+      c.globalCompositeOperation = 'lighter'; const sz = R*.011, RG = R*G;   // points nets et fins
+      for (let i=0;i<N;i++){ const [x,y,s] = proj(P[i*3]*G,P[i*3+1]*G,P[i*3+2]*G); dot(c, S[i]>0?sprC:sprV, x, y, sz*s, .95); }
+      dot(c, glow(255,140,60), cx, cy, R*.3*(1+.08*Math.sin(t*2.4)), .6);
+      c.globalCompositeOperation = 'source-over';
+      const nk = nuc.map(n => { const q = proj(n.x,n.y,n.z); return {q, p:n.p}; }).sort((A,B) => A.q[3]-B.q[3]);
+      for (const n of nk){ const r = R*.06*n.q[2]; c.globalAlpha = 1; c.drawImage(n.p?sprN:sprP, n.q[0]-r, n.q[1]-r, 2*r, 2*r); }
+      // légendes reliées par un trait fin
+      const lx = cx + R*1.0, m = MINPX();
+      c.globalAlpha = .6; c.strokeStyle = '#9fe8ff'; c.lineWidth = 2; c.beginPath(); c.moveTo(lx-m*.3, cy-R*.55); c.lineTo(cx+RG*.5, cy-RG*.32); c.stroke();
+      txt(c, 'nuage d\'électrons', lx, cy-R*.55, 1, '#9fe8ff', 'left');
+      c.globalAlpha = .6; c.strokeStyle = '#ffb27a'; c.beginPath(); c.moveTo(lx-m*.3, cy+R*.25); c.lineTo(cx+R*.12, cy+R*.04); c.stroke();
+      txt(c, 'noyau', lx, cy+R*.25, 1, '#ffb27a', 'left');
+      txt(c, '(énormément grossi)', lx, cy+R*.25+m*1.2, 1, '#ffb27a', 'left');
+    } };
+}
+
+// Le ressort tendu — la lumière écarte carbone et oxygène ; tendu, le ressort garde l'énergie ; relâché, elle ressort
+function sceneRessort(a){
+  let u = 10, cx = 0, cy = 0, L0 = 0, L1 = 0, x = 0, v = 0, ph = [], burst = [], vuStep = -1, eclair = 0;
+  return {
+    resize(w,h){ u = Math.min(w,h)/22; cx = w*.5; cy = h*.52; L0 = u*7; L1 = Math.min(w*.66, u*17); if (!x) x = STEP>=1 && STEP<3 ? L1 : L0; },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
+      if (STEP !== vuStep){ if (STEP === 3 && vuStep === 2){ eclair = 1; for (let i=0;i<60;i++){ const an = rand(TAU), sp = rand(.5,1.4)*u*9; burst.push({x:cx, y:cy, vx:Math.cos(an)*sp, vy:Math.sin(an)*sp, l:0, chaud:Math.random()<.5}); } }
+        if (STEP < 3 && vuStep === 3){ burst = []; } vuStep = STEP; }
+      if (STEP === 1){ x += (L1-x)*Math.min(1,dt*.9); v = 0;
+        if (Math.random() < dt*10) ph.push({x:rand(-.05,.4)*w, y:-u, l:0}); }
+      else if (STEP === 2){ x += (L1-x)*Math.min(1,dt*3); v = 0; }
+      else { v += (-(x-L0)*40 - v*2.2)*dt; x += v*dt; x = Math.max(u*4.6, x); }
+      // photons du soleil qui viennent tendre le ressort
+      c.globalCompositeOperation = 'lighter';
+      for (let i=ph.length-1;i>=0;i--){ const p = ph[i]; const dx = cx-p.x, dy = cy-p.y, d = Math.hypot(dx,dy); p.x += dx/d*u*14*dt; p.y += dy/d*u*14*dt;
+        if (d < u*1.5 || STEP !== 1){ ph.splice(i,1); continue; } dot(c, glow(255,215,110), p.x, p.y, u*.9, .9); }
+      c.globalCompositeOperation = 'source-over';
+      const xa = cx - x/2, xb = cx + x/2, ra = ATOMS.C.rf*u*3, rb = ATOMS.O.rf*u*3, tens = Math.max(0, Math.min(1, (x-L0)/(L1-L0)));
+      // le ressort : il rougeoie quand il est tendu (énergie gardée)
+      if (tens > .05){ c.globalCompositeOperation = 'lighter'; const pul = STEP===2 ? .75+.25*Math.sin(t*3) : 1;
+        for (let k=0;k<9;k++) dot(c, glow(255,150,60), xa+ra+(k+.5)/9*(xb-xa-ra-rb), cy, u*3.2, .22*tens*pul); c.globalCompositeOperation = 'source-over'; }
+      const n = 9, x0 = xa+ra*.9, x1 = xb-rb*.9, amp = u*1.1;
+      c.strokeStyle = tens > .05 ? `rgb(${210+45*tens|0},${205-60*tens|0},${200-110*tens|0})` : '#b9c4d4'; c.lineWidth = Math.max(3, u*.22); c.lineJoin = 'round';
+      c.globalAlpha = 1; c.beginPath(); c.moveTo(x0, cy);
+      for (let i=1;i<=n*2;i++){ const xx = x0 + (x1-x0)*i/(n*2), yy = cy + (i===n*2 ? 0 : (i%2 ? -amp : amp)); c.lineTo(xx, yy); } c.stroke();
+      drawAtom(c, 'C', xa, cy, u*3); drawAtom(c, 'O', xb, cy, u*3);
+      // la détente : chaleur et lumière
+      if (eclair > 0){ c.globalCompositeOperation = 'lighter'; dot(c, glow(255,220,140), cx, cy, u*4 + u*22*(1-eclair), eclair); c.globalCompositeOperation = 'source-over'; eclair = Math.max(0, eclair - dt*.9); }
+      c.globalCompositeOperation = 'lighter';
+      for (let i=burst.length-1;i>=0;i--){ const p = burst[i]; p.l += dt; if (p.l > 2.2){ burst.splice(i,1); continue; } p.x += p.vx*dt; p.y += p.vy*dt;
+        dot(c, p.chaud ? glow(255,110,40) : glow(255,230,150), p.x, p.y, u*.9, 1-p.l/2.2); }
+      c.globalCompositeOperation = 'source-over';
+      const m = MINPX();
+      txt(c, 'carbone', xa + u*.9, cy + u*2.6 + m*.6, 1, '#d7dde8', 'right'); txt(c, 'oxygène', xb - u*.9, cy + u*2.6 + m*.6, 1, '#ff9a9a', 'left');
+      if (STEP === 2) txt(c, 'énergie gardée', cx, cy - u*2.4 - m*.4, 1, '#ffb27a');
+      if (STEP >= 3 && x < L0*1.6) txt(c, 'chaleur et lumière !', cx, cy - u*2.4 - m*.4, 1, '#ffd27a');
+    } };
+}
+
+// Le bois ne brûle pas : ce sont ses gaz qui brûlent (la chaleur casse le bois en gaz, qui s'enflamment au contact de l'air)
+function scenePyrolyse(a){
+  let u = 10, B = {}, gaz = [], o2 = [], flashes = [], yF = 0, chaleur = 0;
+  const fuels = ['CH4','H2','CO','CH4'];
+  return {
+    resize(w,h){ u = Math.min(w,h)/34; B = {x:w*.6, w:Math.min(w*.76, h*.36*BUCHE_RATIO)}; B.h = B.w/BUCHE_RATIO; B.y = h - B.h*.55; B.top = B.y - B.h/2 + B.h*.012;
+      yF = Math.max(u*4, B.top - h*.3); },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
+      const x0 = B.x-B.w/2+u*2, x1 = B.x-B.w/2+B.w*BUCHE_CROP.coupe-u;
+      chaleur = lissage(chaleur, 1, dt, .5);
+      // la flamme : seulement quand les gaz rencontrent l'air (2e phrase)
+      if (STEP >= 2){ c.globalCompositeOperation = 'lighter';
+        for (let k=0;k<12;k++){ const xx = x0 + (k+.5)/12*(x1-x0), f = .7+.3*Math.sin(t*7+k*1.7)+.15*Math.sin(t*13+k);
+          dot(c, glow(255,140,50), xx, yF - u*2 + Math.sin(t*3+k)*u*.6, u*13*f, .28); dot(c, glow(120,170,255), xx, yF + u*2.2, u*4.5*f, .25); }
+        c.globalCompositeOperation = 'source-over'; }
+      photoBuche(c, B.x, B.y, B.w, B.h);
+      // la bûche chauffe par-dessous
+      c.globalCompositeOperation = 'lighter';
+      for (let k=0;k<10;k++) dot(c, glow(255,120,40), x0 + (k+.5)/10*(x1-x0), B.top + B.h*.08, u*7, .14*chaleur*(.8+.2*Math.sin(t*5+k)));
+      c.globalCompositeOperation = 'source-over';
+      // les gaz du bois sortent et montent
+      if (STEP >= 1 && Math.random() < dt*(STEP>=2 ? 6 : 4.5)) gaz.push({k:fuels[(Math.random()*4)|0], x:rand(x0,x1), y:B.top - u*.5, vx:rand(-8,8), vy:-rand(1.6,2.6)*u, ang:rand(TAU), va:rand(-1.5,1.5), l:0});
+      // l'oxygène de l'air rôde autour de la zone de flamme
+      while (o2.length < 9) o2.push({k:'O2', x:Math.random()<.5 ? w*.22 : w+u, y:yF + rand(-u*4,u*4), vx:0, vy:0, ang:rand(TAU), va:rand(-2,2), l:0});
+      for (const m of o2){ if (!m.vx) m.vx = (m.x < w*.5 ? 1 : -1)*rand(1,2)*u; m.x += m.vx*dt; m.y += Math.sin(t*2+m.ang)*u*.3*dt; m.ang += m.va*dt;
+        if (m.x < w*.2 || m.x > w+u*2) m.dead = true; drawMol(c, m, u*1.05); }
+      for (const m of gaz){ m.l += dt; m.x += m.vx*dt + Math.sin(t*2+m.ang)*u*.4*dt; m.y += m.vy*dt; m.ang += m.va*dt;
+        if (STEP >= 2 && !m.prod && m.y < yF + u*1.5){ m.prod = true; m.k = m.k==='CO' ? 'CO2' : (m.k==='H2' ? 'H2O' : (Math.random()<.5?'CO2':'H2O')); flashes.push({x:m.x, y:m.y, l:0});
+          let best = null, bd = 1e9; for (const q of o2){ const d = Math.hypot(q.x-m.x, q.y-m.y); if (d < bd){ bd = d; best = q; } } if (best) best.dead = true; }
+        if (m.y < -u*3) m.dead = true;
+        drawMol(c, m, u*1.05, m.prod ? Math.max(.2, 1 - (yF - m.y)/(yF+u*3)) : 1); }
+      gaz = gaz.filter(m => !m.dead); o2 = o2.filter(m => !m.dead);
+      c.globalCompositeOperation = 'lighter';
+      for (let i=flashes.length-1;i>=0;i--){ const f = flashes[i]; f.l += dt*2.2; if (f.l > 1){ flashes.splice(i,1); continue; } dot(c, glow(255,190,90), f.x, f.y, u*2 + u*7*f.l, (1-f.l)*.8); }
+      c.globalCompositeOperation = 'source-over';
+      const lx = w*.02;
+      if (STEP >= 1) txt(c, 'les gaz du bois', lx, (B.top + yF)/2 + u*2, 1, '#e6d7c4', 'left');
+      if (STEP >= 2) txt(c, 'la flamme', lx, yF - u*2, 1, '#ffb27a', 'left');
+    } };
+}
+
+// La chaleur qu'on sent de loin : la lumière infrarouge (elle traverse l'air sans le chauffer, la peau l'absorbe ; un écran l'arrête)
+function sceneInfrarouge(a){
+  let u = 10, ondes = [], air = [], E = 0, ecran = 0, F = {}, P = {}, X = 0, M = {};
+  const BORD = [[0,.563],[.1,.563],[.2,.58],[.3,.59],[.4,.617],[.5,.645],[.6,.657],[.7,.68],[.8,.71],[.9,.79],[1,.86]];
+  const bordMain = y => { const f = (y - M.y)/M.h; if (f < .02) return 1e9; for (let i=1;i<BORD.length;i++) if (f <= BORD[i][0]){ const [f0,x0] = BORD[i-1], [f1,x1] = BORD[i]; return M.x + M.w*(x0 + (x1-x0)*(f-f0)/(f1-f0)); } return 1e9; };
+  return {
+    resize(w,h){ u = Math.min(w,h)/30; F = {x:w*.13, y:h*.66}; X = w*.42;
+      { const s = Math.min(w/1672, h/941); M = {w:1672*s, h:941*s}; M.x = w - M.w; M.y = (h - M.h)/2; }
+      P = {x:M.x+M.w*.56, y:M.y+M.h*.02, w:M.w*.3, h:M.h*.96};
+      air = []; for (let i=0;i<16;i++){ const an = rand(TAU), sp = rand(.6,1.1)*u*2; air.push({k:Math.random()<.21?'O2':'N2', x:rand(.24,.52)*w, y:rand(.15,.9)*h, vx:Math.cos(an)*sp, vy:Math.sin(an)*sp, ang:rand(TAU), va:rand(-1,1)}); } },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
+      ecran = lissage(ecran, STEP >= 3 ? 1 : 0, dt, 3);
+      // le feu
+      c.globalCompositeOperation = 'lighter';
+      for (let k=0;k<7;k++){ const f = .8+.2*Math.sin(t*8+k*2); dot(c, glow(255,120,35), F.x + Math.sin(t*3+k)*u*1.1, F.y - k*u*2, u*(16-k*1.6)*f, .5); }
+      dot(c, glow(255,220,140), F.x, F.y, u*8, .8);
+      // les ondes infrarouges (invisibles en vrai : on les dessine rouge sombre)
+      if (Math.random() < dt*9){ const an = rand(-.35,.35); ondes.push({x:F.x+u*2, y:F.y - u*2 + rand(-u*2,u*2), vx:Math.cos(an)*w*.32, vy:Math.sin(an)*w*.32, ph:rand(TAU)}); }
+      c.globalCompositeOperation = 'source-over';
+      const xe = X - u*.6, yE = h*.12 + (1-ecran)*(-h);
+      for (let i=ondes.length-1;i>=0;i--){ const o = ondes[i]; o.x += o.vx*dt; o.y += o.vy*dt;
+        if (ecran > .9 && o.vx > 0 && o.x > xe && o.x < xe + u*2){ o.vx = -o.vx; o.ref = true; }
+        if (o.vx > 0 && o.x > bordMain(o.y) + u*.4){ E = Math.min(1, E + .035); ondes.splice(i,1); continue; }
+        if (o.x > w+u*5 || o.x < -u*5 || o.y < -u*5 || o.y > h+u*5){ ondes.splice(i,1); continue; }
+        const ang = Math.atan2(o.vy,o.vx), ca = Math.cos(ang), sa = Math.sin(ang); c.strokeStyle = o.ref ? 'rgba(255,120,90,.35)' : 'rgba(255,70,40,.7)'; c.lineWidth = Math.max(2.5, u*.14);
+        c.beginPath(); for (let s=-u*3; s<=u*3; s+=2){ const env = Math.exp(-(s*s)/(u*u*4)), yy = Math.sin(s*.45/u*2.2 - t*12 + o.ph)*u*.6*env; const px = o.x + s*ca - yy*sa, py = o.y + s*sa + yy*ca; s===-u*3 ? c.moveTo(px,py) : c.lineTo(px,py); } c.stroke(); }
+      // l'air : calme, il n'est presque pas chauffé
+      for (const m of air){ m.x += m.vx*dt; m.y += m.vy*dt; m.ang += m.va*dt; if (m.x < w*.22 || m.x > w*.54) m.vx = -m.vx; if (m.y < h*.08 || m.y > h*.95) m.vy = -m.vy; drawMol(c, m, u*.95, m.k==='N2'?.55:.9); }
+      // la main qui absorbe l'infrarouge et rougit
+      E = Math.max(0, E - dt*.08);
+      if (PHOTO_MAIN.complete && PHOTO_MAIN.naturalWidth){ c.globalAlpha = 1; c.drawImage(PHOTO_MAIN, M.x, M.y, M.w, M.h);
+        if (PHOTO_MAIN_ROUGE.complete && E > .01){ c.globalAlpha = Math.min(.85, E*.95); c.drawImage(PHOTO_MAIN_ROUGE, M.x, M.y, M.w, M.h); }
+        c.globalCompositeOperation = 'lighter'; dot(c, glow(255,60,30), M.x+M.w*.66, M.y+M.h*.45, M.h*.7, E*.3); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
+      // l'écran réfléchissant
+      if (ecran > .01){ const gg = c.createLinearGradient(xe,0,xe+u*1.4,0); gg.addColorStop(0,'#6f7b88'); gg.addColorStop(.5,'#eef3f8'); gg.addColorStop(1,'#7d8996');
+        c.fillStyle = gg; c.fillRect(xe, yE, u*1.4, h*.8); }
+      const m = MINPX();
+      txt(c, 'le feu', F.x, h*.93, 1, '#ffb27a');
+      txt(c, 'la main', M.x + M.w*.6, h*.9, 1, '#f0c4b0', 'right');
+      txt(c, 'infrarouge', w*.24, h*.06, 1, '#ff7a5a');
+      if (STEP >= 2) txt(c, 'l\'air reste presque froid', w*.36, h*.95, 1, '#9fb7e8');
+      if (ecran > .9) txt(c, 'écran', xe + u*.7, yE - m*.6, 1, '#e8eef5');
+    } };
+}
+
+// Teaser — manger, c'est prendre de l'ordre ; le désordre (l'entropie) gagne sans cesse, les repas le repoussent… jusqu'au bout
+// ENT garde le désordre et les atomes d'une diapo à l'autre : la diapo « Vers le désordre » (sans repas) prépare celle des repas
+const ENT = {D:0, R:null};
+function sceneEntropie(a){
+  let u = 10, P = [], D = 0, repas = 0, grains = [], cx = 0, cy = 0, label = 0, seule = null;
+  if (!ENT.R){ ENT.R = []; for (let k=0;k<78;k++) ENT.R.push([gauss(), gauss(), rand(TAU)]); }
+  const types = ['C','H','O','C','H','H','O','C'];
+  return {
+    resize(w,h){ u = Math.min(w,h)/24; cx = w*.5; cy = h*.44; P = [];
+      for (let i=0;i<13;i++) for (let j=0;j<6;j++) { const r = ENT.R[i*6+j]; P.push({gx:cx+(i-6)*u*2.1, gy:cy+(j-2.5)*u*2.1, dx:r[0]*u*5.5, dy:r[1]*u*3.5, t:types[(i*3+j*5)%types.length], ph:r[2]}); } },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
+      if (seule === null){ seule = !!(SLIDES[cur] && SLIDES[cur].entropieSeule); D = seule ? 0 : ENT.D; }
+      const fin = !seule && STEP >= 3;
+      if (seule){ D += (.9 - D)*dt*.035; ENT.D = D; }   // lentement vers le désordre, sans jamais finir : le temps d'expliquer
+      else D = Math.min(1, D + dt*(fin ? .16 : .07));
+      if (!fin && !seule){ repas -= dt; if (D > .45 && repas <= 0){ repas = 3; label = 1;
+          for (let k=0;k<40;k++) grains.push({x:-u*2, y:rand(.05,.35)*h, tx:cx+rand(-u*12,u*12), ty:cy+rand(-u*5,u*5), l:0, d:rand(.8,1.3)}); } }
+      for (let i=grains.length-1;i>=0;i--){ const g = grains[i]; g.l += dt/g.d; if (g.l >= 1){ grains.splice(i,1); D = Math.max(.05, D - .011); continue; }
+        const k = easeIO(g.l); c.globalCompositeOperation = 'lighter'; dot(c, glow(255,210,110), g.x+(g.tx-g.x)*k, g.y+(g.ty-g.y)*k - Math.sin(k*Math.PI)*u*4, u*1.1, 1); c.globalCompositeOperation = 'source-over'; }
+      const al = fin ? Math.max(.35, 1 - (D-.6)*1.6) : 1;
+      for (const p of P){ const j = u*(.06 + .25*D); drawAtom(c, p.t, p.gx + p.dx*D + Math.sin(t*6+p.ph)*j, p.gy + p.dy*D + Math.cos(t*5.3+p.ph)*j, u*1.5, al); }
+      // jauge du désordre
+      const x0 = w*.18, x1 = w*.82, y = h*.9, gr = c.createLinearGradient(x0,0,x1,0); gr.addColorStop(0,'#5fb6ff'); gr.addColorStop(1,'#ff5a3a');
+      c.globalAlpha = .25; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x0,y-8,x1-x0,16,8); c.fill();
+      c.globalAlpha = 1; c.fillStyle = gr; c.beginPath(); c.roundRect(x0,y-8,(x1-x0)*D,16,8); c.fill();
+      const m = MINPX(); txt(c, 'ordre', x0 - m*.4, y, 1, '#9fd4ff', 'right'); txt(c, 'désordre', x1 + m*.4, y, 1, '#ff9a7a', 'left');
+      if (label > 0){ txt(c, 'un repas : de l\'ordre en plus !', w*.5, h*.07, 1, `rgba(255,210,122,${Math.min(1,label*1.5)})`); label = Math.max(0, label - dt*.4); }
+    } };
+}
+
+// Intro — la sape : la muraille étayée, puis le feu dans les étais, le grondement, la poussière… et la muraille effondrée
+const PHOTO_SAPE = new Image(); PHOTO_SAPE.src = 'images/intro-sape-leger-2027.webp';
+const PHOTO_EFFONDRE = new Image(); PHOTO_EFFONDRE.src = 'images/intro-effondrement-leger-2027.webp';
+const SPR_POUSSIERE = (() => { const s = 128, c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+  const g = x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2); g.addColorStop(0,'rgba(150,128,104,.9)'); g.addColorStop(.5,'rgba(120,100,80,.5)'); g.addColorStop(1,'rgba(90,75,60,0)');
+  x.fillStyle = g; x.fillRect(0,0,s,s); return c; })();
+// grondement d'éboulement fabriqué par le navigateur (bruit grave), pas besoin de fichier son
+function grondement(){ if (muet) return; try{
+  const ac = grondement.ac || (grondement.ac = new (window.AudioContext||window.webkitAudioContext)()); if (ac.state === 'suspended') ac.resume();
+  const d = 3.2, n = ac.sampleRate*d, buf = ac.createBuffer(1, n, ac.sampleRate), da = buf.getChannelData(0); let last = 0;
+  for (let i=0;i<n;i++){ const wn = Math.random()*2-1; last = (last + .02*wn)/1.02; da[i] = last*3.5*Math.min(1, i/(ac.sampleRate*.08))*Math.pow(1-i/n, 1.6); }
+  const src = ac.createBufferSource(); src.buffer = buf; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180;
+  const g = ac.createGain(); g.gain.value = .9; src.connect(lp).connect(g).connect(ac.destination); src.start(); }catch(e){} }
+function sceneSape(a){
+  let R = {}, tt = -1, vuStep = -1, cailloux = [], braises = [], nuages = [], gronde = false;
+  const FA = () => (SLIDES[cur] && SLIDES[cur].feuA) || 2;
+  const P = (fx,fy) => [R.x + fx*R.w, R.y + fy*R.h];
+  return {
+    resize(w,h){ const s = Math.min(w/1672, h/941); R = {w:1672*s, h:941*s}; R.x = (w-R.w)/2; R.y = (h-R.h)/2; if (tt < 0 && STEP >= FA()) tt = 30; },
+    step(dt,t){ const c = a.ctx, w = a.w, h = a.h, u = R.h/40; c.clearRect(0,0,w,h);
+      if (STEP !== vuStep){ if (STEP >= FA() && vuStep >= 0 && vuStep < FA()){ tt = 0; gronde = false; cailloux = []; nuages = []; } if (STEP < FA()){ tt = -1; } vuStep = STEP; }
+      if (tt >= 0) tt += dt;
+      const feu = tt < 0 ? 0 : Math.min(1, tt/3.5), trem = tt > 4.4 && tt < 6.2 ? (tt-4.4)/1.8 : 0, mix = tt < 0 ? 0 : Math.max(0, Math.min(1, (tt-6.1)/1.1));
+      c.save(); if (trem > 0){ const k = u*.5*Math.sin(trem*Math.PI); c.translate(rand(-k,k), rand(-k,k)); }
+      if (PHOTO_SAPE.complete && mix < 1){ c.globalAlpha = 1; c.drawImage(PHOTO_SAPE, R.x, R.y, R.w, R.h); }
+      if (PHOTO_EFFONDRE.complete && mix > 0){ c.globalAlpha = mix; c.drawImage(PHOTO_EFFONDRE, R.x, R.y, R.w, R.h); c.globalAlpha = 1; }
+      // le feu dans les étais : il monte en puissance
+      if (feu > 0 && mix < 1){ c.globalCompositeOperation = 'lighter';
+        for (let k=0;k<12;k++){ const fx = .41 + k/11*.44, [x,y] = P(fx, .81), f = .75 + .25*Math.sin(t*9 + k*1.9), H = R.h*.32*feu*f;
+          for (let j=0;j<6;j++){ const q = j/5, sw = Math.sin(t*7 + k + j*1.3)*u*.6*q;
+            dot(c, glow(255, 150 - 90*q, 40), x + sw, y - H*q, u*(5 - 3*q)*(.6+feu*.8), (.85 - .5*q)*feu*(1-mix)); }
+          dot(c, glow(255,210,120), x, y, u*2.2*f, .7*feu*(1-mix)); }
+        dot(c, glow(255,110,30), P(.63,.66)[0], P(.63,.66)[1], R.w*.45, .4*feu*(1-mix));
+        c.globalCompositeOperation = 'source-over';
+        if (Math.random() < dt*30*feu) braises.push({x:P(rand(.4,.86),.8)[0], y:P(0,.8)[1], vx:rand(-10,10), vy:-rand(30,80), l:0}); }
+      // braises qui rougeoient encore après l'effondrement
+      if (mix > 0){ c.globalCompositeOperation = 'lighter';
+        for (let k=0;k<10;k++){ const [x,y] = P(.38 + k/9*.5, .78 + .04*Math.sin(k*2.3)); dot(c, glow(255,90,20), x, y, u*(2.5+1.5*Math.sin(t*3+k)), .5*mix); }
+        c.globalCompositeOperation = 'source-over';
+        if (Math.random() < dt*6*mix) braises.push({x:P(rand(.38,.88),.8)[0], y:P(0,.8)[1], vx:rand(-6,6), vy:-rand(20,50), l:0}); }
+      c.globalCompositeOperation = 'lighter';
+      for (let i=braises.length-1;i>=0;i--){ const b = braises[i]; b.l += dt; b.x += b.vx*dt; b.y += b.vy*dt; if (b.l > 1.6){ braises.splice(i,1); continue; } dot(c, glow(255,150,50), b.x, b.y, u*.7, 1-b.l/1.6); }
+      c.globalCompositeOperation = 'source-over';
+      // les pierres commencent à tomber
+      if (trem > 0 && Math.random() < dt*25) cailloux.push({x:P(rand(.55,.9),0)[0], y:P(0,rand(.05,.35))[1], vy:rand(0,60), r:rand(.3,.8)*u});
+      for (let i=cailloux.length-1;i>=0;i--){ const s = cailloux[i]; s.vy += 900*dt; s.y += s.vy*dt; if (s.y > P(0,.5)[1]){ cailloux.splice(i,1); continue; } c.fillStyle = '#6b5a48'; c.beginPath(); c.arc(s.x, s.y, s.r, 0, TAU); c.fill(); }
+      // le grondement et le nuage de poussière
+      if (tt > 5.2 && !gronde){ gronde = true; grondement();
+        for (let k=0;k<55;k++){ const [x,y] = P(rand(.3,.95), rand(.2,.75)); nuages.push({x, y, vx:rand(-40,40), vy:rand(-30,10), r:rand(4,8)*u, l:-rand(0,.6)}); } }
+      for (let i=nuages.length-1;i>=0;i--){ const n = nuages[i]; n.l += dt; if (n.l < 0) continue; if (n.l > 5){ nuages.splice(i,1); continue; }
+        n.x += n.vx*dt; n.y += n.vy*dt; n.vx *= .99; const r = n.r*(1 + n.l*.35), al = Math.min(1, n.l*2.5)*Math.max(0, 1 - Math.max(0, n.l-1.3)/3.7);
+        c.globalAlpha = al*.7; c.drawImage(SPR_POUSSIERE, n.x-r, n.y-r, 2*r, 2*r); }
+      c.globalAlpha = 1; c.restore();
     } };
 }
 
@@ -848,7 +1258,7 @@ function sceneKelvin(a){
           if (side){ x += Math.sin(t*9*p.f+p.ph)*u*.55 + gauss()*u*.12; y += Math.cos(t*8*p.f+p.ph*2)*u*.55 + gauss()*u*.12; }
           drawAtom(c,'C',x,y,u*1.7); }
         const col = side ? '#ffb27a' : '#9fd4ff', m = MINPX()*1.25;
-        txt(c, side ? '293 K : tumulte, tout s\'agite' : '0 K : tout est immobile', cx, cy+u*6.6, 1.25, col, 'center', true);
+        txt(c, side ? '293 kelvins : tumulte, tout s\'agite' : '0 kelvin : tout est immobile', cx, cy+u*6.6, 1.25, col, 'center', true);
         txt(c, side ? '20 °C : votre salon' : '−273 °C : le zéro absolu', cx, cy+u*6.6+m*1.25, 1.25, col, 'center', true); }
       const x0 = w*.12, x1 = w*.88, y = h*.92, g = c.createLinearGradient(x0,0,x1,0); g.addColorStop(0,'#5fb6ff'); g.addColorStop(1,'#ff6a2a');
       c.globalAlpha = .9; c.fillStyle = g; c.beginPath(); c.roundRect(x0,y-5,x1-x0,10,5); c.fill();
@@ -862,14 +1272,17 @@ function sceneAir(a){
   let u = 10, mols = [], hits = 0, flashes = [], B = {}, wood = [];
   return {
     resize(w,h){ u = Math.min(w,h)/30;
-      B = {x:w*.5, w:w*.94, h:h*.42}; B.y = h - B.h*.45; B.top = B.y - B.h/2;
-      wood = []; const pas = u*1.75;
-      for (let r=0;r<3;r++) for (let x = w*.04 + (r%2)*pas/2; x < w*.9; x += pas)
+      B = {x:w*.5, w:Math.min(w*.96, h*.5*BUCHE_RATIO)}; B.h = B.w/BUCHE_RATIO; B.y = h - B.h*.52; B.top = B.y - B.h/2 + B.h*.012;
+      wood = []; const pas = u*1.75, x0 = B.x-B.w/2+u*1.2, x1 = B.x-B.w/2+B.w*BUCHE_CROP.coupe-u*.8;
+      for (let r=0;r<3;r++) for (let x = x0 + (r%2)*pas/2; x < x1; x += pas)
         wood.push({x, y:B.top + u*1.1 + r*u*1.6, t: (Math.random()<.72 ? 'C' : (Math.random()<.6 ? 'O' : 'H')), ph:rand(TAU), e:0});
       mols = []; for (let i=0;i<28;i++){ const sp = rand(170,260)*u/30, an = rand(TAU);
         mols.push({k: Math.random()<.21 ? 'O2' : 'N2', x:rand(.04,.96)*w, y:rand(.05,.5)*h, vx:Math.cos(an)*sp, vy:Math.sin(an)*sp, ang:rand(TAU), va:rand(-3,3)}); } },
     step(dt,t){ const c = a.ctx, w = a.w, h = a.h; c.clearRect(0,0,w,h);
-      dessinBuche(c, B.x, B.y, B.w, B.h);
+      photoBuche(c, B.x, B.y, B.w, B.h);
+      // voile sombre sur le haut de l'écorce pour que les atomes se détachent bien
+      { const g = c.createLinearGradient(0,B.top,0,B.top+u*6); g.addColorStop(0,'rgba(0,0,0,.55)'); g.addColorStop(1,'rgba(0,0,0,0)');
+        c.fillStyle = g; c.fillRect(B.x-B.w/2, B.top, B.w*BUCHE_CROP.coupe, u*6); }
       // les atomes du bois : ils vibrent légèrement en permanence, un peu plus quand on les frappe
       for (const p of wood){ p.e = Math.max(0, p.e - dt*1.2); const amp = u*(.08 + .25*p.e);
         drawAtom(c, p.t, p.x+Math.sin(t*7+p.ph)*amp, p.y+Math.cos(t*6+p.ph*1.4)*amp, u*1.45); }
@@ -879,10 +1292,18 @@ function sceneAir(a){
         if (m.x<u){ m.x=u; m.vx=Math.abs(m.vx); } if (m.x>w-u){ m.x=w-u; m.vx=-Math.abs(m.vx); } if (m.y<u){ m.y=u; m.vy=Math.abs(m.vy); }
         if (m.y > surf-u*1.3){ m.y = surf-u*1.3; m.vy = -Math.abs(m.vy); hits++;
           let best = null, bd = 1e9; for (const p of wood){ if (p.y > B.top+u*1.5) continue; const d = Math.abs(p.x-m.x); if (d<bd){ bd = d; best = p; } }
-          if (best){ best.e = 1; flashes.push({x:best.x, y:best.y-u*.6, l:0}); } }
+          if (best && bd < u*3){ best.e = 1; // arc électrique : les nuages d'électrons de l'air et du bois se repoussent
+            const voisins = wood.filter(p => p.y <= B.top+u*1.5).sort((A,Bb) => Math.abs(A.x-m.x)-Math.abs(Bb.x-m.x)).slice(0,3);
+            const bolts = voisins.map(v => { let pts = [[m.x, m.y],[v.x, v.y]];
+              for (let it=0;it<4;it++){ const n = [pts[0]]; for (let i=1;i<pts.length;i++){ const a = pts[i-1], b = pts[i], d = Math.hypot(b[0]-a[0],b[1]-a[1]); n.push([(a[0]+b[0])/2+gauss()*d*.18,(a[1]+b[1])/2+gauss()*d*.18], b); } pts = n; } return pts; });
+            flashes.push({x:best.x, y:best.y-u*.6, mx:m.x, my:m.y, l:0, bolts}); } }
         drawMol(c, m, u*1.15, m.k==='N2' ? .6 : 1); }
       c.globalCompositeOperation = 'lighter';
-      for (let i=flashes.length-1;i>=0;i--){ const f = flashes[i]; f.l += dt*2.5; if (f.l>1){ flashes.splice(i,1); continue; } dot(c,glow(255,170,120),f.x,f.y,u*2.4*f.l+u*.8,(1-f.l)*.6); }
+      for (let i=flashes.length-1;i>=0;i--){ const f = flashes[i]; f.l += dt*1.8; if (f.l>1){ flashes.splice(i,1); continue; }
+        const a = (1-f.l)*(.55+.45*Math.random()); dot(c,glow(130,210,255),f.x,f.y,u*4,a*.8); if (f.mx) dot(c,glow(130,210,255),f.mx,f.my,u*3.5,a*.8);
+        if (f.bolts) for (const pts of f.bolts) for (const [lw,al,col] of [[u*.7,.3,'rgb(110,200,255)'],[Math.max(2.5,u*.18),1,'#ffffff']]){ c.globalAlpha = al*a; c.lineWidth = lw; c.strokeStyle = col; c.lineJoin = 'round';
+          c.beginPath(); pts.forEach((p,k) => k ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.stroke(); }
+        c.globalAlpha = 1; }
       c.globalCompositeOperation = 'source-over';
       txt(c, '● azote : 78 % de l\'air', w*.97, h*.07, 1, '#9fb7e8', 'right');
       txt(c, '● oxygène : 21 %', w*.97, h*.07+MINPX()*1.3, 1, '#ff8f8f', 'right');
@@ -895,10 +1316,10 @@ function sceneAir(a){
    ========================================================= */
 function fxFactory(a, o){
   let R = {x:0,y:0,s:1}, P = [];
-  const at = (nx,ny) => [R.x+nx*R.s, R.y+ny*R.s];
+  const at = (nx,ny) => [R.x+nx*R.sw, R.y+ny*R.s];
   const fx = o.fx;
   return {
-    resize(w,h){ const s = Math.min(w,h)*(o.scale||1); R = {s, x:(w-s)/2, y:(h-s)/2}; P = []; },
+    resize(w,h){ const ar = fx.ar||1, k = o.scale||1, sw = Math.min(w, h*ar)*k, sh = sw/ar; R = {s:sh, sw, x:(w-sw)/2, y:(h-sh)/2 + (o.dy||0)*h}; P = []; },
     step(dt,t){ const c = a.ctx, w = a.w, h = a.h, S = R.s; c.clearRect(0,0,w,h); c.globalCompositeOperation = 'lighter';
       if (fx.type==='flicker'){ const [x,y] = at(fx.x,fx.y), f = .8+.12*Math.sin(t*7)+.08*Math.sin(t*13.7);
         dot(c,glow(255,150,70),x,y,S*fx.r*f,.35); dot(c,glow(120,180,255),x,y+S*fx.r*.15,S*fx.r*.5*f,.25);
@@ -943,27 +1364,65 @@ function fxFactory(a, o){
    lignes : textes qui apparaissent un par un (→ / Espace)
    ========================================================= */
 const IMG = n => `images/${n}-leger-2027.webp`;
+// l'esprit des conférences : au début (diapo titre) et à la fin (diapo Merci)
+const ESPRIT = ['Libre de droits : la science m\'a été transmise librement, je la retransmets de même.',
+  'Ce que les savants m\'ont donné, je vous le donne.', 'Ce que vous donnerez à la sortie couvre mes frais : ce n\'est pas une rémunération.'];
 const SLIDES = [
-  { img:IMG('flamme-galaxie'), fx:{type:'flicker',x:.5,y:.47,r:.32}, cls:'titre-conf',
-    h1:'Le feu nucléaire', h2:'La physique du feu, de l\'atome aux étoiles' },
+  { img:IMG('flamme-galaxie'), fx:{type:'flicker',x:.5,y:.47,r:.32}, cls:'titre-conf', zoom:1.12, dy:-.13,
+    h1:'Le feu nucléaire', h2:'La physique du feu, de l\'atome aux étoiles',
+    signe:['Les conférences de Luc Bénart · 2027', ...ESPRIT] },
   { enLigne:true, html:'interactive', h1:'Une conférence interactive',
     liste:['Flashez ce code avec votre téléphone.','Vous pourrez voter, envoyer de la lumière, allumer… et éteindre le feu !','Pensez à couper la sonnerie.'] },
   { enLigne:true, html:'sans', h1:'Pas de smartphone ?',
-    liste:['Vous ne raterez rien : tout se passe sur le grand écran.','Aux moments de jeu, toute la salle participe en levant la main et en applaudissant.','Le téléphone est un bonus, jamais une obligation.'] },
+    liste:['Vous ne raterez rien : tout se passe sur le grand écran.','Au moment du jeu, vous pouvez participer avec les autres en levant la main ou en applaudissant.','Le téléphone est un bonus, jamais une obligation.'] },
+  // ===== INTRO : d'où vient le mot « sapeur-pompier » ? =====
+  { img:IMG('casque-pompier'), fx:{type:'motes',ar:16/9}, h1:'Sapeur-pompier ?',
+    lignes:['Tout le monde connaît ce métier…','… mais que veut dire « sapeur » ? Et « pompier » ?'] },
+  { img:IMG('intro-clairiere'), fx:{type:'motes',ar:16/9}, h1:'Au Moyen Âge, dans la forêt…',
+    lignes:['Pour prendre un château, tous les moyens étaient bons.','L\'un d\'eux : creuser un tunnel, loin, à l\'abri des regards.','Ces hommes sont des paysans, réquisitionnés par le seigneur.'] },
+  { img:IMG('intro-chateau'), fx:{type:'motes',ar:16/9}, h1:'Le château assiégé',
+    lignes:['Les douves : une étendue d\'eau qui protège la muraille.','Impossible d\'approcher sans être vu.'] },
+  { img:IMG('intro-tunnel'), fx:{type:'motes',ar:16/9}, h1:'Sous les douves',
+    lignes:['On creuse, et on étaie le tunnel avec du bois.','Sous les douves, l\'eau s\'infiltre…','Des outres en peau de vache aspirent l\'eau par des tuyaux de cuir.','Ceux qui pompent l\'eau : les « pompiers ».'] },
+  { scene:sceneSape, plein:true, feuA:4, h1:'La sape',
+    lignes:['Sous la muraille, on retire les pierres une à une…','… et on les remplace par des étais en bois.','On « sape » la muraille par la base : les « sapeurs ».','Puis on met le feu aux étais…',
+            'Le bois brûle, la muraille s\'effondre dans les douves… et fait un pont !','Sapeurs et pompiers : ils maîtrisaient déjà le feu.','Mais au fait… le feu, qu\'est-ce que c\'est ?'] },
+  { scene:sceneAtome, h1:'Qu\'est-ce qu\'un atome ?',
+    lignes:['Au centre, un noyau minuscule. Autour, un nuage d\'électrons.','Si l\'atome était un stade, le noyau serait une bille au centre.','Avec plus d\'énergie, le nuage grandit…','… et change de forme.','Encore plus d\'énergie : encore plus grand, encore plus complexe.'] },
   { scene:sceneBuche, h1:'La bûche immobile ?', lignes:['Rien n\'est immobile.','Et… est-elle chaude ?'] },
-  { scene:sceneThermoMercure, h1:'Le thermomètre du jardin',
+  { img:IMG('thermometre-mercure'), fx:{type:'motes',ar:16/9}, zoom:.8, dy:-.09, nofondu:true, h1:'Le thermomètre de mon jardin' },
+  { scene:sceneThermoMercure, h1:'Le thermomètre de mon jardin',
     lignes:['L\'air frappe le verre… qui agite le mercure.','Plus ça bouge, plus le mercure prend de place.','La chaleur n\'est pas un fluide : c\'est du mouvement.'] },
+  { img:IMG('thermometre-electronique'), fx:{type:'motes',ar:16/9}, zoom:.8, dy:-.09, nofondu:true, h1:'Le thermomètre électronique' },
   { scene:sceneThermoElec, h1:'Le thermomètre électronique',
     lignes:['Dans le capteur, le courant se faufile entre les atomes.','Plus les atomes s\'agitent, plus ils gênent le courant.','Même principe : le mouvement des atomes.'] },
   { scene:sceneKelvin, h1:'Qu\'est-ce que la température ?', lignes:['À 20 °C, la matière est déjà en pleine agitation.'] },
-  { scene:sceneAir, h1:'L\'air impatient', lignes:['Des milliards de chocs chaque seconde…','… et pourtant, rien ne brûle.'] },
+  { scene:sceneAir, h1:'L\'air impatient', lignes:['Des milliards de chocs chaque seconde…','… et pourtant, rien ne brûle.','Pourquoi rebondissent-ils ? L\'électromagnétisme… et Pauli.'] },
   { img:IMG('arbre-air'), fx:{type:'rain',x0:.2,x1:.8,yEnd:.62}, h1:'D\'où vient l\'arbre ?', carte:true,
     ligne0:'De l\'air ?  ·  Du sol ?', inter:'sondage', lignes:['Il vient de l\'air.','Du sol : seulement quelques sels minéraux.'] },
   { scene:sceneSoleil, inter:'photons', paires:14, h1:'La séparation', sub:'La lumière du soleil sépare le carbone de l\'oxygène' },
-  { img:IMG('cernes-soleil'), fx:{type:'pulse',x:.5,y:.47,r:.26}, h1:'Le soleil capturé', lignes:['Chaque bûche est une réserve de soleil.'] },
+  { scene:sceneRessort, h1:'Le ressort tendu',
+    lignes:['La lumière du soleil tend le ressort : carbone et oxygène s\'écartent.','Tant qu\'il reste tendu, il garde l\'énergie… des années, des siècles.','Le feu le relâche : l\'énergie ressort en chaleur et en lumière.'] },
+  { img:IMG('cernes-soleil'), fx:{type:'pulse',x:.5,y:.47,r:.26}, h1:'Le soleil capturé',
+    lignes:['Chaque bûche est une réserve de soleil.','Cette lumière naît de la fusion des atomes au cœur du Soleil.','Le feu de bois est un <b>feu nucléaire… à retardement</b>.'] },
+  // l'arnaque des « câlins aux arbres » : l'énergie est là, mais verrouillée
+  { img:IMG('calin-arbre'), h1:'« Se recharger » en serrant un arbre ?',
+    lignes:['Sur les réseaux : des séances payantes pour « absorber l\'énergie des arbres ».','L\'énergie est bien là : des milliers de kilowattheures dans un grand arbre.','Mais elle est verrouillée dans les molécules : il faut l\'oxygène et l\'étincelle.','En le serrant, c\'est vous qui lui donnez de l\'énergie : votre chaleur.'] },
   { img:IMG('allumette'), fx:{type:'sparks',x:.47,y:.48,r:.12,n:70}, h1:'L\'étincelle', son:'allumette', lignes:['Le coup de pouce de l\'allumette.'] },
-  { scene:sceneActivation, inter:'barriere', txt:1.4, h1:'La barrière', sub:'Assez rapide, l\'oxygène franchit la barrière : le feu démarre' },
-  { scene:sceneLumiere, txt:1.3, h1:'La rencontre… et la lumière', sub:'L\'électron retombe : la lumière du soleil ressort' },
+  { scene:scenePyrolyse, h1:'Le bois ne brûle pas !',
+    lignes:['La chaleur casse le bois : il libère des gaz.','Ce sont ces gaz qui brûlent, au contact de l\'air.'],
+    terrain:'Les fumées sont ces gaz : du combustible qui n\'a pas encore brûlé.' },
+  { scene:sceneRebond, h1:'Pourquoi l\'oxygène rebondit ?',
+    lignes:['Les nuages d\'électrons se repoussent : c\'est l\'électromagnétisme.','Entre eux, des photons « virtuels » : ils surgissent du vide… et disparaissent aussitôt.','Virtuels : on ne les voit jamais, seulement leur effet.','Et Pauli : deux électrons ne peuvent pas être dans le même état.','Vous ne devenez pas le fauteuil : merci l\'électromagnétisme… et Pauli !','Avec assez d\'énergie cinétique, l\'oxygène force le passage… et s\'accroche.'] },
+  { scene:sceneActivation, inter:'barriere', txt:1.4, h1:'La barrière', sub:'Avec assez d\'énergie cinétique, l\'oxygène franchit la barrière : le feu démarre' },
+  { scene:sceneLumiere, txt:1.3, h1:'La rencontre… et la lumière',
+    lignes:['L\'électron retombe : la lumière du soleil ressort.','L\'électron n\'a droit qu\'à certains étages : c\'est le monde quantique.','Plus le saut est grand, plus la lumière tire vers le bleu : E = hν.'] },
+  { equ:true, h1:'Lire l\'équation, sans calcul', lignes:['On retire h : il ne sert qu\'à calculer.','L\'énergie, c\'est la fréquence… et la fréquence, c\'est l\'énergie.'] },
+  { img:IMG('tenue-aluminisee'), fx:{type:'motes',ar:16/9}, h1:'La tenue d\'approche',
+    lignes:['Pourquoi brille-t-elle comme un miroir ?'] },
+  { scene:sceneInfrarouge, h1:'La chaleur qui voyage',
+    lignes:['La chaleur qu\'on sent de loin : une lumière invisible, l\'infrarouge.','Elle traverse l\'air presque sans le chauffer… et brûle la peau.','Un écran l\'arrête : tenue réfléchissante, rideau d\'eau.'],
+    terrain:'Brûlure par rayonnement : on peut se brûler sans toucher ni la flamme, ni l\'air chaud.' },
   { img:IMG('reaction-chaine'), fx:{type:'sparks',x:.5,y:.47,r:.25,n:90}, h1:'Exponentiel', lignes:['Chaque réaction prépare la suivante.'] },
   { scene:sceneCombustion, inter:'poudre', h1:'La réaction en chaîne', sub:'Testez le manque d\'air… et la poudre',
     terrain:'L\'eau calme le feu, l\'étouffement lui retire l\'oxygène, la poudre casse la chaîne.' },
@@ -974,11 +1433,19 @@ const SLIDES = [
     lignes:['Le carbone et l\'oxygène sont nés au cœur des étoiles.','L\'hydrogène du bois, lui, est né avec l\'Univers.'] },
   { img:IMG('cycle'), fx:{type:'orbit',x:.495,y:.47,rx:.224,ry:.205}, h1:'Rien ne disparaît',
     lignes:['Le Soleil les a séparés. <b>Vous les réunissez.</b>'] },
-  { img:IMG('corps-digestion'), fx:{type:'motes'}, h1:'Le feu intérieur', lignes:['Nous mangeons du soleil : le sucre des plantes.'] },
-  { img:IMG('mitochondries'), fx:{type:'motes'}, h1:'Dans chaque cellule', lignes:['le carbone retrouve l\'oxygène… doucement.'] },
-  { img:IMG('deux-feux'), fx:{type:'stream',x0:.37,x1:.66,y:.52}, h1:'Deux feux, une même chimie',
+  { img:IMG('corps-digestion'), fx:{type:'motes',ar:16/9}, h1:'Le feu intérieur', encadre:{apres:1, html:'<b>Envie d\'en savoir plus ?</b>Les mini-conférences sur la cuisine, sur <span>lucbenart.fr</span>'},
+    lignes:['Nous mangeons du soleil : le sucre des plantes.','Le carbone vient de nos aliments.','L\'oxygène vient de l\'air que nous respirons.','Ils se retrouvent… et cela fait de la chaleur : notre feu intérieur.'] },
+  { img:IMG('mitochondries'), fx:{type:'motes',ar:16/9}, h1:'Dans chaque cellule', lignes:['Dans nos cellules, de petites centrales : les mitochondries.','Là, le carbone retrouve l\'oxygène… doucement.','Un feu lent, sans flamme, qui nous garde au chaud et nous fait vivre.'] },
+  { img:IMG('deux-feux'), fx:{type:'stream',x0:.3,x1:.72,y:.41,ar:16/9}, h1:'Deux feux, une même chimie',
     lignes:['La bûche brûle vite. <b>Nous brûlons lentement, à 37 °C.</b>'] },
-  { img:IMG('flamme-galaxie'), fx:{type:'flicker',x:.5,y:.47,r:.32}, silence:true },
+  { img:IMG('flamme-galaxie'), fx:{type:'flicker',x:.5,y:.47,r:.32}, zoom:1.12, dy:-.1, cls:'conclusion',
+    h1:'Le feu ne détruit pas…', lignes:['… il recrée ce qui a été.'] },
+  { img:IMG('flamme-galaxie'), fx:{type:'flicker',x:.5,y:.47,r:.32}, silence:true, cls:'garde', h1:'L\'entropie',
+    lignes:['De l\'ordre vers le désordre : la nature ne va que dans ce sens.','C\'est la flèche du temps.'] },
+  { scene:sceneEntropie, entropieSeule:true, h1:'Livrés à eux-mêmes : vers le désordre' },
+  { scene:sceneEntropie, h1:'Et si manger, c\'était…',
+    lignes:['… prendre de l\'ordre à la nature ?','Cet ordre, c\'est de l\'« entropie négative » : il repousse le désordre.','Jusqu\'au jour où le désordre gagne… et c\'est la fin.','Pour en savoir plus : « L\'énergie, de quoi est-elle le nom ? »','Toutes mes conférences : lucbenart.fr, page Conférences'] },
+  { merci:true, inter:'fin' },
   { fin:true, inter:'fin' }
 ];
 
@@ -988,9 +1455,12 @@ const SLIDES = [
 const stage = $('#stage');
 SLIDES.forEach((S,i) => {
   const d = document.createElement('section'); d.className = 'slide' + (S.cls ? ' '+S.cls : '') + (S.silence ? ' silence' : ''); S.el = d;
-  if (S.img){ d.innerHTML = `<img class="bg" src="${S.img}" alt="" ${S.silence?'style="transform:scale(.6)"':''}><canvas class="fx"></canvas>`;
-    if (!S.silence) d.insertAdjacentHTML('beforeend', `<div class="cap ${S.cls||''}"><h1>${S.h1||''}</h1>${S.h2?`<h2>${S.h2}</h2>`:''}${S.lignes||S.ligne0?`<div class="lignes">${S.ligne0?`<div class="ligne" data-s="0">${S.ligne0}</div>`:''}${(S.lignes||[]).map((l,k)=>`<div class="ligne" data-s="${k+1}">${l}</div>`).join('')}</div>`:''}</div>`); }
-  if (S.scene){ d.innerHTML = `<header class="sc-head"><h1>${S.h1}</h1>${S.sub?`<p>${S.sub}</p>`:''}${S.lignes?`<div class="lignes">${S.lignes.map((l,k)=>`<p data-s="${k+1}">${l}</p>`).join('')}</div>`:''}</header><canvas class="scene"></canvas><div class="ctrl"></div>`; }
+  if (S.equ){ d.innerHTML = `<div class="equ-diapo"><h1>${S.h1||''}</h1><div class="equ"><span class="g gE">E</span><span class="g gEg">=</span><span class="g gH">h</span><span class="g gNu">ν</span><div class="equ-h">h = 6,626 × 10<sup>−34</sup><br>la constante de Planck</div></div><div class="lignes">${(S.lignes||[]).map((l,k)=>`<div class="ligne" data-s="${k+1}">${l}</div>`).join('')}</div></div>`; }
+  if (S.img){ d.innerHTML = `<img class="bg${S.zoom && !S.nofondu?' fondu':''}" src="${S.img}" alt="" ${S.silence?'style="transform:scale(.6)"':S.zoom?`style="transform:translateY(${(S.dy||0)*100}vh) scale(${S.zoom})"`:''}><canvas class="fx"></canvas>${S.fx && S.fx.ar ? '<div class="voile"></div>' : ''}`;
+    if (!S.silence || S.h1) d.insertAdjacentHTML('beforeend', `<div class="cap ${S.cls||''}${S.lignes && !S.signe && S.cls!=='conclusion' && S.cls!=='garde' ? ' remplace' : ''}"><h1>${S.h1||''}</h1>${S.h2?`<h2>${S.h2}</h2>`:''}${S.signe?S.signe.map((l,k)=>`<p class="signe s${k}">${l}</p>`).join(''):''}${S.lignes||S.ligne0?`<div class="lignes">${S.ligne0?`<div class="ligne" data-s="0">${S.ligne0}</div>`:''}${(S.lignes||[]).map((l,k)=>`<div class="ligne ${l.replace(/<[^>]+>/g,'').length<=34?'L1':l.length<=52?'L2':'L3'}" data-s="${k+1+(S.encadre && k+1>S.encadre.apres?1:0)}">${l}</div>`).join('')}</div>`:''}</div>`);
+    if (S.encadre) d.insertAdjacentHTML('beforeend', `<div class="encadre" data-s="${S.encadre.apres+1}">${S.encadre.html}</div>`); }
+  if (S.scene && S.plein){ d.innerHTML = `<canvas class="scene plein"></canvas><div class="ctrl" hidden></div><div class="cap cap-plein remplace"><h1>${S.h1||''}</h1>${S.lignes?`<div class="lignes">${S.lignes.map((l,k)=>`<div class="ligne ${l.length<=34?'L1':l.length<=52?'L2':'L3'}" data-s="${k+1}">${l}</div>`).join('')}</div>`:''}</div>`; }
+  else if (S.scene){ d.innerHTML = `<header class="sc-head"><h1>${S.h1}</h1>${S.sub?`<p>${S.sub}</p>`:''}${S.lignes?`<div class="lignes">${S.lignes.map((l,k)=>`<p data-s="${k+1}">${l}</p>`).join('')}</div>`:''}</header><canvas class="scene"></canvas><div class="ctrl"></div>`; }
   if (S.carte){ d.insertAdjacentHTML('beforeend', `<div class="carte" data-s="1"><small>Vers 1640</small><h3>Le saule de van Helmont</h3>
       <div class="row"><span>Le saule</span><b>2 → <span class="cpt" data-to="77" data-from="2">2</span> kg</b></div>
       <div class="row"><span>La terre (90 kg)</span><b class="moins">− <span class="cpt" data-to="60" data-from="0">0</span> g</b></div>
@@ -1002,15 +1472,19 @@ SLIDES.forEach((S,i) => {
       ${S.html==='interactive' ? `<div class="qrgrand">
 <svg class="qr" width="35mm" height="35mm" version="1.1" viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM9,1H10V2H9zM10,1H11V2H10zM11,1H12V2H11zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM19,1H20V2H19zM24,1H25V2H24zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM1,2H2V3H1zM7,2H8V3H7zM11,2H12V3H11zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM22,2H23V3H22zM27,2H28V3H27zM33,2H34V3H33zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM12,3H13V4H12zM14,3H15V4H14zM18,3H19V4H18zM19,3H20V4H19zM20,3H21V4H20zM21,3H22V4H21zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM25,3H26V4H25zM27,3H28V4H27zM29,3H30V4H29zM30,3H31V4H30zM31,3H32V4H31zM33,3H34V4H33zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM11,4H12V5H11zM15,4H16V5H15zM20,4H21V5H20zM24,4H25V5H24zM25,4H26V5H25zM27,4H28V5H27zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM33,4H34V5H33zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM11,5H12V6H11zM12,5H13V6H12zM14,5H15V6H14zM15,5H16V6H15zM19,5H20V6H19zM22,5H23V6H22zM24,5H25V6H24zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM11,6H12V7H11zM12,6H13V7H12zM13,6H14V7H13zM15,6H16V7H15zM17,6H18V7H17zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM22,6H23V7H22zM23,6H24V7H23zM27,6H28V7H27zM33,6H34V7H33zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM9,8H10V9H9zM13,8H14V9H13zM15,8H16V9H15zM16,8H17V9H16zM17,8H18V9H17zM18,8H19V9H18zM19,8H20V9H19zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM1,9H2V10H1zM5,9H6V10H5zM7,9H8V10H7zM8,9H9V10H8zM9,9H10V10H9zM10,9H11V10H10zM11,9H12V10H11zM12,9H13V10H12zM18,9H19V10H18zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM33,9H34V10H33zM3,10H4V11H3zM5,10H6V11H5zM8,10H9V11H8zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM21,10H22V11H21zM24,10H25V11H24zM26,10H27V11H26zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM10,11H11V12H10zM12,11H13V12H12zM16,11H17V12H16zM19,11H20V12H19zM22,11H23V12H22zM24,11H25V12H24zM26,11H27V12H26zM30,11H31V12H30zM32,11H33V12H32zM1,12H2V13H1zM2,12H3V13H2zM3,12H4V13H3zM8,12H9V13H8zM10,12H11V13H10zM13,12H14V13H13zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM19,12H20V13H19zM20,12H21V13H20zM22,12H23V13H22zM26,12H27V13H26zM32,12H33V13H32zM33,12H34V13H33zM2,13H3V14H2zM4,13H5V14H4zM7,13H8V14H7zM9,13H10V14H9zM10,13H11V14H10zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM19,13H20V14H19zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM25,13H26V14H25zM27,13H28V14H27zM28,13H29V14H28zM29,13H30V14H29zM30,13H31V14H30zM1,14H2V15H1zM2,14H3V15H2zM4,14H5V15H4zM5,14H6V15H5zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM14,14H15V15H14zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM24,14H25V15H24zM26,14H27V15H26zM28,14H29V15H28zM30,14H31V15H30zM31,14H32V15H31zM1,15H2V16H1zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM7,15H8V16H7zM9,15H10V16H9zM11,15H12V16H11zM12,15H13V16H12zM14,15H15V16H14zM17,15H18V16H17zM19,15H20V16H19zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM30,15H31V16H30zM31,15H32V16H31zM32,15H33V16H32zM2,16H3V17H2zM8,16H9V17H8zM10,16H11V17H10zM12,16H13V17H12zM13,16H14V17H13zM18,16H19V17H18zM19,16H20V17H19zM21,16H22V17H21zM22,16H23V17H22zM24,16H25V17H24zM26,16H27V17H26zM27,16H28V17H27zM1,17H2V18H1zM4,17H5V18H4zM5,17H6V18H5zM7,17H8V18H7zM14,17H15V18H14zM16,17H17V18H16zM18,17H19V18H18zM22,17H23V18H22zM23,17H24V18H23zM25,17H26V18H25zM27,17H28V18H27zM29,17H30V18H29zM32,17H33V18H32zM1,18H2V19H1zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM30,18H31V19H30zM31,18H32V19H31zM32,18H33V19H32zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM16,19H17V20H16zM17,19H18V20H17zM19,19H20V20H19zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM30,19H31V20H30zM4,20H5V21H4zM6,20H7V21H6zM8,20H9V21H8zM12,20H13V21H12zM15,20H16V21H15zM17,20H18V21H17zM20,20H21V21H20zM21,20H22V21H21zM22,20H23V21H22zM26,20H27V21H26zM27,20H28V21H27zM28,20H29V21H28zM32,20H33V21H32zM33,20H34V21H33zM1,21H2V22H1zM3,21H4V22H3zM4,21H5V22H4zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM10,21H11V22H10zM11,21H12V22H11zM14,21H15V22H14zM17,21H18V22H17zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM27,21H28V22H27zM29,21H30V22H29zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM1,22H2V23H1zM3,22H4V23H3zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM14,22H15V23H14zM18,22H19V23H18zM19,22H20V23H19zM23,22H24V23H23zM24,22H25V23H24zM26,22H27V23H26zM28,22H29V23H28zM30,22H31V23H30zM31,22H32V23H31zM32,22H33V23H32zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM19,23H20V24H19zM23,23H24V24H23zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM29,23H30V24H29zM32,23H33V24H32zM3,24H4V25H3zM5,24H6V25H5zM8,24H9V25H8zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM25,24H26V25H25zM33,24H34V25H33zM1,25H2V26H1zM2,25H3V26H2zM3,25H4V26H3zM5,25H6V26H5zM7,25H8V26H7zM8,25H9V26H8zM9,25H10V26H9zM10,25H11V26H10zM11,25H12V26H11zM12,25H13V26H12zM13,25H14V26H13zM15,25H16V26H15zM17,25H18V26H17zM18,25H19V26H18zM20,25H21V26H20zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM33,25H34V26H33zM9,26H10V27H9zM10,26H11V27H10zM12,26H13V27H12zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM23,26H24V27H23zM25,26H26V27H25zM29,26H30V27H29zM31,26H32V27H31zM1,27H2V28H1zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM9,27H10V28H9zM10,27H11V28H10zM13,27H14V28H13zM16,27H17V28H16zM18,27H19V28H18zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM30,27H31V28H30zM32,27H33V28H32zM1,28H2V29H1zM7,28H8V29H7zM12,28H13V29H12zM15,28H16V29H15zM16,28H17V29H16zM18,28H19V29H18zM19,28H20V29H19zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM29,28H30V29H29zM32,28H33V29H32zM1,29H2V30H1zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM11,29H12V30H11zM14,29H15V30H14zM15,29H16V30H15zM19,29H20V30H19zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM33,29H34V30H33zM1,30H2V31H1zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM10,30H11V31H10zM12,30H13V31H12zM13,30H14V31H13zM17,30H18V31H17zM23,30H24V31H23zM24,30H25V31H24zM25,30H26V31H25zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM1,31H2V32H1zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM7,31H8V32H7zM11,31H12V32H11zM12,31H13V32H12zM14,31H15V32H14zM15,31H16V32H15zM17,31H18V32H17zM19,31H20V32H19zM21,31H22V32H21zM22,31H23V32H22zM26,31H27V32H26zM27,31H28V32H27zM28,31H29V32H28zM29,31H30V32H29zM1,32H2V33H1zM7,32H8V33H7zM10,32H11V33H10zM11,32H12V33H11zM12,32H13V33H12zM13,32H14V33H13zM14,32H15V33H14zM18,32H19V33H18zM21,32H22V33H21zM22,32H23V33H22zM23,32H24V33H23zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM30,32H31V33H30zM1,33H2V34H1zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM9,33H10V34H9zM15,33H16V34H15zM16,33H17V34H16zM18,33H19V34H18zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM24,33H25V34H24zM25,33H26V34H25zM26,33H27V34H26zM27,33H28V34H27zM33,33H34V34H33z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>` : ''}
       <ul>${S.liste.map((l,k)=>`<li data-s="${k}">${l}</li>`).join('')}</ul></div></div>`; S.nSteps = S.liste.length-1; }
-  if ((S.inter && S.inter!=='fin') || S.cls==='titre-conf'){ d.insertAdjacentHTML('beforeend', `<div class="salle" hidden><div class="qrpetit">
+  if (S.inter && S.inter!=='fin'){ /* pas de petit code sur la diapo titre : il apparaît en grand juste après */ d.insertAdjacentHTML('beforeend', `<div class="salle" hidden><div class="qrpetit">
 <svg class="qr" width="35mm" height="35mm" version="1.1" viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM9,1H10V2H9zM10,1H11V2H10zM11,1H12V2H11zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM19,1H20V2H19zM24,1H25V2H24zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM1,2H2V3H1zM7,2H8V3H7zM11,2H12V3H11zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM22,2H23V3H22zM27,2H28V3H27zM33,2H34V3H33zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM12,3H13V4H12zM14,3H15V4H14zM18,3H19V4H18zM19,3H20V4H19zM20,3H21V4H20zM21,3H22V4H21zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM25,3H26V4H25zM27,3H28V4H27zM29,3H30V4H29zM30,3H31V4H30zM31,3H32V4H31zM33,3H34V4H33zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM11,4H12V5H11zM15,4H16V5H15zM20,4H21V5H20zM24,4H25V5H24zM25,4H26V5H25zM27,4H28V5H27zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM33,4H34V5H33zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM11,5H12V6H11zM12,5H13V6H12zM14,5H15V6H14zM15,5H16V6H15zM19,5H20V6H19zM22,5H23V6H22zM24,5H25V6H24zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM11,6H12V7H11zM12,6H13V7H12zM13,6H14V7H13zM15,6H16V7H15zM17,6H18V7H17zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM22,6H23V7H22zM23,6H24V7H23zM27,6H28V7H27zM33,6H34V7H33zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM9,8H10V9H9zM13,8H14V9H13zM15,8H16V9H15zM16,8H17V9H16zM17,8H18V9H17zM18,8H19V9H18zM19,8H20V9H19zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM1,9H2V10H1zM5,9H6V10H5zM7,9H8V10H7zM8,9H9V10H8zM9,9H10V10H9zM10,9H11V10H10zM11,9H12V10H11zM12,9H13V10H12zM18,9H19V10H18zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM33,9H34V10H33zM3,10H4V11H3zM5,10H6V11H5zM8,10H9V11H8zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM21,10H22V11H21zM24,10H25V11H24zM26,10H27V11H26zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM10,11H11V12H10zM12,11H13V12H12zM16,11H17V12H16zM19,11H20V12H19zM22,11H23V12H22zM24,11H25V12H24zM26,11H27V12H26zM30,11H31V12H30zM32,11H33V12H32zM1,12H2V13H1zM2,12H3V13H2zM3,12H4V13H3zM8,12H9V13H8zM10,12H11V13H10zM13,12H14V13H13zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM19,12H20V13H19zM20,12H21V13H20zM22,12H23V13H22zM26,12H27V13H26zM32,12H33V13H32zM33,12H34V13H33zM2,13H3V14H2zM4,13H5V14H4zM7,13H8V14H7zM9,13H10V14H9zM10,13H11V14H10zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM19,13H20V14H19zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM25,13H26V14H25zM27,13H28V14H27zM28,13H29V14H28zM29,13H30V14H29zM30,13H31V14H30zM1,14H2V15H1zM2,14H3V15H2zM4,14H5V15H4zM5,14H6V15H5zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM14,14H15V15H14zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM24,14H25V15H24zM26,14H27V15H26zM28,14H29V15H28zM30,14H31V15H30zM31,14H32V15H31zM1,15H2V16H1zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM7,15H8V16H7zM9,15H10V16H9zM11,15H12V16H11zM12,15H13V16H12zM14,15H15V16H14zM17,15H18V16H17zM19,15H20V16H19zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM30,15H31V16H30zM31,15H32V16H31zM32,15H33V16H32zM2,16H3V17H2zM8,16H9V17H8zM10,16H11V17H10zM12,16H13V17H12zM13,16H14V17H13zM18,16H19V17H18zM19,16H20V17H19zM21,16H22V17H21zM22,16H23V17H22zM24,16H25V17H24zM26,16H27V17H26zM27,16H28V17H27zM1,17H2V18H1zM4,17H5V18H4zM5,17H6V18H5zM7,17H8V18H7zM14,17H15V18H14zM16,17H17V18H16zM18,17H19V18H18zM22,17H23V18H22zM23,17H24V18H23zM25,17H26V18H25zM27,17H28V18H27zM29,17H30V18H29zM32,17H33V18H32zM1,18H2V19H1zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM30,18H31V19H30zM31,18H32V19H31zM32,18H33V19H32zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM16,19H17V20H16zM17,19H18V20H17zM19,19H20V20H19zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM30,19H31V20H30zM4,20H5V21H4zM6,20H7V21H6zM8,20H9V21H8zM12,20H13V21H12zM15,20H16V21H15zM17,20H18V21H17zM20,20H21V21H20zM21,20H22V21H21zM22,20H23V21H22zM26,20H27V21H26zM27,20H28V21H27zM28,20H29V21H28zM32,20H33V21H32zM33,20H34V21H33zM1,21H2V22H1zM3,21H4V22H3zM4,21H5V22H4zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM10,21H11V22H10zM11,21H12V22H11zM14,21H15V22H14zM17,21H18V22H17zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM27,21H28V22H27zM29,21H30V22H29zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM1,22H2V23H1zM3,22H4V23H3zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM14,22H15V23H14zM18,22H19V23H18zM19,22H20V23H19zM23,22H24V23H23zM24,22H25V23H24zM26,22H27V23H26zM28,22H29V23H28zM30,22H31V23H30zM31,22H32V23H31zM32,22H33V23H32zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM19,23H20V24H19zM23,23H24V24H23zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM29,23H30V24H29zM32,23H33V24H32zM3,24H4V25H3zM5,24H6V25H5zM8,24H9V25H8zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM25,24H26V25H25zM33,24H34V25H33zM1,25H2V26H1zM2,25H3V26H2zM3,25H4V26H3zM5,25H6V26H5zM7,25H8V26H7zM8,25H9V26H8zM9,25H10V26H9zM10,25H11V26H10zM11,25H12V26H11zM12,25H13V26H12zM13,25H14V26H13zM15,25H16V26H15zM17,25H18V26H17zM18,25H19V26H18zM20,25H21V26H20zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM33,25H34V26H33zM9,26H10V27H9zM10,26H11V27H10zM12,26H13V27H12zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM23,26H24V27H23zM25,26H26V27H25zM29,26H30V27H29zM31,26H32V27H31zM1,27H2V28H1zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM9,27H10V28H9zM10,27H11V28H10zM13,27H14V28H13zM16,27H17V28H16zM18,27H19V28H18zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM30,27H31V28H30zM32,27H33V28H32zM1,28H2V29H1zM7,28H8V29H7zM12,28H13V29H12zM15,28H16V29H15zM16,28H17V29H16zM18,28H19V29H18zM19,28H20V29H19zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM29,28H30V29H29zM32,28H33V29H32zM1,29H2V30H1zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM11,29H12V30H11zM14,29H15V30H14zM15,29H16V30H15zM19,29H20V30H19zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM33,29H34V30H33zM1,30H2V31H1zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM10,30H11V31H10zM12,30H13V31H12zM13,30H14V31H13zM17,30H18V31H17zM23,30H24V31H23zM24,30H25V31H24zM25,30H26V31H25zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM1,31H2V32H1zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM7,31H8V32H7zM11,31H12V32H11zM12,31H13V32H12zM14,31H15V32H14zM15,31H16V32H15zM17,31H18V32H17zM19,31H20V32H19zM21,31H22V32H21zM22,31H23V32H22zM26,31H27V32H26zM27,31H28V32H27zM28,31H29V32H28zM29,31H30V32H29zM1,32H2V33H1zM7,32H8V33H7zM10,32H11V33H10zM11,32H12V33H11zM12,32H13V33H12zM13,32H14V33H13zM14,32H15V33H14zM18,32H19V33H18zM21,32H22V33H21zM22,32H23V33H22zM23,32H24V33H23zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM30,32H31V33H30zM1,33H2V34H1zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM9,33H10V34H9zM15,33H16V34H15zM16,33H17V34H16zM18,33H19V34H18zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM24,33H25V34H24zM25,33H26V34H25zM26,33H27V34H26zM27,33H28V34H27zM33,33H34V34H33z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><div class="salle-txt"></div></div>`); }
-  if (S.fin){ d.innerHTML = `<div class="fin"><h1>Merci !</h1><p class="ligne" style="margin:0">Pour aller plus loin</p><div class="qrs">
+  if (S.merci){ d.innerHTML = `<div class="fin merci"><h1>Merci !</h1><div class="lignes">
+      <div class="applau" data-s="1">Applaudissez !</div><div class="applau" data-s="2">Applaudissez plus fort !</div>
+      <div data-s="3"><p class="ligne">Si vous avez des questions…</p><p class="ligne sur">… sur le feu et sur ce que l'on vient de voir.</p></div></div></div>`; }
+  if (S.fin){ d.innerHTML = `<div class="fin"><h1>Pour aller plus loin</h1><div class="qrs">
       <figure><div class="qrbox">
 <svg class="qr" width="33mm" height="33mm" version="1.1" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM14,2H15V3H14zM16,2H17V3H16zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM27,2H28V3H27zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM12,3H13V4H12zM18,3H19V4H18zM20,3H21V4H20zM22,3H23V4H22zM24,3H25V4H24zM30,3H31V4H30zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM16,4H17V5H16zM17,4H18V5H17zM19,4H20V5H19zM21,4H22V5H21zM24,4H25V5H24zM26,4H27V5H26zM27,4H28V5H27zM28,4H29V5H28zM30,4H31V5H30zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM13,5H14V6H13zM15,5H16V6H15zM18,5H19V6H18zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM28,5H29V6H28zM30,5H31V6H30zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM11,6H12V7H11zM13,6H14V7H13zM14,6H15V7H14zM19,6H20V7H19zM20,6H21V7H20zM24,6H25V7H24zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM30,6H31V7H30zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM13,7H14V8H13zM17,7H18V8H17zM18,7H19V8H18zM19,7H20V8H19zM20,7H21V8H20zM21,7H22V8H21zM24,7H25V8H24zM30,7H31V8H30zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM25,8H26V9H25zM26,8H27V9H26zM27,8H28V9H27zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM11,9H12V10H11zM12,9H13V10H12zM15,9H16V10H15zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM21,9H22V10H21zM22,9H23V10H22zM2,10H3V11H2zM5,10H6V11H5zM7,10H8V11H7zM8,10H9V11H8zM10,10H11V11H10zM13,10H14V11H13zM14,10H15V11H14zM16,10H17V11H16zM18,10H19V11H18zM21,10H22V11H21zM23,10H24V11H23zM25,10H26V11H25zM5,11H6V12H5zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM13,11H14V12H13zM14,11H15V12H14zM15,11H16V12H15zM17,11H18V12H17zM18,11H19V12H18zM19,11H20V12H19zM23,11H24V12H23zM24,11H25V12H24zM27,11H28V12H27zM30,11H31V12H30zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM10,12H11V13H10zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM19,12H20V13H19zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM2,13H3V14H2zM5,13H6V14H5zM7,13H8V14H7zM9,13H10V14H9zM12,13H13V14H12zM13,13H14V14H13zM15,13H16V14H15zM18,13H19V14H18zM22,13H23V14H22zM28,13H29V14H28zM29,13H30V14H29zM2,14H3V15H2zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM10,14H11V15H10zM11,14H12V15H11zM12,14H13V15H12zM14,14H15V15H14zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM23,14H24V15H23zM24,14H25V15H24zM27,14H28V15H27zM29,14H30V15H29zM30,14H31V15H30zM2,15H3V16H2zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM10,15H11V16H10zM11,15H12V16H11zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM4,16H5V17H4zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM11,16H12V17H11zM12,16H13V17H12zM15,16H16V17H15zM16,16H17V17H16zM19,16H20V17H19zM23,16H24V17H23zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM30,16H31V17H30zM3,17H4V18H3zM6,17H7V18H6zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM27,17H28V18H27zM29,17H30V18H29zM2,18H3V19H2zM5,18H6V19H5zM7,18H8V19H7zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM13,18H14V19H13zM15,18H16V19H15zM17,18H18V19H17zM19,18H20V19H19zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM29,18H30V19H29zM5,19H6V20H5zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM13,19H14V20H13zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM20,19H21V20H20zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM27,19H28V20H27zM30,19H31V20H30zM2,20H3V21H2zM4,20H5V21H4zM8,20H9V21H8zM13,20H14V21H13zM16,20H17V21H16zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM30,20H31V21H30zM4,21H5V22H4zM5,21H6V22H5zM9,21H10V22H9zM14,21H15V22H14zM16,21H17V22H16zM18,21H19V22H18zM19,21H20V22H19zM21,21H22V22H21zM22,21H23V22H22zM24,21H25V22H24zM29,21H30V22H29zM30,21H31V22H30zM2,22H3V23H2zM4,22H5V23H4zM6,22H7V23H6zM8,22H9V23H8zM12,22H13V23H12zM14,22H15V23H14zM21,22H22V23H21zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM28,22H29V23H28zM10,23H11V24H10zM12,23H13V24H12zM14,23H15V24H14zM16,23H17V24H16zM18,23H19V24H18zM19,23H20V24H19zM21,23H22V24H21zM22,23H23V24H22zM26,23H27V24H26zM28,23H29V24H28zM29,23H30V24H29zM30,23H31V24H30zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM7,24H8V25H7zM8,24H9V25H8zM11,24H12V25H11zM12,24H13V25H12zM14,24H15V25H14zM18,24H19V25H18zM22,24H23V25H22zM24,24H25V25H24zM26,24H27V25H26zM29,24H30V25H29zM2,25H3V26H2zM8,25H9V26H8zM10,25H11V26H10zM12,25H13V26H12zM13,25H14V26H13zM16,25H17V26H16zM17,25H18V26H17zM18,25H19V26H18zM20,25H21V26H20zM21,25H22V26H21zM22,25H23V26H22zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM2,26H3V27H2zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM8,26H9V27H8zM12,26H13V27H12zM13,26H14V27H13zM18,26H19V27H18zM19,26H20V27H19zM22,26H23V27H22zM23,26H24V27H23zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM30,26H31V27H30zM2,27H3V28H2zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM8,27H9V28H8zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM15,27H16V28H15zM24,27H25V28H24zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM29,27H30V28H29zM2,28H3V29H2zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM8,28H9V29H8zM14,28H15V29H14zM15,28H16V29H15zM21,28H22V29H21zM23,28H24V29H23zM26,28H27V29H26zM27,28H28V29H27zM28,28H29V29H28zM30,28H31V29H30zM2,29H3V30H2zM8,29H9V30H8zM12,29H13V30H12zM15,29H16V30H15zM19,29H20V30H19zM22,29H23V30H22zM23,29H24V30H23zM25,29H26V30H25zM29,29H30V30H29zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM10,30H11V31H10zM12,30H13V31H12zM13,30H14V31H13zM19,30H20V31H19zM22,30H23V31H22zM24,30H25V31H24zM25,30H26V31H25zM27,30H28V31H27zM29,30H30V31H29z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><figcaption>Les mini-conférences<small>lucbenart.fr/conferences</small></figcaption></figure>
       <figure><div class="qrbox">
 <svg class="qr" width="29mm" height="29mm" version="1.1" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM13,2H14V3H13zM14,2H15V3H14zM16,2H17V3H16zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM23,2H24V3H23zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM11,3H12V4H11zM12,3H13V4H12zM13,3H14V4H13zM14,3H15V4H14zM15,3H16V4H15zM16,3H17V4H16zM20,3H21V4H20zM26,3H27V4H26zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM13,4H14V5H13zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM26,4H27V5H26zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM13,5H14V6H13zM15,5H16V6H15zM17,5H18V6H17zM18,5H19V6H18zM20,5H21V6H20zM22,5H23V6H22zM23,5H24V6H23zM24,5H25V6H24zM26,5H27V6H26zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM11,6H12V7H11zM16,6H17V7H16zM20,6H21V7H20zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM26,6H27V7H26zM2,7H3V8H2zM8,7H9V8H8zM12,7H13V8H12zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM18,7H19V8H18zM20,7H21V8H20zM26,7H27V8H26zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM21,8H22V9H21zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM25,8H26V9H25zM26,8H27V9H26zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM17,9H18V10H17zM2,10H3V11H2zM8,10H9V11H8zM10,10H11V11H10zM12,10H13V11H12zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM13,11H14V12H13zM14,11H15V12H14zM16,11H17V12H16zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM25,11H26V12H25zM2,12H3V13H2zM4,12H5V13H4zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM13,12H14V13H13zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM19,12H20V13H19zM20,12H21V13H20zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM25,12H26V13H25zM26,12H27V13H26zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM12,13H13V14H12zM13,13H14V14H13zM16,13H17V14H16zM19,13H20V14H19zM21,13H22V14H21zM23,13H24V14H23zM26,13H27V14H26zM2,14H3V15H2zM4,14H5V15H4zM6,14H7V15H6zM8,14H9V15H8zM10,14H11V15H10zM11,14H12V15H11zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM20,14H21V15H20zM26,14H27V15H26zM2,15H3V16H2zM3,15H4V16H3zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM21,15H22V16H21zM25,15H26V16H25zM2,16H3V17H2zM4,16H5V17H4zM6,16H7V17H6zM8,16H9V17H8zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM22,16H23V17H22zM23,16H24V17H23zM25,16H26V17H25zM26,16H27V17H26zM2,17H3V18H2zM4,17H5V18H4zM5,17H6V18H5zM7,17H8V18H7zM12,17H13V18H12zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM17,17H18V18H17zM19,17H20V18H19zM21,17H22V18H21zM23,17H24V18H23zM24,17H25V18H24zM26,17H27V18H26zM2,18H3V19H2zM4,18H5V19H4zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM10,18H11V19H10zM14,18H15V19H14zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM20,18H21V19H20zM21,18H22V19H21zM22,18H23V19H22zM24,18H25V19H24zM10,19H11V20H10zM18,19H19V20H18zM22,19H23V20H22zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM11,20H12V21H11zM14,20H15V21H14zM15,20H16V21H15zM16,20H17V21H16zM18,20H19V21H18zM20,20H21V21H20zM22,20H23V21H22zM26,20H27V21H26zM2,21H3V22H2zM8,21H9V22H8zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM22,21H23V22H22zM26,21H27V22H26zM2,22H3V23H2zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM11,22H12V23H11zM12,22H13V23H12zM13,22H14V23H13zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM2,23H3V24H2zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM8,23H9V24H8zM11,23H12V24H11zM14,23H15V24H14zM15,23H16V24H15zM17,23H18V24H17zM18,23H19V24H18zM20,23H21V24H20zM25,23H26V24H25zM26,23H27V24H26zM2,24H3V25H2zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM12,24H13V25H12zM15,24H16V25H15zM16,24H17V25H16zM17,24H18V25H17zM23,24H24V25H23zM24,24H25V25H24zM26,24H27V25H26zM2,25H3V26H2zM8,25H9V26H8zM11,25H12V26H11zM12,25H13V26H12zM14,25H15V26H14zM15,25H16V26H15zM18,25H19V26H18zM19,25H20V26H19zM21,25H22V26H21zM22,25H23V26H22zM26,25H27V26H26zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM10,26H11V27H10zM11,26H12V27H11zM13,26H14V27H13zM14,26H15V27H14zM15,26H16V27H15zM18,26H19V27H18zM19,26H20V27H19zM23,26H24V27H23zM26,26H27V27H26z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><figcaption>AFIS<small>Association française pour l'information scientifique</small></figcaption></figure>
-      </div><p class="ligne" style="margin:0">Luc Bénart — membre de l'AFIS</p></div>`; }
-  if (!S.html) S.nSteps = (S.lignes||[]).length + (S.terrain?1:0);
+      </div><p class="ligne" style="margin:0">Luc Bénart — membre de l'AFIS</p><div class="esprit">${ESPRIT.map(l => `<p>${l}</p>`).join('')}</div></div>`; }
+  if (!S.html) S.nSteps = (S.lignes||[]).length + (S.terrain?1:0) + (S.encadre?1:0);
+  if (S.merci) S.nSteps = 3;
   stage.appendChild(d);
 });
 
@@ -1019,9 +1493,17 @@ SLIDES.forEach((S,i) => {
    ========================================================= */
 let cur = -1, anim = null, sceneAC = null;
 const sAll = $('#sAllumette'), sFeu = $('#sFeu'); let muet = false, feuVol = 0, feuCible = 0;
-function showSteps(){ const S = SLIDES[cur];
+/* numérotation : chaque apparition (image, phrase, encadré) a son propre numéro, comme sur le papier du conférencier */
+function bases(){ let n = 0; return SLIDES.map(S => { const b = n; n += 1 + (S.nSteps||0); return b; }); }
+function totalPas(){ return SLIDES.reduce((n,S) => n + 1 + (S.nSteps||0), 0); }
+function majNum(){ if (cur < 0) return; $('#num').textContent = `${bases()[cur] + STEP + 1} / ${totalPas()}`; }
+function allerPas(n){ const B = bases(); n = Math.max(1, Math.min(totalPas(), n)) - 1; let i = 0; while (i+1 < SLIDES.length && B[i+1] <= n) i++;
+  go(i, 'debut'); STEP = Math.min(SLIDES[i].nSteps||0, n - B[i]); showSteps(); }
+function showSteps(){ const S = SLIDES[cur]; majNum();
+  { const cp = S.el.querySelector('.cap.remplace'); if (cp) cp.classList.toggle('etape', STEP >= 1); }
   $$('[data-s]', S.el).forEach(e => { const n = +e.dataset.s, seule = e.closest('.lignes');
     if (e.tagName==='LI'){ e.classList.toggle('vu', n <= STEP); return; }
+    if (e.classList.contains('encadre')){ e.classList.toggle('vu', n <= STEP && STEP < n + 2); return; } // l'encadré ne reste que 2 numéros
     // dans une ligne de texte, seule la dernière phrase reste affichée (grandes lettres, place limitée)
     const der = seule ? Math.max(...$$('[data-s]', seule).map(x => +x.dataset.s).filter(x => x <= STEP), 0) : 0;
     e.classList.toggle('vu', seule ? n === der : n <= STEP); });
@@ -1045,9 +1527,9 @@ function go(i, fromStart){
     if (S.scene){ TXT = S.txt || 1.75; sceneAC = new AbortController(); anim = makeAnim(fresh, S.scene, {ui:ctrl, signal:sceneAC.signal, paires:S.paires});
       if (EN_LIGNE && S.inter==='barriere') anim.collectif = true;
       S.el.classList.toggle('avec-ctrl', ctrl.children.length>0); anim.resize(); }
-    else if (S.fx) anim = makeAnim(fresh, fxFactory, {fx:S.fx, scale:S.silence?.6:1}); }
+    else if (S.fx) anim = makeAnim(fresh, fxFactory, {fx:S.fx, scale:S.silence?.6:(S.zoom||1), dy:S.dy||0}); }
   showSteps(); sons(prev, i); entrerInter(S);
-  $('#prog').style.width = ((i+1)/SLIDES.length*100)+'%'; $('#num').textContent = `${i+1} / ${SLIDES.length}`;
+  $('#prog').style.width = ((i+1)/SLIDES.length*100)+'%'; majNum();
 }
 function next(){ const S = SLIDES[cur]; if (STEP < S.nSteps){ STEP++; showSteps(); } else go(cur+1); }
 function prev(){ if (STEP > 0){ STEP--; showSteps(); } else go(cur-1, 'end'); }
@@ -1113,16 +1595,49 @@ relaisTest().then(ok => { EN_LIGNE = ok; if (!ok) return; relaisEcoute(); $('#re
 
 
 /* --- sons : l'allumette à « L'étincelle », puis le crépitement en fond jusqu'au silence --- */
-const iEtincelle = SLIDES.findIndex(s => s.son==='allumette'), iSilence = SLIDES.findIndex(s => s.silence);
+/* le crépitement : de « L'étincelle » à « L'équilibre rompu » ; sur la réaction en chaîne il suit la flamme
+   (il se tait quand elle s'éteint, « Rallumer » le fait revenir plus fort) ; plus rien à partir de « Forgé dans les étoiles » */
+const iEtincelle = SLIDES.findIndex(s => s.son==='allumette'), iChaine = SLIDES.findIndex(s => s.inter==='poudre'),
+      iEtoiles = SLIDES.findIndex(s => s.h1==='Forgé dans les étoiles');
+let feuRelance = 0, vuRelances = 0;
 function sons(prev, i){
   if (i===iEtincelle && prev < i){ try{ sAll.currentTime = 0; sAll.volume = muet?0:.8; sAll.play(); }catch(e){} }
   if (i < iEtincelle){ sAll.pause(); feuCible = 0; }
-  else if (i < iSilence) feuCible = .22;
-  else if (i === iSilence) feuCible = .1;
+  else if (i < iEtoiles) feuCible = .22;
   else feuCible = 0;
-  if (feuCible>0 && sFeu.paused){ try{ sFeu.volume = 0; sFeu.play(); }catch(e){} }
+  if (i===iChaine && anim && anim.ext && anim.ext.relances) vuRelances = anim.ext.relances();
+  feuJouer();
 }
-extraLoops.add(dt => { const c = muet ? 0 : feuCible; feuVol += (c-feuVol)*Math.min(1,dt*.8);
+function feuJouer(){ if (feuCible>0 && sFeu.paused){ try{ sFeu.volume = 0; sFeu.play(); }catch(e){} } }
+/* --- l'équation qui se simplifie : h s'efface, puis E et ν échangent leur place (avec un arc) --- */
+const EQ = {s:-1, t:0, from:null, to:null, cur:null, arc:false, oh:1};
+function equPlace(el, s){ const g = k => el.querySelector('.'+k), W = k => g(k).offsetWidth, sp = parseFloat(getComputedStyle(el).fontSize)*.22;
+  const seq = s === 0 ? ['gE','gEg','gH','gNu'] : s === 1 ? ['gE','gEg','gNu'] : ['gNu','gEg','gE'];
+  const ecart = k => s === 0 && k === 'gH' ? sp*.15 : sp;   // h et ν restent collés : « hν »
+  let tot = 0; seq.forEach((k,i) => { tot += W(k) + (i < seq.length-1 ? ecart(k) : 0); });
+  let x = (el.offsetWidth - tot)/2; const pos = {}; seq.forEach(k => { pos[k] = x; x += W(k) + ecart(k); }); return pos; }
+extraLoops.add(dt => {
+  const S = SLIDES[cur]; if (!S || !S.equ){ EQ.s = -1; EQ.cur = null; return; }
+  const el = S.el.querySelector('.equ'); if (!el || !el.offsetWidth) return;
+  const s = Math.min(2, STEP);
+  if (s !== EQ.s){ const to = equPlace(el, s); EQ.arc = EQ.s >= 0 && ((EQ.s === 2) !== (s === 2)); EQ.from = EQ.cur || to; EQ.to = to; EQ.t = 0; EQ.s = s; if (!EQ.cur) EQ.oh = s === 0 ? 1 : 0; }
+  EQ.t += dt; const e = easeIO(Math.min(1, EQ.t/1.3)), fs = parseFloat(getComputedStyle(el).fontSize), nc = {};
+  for (const k of ['gE','gEg','gH','gNu']){ const a = EQ.from[k] ?? EQ.to[k], b = EQ.to[k] ?? a; const x = a + (b - a)*e; nc[k] = x;
+    const y = EQ.arc ? (k === 'gE' ? -1 : k === 'gNu' ? 1 : 0)*Math.sin(Math.PI*e)*fs*.45 : 0;
+    el.querySelector('.'+k).style.transform = `translate(${x}px,${y}px)`; }
+  EQ.cur = nc;
+  EQ.oh += ((s === 0 ? 1 : 0) - EQ.oh)*Math.min(1, dt*2.5);
+  const gh = el.querySelector('.gH'), lg = el.querySelector('.equ-h'); gh.style.opacity = EQ.oh; lg.style.opacity = EQ.oh;
+  lg.style.left = (nc.gH + gh.offsetWidth/2) + 'px';
+  S.el.querySelectorAll('.equ-diapo .ligne').forEach(l => l.classList.toggle('cache', +l.dataset.s < STEP));
+});
+extraLoops.add(dt => {
+  if (SLIDES[cur] && SLIDES[cur].scene===sceneSape){ const fa = SLIDES[cur].feuA||2; feuCible = STEP===fa ? .32 : (STEP>fa ? .08 : 0); feuJouer(); }
+  if (cur===iChaine && anim && anim.ext && anim.ext.intensite){
+    const r = anim.ext.relances(); if (r > vuRelances){ vuRelances = r; feuRelance = 1; }
+    feuRelance = Math.max(0, feuRelance - dt*.25);
+    feuCible = Math.min(.6, .3*anim.ext.intensite() + .35*feuRelance); feuJouer(); }
+  const c = muet ? 0 : feuCible; feuVol += (c-feuVol)*Math.min(1,dt*(c>feuVol ? 2.2 : .8));
   // pendant le son de l'allumette, le fond reste discret
   const ducking = !sAll.paused && !sAll.ended ? .35 : 1;
   sFeu.volume = Math.max(0,Math.min(1,feuVol*ducking)); if (feuVol<.003 && feuCible===0 && !sFeu.paused) sFeu.pause();
@@ -1149,10 +1664,23 @@ extraLoops.add(dt => {
   mus.forEach(m => m.volume = Math.max(0, Math.min(1, musVol*m._g)));
   if (musCible===0 && musVol<=0) mus.forEach(m => { if (!m.paused) m.pause(); }); });
 $('#depart').addEventListener('click', e => { e.stopPropagation(); ouvrir(); });
+let numero = '';
+function ouvrirListe(){ const L = $('#liste');
+  L.innerHTML = SLIDES.map((S,i) => { const tt = S.h1 || (S.merci ? 'Merci ! — les questions' : S.fin ? 'Pour aller plus loin (QR codes)' : S.silence ? '(silence)' : '');
+    const b = bases()[i] + 1, f = b + (S.nSteps||0);
+    return `<button data-n="${b}" class="${i===cur?'ici':''}"><b>${b}${f>b?'–'+f:''}</b>${tt.replace(/<[^>]+>/g,'')}</button>`; }).join('');
+  L.classList.add('on'); }
+$('#liste').addEventListener('click', e => { const b = e.target.closest('button'); $('#liste').classList.remove('on'); if (b) allerPas(+b.dataset.n); });
 document.addEventListener('keydown', e => {
   if (!$('#depart').hidden){ if ([' ','Enter','ArrowRight','PageDown'].includes(e.key)){ e.preventDefault(); ouvrir(); } return; }
   if (accueil && [' ','Enter','ArrowRight','PageDown','ArrowDown'].includes(e.key)){ e.preventDefault(); commencer(); return; }
   const k = e.key;
+  // pendant les questions : taper un numéro puis Entrée, ou L pour la liste des diapos
+  if ($('#liste').classList.contains('on')){ if (k==='Escape' || k==='l' || k==='L') $('#liste').classList.remove('on'); return; }
+  if (/^[0-9]$/.test(k)){ numero = (numero + k).slice(-3); toast('Aller à la diapo ' + numero + ' : Entrée'); return; }
+  if (k==='Enter' && numero){ e.preventDefault(); const n = +numero; numero = ''; allerPas(n); return; }
+  if (k==='Escape' && numero){ numero = ''; return; }
+  if (k==='l' || k==='L'){ ouvrirListe(); return; }
   if (k==='h' || k==='H' || k==='?'){ $('#aide').classList.toggle('on'); return; }
   if ($('#aide').classList.contains('on') && k==='Escape'){ $('#aide').classList.remove('on'); return; }
   if (e.target.tagName==='INPUT' && (k==='ArrowLeft'||k==='ArrowRight')) return;   // curseur de l'exposition
@@ -1170,7 +1698,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   if (!$('#depart').hidden) return; if ($('#aide').classList.contains('on')){ $('#aide').classList.remove('on'); return; }
   if ($('#noir').classList.contains('on')){ $('#noir').classList.remove('on'); return; }
-  if (e.target.closest('.ctrl, canvas.scene, button, input, a')) return; if (accueil){ commencer(); return; } next(); });
+  if (e.target.closest('.ctrl, canvas.scene, button, input, a, #liste')) return; if (accueil){ commencer(); return; } next(); });
 let idleT; document.addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); });
 
 const toastEl = $('#toast'); let toastT;
