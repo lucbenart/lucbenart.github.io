@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+try { if (window.self !== window.top) document.documentElement.classList.add('dans-cadre'); } catch(e){ document.documentElement.classList.add('dans-cadre'); }
+</script>
+<meta name="theme-color" content="#24221d">
+<title>Compagnie Saint-Hippolyte-du-Fort — Faire revivre l'Histoire · Reconstitution médiévale XIIIe – XIVe siècle</title>
+<meta name="description" content="Compagnie Saint-Hippolyte-du-Fort : reconstitution médiévale des XIIIe et XIVe siècles. Combattants, campement, savoir-faire retrouvés en refaisant les gestes, vie quotidienne et histoire.">
+<link rel="preload" href="../commun/polices/cinzel/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/cormorant-garamond/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../commun/polices/cinzel/cinzel.css">
+<link rel="stylesheet" href="../commun/polices/cormorant-garamond/cormorant-garamond.css">
+<link rel="stylesheet" href="../commun/polices/im-fell-english/im-fell-english.css">
+<link rel="stylesheet" href="../commun/polices/lora/lora.css">
+<style>
+/* =========================================================
+   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V3 « Aux portes de l'Histoire » (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
+   Reconstitution médiévale XIIIe – XIVe siècle
+   Noir charbon, brun cuir, rouge médiéval, or vieilli, parchemin, vert forêt
+   Cinzel (titres) · Cormorant Garamond (sous-titres) · Lora (texte) · IM Fell English (annotations)
+   ========================================================= */
+:root{
+  --charbon:#24221d; --charbon2:#1a1814; --cuir:#473329; --rouge:#9b382c; --rouge2:#7d2a21; --or:#b18a4c; --or2:#d0ad6e;
+  --parchemin:#d8c8a5; --parch-clair:#e6d9bb; --foret:#53634c; --encre:#2b2118; --encre2:#5a4634;
+  --titre:'Cinzel',Georgia,serif; --sous:'Cormorant Garamond',Georgia,serif; --texte:'Lora',Georgia,serif; --plume:'IM Fell English',Georgia,serif;
+  --bande:30px; --menu:64px;
+}
+.dans-cadre{ --bande:0px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--charbon);scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+body{font-family:var(--texte);color:var(--parch-clair);line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* sur ordinateur, tout le texte suit une seule échelle calée sur l'écran */
+@media (pointer: fine){ html{font-size:clamp(12px, calc(.6vw + .88vh), 21px)} }
+
+/* textures : parchemin et cuir (bruit généré, sans image) */
+.parchemin{color:var(--encre);background-color:var(--parchemin);
+  background-image:radial-gradient(ellipse at 50% 45%,#efe4c8cc 0,#e0d0ab88 45%,#b99d6e88 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.parchemin::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12vh #6b4a2266;z-index:1}
+.sombre{background-color:var(--charbon);
+  background-image:radial-gradient(ellipse at 30% 40%,#3a2d22 0,#24221d 60%,#171511 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-blend-mode:normal}
+
+/* ---------- repères communs ---------- */
+#bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
+  background:#14120f;color:var(--or2);font:600 .72rem/1 var(--titre);letter-spacing:.2em;text-transform:uppercase}
+#bandeRetour:hover{color:#fff}
+.dans-cadre #bandeRetour,.dans-cadre #btnPleinEcran{display:none}
+#btnPleinEcran{position:fixed;right:10px;top:2px;z-index:46;width:26px;height:26px;color:var(--or2);display:grid;place-items:center}
+#btnPleinEcran svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.r-court{display:none}
+
+/* en-tête : barre de cuir sombre, filet d'or */
+#entete{position:fixed;top:var(--bande);left:0;right:0;height:var(--menu);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:0 3.5vw;
+  background:linear-gradient(#2e2620,#201b16);border-bottom:1px solid #b18a4c88;box-shadow:0 6px 22px #000a}
+#entete::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:linear-gradient(90deg,transparent,#b18a4c55 20%,#b18a4c55 80%,transparent)}
+.marque{display:flex;align-items:center;gap:12px;flex:none}
+.marque img{width:34px;height:auto;filter:drop-shadow(0 2px 3px #0009)}
+.marque b{display:block;font:700 .82rem/1.1 var(--titre);letter-spacing:.08em;color:var(--parch-clair)}
+.marque i{display:block;font:400 italic .78rem/1.2 var(--plume);color:var(--or2)}
+#menu{display:flex;gap:clamp(8px,1.3vw,22px);align-items:center}
+#menu a{position:relative;font:500 .66rem/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;color:#cbb994;padding:6px 0;white-space:nowrap;transition:color .25s}
+#menu a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:var(--or2);transition:.3s}
+#menu a:hover,#menu a.actif{color:var(--or2)}
+#menu a.actif::after{left:0;right:0}
+#progression{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+#progression span{display:block;height:100%;width:0;background:var(--rouge)}
+
+/* ---------- panorama ---------- */
+#piste{position:fixed;left:0;right:0;bottom:0;top:var(--bande);display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none}
+@media (pointer:coarse){ #piste{scroll-snap-type:x mandatory} }
+.cran{scroll-snap-align:start;scroll-snap-stop:always}
+.panneau{position:relative;flex:0 0 100vw;width:100vw;height:100%;overflow:hidden;padding:calc(var(--menu) + 4.5vh) 7vw 5vh;display:flex;align-items:safe center;justify-content:center}
+.contenu{position:relative;z-index:2;width:100%;max-width:78rem}
+.kicker{display:flex;align-items:center;gap:12px;font:500 .74rem/1 var(--titre);letter-spacing:.28em;text-transform:uppercase;color:var(--rouge)}
+.sombre .kicker,.accueil .kicker{color:var(--or2)}
+.kicker::before{content:"";width:2.4rem;height:1px;background:currentColor}
+.panneau h2{font:700 2.9rem/1.08 var(--titre);letter-spacing:.02em;margin:.7rem 0 .4rem}
+.parchemin h2{color:#3a2517}
+.sous{font:500 italic 1.5rem/1.3 var(--sous);color:var(--encre2);margin-bottom:1rem}
+.sombre .sous{color:var(--or2)}
+.texte p{font-size:1.02rem;line-height:1.62;margin-bottom:.75rem}
+.parchemin .texte p{color:#3b2c1f}
+.plume{font:400 italic 1.2rem/1.35 var(--plume);color:var(--rouge2)}
+.sombre .plume{color:var(--or2)}
+.fleuron{display:flex;align-items:center;gap:14px;color:var(--or);margin:1rem 0}
+.fleuron::before,.fleuron::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.fleuron svg{width:18px;height:18px;fill:currentColor}
+.bouton{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.5rem;background:linear-gradient(#a53f31,#7d2a21);color:#f3e7cc;border:1px solid #c79b5a;
+  font:600 .78rem/1 var(--titre);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 0 #4a1812,0 8px 18px #0006;transition:.2s}
+.bouton:hover{transform:translateY(-2px);box-shadow:0 6px 0 #4a1812,0 12px 22px #0007}
+.bouton.clair{background:none;color:inherit;border-color:currentColor;box-shadow:none}
+/* encadré façon manuscrit : lettrine rouge, filet double */
+.manuscrit{position:relative;padding:1.1rem 1.3rem 1rem;background:#efe3c4cc;border:1px solid #8a6a3f;outline:1px solid #8a6a3f66;outline-offset:4px;color:var(--encre)}
+.manuscrit h4{font:600 .8rem/1 var(--titre);letter-spacing:.16em;text-transform:uppercase;color:var(--rouge2);margin-bottom:.45rem}
+.manuscrit p{font-size:.95rem;line-height:1.55}
+.manuscrit p:first-of-type::first-letter{float:left;font:700 2.6rem/.85 var(--titre);color:var(--rouge);margin:.12rem .4rem 0 0}
+.sombre .manuscrit{background:#2d2620e6;color:var(--parch-clair);border-color:#b18a4c88;outline-color:#b18a4c44}
+.sombre .manuscrit p{color:#e3d5b6}
+.sombre .manuscrit h4{color:var(--or2)}
+.sombre .manuscrit p:first-of-type::first-letter{color:#c9543f}
+
+/* ---------- ouverture : les portes du village s'ouvrent ---------- */
+#portes{position:fixed;inset:0;z-index:190;display:flex;perspective:1400px;pointer-events:none}
+.battant{flex:1;height:100%;position:relative;transition:transform 1.7s cubic-bezier(.6,.02,.25,1);
+  background:repeating-linear-gradient(90deg,#3b2a1d 0 7.5vw,#2e2117 7.5vw calc(7.5vw + 3px)),linear-gradient(#4a3424,#2b1f16);background-blend-mode:multiply;box-shadow:inset 0 0 8vh #000a}
+.battant::before,.battant::after{content:"";position:absolute;left:0;right:0;height:5vh;background:linear-gradient(#27231f,#121110);box-shadow:0 2px 6px #000a}
+.battant::before{top:18%} .battant::after{bottom:18%}
+#battantG{transform-origin:left center} #battantD{transform-origin:right center}
+#battantG .clous,#battantD .clous{position:absolute;inset:0;background:radial-gradient(circle,#0d0c0b 0 .55vh,transparent .6vh) 0 0/4vw 8vh;opacity:.5}
+.heurtoir{position:absolute;top:50%;width:6vh;height:6vh;margin-top:-3vh;border:.8vh solid #1a1714;border-radius:50%;box-shadow:0 2px 4px #000c,inset 0 0 0 2px #5a5048}
+#battantG .heurtoir{right:2.5vw} #battantD .heurtoir{left:2.5vw}
+#portes .seuil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;transition:opacity .5s}
+#portes .seuil img{width:16vh;filter:drop-shadow(0 6px 14px #000)}
+#portes .seuil p{font:700 3.2vh/1 var(--titre);letter-spacing:.3em;text-transform:uppercase;color:var(--or2);text-shadow:0 3px 10px #000}
+#portes.ouvre .seuil{opacity:0}
+#portes.ouvre #battantG{transform:rotateY(-88deg)} #portes.ouvre #battantD{transform:rotateY(88deg)}
+#portes.fini{display:none}
+
+/* ---------- 1. accueil ---------- */
+.accueil{padding:calc(var(--menu) + 4vh) 6vw 6vh;justify-content:flex-end;align-items:flex-start;background:#1b1712}
+.accueil .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 40%}
+.accueil::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,#16120ef0 0,#16120ed0 30%,#16120e66 50%,transparent 66%),linear-gradient(0deg,#16120e99 0,transparent 25%)}
+.accueil .contenu{max-width:37rem;margin:2vh 0 0}
+.accueil .blason{width:7.5rem;margin-bottom:1.2rem;filter:drop-shadow(0 8px 16px #000c)}
+.accueil h1{font:700 3.7rem/1.02 var(--titre);letter-spacing:.03em;text-transform:uppercase;color:#f0e4c8;margin:.9rem 0 .5rem;text-shadow:0 4px 18px #000}
+.accueil .sous{font-size:1.9rem;color:var(--or2)}
+.accueil .texte p{color:#e8dcc0;font-size:1.08rem}
+.accueil .bouton{margin-top:.8rem}
+.rubriques{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:2.2rem}
+@media (pointer: fine) and (max-height: 760px){ .rubriques{display:none} }
+.kicker sup{letter-spacing:0;font-size:.72em;margin:0 .25em 0 -.1em}
+.rubriques a{padding:.7rem .5rem .65rem;background:#1d1813d9;border:1px solid #b18a4c77;text-align:center;transition:.25s}
+.rubriques a:hover{background:#7d2a21e6;border-color:var(--or2)}
+.rubriques b{display:block;font:600 .74rem/1.2 var(--titre);letter-spacing:.08em;text-transform:uppercase;color:var(--parch-clair)}
+.rubriques i{display:block;font:400 italic .8rem/1.25 var(--plume);color:var(--or2);margin-top:.25rem}
+
+/* ---------- 2. la compagnie ---------- */
+.deux{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4.5vw;align-items:center}
+.armes{text-align:center}
+.armes img{width:11rem;margin:0 auto .9rem;filter:drop-shadow(0 10px 16px #4a2d1466)}
+.armes .blasonnement{font:500 italic 1.08rem/1.4 var(--sous);color:var(--encre2);max-width:26rem;margin:0 auto .9rem}
+.symboles{display:grid;gap:.45rem;max-width:24rem;margin:0 auto;text-align:left}
+.symboles div{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;padding:.4rem .2rem;border-bottom:1px dashed #8a6a3f88;font-size:.92rem}
+.symboles b{font:600 .72rem/1.5 var(--titre);letter-spacing:.12em;text-transform:uppercase;color:var(--rouge2)}
+.armes small{display:block;margin-top:.8rem;font:400 italic .9rem/1.3 var(--plume);color:#6b5238}
+
+/* ---------- 3. combattants ---------- */
+.combat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center}
+.cadre-photo{position:relative;padding:.6rem;background:#1b1713;border:1px solid #b18a4c88;box-shadow:0 18px 40px #000b}
+.cadre-photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.cadre-photo figcaption{position:absolute;left:1.2rem;bottom:1.1rem;font:400 italic .95rem/1.2 var(--plume);color:#f2e6ca;text-shadow:0 2px 6px #000}
+.combat .cadre-photo{height:calc(100vh - var(--bande) - var(--menu) - 14vh);max-height:44rem}
+.combat .cadre-photo img{object-position:60% 30%}
+.armes-liste{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem;margin:1rem 0 1.2rem}
+.armes-liste div{border-left:2px solid var(--rouge);padding-left:.8rem}
+.armes-liste b{display:block;font:600 .8rem/1.3 var(--titre);letter-spacing:.1em;text-transform:uppercase;color:var(--or2);margin-bottom:.2rem}
+.armes-liste span{font-size:.93rem;line-height:1.5;color:#e3d5b6}
+
+/* ---------- 4. campement ---------- */
+.camp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center}
+.photo-camp{height:calc(100vh - var(--bande) - var(--menu) - 16vh);max-height:40rem}
+.photo-camp img{object-position:40% 55%}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.4rem;margin-top:.8rem}
+.points div b{display:block;font:600 .78rem/1.3 var(--titre);letter-spacing:.1em;text-transform:uppercase;color:var(--rouge2);margin-bottom:.15rem}
+.points div span{font-size:.92rem;line-height:1.5;color:#3b2c1f}
+
+/* ---------- 5. savoir-faire ---------- */
+.atelier-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:end;margin-bottom:1.4rem}
+.atelier-corps{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:1.2rem;align-items:stretch}
+.photo-pierre img{object-position:50% 40%}
+.metiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.metier{display:grid;grid-template-columns:3.2rem 1fr;gap:.9rem;align-items:start;padding:1rem 1.1rem;background:#efe3c499;border:1px solid #8a6a3f77}
+.metier svg{width:3.2rem;height:3.2rem;color:#5a3a22}
+.metier b{display:block;font:600 .86rem/1.25 var(--titre);letter-spacing:.08em;text-transform:uppercase;color:#3a2517;margin-bottom:.2rem}
+.metier span{font-size:.9rem;line-height:1.45;color:#3b2c1f}
+
+/* ---------- 6. vie quotidienne ---------- */
+.vie-tete{max-width:46rem;margin-bottom:1.6rem}
+.vie-corps{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1.4rem;align-items:stretch}
+.photo-echecs{min-height:22rem}
+.photo-echecs img{object-position:45% 50%}
+.vie-grille{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.vie-grille .manuscrit{height:100%}
+
+/* ---------- 7. histoire ---------- */
+.frise{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.6rem;margin:2.2rem 0 1.6rem;padding-top:1.6rem}
+.frise::before{content:"";position:absolute;left:0;right:0;top:.55rem;height:3px;background:linear-gradient(90deg,#8a6a3f,#9b382c 50%,#8a6a3f)}
+.frise div{position:relative;padding-top:.8rem}
+.frise div::before{content:"";position:absolute;top:-1.45rem;left:.2rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--parchemin);border:3px solid var(--rouge)}
+.frise b{display:block;font:700 1.25rem/1 var(--titre);color:var(--rouge2);margin-bottom:.35rem}
+.frise span{display:block;font-size:.86rem;line-height:1.42;color:#3b2c1f}
+.histoire-bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4vw}
+
+/* ---------- 8. événements ---------- */
+.evts{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4vw;align-items:center}
+.sceau{width:10rem;height:10rem;margin-bottom:1.2rem;filter:drop-shadow(0 8px 12px #000a)}
+.formats{display:grid;gap:1rem}
+.format{display:grid;grid-template-columns:4.4rem 1fr;gap:1.1rem;align-items:center;padding:1rem 1.2rem;background:#2b241ecc;border:1px solid #b18a4c66}
+.format .date{text-align:center;padding:.5rem 0;border:1px solid #b18a4c88;font:700 1.25rem/1 var(--titre);color:var(--or2)}
+.format .date small{display:block;font:500 .58rem/1.4 var(--titre);letter-spacing:.12em;color:#cbb994;text-transform:uppercase}
+.format b{display:block;font:600 .9rem/1.3 var(--titre);letter-spacing:.08em;text-transform:uppercase;color:var(--parch-clair);margin-bottom:.2rem}
+.format span{font-size:.92rem;line-height:1.48;color:#d9caa8}
+
+/* ---------- 9. galerie ---------- */
+.galerie-tete{display:flex;align-items:end;justify-content:space-between;gap:3vw;margin-bottom:1.4rem}
+.galerie-tete .texte{max-width:30rem}
+.albums{display:grid;grid-template-columns:repeat(2,auto);gap:.5rem .7rem;flex-shrink:0}
+.album-btn span{white-space:nowrap}
+.album-btn{display:flex;align-items:center;gap:.7rem;padding:.3rem .8rem .3rem .3rem;background:#2b241ecc;border:1px solid #b18a4c88;text-align:left;cursor:pointer;transition:.25s}
+.album-btn:hover{background:#7d2a21e6;border-color:var(--or2)}
+.album-btn img{width:3.8rem;height:2.7rem;object-fit:cover;border:1px solid #b18a4c88}
+.album-btn b{display:block;font:600 .78rem/1.25 var(--titre);letter-spacing:.06em;text-transform:uppercase;color:var(--parch-clair)}
+.album-btn i{display:block;font:400 italic .85rem/1.2 var(--plume);color:var(--or2)}
+.mosaique{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.8rem;height:54vh;max-height:38rem}
+.mosaique .cadre-photo{min-height:0;padding:.35rem}
+.mosaique .m-grand{grid-column:span 2;grid-row:span 2}
+.mosaique .m-grand img{object-position:50% 55%}
+.mosaique figcaption{font-size:.82rem;left:.8rem;bottom:.6rem}
+.mosaique .m-grand figcaption{font-size:1rem}
+
+/* ---------- 10. contact ---------- */
+.lettre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center}
+.coord{display:grid;gap:.6rem;margin:1.1rem 0}
+.coord a{display:flex;gap:.8rem;align-items:baseline;font-size:1.05rem;color:#3a2517}
+.coord a span{font:600 .7rem/1 var(--titre);letter-spacing:.14em;text-transform:uppercase;color:var(--rouge2);width:6rem}
+.form{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;padding:1.6rem 1.6rem 1.4rem;background:#f1e7cfcc;border:1px solid #8a6a3f;box-shadow:0 14px 30px #4a2d1433}
+.champ{display:flex;flex-direction:column;gap:.3rem}
+.champ.plein{grid-column:1/-1}
+.champ label{font:600 .68rem/1 var(--titre);letter-spacing:.14em;text-transform:uppercase;color:var(--rouge2)}
+.champ input,.champ textarea{font:400 1rem/1.4 var(--texte);color:var(--encre);background:#fbf6ea;border:1px solid #a88a5c;padding:.6rem .7rem;outline:none;-webkit-user-select:text;user-select:text}
+.champ input:focus,.champ textarea:focus{border-color:var(--rouge);box-shadow:0 0 0 2px #9b382c33}
+.champ textarea{min-height:7.5rem;resize:none}
+.actions{grid-column:1/-1;display:flex;align-items:center;gap:1rem}
+.form-msg{grid-column:1/-1;font-size:.9rem;color:#2f5a2a;min-height:1.2em}
+.form-msg.err{color:var(--rouge2)}
+.hp{position:absolute;left:-9999px}
+.sceau-form{position:absolute;right:-1.6rem;top:-1.8rem;width:5.2rem;height:5.2rem;filter:drop-shadow(0 4px 6px #0006);transform:rotate(-12deg)}
+.signature{position:absolute;z-index:2;left:7vw;right:7vw;bottom:2.2vh;display:flex;justify-content:space-between;font:400 italic .85rem/1 var(--plume);color:#6b5238}
+
+/* flèches, loupe, message */
+.fleche{position:fixed;z-index:30;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid var(--or);background:#24221dcc;
+  color:var(--or2);font:400 26px/1 var(--titre);display:grid;place-items:center;transition:.25s}
+.fleche:hover{background:var(--rouge);color:#f3e7cc}
+#flechePrec{left:14px} #flecheSuiv{right:14px}
+.fleche.cachee{opacity:0;pointer-events:none}
+.fleche.appel{animation:appel 1.6s ease-in-out infinite}
+@keyframes appel{50%{transform:translateX(6px)}}
+#loupe{position:fixed;inset:0;z-index:150;display:none;background:#0f0d0b;cursor:zoom-out}
+#loupe.ouverte{display:grid;place-items:center}
+#loupe img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
+.loupe-leg{position:fixed;left:0;right:0;bottom:2.5vh;text-align:center;font:400 italic 1.15rem/1.3 var(--plume);color:#f2e6ca;text-shadow:0 2px 8px #000}
+.loupe-nav{position:fixed;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid var(--or);background:#24221dcc;color:var(--or2);font:400 30px/1 var(--titre);display:grid;place-items:center}
+.l-prec{left:16px} .l-suiv{right:16px}
+@media (pointer:coarse){ .loupe-nav{display:none} }
+body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche{display:none!important}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);z-index:160;background:var(--cuir);border:1px solid var(--or);color:var(--parch-clair);padding:11px 22px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+#tournez{display:none}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){
+  #tournez{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:30px;background:var(--charbon);text-align:center}
+  #tournez img{width:90px}
+  .tz-tel{width:52px;height:90px;border:3px solid var(--or);border-radius:12px;position:relative;animation:tz 2.4s ease-in-out infinite}
+  .tz-tel span{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:var(--or)}
+  .tz-titre{font:700 26px/1.2 var(--titre);color:var(--parch-clair)}
+  .tz-sous{font:400 italic 17px/1.3 var(--plume);color:var(--or2)}
+}
+@keyframes tz{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+/* =========================================================
+   TÉLÉPHONE À L'HORIZONTALE : une idée par écran, des caractères lisibles
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 500px){
+  :root{--bande:26px;--menu:0px} .dans-cadre{--bande:0px}
+  #entete{height:3px;padding:0;background:none;border:0;box-shadow:none}
+  #entete::after,#entete .marque,#menu{display:none}
+  #progression{top:0;bottom:auto;height:3px}
+  #bandeRetour{padding:0 max(14px,env(safe-area-inset-left));font-size:.62rem}
+  .r-long{display:none} .r-court{display:inline}
+  #btnPleinEcran{top:1px;right:max(10px,env(safe-area-inset-right));width:24px;height:24px}
+  #btnPleinEcran svg{width:15px;height:15px}
+  .fleche{display:none}
+  .panneau{padding:14px max(6vw,env(safe-area-inset-left)) 12px}
+  .kicker{font-size:10px;letter-spacing:.22em} .kicker::before{width:24px}
+  .panneau h2{font-size:26px;margin:6px 0 2px}
+  .sous{font-size:18px;margin-bottom:6px}
+  .texte p{font-size:15px;line-height:1.48;margin-bottom:6px}
+  .plume{font-size:16px}
+  .tel-non{display:none!important}
+  .bouton{padding:10px 16px;font-size:11px}
+  .manuscrit{padding:10px 12px 9px;outline-offset:3px}
+  .manuscrit h4{font-size:11px}
+  .manuscrit p{font-size:14px;line-height:1.45}
+  .manuscrit p:first-of-type::first-letter{font-size:30px}
+  #portes .seuil p{font-size:14px}
+
+  .accueil{padding:16px 6vw}
+  .accueil .blason{width:58px;margin-bottom:6px}
+  .accueil h1{font-size:30px;margin:6px 0 2px}
+  .accueil .sous{font-size:20px}
+  .accueil .texte p{font-size:15px}
+  .accueil .contenu{max-width:56vw;margin:0}
+  .accueil{align-items:center}
+  .rubriques{display:none}
+
+  .deux,.combat,.camp,.lettre,.evts{gap:5vw}
+  .armes img{width:96px;margin-bottom:6px}
+  .armes .blasonnement{font-size:15px;margin-bottom:6px}
+  .symboles{gap:2px}
+  .symboles div{grid-template-columns:86px 1fr;font-size:13.5px;padding:3px 0}
+  .symboles b{font-size:10px}
+  .armes small,.armes .blasonnement,#compagnie .sous,#compagnie .plume{display:none}
+
+  .combat{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+  .combat .cadre-photo{height:calc(100vh - var(--bande) - 30px);padding:5px}
+  .armes-liste{gap:8px 16px;margin:8px 0}
+  .armes-liste b{font-size:11px}
+  .armes-liste span{font-size:13.5px;line-height:1.4}
+
+  .photo-camp{height:calc(100vh - var(--bande) - 34px);padding:5px}
+  #campement .sous{display:none}
+  .points{gap:8px 14px;margin-top:6px}
+  .points div b{font-size:11px}
+  .points div span{font-size:13.5px;line-height:1.4}
+
+  .atelier-tete{grid-template-columns:1fr;margin-bottom:8px}
+  .atelier-tete .texte{display:none}
+  .atelier-corps{grid-template-columns:1fr}
+  .metiers{gap:8px}
+  .metier{grid-template-columns:34px 1fr;gap:8px;padding:8px 10px}
+  .metier svg{width:34px;height:34px}
+  .metier b{font-size:11.5px}
+  .metier span{font-size:13px;line-height:1.38}
+
+  .vie-tete{margin-bottom:10px}
+  .vie-grille{gap:8px}
+  .vie-corps{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:10px}
+  .photo-echecs{min-height:0;padding:4px}
+  #vie .sous{display:none}
+
+  .frise{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px;margin:14px 0 8px;padding-top:12px}
+  .frise div:nth-child(n+6){display:none}
+  .frise b{font-size:17px}
+  .frise span{font-size:13px;line-height:1.35}
+  .histoire-bas .manuscrit:nth-child(2){display:none}
+  .histoire-bas{grid-template-columns:1fr}
+
+  .sceau{width:84px;height:84px;margin-bottom:6px}
+  .formats{gap:8px}
+  .format{grid-template-columns:56px 1fr;gap:10px;padding:8px 10px}
+  .format .date{font-size:16px;padding:5px 0}
+  .format b{font-size:12px}
+  .format span{font-size:13.5px;line-height:1.4}
+
+  .galerie-tete{margin-bottom:8px}
+  .mosaique{height:calc(100vh - var(--bande) - 118px);gap:6px}
+  .galerie-tete{align-items:center} .albums{gap:4px 6px} .album-btn{padding:2px 8px 2px 2px;gap:6px} .album-btn img{width:36px;height:26px} .album-btn b{font-size:10px} .album-btn i{font-size:11px}
+  .mosaique .cadre-photo{padding:3px}
+  .mosaique figcaption{display:none}
+
+  .lettre{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  .coord{gap:4px;margin:8px 0}
+  .coord a{font-size:15px} .coord a span{font-size:10px;width:72px}
+  .form{gap:7px 10px;padding:12px 14px 10px}
+  .champ label{font-size:10px}
+  .champ input,.champ textarea{font-size:15px;padding:6px 8px}
+  .champ textarea{min-height:0;height:20vh}
+  .sceau-form{width:56px;height:56px;right:-14px;top:-18px}
+  .form-msg{font-size:13px}
+  .signature{display:none}
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){ .panneau > .contenu{zoom:var(--z,1)} }
+@media (orientation: landscape) and (max-height: 345px){
+  .texte p{font-size:14px}
+  .panneau h2{font-size:23px}
+  .metier span,.armes-liste span,.points div span,.format span{font-size:12.5px}
+  .accueil .blason{width:42px} .accueil .kicker{display:none} .accueil h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div id="portes" aria-hidden="true">
+  <div class="battant" id="battantG"><span class="clous"></span><span class="heurtoir"></span></div>
+  <div class="battant" id="battantD"><span class="clous"></span><span class="heurtoir"></span></div>
+  <div class="seuil"><img src="images/blason-compagnie.svg" alt=""><p>Aux portes de l'Histoire</p></div>
+</div>
+
+<div id="tournez" aria-hidden="true">
+  <img src="images/blason-compagnie.svg" alt="">
+  <div class="tz-tel"><span></span></div>
+  <p class="tz-titre">Tournez votre téléphone</p>
+  <p class="tz-sous">Ce site se lit à l'horizontale</p>
+</div>
+
+<a id="bandeRetour" href="https://lucbenart.fr/" target="_top">‹&nbsp; <span class="r-long">Le site de Luc Bénart</span><span class="r-court">Retour</span></a>
+<button id="btnPleinEcran" type="button" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+
+<header id="entete">
+  <a class="marque" href="#accueil"><img src="images/blason-compagnie.svg" alt="" width="34" height="41"><span><b>Compagnie Saint-Hippolyte-du-Fort</b><i>Faire revivre l'Histoire</i></span></a>
+  <nav id="menu" aria-label="Navigation">
+    <a href="#accueil">Accueil</a><a href="#compagnie">La compagnie</a><a href="#combattants">Combattants</a><a href="#campement">Campement</a><a href="#savoirfaire">Savoir-faire</a><a href="#vie">Vie quotidienne</a><a href="#histoire">Histoire</a><a href="#evenements">Événements</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a>
+  </nav>
+  <div id="progression"><span></span></div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fleur" viewBox="0 0 24 24"><path d="M12 2c1.6 2.2 1.6 4.4 0 6.6C10.4 6.4 10.4 4.2 12 2Zm0 7.4c2.6-1.8 5.6-1.6 8 .6-2.4 2.2-5.4 2.4-8 .6v.8c3.2.6 4.6 3.2 4 6.6-2.2-1.4-3.6-3.4-4-5.8-.4 2.4-1.8 4.4-4 5.8-.6-3.4.8-6 4-6.6v-.8c-2.6 1.8-5.6 1.6-8-.6 2.4-2.2 5.4-2.4 8-.6ZM11 18h2v4h-2Z"/></symbol>
+</svg>
+
+<main id="piste">
+
+<!-- ================= 1. ACCUEIL ================= -->
+<section class="panneau cran accueil" id="accueil" data-section="accueil">
+  <img class="fond" src="images/combat-au-bord-de-la-riviere.webp" alt="Combat à l'épée, à la hache et à la lance au bord de la rivière" fetchpriority="high">
+  <div class="contenu">
+    <img class="blason" src="images/blason-compagnie.svg" alt="Blason de la Compagnie Saint-Hippolyte-du-Fort" width="120" height="144">
+    <p class="kicker">Reconstitution médiévale · XIII<sup>e</sup> – XIV<sup>e</sup> siècle</p>
+    <h1>Aux portes de l'Histoire</h1>
+    <p class="sous">Compagnie Saint-Hippolyte-du-Fort</p>
+    <div class="texte"><p>Franchissez les portes du camp : combattants, artisans, cuisine, musique et vie de tous les jours. Une époque retrouvée geste après geste.</p></div>
+    <a class="bouton" href="#compagnie">Entrer dans l'univers médiéval →</a>
+    <nav class="rubriques" aria-label="Rubriques">
+    <a href="#combattants"><b>Les combattants</b><i>Armes, armures, entraînement</i></a>
+    <a href="#campement"><b>Le campement</b><i>La vie au cœur du camp</i></a>
+    <a href="#savoirfaire"><b>Les métiers</b><i>Forge, cuir, bois, fil…</i></a>
+    <a href="#vie"><b>La vie médiévale</b><i>Costumes, table, musique</i></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= 2. LA COMPAGNIE ================= -->
+<section class="panneau cran parchemin" id="compagnie" data-section="compagnie">
+  <div class="contenu deux">
+    <div>
+      <p class="kicker">La compagnie</p>
+      <h2>Faire revivre l'Histoire</h2>
+      <p class="sous">Une passion partagée pour les XIII<sup>e</sup> et XIV<sup>e</sup> siècles</p>
+      <div class="texte">
+        <p>La Compagnie Saint-Hippolyte-du-Fort réunit des passionnés de reconstitution médiévale autour d'une période : le temps de Saint Louis et des débuts de la guerre de Cent Ans.</p>
+        <p>Notre parti pris : retrouver les savoirs en refaisant les gestes. Forger, coudre, tailler, cuisiner, combattre… Ce que les livres ne disent pas, nous l'apprenons les mains dans la matière et auprès des reconstituteurs qui nous ont précédés.</p>
+        <p class="tel-non">Pas de chevalerie de cinéma : des costumes, des armes et des objets documentés, et le plaisir de les partager avec le public.</p>
+      </div>
+      <p class="plume">« Ce que l'on fait de ses mains, on ne l'oublie pas. »</p>
+    </div>
+    <div class="armes">
+      <img src="images/blason-compagnie.svg" alt="Blason : de gueules au château d'argent sur un mont chargé d'une rivière d'azur" width="176" height="211">
+      <p class="blasonnement">« De gueules au château d'argent à deux tours, posé sur un mont du même chargé d'une rivière d'azur ; à la bordure d'or. »</p>
+      <div class="symboles">
+        <div><b>Le château</b><span>Saint-Hippolyte-du-Fort</span></div>
+        <div><b>Le mont</b><span>Les Cévennes</span></div>
+        <div><b>La rivière</b><span>Le Vidourle</span></div>
+      </div>
+      <small>Un blason contemporain d'inspiration historique, créé pour la compagnie.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. LES COMBATTANTS ================= -->
+<section class="panneau cran sombre" id="combattants" data-section="combattants">
+  <div class="contenu combat">
+    <figure class="cadre-photo"><img class="zoomable" loading="lazy" decoding="async" src="images/combattant-epee-longue.webp" alt="Combattant en haubert de mailles, épée longue en garde"><figcaption>En garde, épée longue</figcaption></figure>
+    <div>
+      <p class="kicker">Les combattants</p>
+      <h2>Armes, armures et entraînement</h2>
+      <p class="sous">Se former, se dépasser, transmettre</p>
+      <div class="texte"><p>Le combat médiéval ne s'improvise pas. Nos combattants s'entraînent avec des répliques fidèles, émoussées, et des gestes répétés jusqu'à devenir sûrs.</p></div>
+      <div class="armes-liste">
+        <div><b>Le haubert</b><span>Une chemise de mailles d'acier entrelacées : une dizaine de kilos sur les épaules.</span></div>
+        <div><b>L'épée</b><span>À une main, puis l'épée longue qui se répand à la fin du XIII<sup>e</sup> siècle.</span></div>
+        <div><b>Lance et hache</b><span>Les armes d'hast tiennent l'adversaire à distance et frappent fort.</span></div>
+        <div><b>L'entraînement</b><span>Postures, gardes, enchaînements : la sécurité d'abord, le spectacle ensuite.</span></div>
+      </div>
+      <p class="plume tel-non">Démonstrations et combats chorégraphiés lors de nos sorties.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. LE CAMPEMENT ================= -->
+<section class="panneau cran parchemin" id="campement" data-section="campement">
+  <div class="contenu camp">
+    <div>
+      <p class="kicker">Le campement</p>
+      <h2>Vivre comme au Moyen Âge</h2>
+      <p class="sous">Le temps d'une fête, le camp devient un petit village</p>
+      <div class="texte"><p>Tentes de toile, coffres de bois, feu de cuisine : le campement montre comment vivait une troupe en déplacement, du lever du jour à la veillée.</p></div>
+      <div class="points">
+        <div><b>Les tentes</b><span>Toile de lin ou de chanvre, mâts et piquets de bois, cordages de chanvre.</span></div>
+        <div><b>Le mobilier</b><span>Tréteaux, bancs, coffres et lits démontables : tout se range et se transporte.</span></div>
+        <div><b>Le feu</b><span>Le cœur du camp : on y cuisine, on s'y chauffe, on s'y retrouve.</span></div>
+        <div><b>L'organisation</b><span>Corvées d'eau et de bois, garde, entretien des armes et des costumes.</span></div>
+      </div>
+    </div>
+    <figure class="cadre-photo photo-camp"><img class="zoomable" loading="lazy" decoding="async" src="images/campement-etal-et-paniers.webp" alt="Devant l'étal : paniers, coffres, vaisselle et cape de laine"><figcaption>Devant l'étal : paniers, coffres et vaisselle</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 5. SAVOIR-FAIRE ================= -->
+<section class="panneau cran parchemin" id="savoirfaire" data-section="savoirfaire">
+  <div class="contenu">
+    <div class="atelier-tete">
+      <div>
+        <p class="kicker">Les métiers et savoir-faire</p>
+        <h2>Des gestes retrouvés</h2>
+      </div>
+      <div class="texte"><p>Beaucoup de techniques médiévales ne sont écrites nulle part. Nous les retrouvons en les refaisant, et en les montrant au public pendant nos démonstrations.</p></div>
+    </div>
+    <div class="atelier-corps">
+    <div class="metiers">
+      <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 30h30v6H22l-4 6h-6l2-6H6z"/><path d="M36 30c4 0 6-2 6-5H34"/><path d="M22 8l10 10-4 4-10-10z"/><path d="M25 19L14 30"/></svg><div><b>La forge</b><span>Clous, crochets, lames : le fer chauffé au rouge, puis frappé.</span></div></div>
+      <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M10 10c8 4 20 4 28 0l-2 28c-8 4-16 4-24 0z"/><path d="M14 16v18M34 16v18" stroke-dasharray="3 3"/></svg><div><b>Le cuir</b><span>Ceintures, fourreaux, bourses et chaussures, cousus main.</span></div></div>
+      <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M8 34l22-22 6 6-22 22H8z"/><path d="M26 16l6 6"/><path d="M36 8l4 4"/></svg><div><b>Le bois</b><span>Coffres, bancs, manches d'armes et ustensiles taillés à la plane.</span></div></div>
+      <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 4v30"/><path d="M16 34h16l-8 10z"/><ellipse cx="24" cy="16" rx="6" ry="8"/></svg><div><b>Le fil et la laine</b><span>Filer au fuseau, tisser, teindre : la garance, la guède, la gaude.</span></div></div>
+      <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 10h20M16 10c-6 8-6 20 2 28h12c8-8 8-20 2-28"/><path d="M12 24h24"/></svg><div><b>La terre</b><span>Pots, pichets et lampes à huile, comme ceux des fouilles.</span></div></div>
+      <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M38 6C26 10 18 22 14 38"/><path d="M38 6c-4 10-10 16-20 20"/><path d="M10 42l4-4"/></svg><div><b>La plume</b><span>Écriture à la plume d'oie, encres et pigments d'enluminure.</span></div></div>
+    </div>
+    <figure class="cadre-photo photo-pierre tel-non"><img class="zoomable" loading="lazy" decoding="async" src="images/tailleur-de-pierre.webp" alt="Tailleur de pierre au travail, massette et ciseau"><figcaption>La taille de pierre</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. VIE QUOTIDIENNE ================= -->
+<section class="panneau cran sombre" id="vie" data-section="vie">
+  <div class="contenu">
+    <div class="vie-tete">
+      <p class="kicker">La vie quotidienne</p>
+      <h2>S'habiller, manger, se divertir</h2>
+      <p class="sous">Le Moyen Âge de tous les jours, loin des clichés</p>
+    </div>
+    <div class="vie-corps">
+    <figure class="cadre-photo photo-echecs"><img class="zoomable" loading="lazy" decoding="async" src="images/partie-d-echecs.webp" alt="Partie d'échecs sous l'auvent"><figcaption>Une partie d'échecs à la veillée</figcaption></figure>
+    <div class="vie-grille">
+      <div class="manuscrit"><h4>Se vêtir</h4><p>Lin contre la peau, laine par-dessus. Les couleurs viennent des plantes : rouge de garance, bleu de guède, jaune de gaude.</p></div>
+      <div class="manuscrit"><h4>Manger</h4><p>Pain, potages, légumes, fromages, viande les jours de fête. Ni pomme de terre ni tomate : elles viendront d'Amérique bien plus tard.</p></div>
+      <div class="manuscrit"><h4>Se divertir</h4><p>Vielle, flûte et tambourin pour la danse ; échecs, mérelles et dés pour la veillée.</p></div>
+      <div class="manuscrit"><h4>Se soigner</h4><p>Plantes du jardin, onguents et savoirs transmis : la médecine des herbiers, que nous présentons sans la prescrire.</p></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. HISTOIRE ================= -->
+<section class="panneau cran parchemin" id="histoire" data-section="histoire">
+  <div class="contenu">
+    <p class="kicker">Histoire et documentation</p>
+    <h2>Deux siècles en quelques dates</h2>
+    <p class="sous">Le Languedoc et le royaume de France, de 1200 à 1400</p>
+    <div class="frise">
+      <div><b>1209</b><span>Début de la croisade contre les Albigeois.</span></div>
+      <div><b>1214</b><span>Victoire de Philippe Auguste à Bouvines.</span></div>
+      <div><b>1229</b><span>Traité de Meaux-Paris : le Languedoc passe au roi.</span></div>
+      <div><b>1248</b><span>Saint Louis part en croisade depuis Aigues-Mortes.</span></div>
+      <div><b>1270</b><span>Mort de Saint Louis devant Tunis.</span></div>
+      <div><b>1309</b><span>Les papes s'installent à Avignon.</span></div>
+      <div><b>1337</b><span>Début de la guerre de Cent Ans.</span></div>
+      <div><b>1348</b><span>La Peste noire frappe le Languedoc.</span></div>
+      <div><b>1360</b><span>Les « Grandes Compagnies » parcourent le Midi.</span></div>
+    </div>
+    <div class="histoire-bas">
+      <div class="manuscrit"><h4>Pourquoi « compagnie » ?</h4><p>Au XIV<sup>e</sup> siècle, une compagnie est une troupe de gens d'armes engagés ensemble sous un même chef. Le mot vient du latin : ceux qui partagent le même pain.</p></div>
+      <div class="manuscrit"><h4>Nos sources</h4><p>Manuscrits enluminés, sculptures, objets de fouilles et travaux d'historiens : chaque costume et chaque objet de la compagnie s'appuie sur une source.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. ÉVÉNEMENTS ================= -->
+<section class="panneau cran sombre" id="evenements" data-section="evenements">
+  <div class="contenu evts">
+    <div>
+      <svg class="sceau" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><radialGradient id="cire" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#c2493a"/><stop offset=".7" stop-color="#8e2b20"/><stop offset="1" stop-color="#5e1a13"/></radialGradient></defs>
+        <path d="M60 4c8 3 14-2 21 3s6 12 13 16 13 5 15 13-3 13-1 21 8 13 4 20-11 6-15 12-2 14-10 17-13-2-21 0-12 9-20 7-8-10-15-13-15-1-19-8 2-13-1-20-11-11-8-19 9-10 11-18-1-15 6-19 12 0 19-5 9-9 16-7z" fill="url(#cire)"/>
+        <circle cx="60" cy="60" r="38" fill="none" stroke="#5e1a13" stroke-width="3" opacity=".8"/>
+        <circle cx="60" cy="60" r="31" fill="none" stroke="#d47a66" stroke-width="1.2" opacity=".5"/>
+        <g fill="#6e1f16" stroke="#e08a74" stroke-width=".8" opacity=".95"><path d="M44 74V48h5v-5h4v5h3v-5h4v5h3v-5h4v5h5v26z"/><path d="M57 74v-9a3 3 0 0 1 6 0v9z" fill="#c2493a"/></g>
+        <path d="M36 82c8-4 16 4 24 0s16 4 24 0" fill="none" stroke="#e08a74" stroke-width="2"/>
+      </svg>
+      <p class="kicker">Événements et manifestations</p>
+      <h2>Prochaines rencontres</h2>
+      <p class="sous">Le calendrier 2027 est en préparation</p>
+      <div class="texte"><p>Fêtes médiévales, marchés, journées du patrimoine, écoles : la compagnie se déplace avec son camp, ses combattants et ses artisans.</p></div>
+      <a class="bouton" href="#contact">Inviter la compagnie →</a>
+    </div>
+    <div class="formats">
+      <div class="format"><div class="date">2027<small>à venir</small></div><div><b>Fêtes et marchés médiévaux</b><span>Campement complet, combats et démonstrations pendant une ou plusieurs journées.</span></div></div>
+      <div class="format"><div class="date">✦<small>sur demande</small></div><div><b>Démonstrations et ateliers</b><span>Forge, cuir, écriture, cuisine : le public regarde, questionne et met la main à la pâte.</span></div></div>
+      <div class="format"><div class="date">✦<small>sur demande</small></div><div><b>Écoles et patrimoine</b><span>Interventions pédagogiques adaptées à l'âge des élèves, en classe ou sur un site historique.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. GALERIE ================= -->
+<section class="panneau cran sombre" id="galerie" data-section="galerie">
+  <div class="contenu">
+    <div class="galerie-tete">
+      <div><p class="kicker">Galerie</p><h2>Nos plus beaux souvenirs</h2></div>
+      <div class="albums">
+        <button type="button" class="album-btn" data-ouvre="sommieres"><img src="images/atelier-du-cuir.webp" alt="" loading="lazy"><span><b>Journée médiévale<br>à Sommières</b><i>29 photos</i></span></button>
+        <button type="button" class="album-btn" data-ouvre="vidourle"><img src="images/combat-au-bord-de-la-riviere.webp" alt="" loading="lazy" style="object-position:20% 40%"><span><b>Le combat<br>du Vidourle</b><i>6 photos</i></span></button>
+        <button type="button" class="album-btn" data-ouvre="coulisses"><img src="images/coulisses-08.webp" alt="" loading="lazy"><span><b>Coulisses de<br>la séance photo</b><i>15 photos</i></span></button>
+        <button type="button" class="album-btn" data-ouvre="repetition"><img src="images/repetition-10.webp" alt="" loading="lazy"><span><b>La répétition</b><i>12 photos</i></span></button>
+      </div>
+    </div>
+    <div class="mosaique">
+      <figure class="cadre-photo m-grand"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/atelier-du-cuir.webp" alt="L'atelier du cuir sous l'auvent"><figcaption>L'atelier du cuir sous l'auvent</figcaption></figure>
+      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/le-forgeron.webp" alt="Le forgeron et son enclume"><figcaption>Le forgeron et son enclume</figcaption></figure>
+      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/chant-et-tambour.webp" alt="Chant et tambourin"><figcaption>Chant et tambourin</figcaption></figure>
+      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/instruments-de-musique.webp" alt="Flûtes, chalemie et tambour"><figcaption>Flûtes, chalemie et tambour</figcaption></figure>
+      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/laine-et-fuseaux.webp" alt="Laine et fuseaux"><figcaption>Laine et fuseaux</figcaption></figure>
+      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/cordonnier-au-travail.webp" alt="Le cordonnier coud une chaussure"><figcaption>Le cordonnier coud une chaussure</figcaption></figure>
+      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/fleches-et-carquois.webp" alt="Flèches et carquois"><figcaption>Flèches et carquois</figcaption></figure>
+    </div>
+    <div class="album-cache" data-album="sommieres" hidden>
+      <img src="images/atelier-du-cuir.webp" alt="L'atelier du cuir sous l'auvent" loading="lazy">
+      <img src="images/le-forgeron.webp" alt="Le forgeron et son enclume" loading="lazy">
+      <img src="images/chant-et-tambour.webp" alt="Chant et tambourin" loading="lazy">
+      <img src="images/instruments-de-musique.webp" alt="Flûtes, chalemie et tambour" loading="lazy">
+      <img src="images/laine-et-fuseaux.webp" alt="Laine et fuseaux" loading="lazy">
+      <img src="images/cordonnier-au-travail.webp" alt="Le cordonnier coud une chaussure" loading="lazy">
+      <img src="images/fleches-et-carquois.webp" alt="Flèches et carquois" loading="lazy">
+      <img src="images/campement-etal-et-paniers.webp" alt="Devant l'étal : paniers, coffres et vaisselle" loading="lazy">
+      <img src="images/sur-la-place.webp" alt="Sur la place" loading="lazy">
+      <img src="images/en-costume-sur-la-place.webp" alt="En costume sur la place" loading="lazy">
+      <img src="images/la-pause.webp" alt="La pause" loading="lazy">
+      <img src="images/conversation.webp" alt="Une conversation" loading="lazy">
+      <img src="images/chaperon-de-feutre.webp" alt="Le chapeau de feutre" loading="lazy">
+      <img src="images/baton-et-gourde.webp" alt="Bâton, gourde et épée au côté" loading="lazy">
+      <img src="images/costume-de-femme.webp" alt="Robe, cape et coquille" loading="lazy">
+      <img src="images/en-costume-en-famille.webp" alt="En costume, en famille" loading="lazy">
+      <img src="images/etal-de-costumes.webp" alt="L'étal des costumes" loading="lazy">
+      <img src="images/peaux-et-cuirs.webp" alt="Peaux et cuirs" loading="lazy">
+      <img src="images/cordonnier.webp" alt="Le cordonnier sous son auvent" loading="lazy">
+      <img src="images/outils-du-cordonnier.webp" alt="Les outils du cordonnier" loading="lazy">
+      <img src="images/le-cordonnier-et-son-public.webp" alt="Le cordonnier et son public" loading="lazy">
+      <img src="images/tailleur-de-pierre.webp" alt="La taille de pierre" loading="lazy">
+      <img src="images/taille-au-taillant.webp" alt="Dresser la pierre au taillant" loading="lazy">
+      <img src="images/tailleurs-de-pierre.webp" alt="Tailleurs de pierre à l'équerre" loading="lazy">
+      <img src="images/artisan-sous-l-auvent.webp" alt="Artisan sous l'auvent" loading="lazy">
+      <img src="images/paniers-et-coffres.webp" alt="Paniers et coffres" loading="lazy">
+      <img src="images/partie-d-echecs.webp" alt="Une partie d'échecs à la veillée" loading="lazy">
+      <img src="images/partie-d-echecs-2.webp" alt="Échecs avec un visiteur" loading="lazy">
+      <img src="images/lecon-d-epee.webp" alt="Première leçon d'épée" loading="lazy">
+    </div>
+    <div class="album-cache" data-album="coulisses" hidden>
+      <img src="images/coulisses-01.webp" alt="La rêveuse va prendre la pose" loading="lazy">
+      <img src="images/coulisses-02.webp" alt="Les costumes sont enfilés" loading="lazy">
+      <img src="images/coulisses-03.webp" alt="Gambison, cuir et mailles" loading="lazy">
+      <img src="images/coulisses-04.webp" alt="Derniers ajustements" loading="lazy">
+      <img src="images/coulisses-05.webp" alt="On installe la rêveuse" loading="lazy">
+      <img src="images/coulisses-06.webp" alt="Réglage de l'appareil" loading="lazy">
+      <img src="images/coulisses-07.webp" alt="Le cadrage" loading="lazy">
+      <img src="images/coulisses-08.webp" alt="Tout le monde attend son tour" loading="lazy">
+      <img src="images/coulisses-09.webp" alt="Hache et épée, prêts à poser" loading="lazy">
+      <img src="images/coulisses-10.webp" alt="Une hache bien encombrante" loading="lazy">
+      <img src="images/coulisses-11.webp" alt="Le chevalier attend sa scène" loading="lazy">
+      <img src="images/coulisses-12.webp" alt="Entre deux prises" loading="lazy">
+      <img src="images/coulisses-13.webp" alt="Reprise du combat" loading="lazy">
+      <img src="images/coulisses-14.webp" alt="Le maquillage des blessures" loading="lazy">
+      <img src="images/coulisses-15.webp" alt="On refait la scène des galets" loading="lazy">
+    </div>
+    <div class="album-cache" data-album="repetition" hidden>
+      <img src="images/repetition-01.webp" alt="Garde haute face à face" loading="lazy">
+      <img src="images/repetition-02.webp" alt="Prendre la mesure" loading="lazy">
+      <img src="images/repetition-03.webp" alt="Le coup passe" loading="lazy">
+      <img src="images/repetition-04.webp" alt="Le moulinet" loading="lazy">
+      <img src="images/repetition-05.webp" alt="Avec le sourire" loading="lazy">
+      <img src="images/repetition-06.webp" alt="L'épée en main" loading="lazy">
+      <img src="images/repetition-07.webp" alt="Concentration" loading="lazy">
+      <img src="images/repetition-08.webp" alt="En garde" loading="lazy">
+      <img src="images/repetition-09.webp" alt="Épée levée" loading="lazy">
+      <img src="images/repetition-10.webp" alt="Les lames se croisent" loading="lazy">
+      <img src="images/repetition-11.webp" alt="Tourner autour" loading="lazy">
+      <img src="images/repetition-12.webp" alt="Croiser le fer" loading="lazy">
+    </div>
+    <div class="album-cache" data-album="vidourle" hidden>
+      <img src="images/combat-au-bord-de-la-riviere.webp" alt="Combat au bord du Vidourle" loading="lazy">
+      <img src="images/combattant-epee-longue.webp" alt="En garde, épée longue" loading="lazy">
+      <img src="images/vidourle-le-reve.webp" alt="Le rêve : l'enfant lit, le combat s'éveille" loading="lazy">
+      <img src="images/vidourle-le-reve-2.webp" alt="Le rêve, au bord du Vidourle" loading="lazy">
+      <img src="images/vidourle-epee-hache-lance.webp" alt="Épée, hache et lance" loading="lazy">
+      <img src="images/vidourle-sur-les-galets.webp" alt="Sur les galets du Vidourle" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. CONTACT ================= -->
+<section class="panneau cran parchemin" id="contact" data-section="contact">
+  <div class="contenu lettre">
+    <div>
+      <p class="kicker">Contact</p>
+      <h2>Écrire à la compagnie</h2>
+      <p class="sous">Une fête, une école, un site historique ?</p>
+      <div class="texte"><p>Parlez-nous de votre projet : date, lieu, public, ce que vous imaginez. Nous vous répondons rapidement.</p></div>
+      <div class="coord">
+        <a href="tel:+33651026383"><span>Téléphone</span>06 51 02 63 83</a>
+        <a href="mailto:contact@lucbenart.fr"><span>E-mail</span>contact@lucbenart.fr</a>
+      </div>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <svg class="sceau-form" viewBox="0 0 120 120" aria-hidden="true"><use href="#sceauForme"/></svg>
+      <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name"></div>
+      <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="champ plein"><label for="message">Votre projet</label><textarea id="message" name="message" required placeholder="Date, lieu, type de manifestation…"></textarea></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="actions"><button class="bouton" type="submit">Sceller et envoyer</button></div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+  <div class="signature"><span>© Compagnie Saint-Hippolyte-du-Fort — Faire revivre l'Histoire</span><span>Saint-Hippolyte-du-Fort · Gard</span></div>
+</section>
+
+</main>
+
+<button id="flechePrec" class="fleche" type="button" aria-label="Précédent">‹</button>
+<button id="flecheSuiv" class="fleche appel" type="button" aria-label="Suivant">›</button>
+<div id="loupe" aria-hidden="true"><img alt=""><p class="loupe-leg"></p><button type="button" class="loupe-nav l-prec" aria-label="Photo précédente">‹</button><button type="button" class="loupe-nav l-suiv" aria-label="Photo suivante">›</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  // téléphone peu haut : le contenu se réduit juste ce qu'il faut pour tenir dans l'écran
+  (function(){ const z = () => document.documentElement.style.setProperty('--z', matchMedia('(pointer: coarse)').matches ? Math.max(.7, Math.min(1, innerHeight / 380, innerWidth / 800)).toFixed(3) : '1'); z(); addEventListener('resize', z); })();
+  // le sceau du formulaire reprend celui des événements
+  const sc = document.querySelector('.sceau'), scf = document.querySelector('.sceau-form');
+  if (sc && scf) scf.innerHTML = sc.innerHTML.replace('id="cire"', 'id="cire2"').replace(/url\(#cire\)/g, 'url(#cire2)');
+
+  const piste = document.getElementById('piste');
+  const prec = document.getElementById('flechePrec'), suiv = document.getElementById('flecheSuiv');
+  const barre = document.querySelector('#progression span');
+  const auDoigt = matchMedia('(pointer: coarse)').matches;
+  const liensMenu = [...document.querySelectorAll('#menu a')];
+  const positionDe = el => el.getBoundingClientRect().left - piste.getBoundingClientRect().left + piste.scrollLeft;
+  const crans = () => [...piste.querySelectorAll('.cran')].map(el => Math.round(positionDe(el)));
+  const maxi = () => piste.scrollWidth - piste.clientWidth;
+  const loupe = document.getElementById('loupe');
+  const vueOuverte = () => loupe.classList.contains('ouverte');
+  const toastEl = document.getElementById('toast'); let toastT;
+  const toast = t => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); };
+
+  // ---------- panorama : un cran de molette ou une flèche = un écran entier ----------
+  let cible = piste.scrollLeft, anim = null;
+  function glisserVers(x){
+    cible = Math.round(Math.max(0, Math.min(maxi(), x)));
+    if (auDoigt){ piste.scrollTo({left:cible, behavior:'smooth'}); return; }
+    if (anim) return;
+    const pas = () => { const ecart = cible - piste.scrollLeft;
+      if (Math.abs(ecart) <= 2){ piste.scrollLeft = cible; anim = null; return; }
+      piste.scrollLeft += Math.sign(ecart) * Math.max(2, Math.abs(ecart) * .2); anim = requestAnimationFrame(pas); };
+    anim = requestAnimationFrame(pas);
+  }
+  function suivant(sens){
+    const x = anim ? cible : piste.scrollLeft, liste = crans();
+    const dest = sens > 0 ? liste.find(p => p > x + 8) : [...liste].reverse().find(p => p < x - 8);
+    glisserVers(dest !== undefined ? dest : (sens > 0 ? maxi() : 0));
+  }
+  let moletteLibre = true;
+  piste.addEventListener('wheel', e => {
+    if (vueOuverte()) return; e.preventDefault();
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!moletteLibre || Math.abs(d) < 4) return;
+    moletteLibre = false; suivant(d > 0 ? 1 : -1); setTimeout(() => moletteLibre = true, 650);
+  }, {passive:false});
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fermerLoupe();
+    if (vueOuverte()) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+    if (['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); suivant(1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); suivant(-1); }
+    if (e.key === 'Home') glisserVers(0);
+    if (e.key === 'End') glisserVers(maxi());
+  });
+  prec.addEventListener('click', () => suivant(-1));
+  suiv.addEventListener('click', () => suivant(1));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el || !piste.contains(el)) return;
+    e.preventDefault(); glisserVers(positionDe(el));
+  });
+
+  const sections = [...piste.querySelectorAll('[data-section]')];
+  function majInterface(){
+    const x = piste.scrollLeft, m = maxi();
+    barre.style.width = (m > 0 ? x / m * 100 : 0) + '%';
+    prec.classList.toggle('cachee', x < 10); suiv.classList.toggle('cachee', x > m - 10);
+    if (x > 10) suiv.classList.remove('appel');
+    const milieu = x + piste.clientWidth * .4; let active = 'accueil';
+    sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
+    liensMenu.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + active));
+    const ici = Math.round(x / Math.max(1, piste.clientWidth));
+    [ici, ici + 1].forEach(i => { const sec = sections[i]; if (sec) sec.querySelectorAll('img[loading="lazy"]').forEach(im => im.loading = 'eager'); });
+  }
+  piste.addEventListener('scroll', majInterface, {passive:true});
+  addEventListener('resize', majInterface);
+  majInterface();
+
+  // ---------- loupe ----------
+  function vuePlein(){ document.body.classList.toggle('vue-plein', vueOuverte()); }
+  // l'album : toutes les photos de la page, dans l'ordre, plus celles réservées à la loupe
+  const loupeImg = loupe.querySelector('img'), loupeLeg = loupe.querySelector('.loupe-leg');
+  // une photo de la page défile avec les photos de la page ; une photo d'album, avec son album
+  const unique = l => l.filter((im, i, t) => t.findIndex(x => x.getAttribute('src') === im.getAttribute('src')) === i);
+  const photosPage = unique([...document.querySelectorAll('img.zoomable:not([data-album])')]);
+  const albumDe = nom => unique([...document.querySelectorAll('.album-cache[data-album="' + nom + '"] img')]);
+  let album = photosPage, rang = 0;
+  const montrer = i => { rang = (i + album.length) % album.length; const im = album[rang]; loupeImg.src = im.getAttribute('src'); loupeLeg.textContent = (im.alt || '') + (album.length > 1 ? '  ·  ' + (rang + 1) + ' / ' + album.length : ''); };
+  const ouvrirLoupe = (liste, src) => { album = liste; montrer(Math.max(0, album.findIndex(x => x.getAttribute('src') === src))); loupe.classList.add('ouverte'); vuePlein(); };
+  document.addEventListener('click', e => { const img = e.target.closest('img.zoomable'); if (!img || loupe.contains(img)) return; ouvrirLoupe(img.dataset.album ? albumDe(img.dataset.album) : photosPage, img.getAttribute('src')); });
+  document.querySelectorAll('.album-btn').forEach(b => b.addEventListener('click', () => { const l = albumDe(b.dataset.ouvre); ouvrirLoupe(l, l[0].getAttribute('src')); }));
+  function fermerLoupe(){ loupe.classList.remove('ouverte'); vuePlein(); }
+  loupe.addEventListener('click', e => { if (e.target.closest('.loupe-nav')) return; fermerLoupe(); });
+  loupe.querySelector('.l-prec').addEventListener('click', () => montrer(rang - 1));
+  loupe.querySelector('.l-suiv').addEventListener('click', () => montrer(rang + 1));
+  document.addEventListener('keydown', e => { if (!vueOuverte()) return; if (e.key === 'ArrowRight') montrer(rang + 1); if (e.key === 'ArrowLeft') montrer(rang - 1); });
+  let tx = null; loupe.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  loupe.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 40){ e.preventDefault(); montrer(rang + (d < 0 ? 1 : -1)); } });
+
+  // ---------- formulaire (Web3Forms, secours par la messagerie) ----------
+  const WEB3FORMS_CLE = '469200a3-5dfa-4a31-b64d-63197b385637', EMAIL_CONTACT = 'contact@lucbenart.fr';
+  const form = document.getElementById('contactForm'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const f = form, btn = f.querySelector('button[type=submit]');
+    msg.classList.remove('err');
+    if (!f.nom.value.trim() || !f.email.value.trim() || !f.message.value.trim()){ msg.classList.add('err'); msg.textContent = 'Merci de remplir votre nom, votre e-mail et votre message.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){ msg.classList.add('err'); msg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+    if (f.botcheck.checked) return;
+    const viaMessagerie = () => { memoriser(); location.href = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent('Compagnie Saint-Hippolyte-du-Fort')}&body=${encodeURIComponent(`Nom : ${f.nom.value}\nE-mail : ${f.email.value}\n\n${f.message.value}`)}`; };
+    btn.disabled = true; msg.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body: JSON.stringify({ access_key: WEB3FORMS_CLE, subject: 'Compagnie Saint-Hippolyte-du-Fort — ' + f.nom.value, from_name: 'Site Luc Bénart — page médiévale', Nom: f.nom.value, email: f.email.value, Message: f.message.value, botcheck: '' }) });
+      const res = await r.json();
+      if (r.ok && res.success){ f.reset(); msg.textContent = 'Merci ! Votre message est bien parti, nous vous répondons rapidement.'; } else throw new Error(res.message || 'erreur');
+    } catch(err){
+      msg.classList.add('err'); msg.innerHTML = 'L\'envoi n\'a pas abouti. <a href="#" id="mailSecours" style="text-decoration:underline">Envoyer plutôt par votre messagerie</a>.';
+      document.getElementById('mailSecours').onclick = ev => { ev.preventDefault(); viaMessagerie(); };
+    } finally { btn.disabled = false; }
+  });
+
+  document.getElementById('btnPleinEcran').addEventListener('click', () => {
+    const d = document, el = d.documentElement;
+    try { if (!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el); else (d.exitFullscreen || d.webkitExitFullscreen).call(d); } catch(err){}
+  });
+
+  // ---------- mémoire de la position (retour depuis un lien) ----------
+  const CLE_POS = 'medieval-position';
+  const memoriser = () => { try { sessionStorage.setItem(CLE_POS, JSON.stringify({x:piste.scrollLeft, t:Date.now()})); } catch(err){} };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (h.startsWith('#') || a.id === 'bandeRetour') return; memoriser(); }, true);
+  let revient = false;
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_POS) || 'null');
+    if (p && Date.now() - p.t < 3*3600*1000){ revient = true;
+      const remettre = () => { piste.style.scrollSnapType = 'none'; piste.scrollLeft = p.x; cible = p.x; majInterface(); setTimeout(() => piste.style.scrollSnapType = '', 300); };
+      remettre(); addEventListener('load', remettre);
+    }
+    sessionStorage.removeItem(CLE_POS);
+  } catch(err){}
+
+  // ---------- ouverture : les portes s'ouvrent une fois les polices prêtes ----------
+  const portes = document.getElementById('portes'); let parti = false;
+  const ouvrir = () => { if (parti) return; parti = true;
+    if (revient){ portes.classList.add('fini'); return; }
+    setTimeout(() => portes.classList.add('ouvre'), 650);
+    setTimeout(() => portes.classList.add('fini'), 2600); };
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 2500))]) : Promise.resolve()).then(ouvrir);
+  setTimeout(ouvrir, 3000);
+
+  document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le clic droit est désactivé sur ce site. Merci de votre compréhension !'); });
+})();
+</script>
+</body>
+</html>
