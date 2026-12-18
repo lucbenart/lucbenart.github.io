@@ -661,6 +661,57 @@ body{-webkit-user-select:none;user-select:none}
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
   #btnPleinEcran{top:6px;right:max(8px,env(safe-area-inset-right));width:32px;height:32px}
 }
+
+/* =====================================================================
+   V40 — MISE EN PAGE HARMONISÉE
+   Sur ordinateur, tout le texte suit une seule échelle calée sur la taille de l'écran :
+   plus grand sur un grand écran, plus petit sur un portable, sans jamais déborder.
+   ===================================================================== */
+@media (pointer: fine){
+  html{font-size:clamp(12px, calc(.62vw + .9vh), 22px)}
+  /* démarche : un texte par écran large */
+  .page-seule .m-carte{padding:2.6rem 3.4rem}
+  .page-seule .m-carte h3{font-size:2.3rem;line-height:1.2}
+  .page-seule .m-carte p,.page-seule .m-carte .metiers li{font-size:1.12rem;line-height:1.6}
+  .page-seule .m-carte .kicker{font-size:.8rem}
+  .page-seule .m-carte-citation .quote{font-size:2.1rem;line-height:1.45}
+}
+/* conférences en écran large (ordinateur et téléphone) : le texte à gauche, l'image et l'animation à droite */
+.page-seule .conf-card{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:center;text-align:left;padding:0}
+.page-seule .conf-card .card-img,.page-seule .conf-card canvas{inset:0 auto 0 38%;width:62%;height:100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.page-seule .conf-card .card-body{grid-column:1;align-self:center;background:none;padding:2.6rem 1.5rem 2.6rem 3rem;text-align:left}
+.page-seule .conf-card .tags{justify-content:flex-start}
+.page-seule .conf-card h3{font-size:2.3rem;line-height:1.15;margin:.3rem 0 .5rem}
+.page-seule .conf-card .c-num{font-size:.85rem}
+.page-seule .conf-card .c-type{font-size:.72rem}
+.page-seule .conf-card .c-public{font-size:1rem;margin:0 0 .7rem}
+.page-seule .conf-card p{font-size:1.08rem;line-height:1.55}
+.page-seule .conf-card .tags span{font-size:.8rem}
+.page-seule .conf-card .more{font-size:1rem;margin-top:1rem}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
+  .page-seule .conf-card{grid-template-columns:minmax(0,56%) minmax(0,1fr)}
+  .page-seule .conf-card .card-img,.page-seule .conf-card canvas{inset:0 auto 0 46%;width:54%}
+  .page-seule .conf-card .card-body{padding:16px 10px 16px 22px}
+  .page-seule .conf-card h3{font-size:1.3rem}
+  .page-seule .conf-card .c-num{font-size:.66rem} .page-seule .conf-card .c-type{font-size:.6rem;margin-bottom:6px}
+  .page-seule .conf-card .c-public{font-size:13px;line-height:1.35;margin-bottom:6px}
+  .page-seule .conf-card p{font-size:13.5px;line-height:1.45}
+  .page-seule .conf-card .tags{margin-top:8px} .page-seule .conf-card .tags span{font-size:.66rem}
+  .page-seule .conf-card .more{font-size:.85rem;margin-top:8px}
+  .page-seule .conf-card .tags{display:none}
+  .page-seule .conf-card .card-body{zoom:var(--z,1)}
+  .page-seule .conf-card p{font-size:13px}
+  /* démarche : un texte par écran, plus lisible */
+  .page-seule .m-carte{width:min(88vw,720px)!important;padding:18px 28px}
+  .page-seule .m-carte h3{font-size:1.4rem}
+  .page-seule .m-carte p,.page-seule .m-carte li{font-size:14.5px;line-height:1.5}
+  .page-seule .m-carte-citation .quote{font-size:1.45rem;line-height:1.45}
+  /* téléphone : textes un peu plus lisibles */
+  .m-carte p,.m-carte li{font-size:13.5px}
+  .rail-mini .soon-card .s-txt{font-size:12.5px}
+  .rail-titre .sec-head p,.rail-titre .soon-head p{font-size:13.5px}
+}
 </style>
 </head>
 <body class="anim-on">
@@ -1789,8 +1840,8 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
 
   // ---------- PAGES : les cartes de chaque file sont réparties en écrans entiers, sans carte coupée ----------
   const RAILS = [
-    { el: document.querySelector('.rail-demarche'), min: 340, titre: () => 0, seul: 980 },
-    { el: document.querySelector('.rail-conf'),     min: 340, titre: () => 1, seul: 4000, format: 16/9 },
+    { el: document.querySelector('.rail-demarche'), min: 340, titre: () => 0, seul: 980, seulTel: true },
+    { el: document.querySelector('.rail-conf'),     min: 340, titre: () => 1, seul: 4000, format: 16/9, seulTel: true },
     { el: document.querySelector('.rail-mini'),     min: 260, titre: n => n >= 4 ? 2 : 1 }
   ];
   RAILS.forEach(r => {
@@ -1805,9 +1856,10 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
     const U = W - 2 * marge;
     RAILS.forEach(r => {
       // V36 — sur ordinateur : un texte de la démarche ou une conférence = un écran large ; les métiers restent groupés
-      const seul = r.seul && !auDoigt;
-      const n = seul ? 1 : Math.max(1, Math.floor((U + ecart) / (r.min + ecart)));
-      const w = seul ? Math.min(U, r.seul) : (U - (n - 1) * ecart) / n;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;   // V40 — échelle du texte
+      const seul = r.seul && (!auDoigt || r.seulTel);
+      const n = seul ? 1 : Math.max(1, Math.floor((U + ecart) / (r.min * rem + ecart)));
+      const w = seul ? Math.min(U, r.seul * rem) : (U - (n - 1) * ecart) / n;
       const larg = k => (w * k + ecart * (k - 1)) + 'px';
       const blocs = [];
       const kt = r.titreEl ? Math.min(n, Math.max(1, r.titre(n))) : 0;
@@ -1833,8 +1885,8 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
       if (seul && r.format){
         const pg = r.el.querySelector('.page'), cs = getComputedStyle(pg);
         const h = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-        const lf = Math.min(U, h * r.format);
-        r.items().forEach(it => { it.style.width = lf + 'px'; it.style.height = (lf / r.format) + 'px'; });
+        const lf = Math.min(U, h * (auDoigt ? 1 : .9) * r.format);   // V40 — un peu de respiration autour de la carte sur ordinateur
+        r.items().forEach(it => { it.style.width = lf + 'px'; it.style.height = ''; it.style.minHeight = (lf / r.format) + 'px'; it.style.maxHeight = h + 'px'; });   // V40 — la carte peut s'allonger si le texte le demande
       }
       if (page) cachees.forEach(it => page.appendChild(it));   // les vignettes filtrées restent dans la file, cachées
     });
@@ -1997,7 +2049,7 @@ document.addEventListener('contextmenu', e => { e.preventDefault(); toast('Le cl
 </script>
 <script>
 /* V36 — facteur de réduction des écrans de texte selon la hauteur de la fenêtre (ordinateur) */
-(function(){ function z(){ var tel = matchMedia('(pointer: coarse)').matches; document.documentElement.style.setProperty('--z', Math.max(.6, Math.min(1, innerHeight / (tel ? 390 : 700))).toFixed(3)); } z(); addEventListener('resize', z); })();
+(function(){ function z(){ var tel = matchMedia('(pointer: coarse)').matches; document.documentElement.style.setProperty('--z', tel ? Math.max(.6, Math.min(1, innerHeight / 390)).toFixed(3) : '1'); } z(); addEventListener('resize', z); })();
 </script>
 </body>
 </html>
