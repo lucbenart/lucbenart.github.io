@@ -326,6 +326,7 @@ a{color:inherit;text-decoration:none}
 .visite[data-site="conferences"]{--vcoul:var(--cyan)}
 .visite[data-site="benevolat"]{--vcoul:#5fd38a}
 .visite[data-site="musicien"]{--vcoul:#d4a94a}
+.visite[data-site="medieval"]{--vcoul:#c9543f}
 .visite-barre{height:30px;padding:0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
   justify-content:space-between;background:#0d0d0f;border:0;box-shadow:none}
 .visite[data-site="auteur"] .visite-barre{background:#1d140e}
@@ -605,8 +606,8 @@ a{color:inherit;text-decoration:none}
         <span class="sr-only carte-texte">Rendre les merveilles de la science claires, captivantes et accessibles à tous.</span>
       </button>
       <button class="carte" data-vignette="images/cartes/carte-07-medieviste.webp" style="--pos:30%;--i:6;--ton:#d5b078"
-        data-tag="Reconstitution médiévale" data-bouton="Franchir la porte"
-        data-lien="https://cdpn.io/pen/debug/eYqgpNW"
+        data-tag="Reconstitution médiévale · Compagnie Saint-Hippolyte-du-Fort" data-bouton="Franchir la porte"
+        data-lien="https://lucbenart.fr/medieval/"
         data-img="images/activites/ordi-medieviste.jpg"
         data-bouton-accroche="Remonter le temps"
         data-accroche="Et si le Moyen Âge n'était pas celui que l'on croit&nbsp;?"
@@ -1065,7 +1066,7 @@ a{color:inherit;text-decoration:none}
     /* couleur du texte de la barre de visite (téléphone) selon la page visitée */
     var site = /lucbenart\.fr\/webmaster/.test(url) ? 'webmaster' : /vintus\.org/.test(url) ? 'geants' : /lucbenart\.fr\/auteur/.test(url) ? 'auteur'
       : /lucbenart\.fr\/pilote/.test(url) ? 'pilote' : /lucbenart\.fr\/cafe-racer|XWygEZq/.test(url) ? 'cafe-racer' : /lucbenart\.fr\/conferences/.test(url) ? 'conferences'
-      : /handiane\.blogspot/.test(url) ? 'benevolat' : /lucbenart\.fr\/musicien/.test(url) ? 'musicien' : 'autre';
+      : /handiane\.blogspot/.test(url) ? 'benevolat' : /lucbenart\.fr\/musicien/.test(url) ? 'musicien' : /lucbenart\.fr\/medieval/.test(url) ? 'medieval' : 'autre';
     document.getElementById('visite').setAttribute('data-site', site);
     mode('visite');
   }
