@@ -699,7 +699,7 @@ body{-webkit-user-select:none;user-select:none}
   .page-seule .conf-card p{font-size:13.5px;line-height:1.45}
   .page-seule .conf-card .tags{margin-top:8px} .page-seule .conf-card .tags span{font-size:.66rem}
   .page-seule .conf-card .more{font-size:.85rem;margin-top:8px}
-  .page-seule .conf-card .tags{display:none}
+  .page-seule .conf-card .tags,.page-seule .conf-card .expo-badge{display:none}   /* repris dans la fiche « Découvrir » */
   .page-seule .conf-card .card-body{zoom:var(--z,1)}
   .page-seule .conf-card p{font-size:13px}
   /* démarche : un texte par écran, plus lisible */
@@ -711,6 +711,45 @@ body{-webkit-user-select:none;user-select:none}
   .m-carte p,.m-carte li{font-size:13.5px}
   .rail-mini .soon-card .s-txt{font-size:12.5px}
   .rail-titre .sec-head p,.rail-titre .soon-head p{font-size:13.5px}
+}
+
+/* V41 — téléphone : caractères plus gros partout (environ +15 %) */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse){
+  .hero p.lead{font-size:1rem!important}
+  .rail-titre .sec-head h2{font-size:1.5rem}
+  .rail-titre .sec-head p,.rail-titre .soon-head p,.rail-mini .rail-titre .sec-head p,.rail-mini .rail-titre .soon-carte{font-size:15px!important;line-height:1.45}
+  .rail-titre .filters button{font-size:.8rem}
+  .page-seule .m-carte h3{font-size:1.6rem}
+  .page-seule .m-carte p,.page-seule .m-carte li{font-size:16.5px;line-height:1.5}
+  .page-seule .m-carte-citation .quote{font-size:1.65rem}
+  .page-seule .conf-card h3{font-size:1.5rem}
+  .page-seule .conf-card .c-public{font-size:14.5px}
+  .page-seule .conf-card p{font-size:15px}
+  .page-seule .conf-card .more{font-size:.95rem}
+  .page-seule .conf-card{grid-template-columns:minmax(0,62%) minmax(0,1fr)}
+  .page-seule .conf-card .card-img,.page-seule .conf-card canvas{inset:0 auto 0 52%;width:48%}
+  .rail-mini .soon-card h4{font-size:1.15rem}
+  .rail-mini .soon-card .s-acc{font-size:.98rem}
+  .rail-mini .soon-card .s-pub{font-size:.85rem}
+  .rail-mini .soon-card .s-txt{font-size:14px!important;line-height:1.42}
+  .rail-mini .soon-card .s-vote{font-size:.9rem}
+  #apropos .sec-head h2{font-size:1.45rem!important}
+  #apropos p{font-size:14px!important;line-height:1.42!important}
+  #apropos .afis{font-size:13px!important}
+  #contact .sec-head h2{font-size:1.6rem}
+  #contact .sec-head p{font-size:14.5px}
+  .contact-form label{font-size:.85rem}
+  .contact-form input,.contact-form select,.contact-form textarea{font-size:15px}
+  .contact-form textarea{min-height:0;height:16vh}
+  .page-seule .m-carte .metiers li{font-size:14.5px;padding:4px 10px}
+  .page-seule .m-carte .metiers{margin:6px 0}
+  .rail-mini .rail-titre .sec-head p,.rail-mini .rail-titre .soon-carte,.rail-mini .rail-titre p{font-size:14px!important;line-height:1.4}
+  .rail-titre .rail-aide{display:none}
+  .rail-titre > *{zoom:var(--z,1)}
+}
+@media (orientation: landscape) and (max-height: 345px) and (pointer: coarse){
+  .page-seule .m-carte p,.page-seule .m-carte li{font-size:15.5px}
+  .page-seule .m-carte .metiers li{font-size:13.5px;padding:3px 10px}
 }
 </style>
 </head>
@@ -1004,7 +1043,7 @@ const CONFS = [
           "Pourquoi peut-on dire que le feu de bois est nucléaire ?"] },
   { id:"medecine", num:"02", cat:"metier", public:"Pour les soignants et le public intéressé", anim:"pet", accent:"#4fe0b0", img:"",
     format:"🩺 Conférence · environ 1 h 10 min, questions comprises",
-    title:"La médecine et les guérisseurs quantiques", sub:"« J'ai été soigné par la médecine quantique et des guérisseurs. »",
+    title:"La médecine quantique et les guérisseurs", sub:"« J'ai été soigné par la médecine quantique et des guérisseurs. »",
     short:"Radio, IRM, TEP-scan, radiothérapie : le récit d'un parcours de soins, et la rencontre avec ceux qui l'ont rendu possible.",
     tags:["Soignants","Santé","Guérisseurs"],
     text:["Infirmiers, aides-soignants, manipulateurs radio, pharmaciens, aidants : vous côtoyez chaque jour des machines qui soignent. Mais savez-vous ce qui se passe à l'intérieur ?",
