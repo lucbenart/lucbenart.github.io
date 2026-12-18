@@ -218,6 +218,12 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
 #atelier{display:flex;align-items:center;justify-content:center}
 .atelier-photo{position:relative;z-index:1;margin:calc(var(--menu)) 0 0;width:min(calc(100vw - 5vw),calc((100vh - var(--bande) - var(--menu) - 4vh) * 1.875))}
 .atelier-photo img{width:100%;height:auto;cursor:zoom-in;filter:drop-shadow(0 10px 14px rgba(60,40,20,.25))}
+/* V36 — album de l'atelier posé sur la photo, en bas à droite */
+.atelier-photo .album-atelier{position:absolute;z-index:3;right:2.5%;bottom:5%}
+.atelier-photo .album-atelier .livre-3d{transform:rotate(5deg);margin:0 0 6px 18px}
+.atelier-photo .album-atelier:hover .livre-3d{transform:rotate(2deg) translateY(-6px)}
+.atelier-photo .album-atelier img{width:auto;height:clamp(130px,30vh,270px);filter:none;cursor:pointer}
+.atelier-photo .album-atelier .cadre-voir{margin-top:4px;padding:2px 12px;background:#f3e6cc;border:1.5px solid #3b2a1f;border-radius:12px;box-shadow:0 3px 6px rgba(40,20,5,.3)}
 .atelier-texte{position:absolute;z-index:2;left:5%;top:6%;width:29%;transform:rotate(-2deg)}
 /* le parchemin s'étire avec le texte (le rouleau à gauche, le papier au centre) */
 .atelier-parchemin{border-style:solid;border-width:24px 16px 36px 58px;border-image-source:url(images/parchemin.webp);border-image-slice:45 30 70 110 fill;border-image-width:1;border-image-repeat:stretch;padding:2px 8px 0 6px;filter:drop-shadow(0 8px 8px rgba(40,20,5,.3))}
@@ -343,6 +349,8 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
   .cadre{padding:6px}
   .cadre img,.cadre.a-venir div{height:52vh}
   .album-livre .livre-3d img{height:54vh}
+  .atelier-photo .album-atelier img{height:30vh}
+  .atelier-photo .album-atelier{bottom:3%}
   .album-livre .cadre-titre{margin-top:6px}
   .etiquette{font-size:.72rem;padding:2px 7px}
   .spirale{left:-7px;width:14px;background-size:14px 11px}
@@ -544,6 +552,7 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
         <p class="main">Écrire, dessiner, recommencer…</p>
       </div>
     </div>
+    <button type="button" class="album-livre album-atelier" data-album="atelier" aria-label="Ouvrir l'album de l'atelier"><span class="livre-3d" style="--dos:#5a3a26"><img src="images/couverture-album-atelier.webp" alt="" width="800" height="860"><span class="etiquette">Dans l'atelier</span></span><span class="cadre-voir">Ouvrir l'album ›</span></button>
   </figure>
 </section>
 
@@ -724,7 +733,17 @@ button.cadre:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 2
       { src:'images/albums/croquis-guerrier-geant-mis-en-scene.webp', legende:'Essai : guerrier géant (couleur numérique, mis en scène)' },
       { src:'images/albums/croquis-guerrier-geant-trois-vues.webp', legende:'Essai : guerrier géant de dos, de face et de trois-quarts' },
       { src:'images/albums/croquis-grand-pecheur-parade.webp', legende:'Le grand pêcheur : parade imaginaire au Moyen Âge' },
-      { src:'images/albums/croquis-planche-etude-viking.webp', legende:'Planche d\'étude : Viking' }
+      { src:'images/albums/croquis-planche-etude-viking.webp', legende:'Planche d\'étude : Viking' },
+      { src:'images/albums/croquis-etude-viking-face-trois-quarts.webp', legende:'Étude : Viking de face et de trois-quarts' },
+      { src:'images/albums/croquis-guerrier-face-a-face.webp', legende:'Guerrier : face-à-face' }
+    ],
+    atelier: [
+      { src:'images/albums/atelier-1.webp', legende:'Sculpter un visage : la tête modelée et la planche d\'anatomie' },
+      { src:'images/albums/atelier-2.webp', legende:'Peinture à l\'aérographe d\'un œil géant' },
+      { src:'images/albums/atelier-3.webp', legende:'Le cache posé sur l\'iris, l\'aérographe en main' },
+      { src:'images/albums/atelier-4.webp', legende:'Pochoir et ombrage autour de la pupille' },
+      { src:'images/albums/atelier-5.webp', legende:'Essais de couleurs sur papier avant de peindre l\'œil' },
+      { src:'images/albums/atelier-6.webp', legende:'L\'œil prend vie : dernières touches à l\'aérographe' }
     ]
   };
   const aImg = albumEl.querySelector('img'), aLeg = albumEl.querySelector('.album-legende'), aNum = albumEl.querySelector('.album-num');
