@@ -17,7 +17,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/lora/lora.css">
 <style>
 /* =========================================================
-   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V15 « Vivre l'Histoire » (photos obliques nettes, sans débordement ni brûlure) (accueil d'après la maquette, parchemins clair et sombre ChatGPT) (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
+   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V22 « Vivre l'Histoire » (photos obliques nettes, sans débordement ni brûlure) (accueil d'après la maquette, parchemins clair et sombre ChatGPT) (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
    Reconstitution médiévale XIIIe – XIVe siècle
    Noir charbon, brun cuir, rouge médiéval, or vieilli, parchemin, vert forêt
    Cinzel (titres) · Cormorant Garamond (sous-titres) · Lora (texte) · IM Fell English (annotations)
@@ -28,6 +28,8 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
   --titre:'Cinzel',Georgia,serif; --sous:'Cormorant Garamond',Georgia,serif; --texte:'Lora',Georgia,serif; --plume:'IM Fell English',Georgia,serif;
   --bande:30px; --menu:64px;
 }
+/* cachet ancien commun à toutes les photos du site : tons chauds, un peu désaturés, contraste doux */
+:root{--cachet:sepia(.28) saturate(.86) contrast(1.07) brightness(.97) hue-rotate(-4deg)}
 .dans-cadre{ --bande:0px; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--charbon);scrollbar-width:none}
@@ -108,21 +110,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- ouverture : les portes du village s'ouvrent ---------- */
 #portes{position:fixed;inset:0;z-index:190;display:flex;perspective:1400px;pointer-events:none}
-.battant{flex:1;height:100%;position:relative;transition:transform 1.7s cubic-bezier(.6,.02,.25,1);
-  background:repeating-linear-gradient(90deg,#3b2a1d 0 7.5vw,#2e2117 7.5vw calc(7.5vw + 3px)),linear-gradient(#4a3424,#2b1f16);background-blend-mode:multiply;box-shadow:inset 0 0 8vh #000a}
-.battant::before,.battant::after{content:"";position:absolute;left:0;right:0;height:5vh;background:linear-gradient(#27231f,#121110);box-shadow:0 2px 6px #000a}
-.battant::before{top:18%} .battant::after{bottom:18%}
-#battantG{transform-origin:left center} #battantD{transform-origin:right center}
-#battantG .clous,#battantD .clous{position:absolute;inset:0;background:radial-gradient(circle,#0d0c0b 0 .55vh,transparent .6vh) 0 0/4vw 8vh;opacity:.5}
-.heurtoir{position:absolute;top:50%;width:6vh;height:6vh;margin-top:-3vh;border:.8vh solid #1a1714;border-radius:50%;box-shadow:0 2px 4px #000c,inset 0 0 0 2px #5a5048}
-#battantG .heurtoir{right:2.5vw} #battantD .heurtoir{left:2.5vw}
+.battant{flex:1;height:100%;position:relative;transition:transform 3.9s cubic-bezier(.5,.03,.62,1);background:#2b1d12 url("images/porte-medievale.webp?v=2") 0 0/200% 100% no-repeat;box-shadow:inset 0 0 10vh #000b}
+#battantG{transform-origin:left center;background-position:0 0} #battantD{transform-origin:right center;background-position:100% 0}
 #portes .seuil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;transition:opacity .5s}
-#portes .seuil img{width:16vh;filter:drop-shadow(0 6px 14px #000)}
-#portes .seuil p{font:700 3.2vh/1 var(--titre);letter-spacing:.3em;text-transform:uppercase;color:var(--or2);text-shadow:0 3px 10px #000}
+#portes .seuil img{height:66vh;width:auto;max-width:86vw;object-fit:contain;filter:sepia(.35) saturate(.78) contrast(1.06) brightness(.9) drop-shadow(0 0 3vh #000d) drop-shadow(0 2vh 9vh #000)}
+#portes .seuil p{font:700 2.6vh/1 var(--titre);letter-spacing:.3em;text-transform:uppercase;color:#f0dcae;text-shadow:0 2px 6px #000;visibility:hidden;padding:.9vh 2.4vh;background:#140b05cc;border:1px solid #b18a4c88}
+#portes.attend{pointer-events:auto;cursor:pointer}
+#portes.attend .seuil p{visibility:visible;animation:battre 1.8s ease-in-out infinite}
+@keyframes battre{0%,100%{opacity:.55}50%{opacity:1}}
 #portes.ouvre .seuil{opacity:0}
 #portes.ouvre #battantG{transform:rotateY(-88deg)} #portes.ouvre #battantD{transform:rotateY(88deg)}
 #portes.fini{display:none}
 
+/* lisibilité : textes plus foncés et plus gras */
+.parchemin .texte p,.parchemin p,.parchemin span,.parchemin li,.parchemin .manuscrit p{color:#1a110a;font-weight:600}
+.parchemin .sous{color:#2a1a0f;font-weight:600}
+.parchemin .kicker,.parchemin .plume{font-weight:400}
+.sombre .texte p,.sombre p,.sombre span,.sombre .manuscrit p{font-weight:600;color:#f0e3c6}
+.sombre .kicker,.sombre .plume,.sombre .sous{font-weight:500}
+.album-btn i{font-weight:400}
+.parchemin .hero-sous{color:#e3d2ae;font-weight:500}
+.hero .lys svg{width:28px;height:28px}
 /* ---------- 1. accueil (d'après la maquette) ---------- */
 /* bords brûlés et déchirés : un pochoir irrégulier posé sur n'importe quelle photo */
 :root{
@@ -134,27 +142,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brule::after,.brule-bas::after{content:"";position:absolute;inset:0;pointer-events:none;
   box-shadow:inset 0 0 .35rem .15rem #1b0c04,inset 0 0 1.4rem .3rem #3a1a0899,inset 0 0 3.2rem #5a2e1244}
 .brule-bas::after{z-index:3;box-shadow:inset 0 0 0 1px #2b190c,inset 0 0 0 4px #b18a4c33,inset 0 0 0 5px #2b190caa,inset 0 0 2.6rem #120a04b3,inset 0 -.4rem .5rem -.1rem #1b0c04}
-.brule img,.brule-bas img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(1.08) contrast(1.04)}
+.brule img,.brule-bas img{width:100%;height:100%;object-fit:cover;filter:var(--cachet)}
 
 .accueil{padding:calc(var(--menu) + 2.2vh) 2vw 1.8vh;align-items:stretch}
 .acc{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;gap:3vh}
 .hero{flex:1 1 auto;min-height:0;background:#1b1712}
-.hero.brule-bas .fond{position:absolute;inset:0;width:100%;height:100%;object-position:60% 28%}
+.hero.brule-bas .fond{position:absolute;inset:0;width:100%;height:100%;object-position:60% 28%;filter:var(--cachet)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#120d08cc 0,#120d0899 24%,#120d0833 40%,transparent 50%)}
 .hero-texte{position:absolute;z-index:2;left:5.5%;top:50%;transform:translateY(-50%);max-width:42%}
-.hero h1{font:700 min(4.6rem,8.6vh)/1 var(--titre);color:#f1e3c2;letter-spacing:.01em;text-shadow:0 3px 14px #000c}
-.hero .lys{color:#d0ad6e;margin:1rem 0 .9rem;max-width:22rem}
+.hero h1{font:700 min(5.4rem,10vh)/1 var(--titre);color:#dcc596;letter-spacing:.01em;text-shadow:0 3px 14px #000c}
+.hero .lys{color:#c9a868;margin:1.4vh 0 1.4vh;max-width:28rem}
 .hero .lys svg{width:22px;height:22px}
-.hero-sous{font:500 italic min(2rem,4vh)/1.18 var(--sous);color:#eadbb8;text-shadow:0 2px 10px #000c;margin-bottom:1.6rem}
+.hero-sous{font:500 italic min(2.3rem,4.6vh)/1.18 var(--sous);color:#e3d2ae;text-shadow:0 2px 10px #000c}
 .vignettes{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.6vw;padding:0 2.4vw 0}
-.vignettes a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .25s}
-.vignettes a:hover{transform:translateY(-4px)}
+.vignettes .vignette{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .vignettes .brule{width:100%;height:clamp(80px,23vh,17rem)}
-.vignettes a{filter:drop-shadow(0 6px 10px #3b220f4d)}
-.vignettes b{position:relative;z-index:2;margin-top:-1.35rem;padding:.42rem 1.4rem .46rem;min-width:72%;
-  font:600 1.12rem/1.1 var(--sous);letter-spacing:.02em;color:#f6e9cf;background:linear-gradient(#a53f31,#7a2219);border:1px solid #c79b5a;box-shadow:0 3px 8px #0006;
-  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
-.vignettes i{margin-top:.5rem;font:400 italic 1rem/1.25 var(--sous);color:#4a3423}
+.vignettes .vignette{filter:drop-shadow(0 6px 10px #3b220f4d)}
+.vignettes b{position:relative;z-index:2;margin-top:-1.6rem;padding:.62rem 2.4rem .72rem;min-width:84%;
+  font:600 1.15rem/1.1 var(--sous);letter-spacing:.02em;color:#f6e9cf;text-shadow:0 1px 3px #3a0b06;
+  background:url("images/ruban-rouge.webp") center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px #0006)}
+.vignettes i{margin-top:.5rem;font:600 italic 1.12rem/1.25 var(--sous);color:#1a110a}
 
 .rubriques{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:2.2rem}
 @media (pointer: fine) and (max-height: 760px){ .rubriques{display:none} }
@@ -167,10 +174,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- 2. la compagnie ---------- */
 .deux{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4.5vw;align-items:center}
 .armes{text-align:center}
-.armes img{width:11rem;margin:0 auto .9rem;filter:drop-shadow(0 10px 16px #4a2d1466)}
-.armes .blasonnement{font:500 italic 1.08rem/1.4 var(--sous);color:var(--encre2);max-width:26rem;margin:0 auto .9rem}
+.armes img{height:min(48vh,34rem);width:auto;max-width:100%;margin:0 auto .8rem;filter:sepia(.35) saturate(.78) contrast(1.06) brightness(.94) drop-shadow(0 0 2.5vh #3a1f0a88) drop-shadow(0 2vh 7vh #2a1405aa)}
+.armes .blasonnement{font:600 italic 1.05rem/1.35 var(--sous);color:#2a1a0f;max-width:30rem;margin:0 auto .6rem}
 .symboles{display:grid;gap:.45rem;max-width:24rem;margin:0 auto;text-align:left}
-.symboles div{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;padding:.4rem .2rem;border-bottom:1px dashed #8a6a3f88;font-size:.92rem}
+.symboles div{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;padding:.28rem .2rem;border-bottom:1px dashed #8a6a3f88;font-size:.92rem}
 .symboles b{font:600 .72rem/1.5 var(--titre);letter-spacing:.12em;text-transform:uppercase;color:var(--rouge2)}
 .armes small{display:block;margin-top:.8rem;font:400 italic .9rem/1.3 var(--plume);color:#6b5238}
 
@@ -187,7 +194,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .forme-c > img,.forme-c::after,.brule.forme-c{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='10'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='8,14 370,6 394,282 22,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='10'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='8,14 370,6 394,282 22,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E")}
 .forme-d > img,.forme-d::after,.brule.forme-d{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='13'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='22,6 388,30 394,272 10,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='13'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='22,6 388,30 394,272 10,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E")}
 .cadre-photo figcaption{z-index:2}
-.cadre-photo img{filter:sepia(.12) saturate(1.05)}
+.cadre-photo img{filter:var(--cachet)}
 .cadre-photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .cadre-photo figcaption{position:absolute;z-index:2;left:1.5rem;bottom:1.3rem;font:400 italic .95rem/1.2 var(--plume);color:#f2e6ca;text-shadow:0 2px 6px #000}
 .combat .cadre-photo{height:calc(100vh - var(--bande) - var(--menu) - 14vh);max-height:44rem}
@@ -249,7 +256,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .album-btn span{white-space:nowrap}
 .album-btn{display:flex;align-items:center;gap:.7rem;padding:.3rem .8rem .3rem .3rem;background:#2b241ecc;border:1px solid #b18a4c88;text-align:left;cursor:pointer;transition:.25s}
 .album-btn:hover{background:#7d2a21e6;border-color:var(--or2)}
-.album-btn img{width:3.8rem;height:2.7rem;object-fit:cover;border:1px solid #b18a4c88}
+.album-btn img{filter:var(--cachet);width:3.8rem;height:2.7rem;object-fit:cover;border:1px solid #b18a4c88}
 .album-btn b{display:block;font:600 .78rem/1.25 var(--titre);letter-spacing:.06em;text-transform:uppercase;color:var(--parch-clair)}
 .album-btn i{display:block;font:400 italic .85rem/1.2 var(--plume);color:var(--or2)}
 .mosaique{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.8rem;height:54vh;max-height:38rem}
@@ -288,6 +295,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes appel{50%{transform:translateX(6px)}}
 #loupe{position:fixed;inset:0;z-index:150;display:none;background:#0f0d0b;cursor:zoom-out}
 #loupe.ouverte{display:grid;place-items:center}
+#loupe img{filter:sepia(.18) saturate(.92) contrast(1.04)}
 #loupe img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
 .loupe-leg{position:fixed;left:0;right:0;bottom:2.5vh;text-align:center;font:400 italic 1.15rem/1.3 var(--plume);color:#f2e6ca;text-shadow:0 2px 8px #000}
 .loupe-nav{position:fixed;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid var(--or);background:#24221dcc;color:var(--or2);font:400 30px/1 var(--titre);display:grid;place-items:center}
@@ -342,11 +350,11 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .hero-sous{font-size:18px;margin-bottom:10px} .hero-texte{max-width:50%}
   .vignettes{gap:12px;padding:0 10px}
   .vignettes .brule{height:26vh}
-  .vignettes b{font-size:14px;padding:5px 12px;margin-top:-14px}
+  .vignettes b{font-size:14px;padding:7px 22px 8px;margin-top:-16px}
   .vignettes i{display:none}
 
   .deux,.combat,.camp,.lettre,.evts{gap:5vw}
-  .armes img{width:96px;margin-bottom:6px}
+  .armes img{height:52vh;margin-bottom:4px}
   .armes .blasonnement{font-size:15px;margin-bottom:6px}
   .symboles{gap:2px}
   .symboles div{grid-template-columns:86px 1fr;font-size:13.5px;padding:3px 0}
@@ -423,9 +431,9 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lys" viewBox="0 0 24 24"><path d="M12 1c-1.6 2.2-2.4 4.2-2.4 6 0 1.9 1.1 3.3 2.4 4.2 1.3-.9 2.4-2.3 2.4-4.2 0-1.8-.8-3.8-2.4-6zM5.2 7.2C3 7.2 1.5 8.9 1.5 11c0 2 1.6 3.4 3.4 3.4 1.4 0 2.6-.7 3.5-1.7H10v1.6H7.8v1.6H10V22h4v-6.1h2.2v-1.6H14v-1.6h1.6c.9 1 2.1 1.7 3.5 1.7 1.8 0 3.4-1.4 3.4-3.4 0-2.1-1.5-3.8-3.7-3.8-.6 0-1.1.1-1.5.3.9.6 1.4 1.5 1.4 2.4 0 1.1-.8 1.9-1.8 1.9-1.3 0-2.4-1.3-3-2.9h-3.8c-.6 1.6-1.7 2.9-3 2.9-1 0-1.8-.8-1.8-1.9 0-.9.5-1.8 1.4-2.4-.4-.2-.9-.3-1.5-.3z"/></symbol></svg>
 <div id="portes" aria-hidden="true">
-  <div class="battant" id="battantG"><span class="clous"></span><span class="heurtoir"></span></div>
-  <div class="battant" id="battantD"><span class="clous"></span><span class="heurtoir"></span></div>
-  <div class="seuil"><img src="images/blason-illustre.webp" alt=""><p>Aux portes de l'Histoire</p></div>
+  <div class="battant" id="battantG"></div>
+  <div class="battant" id="battantD"></div>
+  <div class="seuil"><img src="images/blason-illustre.webp" alt=""><p class="entrer">Cliquez pour entrer</p></div>
 </div>
 
 <div id="tournez" aria-hidden="true">
@@ -461,14 +469,13 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
         <h1>Vivre<br>l'Histoire.</h1>
         <div class="fleuron lys"><svg viewBox="0 0 24 24"><use href="#lys"/></svg></div>
         <p class="hero-sous">Une compagnie<br>de reconstitution médiévale</p>
-        <a class="bouton" href="#compagnie">Découvrir la compagnie →</a>
       </div>
     </div>
     <nav class="vignettes" aria-label="Rubriques">
-      <a href="#compagnie"><span class="brule forme-b"><img src="images/coulisses-12.webp" alt="" style="object-position:22% 30%"></span><b>La compagnie</b><i>Une passion partagée<br>pour le Moyen Âge</i></a>
-      <a href="#combattants"><span class="brule forme-d"><img src="images/vidourle-sur-les-galets.webp" alt="" style="object-position:50% 30%"></span><b>L'art du combat</b><i>Techniques, gestes<br>et démonstrations</i></a>
-      <a href="#campement"><span class="brule forme-a"><img src="images/campement-etal-et-paniers.webp" alt="" style="object-position:50% 18%"></span><b>La vie au camp</b><i>Une immersion<br>au cœur du Moyen Âge</i></a>
-      <a href="#savoirfaire"><span class="brule forme-c"><img src="images/le-forgeron.webp" alt="" style="object-position:50% 4%"></span><b>Les savoir-faire</b><i>Artisans et métiers<br>d'autrefois</i></a>
+      <div class="vignette"><span class="brule forme-b"><img src="images/coulisses-12.webp" alt="" style="object-position:22% 30%"></span><b>La compagnie</b><i>Une passion partagée<br>pour le Moyen Âge</i></div>
+      <div class="vignette"><span class="brule forme-d"><img src="images/vidourle-sur-les-galets.webp" alt="" style="object-position:50% 30%"></span><b>L'art du combat</b><i>Techniques, gestes<br>et démonstrations</i></div>
+      <div class="vignette"><span class="brule forme-a"><img src="images/campement-etal-et-paniers.webp" alt="" style="object-position:50% 18%"></span><b>La vie au camp</b><i>Une immersion<br>au cœur du Moyen Âge</i></div>
+      <div class="vignette"><span class="brule forme-c"><img src="images/le-forgeron.webp" alt="" style="object-position:50% 4%"></span><b>Les savoir-faire</b><i>Artisans et métiers<br>d'autrefois</i></div>
     </nav>
   </div>
 </section>
@@ -488,14 +495,14 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <p class="plume">« Ce que l'on fait de ses mains, on ne l'oublie pas. »</p>
     </div>
     <div class="armes">
-      <img src="images/blason-compagnie.svg" alt="Blason : de gueules au château d'argent sur un mont chargé d'une rivière d'azur" width="176" height="211">
-      <p class="blasonnement">« De gueules au château d'argent à deux tours, posé sur un mont du même chargé d'une rivière d'azur ; à la bordure d'or. »</p>
+      <img class="blason-grand" src="images/blason-illustre.webp" alt="Blason de la Compagnie Saint-Hippolyte-du-Fort" width="890" height="879">
+      <p class="blasonnement">« De gueules au château d'argent à deux tours, posé sur un mont d'argent, une rivière ondée d'azur et d'argent en pointe ; en chef une étoile d'or ; à la bordure d'or. »</p>
       <div class="symboles">
         <div><b>Le château</b><span>Saint-Hippolyte-du-Fort</span></div>
         <div><b>Le mont</b><span>Les Cévennes</span></div>
         <div><b>La rivière</b><span>Le Vidourle</span></div>
+        <div><b>L'étoile</b><span>L'emblème de la compagnie</span></div>
       </div>
-      <small>Un blason contemporain d'inspiration historique, créé pour la compagnie.</small>
     </div>
   </div>
 </section>
@@ -755,8 +762,6 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 
 </main>
 
-<button id="flechePrec" class="fleche" type="button" aria-label="Précédent">‹</button>
-<button id="flecheSuiv" class="fleche appel" type="button" aria-label="Suivant">›</button>
 <div id="loupe" aria-hidden="true"><img alt=""><p class="loupe-leg"></p><button type="button" class="loupe-nav l-prec" aria-label="Photo précédente">‹</button><button type="button" class="loupe-nav l-suiv" aria-label="Photo suivante">›</button></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -769,7 +774,6 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   if (sc && scf) scf.innerHTML = sc.innerHTML.replace('id="cire"', 'id="cire2"').replace(/url\(#cire\)/g, 'url(#cire2)');
 
   const piste = document.getElementById('piste');
-  const prec = document.getElementById('flechePrec'), suiv = document.getElementById('flecheSuiv');
   const barre = document.querySelector('#progression span');
   const auDoigt = matchMedia('(pointer: coarse)').matches;
   const liensMenu = [...document.querySelectorAll('#menu a')];
@@ -813,8 +817,6 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
     if (e.key === 'Home') glisserVers(0);
     if (e.key === 'End') glisserVers(maxi());
   });
-  prec.addEventListener('click', () => suivant(-1));
-  suiv.addEventListener('click', () => suivant(1));
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el || !piste.contains(el)) return;
@@ -825,8 +827,6 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   function majInterface(){
     const x = piste.scrollLeft, m = maxi();
     barre.style.width = (m > 0 ? x / m * 100 : 0) + '%';
-    prec.classList.toggle('cachee', x < 10); suiv.classList.toggle('cachee', x > m - 10);
-    if (x > 10) suiv.classList.remove('appel');
     const milieu = x + piste.clientWidth * .4; let active = 'accueil';
     sections.forEach(s => { if (positionDe(s) <= milieu) active = s.dataset.section; });
     liensMenu.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + active));
@@ -855,6 +855,8 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   loupe.querySelector('.l-prec').addEventListener('click', () => montrer(rang - 1));
   loupe.querySelector('.l-suiv').addEventListener('click', () => montrer(rang + 1));
   document.addEventListener('keydown', e => { if (!vueOuverte()) return; if (e.key === 'ArrowRight') montrer(rang + 1); if (e.key === 'ArrowLeft') montrer(rang - 1); });
+  let molAlbum = true;
+  loupe.addEventListener('wheel', e => { e.preventDefault(); const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (!molAlbum || Math.abs(d) < 4) return; molAlbum = false; montrer(rang + (d > 0 ? 1 : -1)); setTimeout(() => molAlbum = true, 450); }, {passive:false});
   let tx = null; loupe.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
   loupe.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 40){ e.preventDefault(); montrer(rang + (d < 0 ? 1 : -1)); } });
 
@@ -901,10 +903,22 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 
   // ---------- ouverture : les portes s'ouvrent une fois les polices prêtes ----------
   const portes = document.getElementById('portes'); let parti = false;
+  // les portes fermées attendent toujours un clic (le temps de voir le blason) ; grincement puis claquement des battants
+  const duSite = document.documentElement.classList.contains('dans-cadre') || /lucbenart\.fr/.test(document.referrer || '');
+  // le grincement accompagne l'ouverture (si le navigateur refuse le son, la porte s'ouvre en silence)
+  const grince = new Audio('sons/porte-qui-grince.mp3'); grince.preload = 'auto'; grince.volume = .8;
+  const battre = () => { try { grince.currentTime = 0; const pr = grince.play(); if (pr) pr.catch(() => {}); } catch(err){}
+    portes.classList.remove('attend'); portes.classList.add('ouvre'); setTimeout(() => portes.classList.add('fini'), 4300); };
   const ouvrir = () => { if (parti) return; parti = true;
     if (revient){ portes.classList.add('fini'); return; }
-    setTimeout(() => portes.classList.add('ouvre'), 650);
-    setTimeout(() => portes.classList.add('fini'), 2600); };
+    if (matchMedia('(pointer: coarse)').matches) portes.querySelector('.entrer').textContent = 'Touchez pour entrer';
+    portes.classList.add('attend'); };
+  portes.addEventListener('click', () => {
+    if (!portes.classList.contains('attend')) return;
+    // venu directement : le clic passe aussi en plein écran ; venu du site, on y est déjà
+    if (!duSite){ const el = document.documentElement; try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(err){} }
+    battre();
+  });
   (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 2500))]) : Promise.resolve()).then(ouvrir);
   setTimeout(ouvrir, 3000);
 
