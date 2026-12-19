@@ -17,7 +17,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/lora/lora.css">
 <style>
 /* =========================================================
-   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V22 « Vivre l'Histoire » (photos obliques nettes, sans débordement ni brûlure) (accueil d'après la maquette, parchemins clair et sombre ChatGPT) (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
+   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V23 « Vivre l'Histoire » (photos obliques nettes, sans débordement ni brûlure) (accueil d'après la maquette, parchemins clair et sombre ChatGPT) (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
    Reconstitution médiévale XIIIe – XIVe siècle
    Noir charbon, brun cuir, rouge médiéval, or vieilli, parchemin, vert forêt
    Cinzel (titres) · Cormorant Garamond (sous-titres) · Lora (texte) · IM Fell English (annotations)
@@ -94,9 +94,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fleuron{display:flex;align-items:center;gap:14px;color:var(--or);margin:1rem 0}
 .fleuron::before,.fleuron::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
 .fleuron svg{width:18px;height:18px;fill:currentColor}
-.bouton{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.5rem;background:linear-gradient(#a53f31,#7d2a21);color:#f3e7cc;border:1px solid #c79b5a;
-  font:600 .78rem/1 var(--titre);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 0 #4a1812,0 8px 18px #0006;transition:.2s}
-.bouton:hover{transform:translateY(-2px);box-shadow:0 6px 0 #4a1812,0 12px 22px #0007}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 3.2rem 1.05rem;min-width:16rem;color:#f6e9cf;border:0;
+  background:url("images/ruban-rouge.webp") center/100% 100% no-repeat;font:600 .82rem/1 var(--titre);letter-spacing:.14em;text-transform:uppercase;
+  text-shadow:0 1px 3px #3a0b06;filter:drop-shadow(0 4px 5px #0007);transition:transform .2s,filter .2s}
+.bouton:hover{transform:translateY(-2px);filter:drop-shadow(0 7px 8px #0008) brightness(1.08)}
 .bouton.clair{background:none;color:inherit;border-color:currentColor;box-shadow:none}
 /* encadré façon manuscrit : lettrine rouge, filet double */
 .manuscrit{position:relative;padding:1.1rem 1.3rem 1rem;background:#efe3c4cc;border:1px solid #8a6a3f;outline:1px solid #8a6a3f66;outline-offset:4px;color:var(--encre)}
@@ -112,8 +113,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #portes{position:fixed;inset:0;z-index:190;display:flex;perspective:1400px;pointer-events:none}
 .battant{flex:1;height:100%;position:relative;transition:transform 3.9s cubic-bezier(.5,.03,.62,1);background:#2b1d12 url("images/porte-medievale.webp?v=2") 0 0/200% 100% no-repeat;box-shadow:inset 0 0 10vh #000b}
 #battantG{transform-origin:left center;background-position:0 0} #battantD{transform-origin:right center;background-position:100% 0}
-#portes .seuil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;transition:opacity .5s}
-#portes .seuil img{height:66vh;width:auto;max-width:86vw;object-fit:contain;filter:sepia(.35) saturate(.78) contrast(1.06) brightness(.9) drop-shadow(0 0 3vh #000d) drop-shadow(0 2vh 9vh #000)}
+#portes .seuil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(46vh + 35vh);transition:opacity .5s}
+.battant{overflow:hidden}
+/* le blason est posé à cheval sur les deux battants : chaque moitié pivote avec le sien */
+.demi-blason{position:absolute;top:46%;height:66vh;width:calc(66vh * 1.0125);max-width:none;transform:translateY(-50%);pointer-events:none;filter:sepia(.35) saturate(.78) contrast(1.06) brightness(.9) drop-shadow(0 0 3vh #000d) drop-shadow(0 2vh 9vh #000)}
+#battantG .demi-blason{right:calc(66vh * -.50625)} #battantD .demi-blason{left:calc(66vh * -.50625)}
 #portes .seuil p{font:700 2.6vh/1 var(--titre);letter-spacing:.3em;text-transform:uppercase;color:#f0dcae;text-shadow:0 2px 6px #000;visibility:hidden;padding:.9vh 2.4vh;background:#140b05cc;border:1px solid #b18a4c88}
 #portes.attend{pointer-events:auto;cursor:pointer}
 #portes.attend .seuil p{visibility:visible;animation:battre 1.8s ease-in-out infinite}
@@ -155,13 +159,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .lys svg{width:22px;height:22px}
 .hero-sous{font:500 italic min(2.3rem,4.6vh)/1.18 var(--sous);color:#e3d2ae;text-shadow:0 2px 10px #000c}
 .vignettes{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.6vw;padding:0 2.4vw 0}
-.vignettes .vignette{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.vignettes .vignette{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.45rem .45rem .6rem;
+  background:radial-gradient(ellipse at 50% 40%,#f1e2bf 0,#e2cb9b 70%,#c9a76c 100%);border:1px solid #7a5530;box-shadow:inset 0 0 0 3px #e9d6ac,inset 0 0 0 4px #9a7343,inset 0 0 1.6rem #8a5a2477}
+.vignettes .brule{-webkit-mask:none!important;mask:none!important;border:1px solid #3a2414;box-shadow:0 2px 4px #4a2d1466}
+.vignettes .brule::after{box-shadow:inset 0 0 .6rem .15rem #1b0c04aa,inset 0 0 2.2rem #3a1a0855}
 .vignettes .brule{width:100%;height:clamp(80px,23vh,17rem)}
-.vignettes .vignette{filter:drop-shadow(0 6px 10px #3b220f4d)}
+.vignettes .vignette{filter:drop-shadow(0 8px 12px #3b220f66)}
 .vignettes b{position:relative;z-index:2;margin-top:-1.6rem;padding:.62rem 2.4rem .72rem;min-width:84%;
   font:600 1.15rem/1.1 var(--sous);letter-spacing:.02em;color:#f6e9cf;text-shadow:0 1px 3px #3a0b06;
   background:url("images/ruban-rouge.webp") center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px #0006)}
-.vignettes i{margin-top:.5rem;font:600 italic 1.12rem/1.25 var(--sous);color:#1a110a}
+.vignettes i{align-self:stretch;margin:.35rem .2rem 0;padding:.55rem .4rem .5rem;font:600 italic 1.12rem/1.25 var(--sous);color:#1a110a;background:#f3e6c6aa;border:1px solid #a8824f;box-shadow:inset 0 0 .8rem #b48a5544}
 
 .rubriques{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:2.2rem}
 @media (pointer: fine) and (max-height: 760px){ .rubriques{display:none} }
@@ -337,7 +344,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .texte p{font-size:15px;line-height:1.48;margin-bottom:6px}
   .plume{font-size:16px}
   .tel-non{display:none!important}
-  .bouton{padding:10px 16px;font-size:11px}
+  .bouton{padding:11px 34px 12px;min-width:180px;font-size:11px}
   .manuscrit{padding:10px 12px 9px;outline-offset:3px}
   .manuscrit h4{font-size:11px}
   .manuscrit p{font-size:14px;line-height:1.45}
@@ -349,7 +356,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .hero h1{font-size:34px} .hero .lys{margin:6px 0;max-width:180px} .hero .lys svg{width:16px;height:16px}
   .hero-sous{font-size:18px;margin-bottom:10px} .hero-texte{max-width:50%}
   .vignettes{gap:12px;padding:0 10px}
-  .vignettes .brule{height:26vh}
+  .vignettes .brule{height:24vh} .vignettes .vignette{padding:4px 4px 6px}
   .vignettes b{font-size:14px;padding:7px 22px 8px;margin-top:-16px}
   .vignettes i{display:none}
 
@@ -431,9 +438,9 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lys" viewBox="0 0 24 24"><path d="M12 1c-1.6 2.2-2.4 4.2-2.4 6 0 1.9 1.1 3.3 2.4 4.2 1.3-.9 2.4-2.3 2.4-4.2 0-1.8-.8-3.8-2.4-6zM5.2 7.2C3 7.2 1.5 8.9 1.5 11c0 2 1.6 3.4 3.4 3.4 1.4 0 2.6-.7 3.5-1.7H10v1.6H7.8v1.6H10V22h4v-6.1h2.2v-1.6H14v-1.6h1.6c.9 1 2.1 1.7 3.5 1.7 1.8 0 3.4-1.4 3.4-3.4 0-2.1-1.5-3.8-3.7-3.8-.6 0-1.1.1-1.5.3.9.6 1.4 1.5 1.4 2.4 0 1.1-.8 1.9-1.8 1.9-1.3 0-2.4-1.3-3-2.9h-3.8c-.6 1.6-1.7 2.9-3 2.9-1 0-1.8-.8-1.8-1.9 0-.9.5-1.8 1.4-2.4-.4-.2-.9-.3-1.5-.3z"/></symbol></svg>
 <div id="portes" aria-hidden="true">
-  <div class="battant" id="battantG"></div>
-  <div class="battant" id="battantD"></div>
-  <div class="seuil"><img src="images/blason-illustre.webp" alt=""><p class="entrer">Cliquez pour entrer</p></div>
+  <div class="battant" id="battantG"><img class="demi-blason" src="images/blason-illustre.webp" alt=""></div>
+  <div class="battant" id="battantD"><img class="demi-blason" src="images/blason-illustre.webp" alt=""></div>
+  <div class="seuil"><p class="entrer">Cliquez pour entrer</p></div>
 </div>
 
 <div id="tournez" aria-hidden="true">
