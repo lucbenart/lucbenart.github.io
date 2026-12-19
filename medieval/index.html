@@ -17,7 +17,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/lora/lora.css">
 <style>
 /* =========================================================
-   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V3 « Aux portes de l'Histoire » (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
+   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V15 « Vivre l'Histoire » (photos obliques nettes, sans débordement ni brûlure) (accueil d'après la maquette, parchemins clair et sombre ChatGPT) (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
    Reconstitution médiévale XIIIe – XIVe siècle
    Noir charbon, brun cuir, rouge médiéval, or vieilli, parchemin, vert forêt
    Cinzel (titres) · Cormorant Garamond (sous-titres) · Lora (texte) · IM Fell English (annotations)
@@ -42,14 +42,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (pointer: fine){ html{font-size:clamp(12px, calc(.6vw + .88vh), 21px)} }
 
 /* textures : parchemin et cuir (bruit généré, sans image) */
-.parchemin{color:var(--encre);background-color:var(--parchemin);
-  background-image:radial-gradient(ellipse at 50% 45%,#efe4c8cc 0,#e0d0ab88 45%,#b99d6e88 100%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
-.parchemin::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12vh #6b4a2266;z-index:1}
-.sombre{background-color:var(--charbon);
-  background-image:radial-gradient(ellipse at 30% 40%,#3a2d22 0,#24221d 60%,#171511 100%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
-  background-blend-mode:normal}
+.parchemin{color:var(--encre);background:#120d08 url("images/parchemin-clair.webp") 50% calc(50% + var(--menu)/2)/116% 126% no-repeat}
+.parchemin::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 50%,transparent 60%,#3a200a22 100%)}
+.sombre{background:#0e0a07 url("images/parchemin-sombre.webp") 50% calc(50% + var(--menu)/2)/116% 126% no-repeat}
+.sombre::after{content:"";position:absolute;inset:var(--menu) 0 0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 50%,#0e0a0759 0,#0e0a0733 70%,transparent 100%)}
 
 /* ---------- repères communs ---------- */
 #bandeRetour{position:fixed;top:0;left:0;right:0;height:var(--bande);z-index:45;display:flex;align-items:center;padding:0 16px;
@@ -65,7 +61,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:linear-gradient(#2e2620,#201b16);border-bottom:1px solid #b18a4c88;box-shadow:0 6px 22px #000a}
 #entete::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:linear-gradient(90deg,transparent,#b18a4c55 20%,#b18a4c55 80%,transparent)}
 .marque{display:flex;align-items:center;gap:12px;flex:none}
-.marque img{width:34px;height:auto;filter:drop-shadow(0 2px 3px #0009)}
+.marque img{width:36px;height:auto;filter:drop-shadow(0 2px 4px #000b)}
 .marque b{display:block;font:700 .82rem/1.1 var(--titre);letter-spacing:.08em;color:var(--parch-clair)}
 .marque i{display:block;font:400 italic .78rem/1.2 var(--plume);color:var(--or2)}
 #menu{display:flex;gap:clamp(8px,1.3vw,22px);align-items:center}
@@ -127,16 +123,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #portes.ouvre #battantG{transform:rotateY(-88deg)} #portes.ouvre #battantD{transform:rotateY(88deg)}
 #portes.fini{display:none}
 
-/* ---------- 1. accueil ---------- */
-.accueil{padding:calc(var(--menu) + 4vh) 6vw 6vh;justify-content:flex-end;align-items:flex-start;background:#1b1712}
-.accueil .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 40%}
-.accueil::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,#16120ef0 0,#16120ed0 30%,#16120e66 50%,transparent 66%),linear-gradient(0deg,#16120e99 0,transparent 25%)}
-.accueil .contenu{max-width:37rem;margin:2vh 0 0}
-.accueil .blason{width:7.5rem;margin-bottom:1.2rem;filter:drop-shadow(0 8px 16px #000c)}
-.accueil h1{font:700 3.7rem/1.02 var(--titre);letter-spacing:.03em;text-transform:uppercase;color:#f0e4c8;margin:.9rem 0 .5rem;text-shadow:0 4px 18px #000}
-.accueil .sous{font-size:1.9rem;color:var(--or2)}
-.accueil .texte p{color:#e8dcc0;font-size:1.08rem}
-.accueil .bouton{margin-top:.8rem}
+/* ---------- 1. accueil (d'après la maquette) ---------- */
+/* bords brûlés et déchirés : un pochoir irrégulier posé sur n'importe quelle photo */
+:root{
+  --dechire:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='13'/%3E%3C/filter%3E%3Crect x='8' y='8' width='384' height='284' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");
+  --dechire-bas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .09' numOctaves='4' seed='11'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='26'/%3E%3C/filter%3E%3Crect x='-40' y='-40' width='1080' height='420' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");
+}
+.brule,.brule-bas{position:relative;display:block;overflow:hidden;-webkit-mask:var(--dechire) 0 0/100% 100% no-repeat;mask:var(--dechire) 0 0/100% 100% no-repeat}
+.brule-bas{-webkit-mask-image:var(--dechire-bas);mask-image:var(--dechire-bas)}
+.brule::after,.brule-bas::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 .35rem .15rem #1b0c04,inset 0 0 1.4rem .3rem #3a1a0899,inset 0 0 3.2rem #5a2e1244}
+.brule-bas::after{z-index:3;box-shadow:inset 0 0 0 1px #2b190c,inset 0 0 0 4px #b18a4c33,inset 0 0 0 5px #2b190caa,inset 0 0 2.6rem #120a04b3,inset 0 -.4rem .5rem -.1rem #1b0c04}
+.brule img,.brule-bas img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(1.08) contrast(1.04)}
+
+.accueil{padding:calc(var(--menu) + 2.2vh) 2vw 1.8vh;align-items:stretch}
+.acc{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;gap:3vh}
+.hero{flex:1 1 auto;min-height:0;background:#1b1712}
+.hero.brule-bas .fond{position:absolute;inset:0;width:100%;height:100%;object-position:60% 28%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#120d08cc 0,#120d0899 24%,#120d0833 40%,transparent 50%)}
+.hero-texte{position:absolute;z-index:2;left:5.5%;top:50%;transform:translateY(-50%);max-width:42%}
+.hero h1{font:700 min(4.6rem,8.6vh)/1 var(--titre);color:#f1e3c2;letter-spacing:.01em;text-shadow:0 3px 14px #000c}
+.hero .lys{color:#d0ad6e;margin:1rem 0 .9rem;max-width:22rem}
+.hero .lys svg{width:22px;height:22px}
+.hero-sous{font:500 italic min(2rem,4vh)/1.18 var(--sous);color:#eadbb8;text-shadow:0 2px 10px #000c;margin-bottom:1.6rem}
+.vignettes{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.6vw;padding:0 2.4vw 0}
+.vignettes a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .25s}
+.vignettes a:hover{transform:translateY(-4px)}
+.vignettes .brule{width:100%;height:clamp(80px,23vh,17rem)}
+.vignettes a{filter:drop-shadow(0 6px 10px #3b220f4d)}
+.vignettes b{position:relative;z-index:2;margin-top:-1.35rem;padding:.42rem 1.4rem .46rem;min-width:72%;
+  font:600 1.12rem/1.1 var(--sous);letter-spacing:.02em;color:#f6e9cf;background:linear-gradient(#a53f31,#7a2219);border:1px solid #c79b5a;box-shadow:0 3px 8px #0006;
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.vignettes i{margin-top:.5rem;font:400 italic 1rem/1.25 var(--sous);color:#4a3423}
+
 .rubriques{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:2.2rem}
 @media (pointer: fine) and (max-height: 760px){ .rubriques{display:none} }
 .kicker sup{letter-spacing:0;font-size:.72em;margin:0 .25em 0 -.1em}
@@ -157,9 +176,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- 3. combattants ---------- */
 .combat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center}
-.cadre-photo{position:relative;padding:.6rem;background:#1b1713;border:1px solid #b18a4c88;box-shadow:0 18px 40px #000b}
+/* photos des pages : bords déchirés et adoucis qui se fondent dans le parchemin, fine trace de brûlure */
+:root{--dechire-doux:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='16'/%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Crect x='10' y='10' width='380' height='280' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E")}
+.cadre-photo{position:relative;padding:0}
+.cadre-photo > img,.cadre-photo::after{-webkit-mask:var(--dechire-doux) 0 0/100% 100% no-repeat;mask:var(--dechire-doux) 0 0/100% 100% no-repeat}
+.cadre-photo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 .5rem .1rem #2a12058c,inset 0 0 2.4rem #4a24101f}
+/* formes obliques et irrégulières, comme sur la maquette : quatre découpes réparties sur les photos */
+.forme-a > img,.forme-a::after,.brule.forme-a{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='16,26 392,8 384,290 8,276' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='16,26 392,8 384,290 8,276' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E")}
+.forme-b > img,.forme-b::after,.brule.forme-b{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='34,10 394,24 378,294 6,284' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='34,10 394,24 378,294 6,284' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E")}
+.forme-c > img,.forme-c::after,.brule.forme-c{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='10'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='8,14 370,6 394,282 22,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='10'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='8,14 370,6 394,282 22,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E")}
+.forme-d > img,.forme-d::after,.brule.forme-d{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='13'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='22,6 388,30 394,272 10,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='13'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpolygon points='22,6 388,30 394,272 10,294' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E")}
+.cadre-photo figcaption{z-index:2}
+.cadre-photo img{filter:sepia(.12) saturate(1.05)}
 .cadre-photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.cadre-photo figcaption{position:absolute;left:1.2rem;bottom:1.1rem;font:400 italic .95rem/1.2 var(--plume);color:#f2e6ca;text-shadow:0 2px 6px #000}
+.cadre-photo figcaption{position:absolute;z-index:2;left:1.5rem;bottom:1.3rem;font:400 italic .95rem/1.2 var(--plume);color:#f2e6ca;text-shadow:0 2px 6px #000}
 .combat .cadre-photo{height:calc(100vh - var(--bande) - var(--menu) - 14vh);max-height:44rem}
 .combat .cadre-photo img{object-position:60% 30%}
 .armes-liste{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem;margin:1rem 0 1.2rem}
@@ -223,7 +253,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .album-btn b{display:block;font:600 .78rem/1.25 var(--titre);letter-spacing:.06em;text-transform:uppercase;color:var(--parch-clair)}
 .album-btn i{display:block;font:400 italic .85rem/1.2 var(--plume);color:var(--or2)}
 .mosaique{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.8rem;height:54vh;max-height:38rem}
-.mosaique .cadre-photo{min-height:0;padding:.35rem}
+.mosaique .cadre-photo{min-height:0}
 .mosaique .m-grand{grid-column:span 2;grid-row:span 2}
 .mosaique .m-grand img{object-position:50% 55%}
 .mosaique figcaption{font-size:.82rem;left:.8rem;bottom:.6rem}
@@ -292,7 +322,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   #btnPleinEcran{top:1px;right:max(10px,env(safe-area-inset-right));width:24px;height:24px}
   #btnPleinEcran svg{width:15px;height:15px}
   .fleche{display:none}
-  .panneau{padding:14px max(6vw,env(safe-area-inset-left)) 12px}
+  .panneau{padding:6.5vh max(7vw,env(safe-area-inset-left)) 6vh}
   .kicker{font-size:10px;letter-spacing:.22em} .kicker::before{width:24px}
   .panneau h2{font-size:26px;margin:6px 0 2px}
   .sous{font-size:18px;margin-bottom:6px}
@@ -306,14 +336,14 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .manuscrit p:first-of-type::first-letter{font-size:30px}
   #portes .seuil p{font-size:14px}
 
-  .accueil{padding:16px 6vw}
-  .accueil .blason{width:58px;margin-bottom:6px}
-  .accueil h1{font-size:30px;margin:6px 0 2px}
-  .accueil .sous{font-size:20px}
-  .accueil .texte p{font-size:15px}
-  .accueil .contenu{max-width:56vw;margin:0}
-  .accueil{align-items:center}
-  .rubriques{display:none}
+  .accueil{padding:10px max(2.5vw,env(safe-area-inset-left)) 10px}
+  .acc{gap:8px}
+  .hero h1{font-size:34px} .hero .lys{margin:6px 0;max-width:180px} .hero .lys svg{width:16px;height:16px}
+  .hero-sous{font-size:18px;margin-bottom:10px} .hero-texte{max-width:50%}
+  .vignettes{gap:12px;padding:0 10px}
+  .vignettes .brule{height:26vh}
+  .vignettes b{font-size:14px;padding:5px 12px;margin-top:-14px}
+  .vignettes i{display:none}
 
   .deux,.combat,.camp,.lettre,.evts{gap:5vw}
   .armes img{width:96px;margin-bottom:6px}
@@ -324,12 +354,12 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .armes small,.armes .blasonnement,#compagnie .sous,#compagnie .plume{display:none}
 
   .combat{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
-  .combat .cadre-photo{height:calc(100vh - var(--bande) - 30px);padding:5px}
+  .combat .cadre-photo{height:calc(100vh - var(--bande) - 30px)}
   .armes-liste{gap:8px 16px;margin:8px 0}
   .armes-liste b{font-size:11px}
   .armes-liste span{font-size:13.5px;line-height:1.4}
 
-  .photo-camp{height:calc(100vh - var(--bande) - 34px);padding:5px}
+  .photo-camp{height:calc(100vh - var(--bande) - 34px)}
   #campement .sous{display:none}
   .points{gap:8px 14px;margin-top:6px}
   .points div b{font-size:11px}
@@ -347,7 +377,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .vie-tete{margin-bottom:10px}
   .vie-grille{gap:8px}
   .vie-corps{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:10px}
-  .photo-echecs{min-height:0;padding:4px}
+  .photo-echecs{min-height:0}
   #vie .sous{display:none}
 
   .frise{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px;margin:14px 0 8px;padding-top:12px}
@@ -365,9 +395,9 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .format span{font-size:13.5px;line-height:1.4}
 
   .galerie-tete{margin-bottom:8px}
-  .mosaique{height:calc(100vh - var(--bande) - 118px);gap:6px}
+  .mosaique{height:calc(100vh - var(--bande) - 15vh - 70px);gap:6px}
   .galerie-tete{align-items:center} .albums{gap:4px 6px} .album-btn{padding:2px 8px 2px 2px;gap:6px} .album-btn img{width:36px;height:26px} .album-btn b{font-size:10px} .album-btn i{font-size:11px}
-  .mosaique .cadre-photo{padding:3px}
+
   .mosaique figcaption{display:none}
 
   .lettre{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
@@ -386,15 +416,16 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .texte p{font-size:14px}
   .panneau h2{font-size:23px}
   .metier span,.armes-liste span,.points div span,.format span{font-size:12.5px}
-  .accueil .blason{width:42px} .accueil .kicker{display:none} .accueil h1{font-size:26px}
+  .hero h1{font-size:28px} .hero-sous{font-size:16px}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lys" viewBox="0 0 24 24"><path d="M12 1c-1.6 2.2-2.4 4.2-2.4 6 0 1.9 1.1 3.3 2.4 4.2 1.3-.9 2.4-2.3 2.4-4.2 0-1.8-.8-3.8-2.4-6zM5.2 7.2C3 7.2 1.5 8.9 1.5 11c0 2 1.6 3.4 3.4 3.4 1.4 0 2.6-.7 3.5-1.7H10v1.6H7.8v1.6H10V22h4v-6.1h2.2v-1.6H14v-1.6h1.6c.9 1 2.1 1.7 3.5 1.7 1.8 0 3.4-1.4 3.4-3.4 0-2.1-1.5-3.8-3.7-3.8-.6 0-1.1.1-1.5.3.9.6 1.4 1.5 1.4 2.4 0 1.1-.8 1.9-1.8 1.9-1.3 0-2.4-1.3-3-2.9h-3.8c-.6 1.6-1.7 2.9-3 2.9-1 0-1.8-.8-1.8-1.9 0-.9.5-1.8 1.4-2.4-.4-.2-.9-.3-1.5-.3z"/></symbol></svg>
 <div id="portes" aria-hidden="true">
   <div class="battant" id="battantG"><span class="clous"></span><span class="heurtoir"></span></div>
   <div class="battant" id="battantD"><span class="clous"></span><span class="heurtoir"></span></div>
-  <div class="seuil"><img src="images/blason-compagnie.svg" alt=""><p>Aux portes de l'Histoire</p></div>
+  <div class="seuil"><img src="images/blason-illustre.webp" alt=""><p>Aux portes de l'Histoire</p></div>
 </div>
 
 <div id="tournez" aria-hidden="true">
@@ -408,7 +439,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 <button id="btnPleinEcran" type="button" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 
 <header id="entete">
-  <a class="marque" href="#accueil"><img src="images/blason-compagnie.svg" alt="" width="34" height="41"><span><b>Compagnie Saint-Hippolyte-du-Fort</b><i>Faire revivre l'Histoire</i></span></a>
+  <a class="marque" href="#accueil"><img src="images/ecu-illustre.webp" alt="" width="34" height="47"><span><b>Compagnie Saint-Hippolyte-du-Fort</b><i>Faire revivre l'Histoire</i></span></a>
   <nav id="menu" aria-label="Navigation">
     <a href="#accueil">Accueil</a><a href="#compagnie">La compagnie</a><a href="#combattants">Combattants</a><a href="#campement">Campement</a><a href="#savoirfaire">Savoir-faire</a><a href="#vie">Vie quotidienne</a><a href="#histoire">Histoire</a><a href="#evenements">Événements</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a>
   </nav>
@@ -422,20 +453,22 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 <main id="piste">
 
 <!-- ================= 1. ACCUEIL ================= -->
-<section class="panneau cran accueil" id="accueil" data-section="accueil">
-  <img class="fond" src="images/combat-au-bord-de-la-riviere.webp" alt="Combat à l'épée, à la hache et à la lance au bord de la rivière" fetchpriority="high">
-  <div class="contenu">
-    <img class="blason" src="images/blason-compagnie.svg" alt="Blason de la Compagnie Saint-Hippolyte-du-Fort" width="120" height="144">
-    <p class="kicker">Reconstitution médiévale · XIII<sup>e</sup> – XIV<sup>e</sup> siècle</p>
-    <h1>Aux portes de l'Histoire</h1>
-    <p class="sous">Compagnie Saint-Hippolyte-du-Fort</p>
-    <div class="texte"><p>Franchissez les portes du camp : combattants, artisans, cuisine, musique et vie de tous les jours. Une époque retrouvée geste après geste.</p></div>
-    <a class="bouton" href="#compagnie">Entrer dans l'univers médiéval →</a>
-    <nav class="rubriques" aria-label="Rubriques">
-    <a href="#combattants"><b>Les combattants</b><i>Armes, armures, entraînement</i></a>
-    <a href="#campement"><b>Le campement</b><i>La vie au cœur du camp</i></a>
-    <a href="#savoirfaire"><b>Les métiers</b><i>Forge, cuir, bois, fil…</i></a>
-    <a href="#vie"><b>La vie médiévale</b><i>Costumes, table, musique</i></a>
+<section class="panneau cran accueil parchemin" id="accueil" data-section="accueil">
+  <div class="acc">
+    <div class="hero brule-bas">
+      <img class="fond" src="images/accueil-affrontement-vidourle.webp" alt="Combat à l'épée, à la hache et à la lance au bord du Vidourle" fetchpriority="high">
+      <div class="hero-texte">
+        <h1>Vivre<br>l'Histoire.</h1>
+        <div class="fleuron lys"><svg viewBox="0 0 24 24"><use href="#lys"/></svg></div>
+        <p class="hero-sous">Une compagnie<br>de reconstitution médiévale</p>
+        <a class="bouton" href="#compagnie">Découvrir la compagnie →</a>
+      </div>
+    </div>
+    <nav class="vignettes" aria-label="Rubriques">
+      <a href="#compagnie"><span class="brule forme-b"><img src="images/coulisses-12.webp" alt="" style="object-position:22% 30%"></span><b>La compagnie</b><i>Une passion partagée<br>pour le Moyen Âge</i></a>
+      <a href="#combattants"><span class="brule forme-d"><img src="images/vidourle-sur-les-galets.webp" alt="" style="object-position:50% 30%"></span><b>L'art du combat</b><i>Techniques, gestes<br>et démonstrations</i></a>
+      <a href="#campement"><span class="brule forme-a"><img src="images/campement-etal-et-paniers.webp" alt="" style="object-position:50% 18%"></span><b>La vie au camp</b><i>Une immersion<br>au cœur du Moyen Âge</i></a>
+      <a href="#savoirfaire"><span class="brule forme-c"><img src="images/le-forgeron.webp" alt="" style="object-position:50% 4%"></span><b>Les savoir-faire</b><i>Artisans et métiers<br>d'autrefois</i></a>
     </nav>
   </div>
 </section>
@@ -470,7 +503,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 <!-- ================= 3. LES COMBATTANTS ================= -->
 <section class="panneau cran sombre" id="combattants" data-section="combattants">
   <div class="contenu combat">
-    <figure class="cadre-photo"><img class="zoomable" loading="lazy" decoding="async" src="images/combattant-epee-longue.webp" alt="Combattant en haubert de mailles, épée longue en garde"><figcaption>En garde, épée longue</figcaption></figure>
+    <figure class="cadre-photo forme-a"><img class="zoomable" loading="lazy" decoding="async" src="images/combattant-epee-longue.webp" alt="Combattant en haubert de mailles, épée longue en garde"><figcaption>En garde, épée longue</figcaption></figure>
     <div>
       <p class="kicker">Les combattants</p>
       <h2>Armes, armures et entraînement</h2>
@@ -502,7 +535,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
         <div><b>L'organisation</b><span>Corvées d'eau et de bois, garde, entretien des armes et des costumes.</span></div>
       </div>
     </div>
-    <figure class="cadre-photo photo-camp"><img class="zoomable" loading="lazy" decoding="async" src="images/campement-etal-et-paniers.webp" alt="Devant l'étal : paniers, coffres, vaisselle et cape de laine"><figcaption>Devant l'étal : paniers, coffres et vaisselle</figcaption></figure>
+    <figure class="cadre-photo forme-b photo-camp"><img class="zoomable" loading="lazy" decoding="async" src="images/campement-etal-et-paniers.webp" alt="Devant l'étal : paniers, coffres, vaisselle et cape de laine"><figcaption>Devant l'étal : paniers, coffres et vaisselle</figcaption></figure>
   </div>
 </section>
 
@@ -525,7 +558,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 10h20M16 10c-6 8-6 20 2 28h12c8-8 8-20 2-28"/><path d="M12 24h24"/></svg><div><b>La terre</b><span>Pots, pichets et lampes à huile, comme ceux des fouilles.</span></div></div>
       <div class="metier"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M38 6C26 10 18 22 14 38"/><path d="M38 6c-4 10-10 16-20 20"/><path d="M10 42l4-4"/></svg><div><b>La plume</b><span>Écriture à la plume d'oie, encres et pigments d'enluminure.</span></div></div>
     </div>
-    <figure class="cadre-photo photo-pierre tel-non"><img class="zoomable" loading="lazy" decoding="async" src="images/tailleur-de-pierre.webp" alt="Tailleur de pierre au travail, massette et ciseau"><figcaption>La taille de pierre</figcaption></figure>
+    <figure class="cadre-photo forme-c photo-pierre tel-non"><img class="zoomable" loading="lazy" decoding="async" src="images/tailleur-de-pierre.webp" alt="Tailleur de pierre au travail, massette et ciseau"><figcaption>La taille de pierre</figcaption></figure>
     </div>
   </div>
 </section>
@@ -539,7 +572,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <p class="sous">Le Moyen Âge de tous les jours, loin des clichés</p>
     </div>
     <div class="vie-corps">
-    <figure class="cadre-photo photo-echecs"><img class="zoomable" loading="lazy" decoding="async" src="images/partie-d-echecs.webp" alt="Partie d'échecs sous l'auvent"><figcaption>Une partie d'échecs à la veillée</figcaption></figure>
+    <figure class="cadre-photo forme-d photo-echecs"><img class="zoomable" loading="lazy" decoding="async" src="images/partie-d-echecs.webp" alt="Partie d'échecs sous l'auvent"><figcaption>Une partie d'échecs à la veillée</figcaption></figure>
     <div class="vie-grille">
       <div class="manuscrit"><h4>Se vêtir</h4><p>Lin contre la peau, laine par-dessus. Les couleurs viennent des plantes : rouge de garance, bleu de guède, jaune de gaude.</p></div>
       <div class="manuscrit"><h4>Manger</h4><p>Pain, potages, légumes, fromages, viande les jours de fête. Ni pomme de terre ni tomate : elles viendront d'Amérique bien plus tard.</p></div>
@@ -613,13 +646,13 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       </div>
     </div>
     <div class="mosaique">
-      <figure class="cadre-photo m-grand"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/atelier-du-cuir.webp" alt="L'atelier du cuir sous l'auvent"><figcaption>L'atelier du cuir sous l'auvent</figcaption></figure>
-      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/le-forgeron.webp" alt="Le forgeron et son enclume"><figcaption>Le forgeron et son enclume</figcaption></figure>
-      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/chant-et-tambour.webp" alt="Chant et tambourin"><figcaption>Chant et tambourin</figcaption></figure>
-      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/instruments-de-musique.webp" alt="Flûtes, chalemie et tambour"><figcaption>Flûtes, chalemie et tambour</figcaption></figure>
-      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/laine-et-fuseaux.webp" alt="Laine et fuseaux"><figcaption>Laine et fuseaux</figcaption></figure>
-      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/cordonnier-au-travail.webp" alt="Le cordonnier coud une chaussure"><figcaption>Le cordonnier coud une chaussure</figcaption></figure>
-      <figure class="cadre-photo"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/fleches-et-carquois.webp" alt="Flèches et carquois"><figcaption>Flèches et carquois</figcaption></figure>
+      <figure class="cadre-photo forme-b m-grand"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/atelier-du-cuir.webp" alt="L'atelier du cuir sous l'auvent"><figcaption>L'atelier du cuir sous l'auvent</figcaption></figure>
+      <figure class="cadre-photo forme-c"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/le-forgeron.webp" alt="Le forgeron et son enclume"><figcaption>Le forgeron et son enclume</figcaption></figure>
+      <figure class="cadre-photo forme-a"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/chant-et-tambour.webp" alt="Chant et tambourin"><figcaption>Chant et tambourin</figcaption></figure>
+      <figure class="cadre-photo forme-d"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/instruments-de-musique.webp" alt="Flûtes, chalemie et tambour"><figcaption>Flûtes, chalemie et tambour</figcaption></figure>
+      <figure class="cadre-photo forme-a"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/laine-et-fuseaux.webp" alt="Laine et fuseaux"><figcaption>Laine et fuseaux</figcaption></figure>
+      <figure class="cadre-photo forme-b"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/cordonnier-au-travail.webp" alt="Le cordonnier coud une chaussure"><figcaption>Le cordonnier coud une chaussure</figcaption></figure>
+      <figure class="cadre-photo forme-c"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/fleches-et-carquois.webp" alt="Flèches et carquois"><figcaption>Flèches et carquois</figcaption></figure>
     </div>
     <div class="album-cache" data-album="sommieres" hidden>
       <img src="images/atelier-du-cuir.webp" alt="L'atelier du cuir sous l'auvent" loading="lazy">
@@ -730,7 +763,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 <script>
 (function(){
   // téléphone peu haut : le contenu se réduit juste ce qu'il faut pour tenir dans l'écran
-  (function(){ const z = () => document.documentElement.style.setProperty('--z', matchMedia('(pointer: coarse)').matches ? Math.max(.7, Math.min(1, innerHeight / 380, innerWidth / 800)).toFixed(3) : '1'); z(); addEventListener('resize', z); })();
+  (function(){ const z = () => document.documentElement.style.setProperty('--z', matchMedia('(pointer: coarse)').matches ? Math.max(.7, Math.min(1, innerHeight / 420, innerWidth / 820)).toFixed(3) : '1'); z(); addEventListener('resize', z); })();
   // le sceau du formulaire reprend celui des événements
   const sc = document.querySelector('.sceau'), scf = document.querySelector('.sceau-form');
   if (sc && scf) scf.innerHTML = sc.innerHTML.replace('id="cire"', 'id="cire2"').replace(/url\(#cire\)/g, 'url(#cire2)');
