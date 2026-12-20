@@ -17,7 +17,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('da
 <link rel="stylesheet" href="../commun/polices/lora/lora.css">
 <style>
 /* =========================================================
-   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V23 « Vivre l'Histoire » (photos obliques nettes, sans débordement ni brûlure) (accueil d'après la maquette, parchemins clair et sombre ChatGPT) (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
+   COMPAGNIE SAINT-HIPPOLYTE-DU-FORT — V24 « Vivre l'Histoire » (photos obliques nettes, sans débordement ni brûlure) (accueil d'après la maquette, parchemins clair et sombre ChatGPT) (galerie en albums : Journée médiévale à Sommières, Le combat du Vidourle, Coulisses de la séance photo, La répétition)
    Reconstitution médiévale XIIIe – XIVe siècle
    Noir charbon, brun cuir, rouge médiéval, or vieilli, parchemin, vert forêt
    Cinzel (titres) · Cormorant Garamond (sous-titres) · Lora (texte) · IM Fell English (annotations)
@@ -433,6 +433,21 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   .metier span,.armes-liste span,.points div span,.format span{font-size:12.5px}
   .hero h1{font-size:28px} .hero-sous{font-size:16px}
 }
+/* photos des pages : même habillage que les vignettes de l'accueil (cadre vieilli, image droite, ruban à cheval) */
+.cadre-photo{display:flex;flex-direction:column;align-items:center;padding:.5rem .5rem .7rem;
+  background:radial-gradient(ellipse at 50% 40%,#f1e2bf 0,#e2cb9b 70%,#c9a76c 100%);border:1px solid #7a5530;
+  box-shadow:inset 0 0 0 3px #e9d6ac,inset 0 0 0 4px #9a7343,inset 0 0 1.6rem #8a5a2477;filter:drop-shadow(0 8px 14px #1a0e0677)}
+.cadre-photo::after{display:none}
+.cadre-photo > img{flex:1 1 auto;min-height:0;width:100%;height:auto;-webkit-mask:none!important;mask:none!important;border:1px solid #3a2414;box-shadow:0 2px 4px #4a2d1466}
+.cadre-photo figcaption{position:relative;left:auto;bottom:auto;z-index:2;flex:none;margin-top:-1.5rem;max-width:94%;padding:.55rem 2.4rem .65rem;
+  font:600 1.05rem/1.15 var(--sous);color:#f6e9cf;text-shadow:0 1px 3px #3a0b06;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:url("images/ruban-rouge.webp") center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px #0006)}
+.mosaique .cadre-photo{padding:.3rem .3rem .45rem}
+.mosaique figcaption{font-size:.82rem;padding:.38rem 1.5rem .44rem;margin-top:-1.1rem}
+@media (orientation: landscape) and (max-height: 500px){
+  .cadre-photo{padding:4px 4px 6px} .cadre-photo figcaption{font-size:12px;padding:5px 18px 6px;margin-top:-13px}
+  .mosaique figcaption{display:none}
+}
 </style>
 </head>
 <body>
@@ -665,7 +680,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
       <figure class="cadre-photo forme-a"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/chant-et-tambour.webp" alt="Chant et tambourin"><figcaption>Chant et tambourin</figcaption></figure>
       <figure class="cadre-photo forme-d"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/instruments-de-musique.webp" alt="Flûtes, chalemie et tambour"><figcaption>Flûtes, chalemie et tambour</figcaption></figure>
       <figure class="cadre-photo forme-a"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/laine-et-fuseaux.webp" alt="Laine et fuseaux"><figcaption>Laine et fuseaux</figcaption></figure>
-      <figure class="cadre-photo forme-b"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/cordonnier-au-travail.webp" alt="Le cordonnier coud une chaussure"><figcaption>Le cordonnier coud une chaussure</figcaption></figure>
+      <figure class="cadre-photo forme-b"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/cordonnier-au-travail.webp" alt="Le cordonnier coud une chaussure"><figcaption>Le cordonnier</figcaption></figure>
       <figure class="cadre-photo forme-c"><img class="zoomable" data-album="sommieres" loading="lazy" decoding="async" src="images/fleches-et-carquois.webp" alt="Flèches et carquois"><figcaption>Flèches et carquois</figcaption></figure>
     </div>
     <div class="album-cache" data-album="sommieres" hidden>
@@ -769,7 +784,7 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
 
 </main>
 
-<div id="loupe" aria-hidden="true"><img alt=""><p class="loupe-leg"></p><button type="button" class="loupe-nav l-prec" aria-label="Photo précédente">‹</button><button type="button" class="loupe-nav l-suiv" aria-label="Photo suivante">›</button></div>
+<div id="loupe" aria-hidden="true"><img alt=""><p class="loupe-leg"></p></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -859,8 +874,6 @@ body.vue-plein #bandeRetour,body.vue-plein #btnPleinEcran,body.vue-plein .fleche
   document.querySelectorAll('.album-btn').forEach(b => b.addEventListener('click', () => { const l = albumDe(b.dataset.ouvre); ouvrirLoupe(l, l[0].getAttribute('src')); }));
   function fermerLoupe(){ loupe.classList.remove('ouverte'); vuePlein(); }
   loupe.addEventListener('click', e => { if (e.target.closest('.loupe-nav')) return; fermerLoupe(); });
-  loupe.querySelector('.l-prec').addEventListener('click', () => montrer(rang - 1));
-  loupe.querySelector('.l-suiv').addEventListener('click', () => montrer(rang + 1));
   document.addEventListener('keydown', e => { if (!vueOuverte()) return; if (e.key === 'ArrowRight') montrer(rang + 1); if (e.key === 'ArrowLeft') montrer(rang - 1); });
   let molAlbum = true;
   loupe.addEventListener('wheel', e => { e.preventDefault(); const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (!molAlbum || Math.abs(d) < 4) return; molAlbum = false; montrer(rang + (d > 0 ? 1 : -1)); setTimeout(() => molAlbum = true, 450); }, {passive:false});
