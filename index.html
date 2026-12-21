@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V50 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V51 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -511,7 +511,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <style>
-/* ================= V50 — L'ATELIER ================= */
+/* ================= V51 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -655,7 +655,6 @@ input,textarea{-webkit-user-select:text;user-select:text}
 /* pointeur beige vieilli (ordinateur) */
 .atelier-ordi body,.atelier-ordi body *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2e2bd'/%3E%3Cstop offset='.55' stop-color='%23d4ba86'/%3E%3Cstop offset='1' stop-color='%23a8865a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 2 L3 23 L8.4 18.2 L12 26.5 L15.6 25 L12.1 16.9 L19.5 16.6 Z' fill='url(%23g)' stroke='%233a2412' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M5 6 L5 18' stroke='%23fff6dc' stroke-opacity='.6' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 3 2,auto!important}
 .atelier-ordi input,.atelier-ordi textarea{cursor:text!important}
-#atPaillettes{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}
 /* phare de la moto : verre noir dans l'image, il s'allume fort au survol */
 .at-phare{position:absolute;width:1.6%;height:5.6%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .35s ease;mix-blend-mode:screen}
 .at-phare::before{content:"";position:absolute;inset:4% 12%;border-radius:50%;background:radial-gradient(ellipse at 45% 45%,#fff 0 30%,#fff3c4 50%,#ffc95a 78%,#ffb03000 100%);filter:blur(.08cqi)}
@@ -1496,7 +1495,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V50 — L'ATELIER (accueil) =================
+/* ================= V51 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1751,41 +1750,6 @@ input,textarea{-webkit-user-select:text;user-select:text}
   raf = requestAnimationFrame(boucle);
   document.addEventListener('visibilitychange', function(){ if (document.hidden) cancelAnimationFrame(raf); else { avant = performance.now(); raf = requestAnimationFrame(boucle); } });
 
-  /* ---------- Paillettes dorées qui suivent la souris (ordinateur) ---------- */
-  if (!TEL && window.matchMedia && matchMedia('(pointer:fine)').matches){
-    var pc2 = document.createElement('canvas'); pc2.id = 'atPaillettes'; document.body.appendChild(pc2);
-    var px = pc2.getContext('2d'), P = [], rafP = 0, dpr = Math.min(2, window.devicePixelRatio || 1), lx = null, ly = null;
-    function tailleP(){ pc2.width = innerWidth * dpr; pc2.height = innerHeight * dpr; }
-    tailleP(); window.addEventListener('resize', tailleP);
-    var COUL = ['255,226,150','247,205,110','255,240,200','226,178,84'];
-    document.addEventListener('mousemove', function(e){
-      if (app.classList.contains('mode-visite')) return;
-      var dx = lx === null ? 0 : e.clientX - lx, dy = ly === null ? 0 : e.clientY - ly; lx = e.clientX; ly = e.clientY;
-      var n = Math.min(4, 1 + Math.floor(Math.hypot(dx, dy) / 10));
-      for (var i = 0; i < n; i++) P.push({ x:e.clientX + (Math.random()-.5)*6, y:e.clientY + (Math.random()-.5)*6,
-        vx:(Math.random()-.5)*.9 - dx*.02, vy:(Math.random()-.5)*.9 - dy*.02 + .25, v:0, d:700 + Math.random()*700,
-        r:1.3 + Math.random()*2, c:COUL[(Math.random()*4)|0], etoile:false });
-      if (P.length > 160) P.splice(0, P.length - 160);
-      if (!rafP) rafP = requestAnimationFrame(dessinP);
-    });
-    var t0 = 0;
-    function dessinP(t){
-      var dt = t0 ? Math.min(50, t - t0) : 16; t0 = t;
-      px.setTransform(dpr,0,0,dpr,0,0); px.clearRect(0, 0, innerWidth, innerHeight);
-      px.globalCompositeOperation = 'lighter';
-      for (var i = P.length - 1; i >= 0; i--){
-        var p = P[i]; p.v += dt; if (p.v > p.d){ P.splice(i, 1); continue; }
-        p.vy += .0018 * dt; p.x += p.vx * dt / 16; p.y += p.vy * dt / 16;
-        var a = 1 - p.v / p.d, sc2 = p.r * (0.6 + a * .6), sc3 = .5 + .5 * Math.sin(p.v / 60 + i);
-        px.fillStyle = 'rgba(' + p.c + ',' + (a * (.55 + .45 * sc3)).toFixed(3) + ')';
-        if (p.etoile){ px.save(); px.translate(p.x, p.y); px.rotate(p.v / 300);
-          px.beginPath(); for (var k = 0; k < 8; k++){ var rr = k % 2 ? sc2 * .35 : sc2 * 2.2, an = k * Math.PI / 4; px.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } px.fill(); px.restore(); }
-        else { px.beginPath(); px.arc(p.x, p.y, sc2, 0, 6.283); px.fill(); }
-        px.fillStyle = 'rgba(' + p.c + ',' + (a * .18).toFixed(3) + ')'; px.beginPath(); px.arc(p.x, p.y, sc2 * 3.2, 0, 6.283); px.fill();
-      }
-      rafP = P.length ? requestAnimationFrame(dessinP) : 0; if (!rafP){ t0 = 0; px.clearRect(0, 0, innerWidth, innerHeight); }
-    }
-  }
 })();
 </script>
 </body>
