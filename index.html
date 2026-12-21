@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V49 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V50 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -511,7 +511,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <style>
-/* ================= V49 — L'ATELIER ================= */
+/* ================= V50 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -666,6 +666,10 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
 /* calque de Luc (six poses) */
 .at-luc{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
+
+/* main beige vieillie sur tout ce qui est cliquable (ordinateur) */
+.atelier-ordi :is(a,button,label,select,.at-tiroir,.at-tiroir *,.at-zone,.coin,.coin *,.fermer,.carte,.lien,.vignette-blog,.vignette-blog *,[data-entrer],[data-explo],[role=button]),
+.atelier-ordi .mode-entree,.atelier-ordi .mode-entree *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2e2bd'/%3E%3Cstop offset='.55' stop-color='%23d4ba86'/%3E%3Cstop offset='1' stop-color='%23a8865a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M9.6 3.2a2.1 2.1 0 0 1 4.2 0V13h.4v-1.6a2 2 0 0 1 4 0v2.4h.3a2 2 0 0 1 3.9.3v1.6a1.9 1.9 0 0 1 3.7.5v6.2c0 4.6-3.1 8.1-7.8 8.1h-3c-3.1 0-4.8-1.4-6.4-3.8L3.3 19.6c-1-1.6.7-3.4 2.3-2.3l4 3z' fill='url(%23g)' stroke='%233a2412' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M14.2 13.6v4.2M18.5 14v3.8M22.4 15.6v2.6' stroke='%236b4a26' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M11 4.5v8' stroke='%23fff6dc' stroke-opacity='.55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 11 2,pointer!important}
 
 </style>
 </head>
@@ -1492,7 +1496,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V49 — L'ATELIER (accueil) =================
+/* ================= V50 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1517,8 +1521,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
   /* ---------- Les décors (coordonnées en pixels de l'image) ---------- */
   var ORDI = {
-    img:'images/atelier/fond-ordi.webp?v=2', W:1672, H:941, phare:[1209,281],
-    luc:'images/atelier/luc-ordi-', poses:{'046':[548,106,1125,642], '049':[548,106,1151,642], '051':[548,118,1125,642], '053':[548,120,1125,642], '055':[548,96,1125,642], '056':[548,107,1125,642]},
+    img:'images/atelier/atelier-ordi.webp', W:1672, H:941, phare:[1209,281],
+    luc:'images/atelier/pose-ordi-', poses:{'046':[446,37,1227,642], '049':[446,38,1227,642], '051':[446,51,1227,642], '053':[446,53,1227,642], '055':[446,25,1227,642], '056':[446,38,1227,642]},
     tiroirs: (function(){
       var rows=[[661,696],[698,733],[735,772],[775,823],[828,883]], g=['webmaster','geants','auteur','pilote','prepa'], d=['conf','medieval','benevolat','musicien','explo'];
       var PL=[674,719,761,802.5,850.5], PR=[671,718,760,803,854], t=[];
@@ -1532,8 +1536,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
     zones:{musicien:[418, 226, 184, 339], auteur:[217, 452, 385, 169], geants:[134, 38, 251, 414], pilote:[1053, 329, 268, 235], prepa:[1187, 226, 368, 198], webmaster:[1438, 386, 234, 235], conf:[970, 19, 201, 226]}
   };
   var PAYSAGE = {
-    img:'images/atelier/fond-paysage.webp?v=2', W:1774, H:887,
-    luc:'images/atelier/luc-paysage-', poses:{'046':[647,130,1128,550], '049':[647,131,1161,550], '051':[647,140,1128,550], '053':[647,141,1128,550], '055':[647,123,1128,550], '056':[647,132,1128,550]},
+    img:'images/atelier/atelier-paysage.webp', W:1774, H:887,
+    luc:'images/atelier/pose-paysage-', poses:{'046':[561,77,1215,550], '049':[561,78,1215,550], '051':[561,88,1215,550], '053':[561,90,1215,550], '055':[561,68,1215,550], '056':[561,78,1215,550]},
     tiroirs: (function(){
       var cols=[[48,377],[395,708],[726,1043],[1061,1385],[1402,1727]], rows=[[612,722],[738,845]], lx=[216,550,885,1224,1561], ly=[649,774];
       var ordre=[['webmaster','geants','auteur','pilote','prepa'],['conf','medieval','benevolat','musicien','explo']], t=[];
@@ -1555,7 +1559,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   at.appendChild(sc);
   var h = '<img class="at-fond" src="' + D.img + '" alt="">';
   /* entrée sur ordinateur : le même décor sans tiroirs (on ne cherche pas à cliquer dessus avant d'entrer) */
-  if (!TEL) h += '<img class="at-fond at-fond-entree" src="images/atelier/fond-ordi-entree.webp?v=2" alt="">';
+  if (!TEL) h += '<img class="at-fond at-fond-entree" src="images/atelier/atelier-ordi-entree.webp" alt="">';
   /* phare de la moto : s'allume au survol du tiroir Préparateur ou de la moto */
   /* Luc, en calque séparé : une pose différente à chaque retour dans l'atelier */
   if (D.poses) h += '<img class="at-luc" id="atLuc" alt="Luc Bénart">';
@@ -1760,7 +1764,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       var n = Math.min(4, 1 + Math.floor(Math.hypot(dx, dy) / 10));
       for (var i = 0; i < n; i++) P.push({ x:e.clientX + (Math.random()-.5)*6, y:e.clientY + (Math.random()-.5)*6,
         vx:(Math.random()-.5)*.9 - dx*.02, vy:(Math.random()-.5)*.9 - dy*.02 + .25, v:0, d:700 + Math.random()*700,
-        r:1.3 + Math.random()*2, c:COUL[(Math.random()*4)|0], etoile:Math.random() < .3 });
+        r:1.3 + Math.random()*2, c:COUL[(Math.random()*4)|0], etoile:false });
       if (P.length > 160) P.splice(0, P.length - 160);
       if (!rafP) rafP = requestAnimationFrame(dessinP);
     });
