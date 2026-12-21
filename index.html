@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V46 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V49 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -15,7 +15,6 @@ try { if (window.self !== window.top) document.documentElement.className += ' da
 <meta name="author" content="Luc Bénart">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://lucbenart.fr/">
-<!-- Bruit de tiroir (sons/tiroir.mp3) : enregistrement d'ultradust, freesound.org, licence CC BY 3.0 — voir sons/CREDITS.txt -->
 <meta name="theme-color" content="#120b06">
 
 <!-- Partage sur les réseaux sociaux -->
@@ -512,7 +511,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <style>
-/* ================= V46 — L'ATELIER ================= */
+/* ================= V49 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -645,6 +644,28 @@ input,textarea{-webkit-user-select:text;user-select:text}
 /* phrase du panneau : fondu quand elle change au survol d'un tiroir */
 .at-panneau > i{transition:opacity .22s;min-height:1.25em;white-space:nowrap}
 .at-panneau > i em{font-style:normal;font-family:'Cinzel',serif;font-weight:700;font-size:.82em;letter-spacing:.04em;color:#e9c97f}
+
+/* ===== V48 ===== */
+/* entrée ordinateur : décor sans tiroirs, les tiroirs apparaissent une fois entré */
+.at-fond-entree{opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.mode-entree .at-fond-entree{opacity:1}
+.at-tiroir{transition:opacity .9s}
+.atelier-ordi .mode-entree .at-tiroir{opacity:0}
+.mode-entree #atelier{cursor:pointer}
+/* pointeur beige vieilli (ordinateur) */
+.atelier-ordi body,.atelier-ordi body *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2e2bd'/%3E%3Cstop offset='.55' stop-color='%23d4ba86'/%3E%3Cstop offset='1' stop-color='%23a8865a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 2 L3 23 L8.4 18.2 L12 26.5 L15.6 25 L12.1 16.9 L19.5 16.6 Z' fill='url(%23g)' stroke='%233a2412' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M5 6 L5 18' stroke='%23fff6dc' stroke-opacity='.6' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 3 2,auto!important}
+.atelier-ordi input,.atelier-ordi textarea{cursor:text!important}
+#atPaillettes{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}
+/* phare de la moto : verre noir dans l'image, il s'allume fort au survol */
+.at-phare{position:absolute;width:1.6%;height:5.6%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .35s ease;mix-blend-mode:screen}
+.at-phare::before{content:"";position:absolute;inset:4% 12%;border-radius:50%;background:radial-gradient(ellipse at 45% 45%,#fff 0 30%,#fff3c4 50%,#ffc95a 78%,#ffb03000 100%);filter:blur(.08cqi)}
+.at-phare::after{content:"";position:absolute;left:50%;top:50%;width:1400%;height:520%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,#fff3d0 0,#ffe08ccc 9%,#ffc45f77 22%,#ffaa4033 45%,#ff9e3000 70%)}
+.at-phare.on{opacity:1;animation:phare 2.6s ease-in-out infinite}
+@keyframes phare{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+
+/* calque de Luc (six poses) */
+.at-luc{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
 
 </style>
 </head>
@@ -1471,7 +1492,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V46 — L'ATELIER (accueil) =================
+/* ================= V49 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1496,7 +1517,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
   /* ---------- Les décors (coordonnées en pixels de l'image) ---------- */
   var ORDI = {
-    img:'images/atelier/fond-ordi.webp', W:1672, H:941,
+    img:'images/atelier/fond-ordi.webp?v=2', W:1672, H:941, phare:[1209,281],
+    luc:'images/atelier/luc-ordi-', poses:{'046':[548,106,1125,642], '049':[548,106,1151,642], '051':[548,118,1125,642], '053':[548,120,1125,642], '055':[548,96,1125,642], '056':[548,107,1125,642]},
     tiroirs: (function(){
       var rows=[[661,696],[698,733],[735,772],[775,823],[828,883]], g=['webmaster','geants','auteur','pilote','prepa'], d=['conf','medieval','benevolat','musicien','explo'];
       var PL=[674,719,761,802.5,850.5], PR=[671,718,760,803,854], t=[];
@@ -1510,7 +1532,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
     zones:{musicien:[418, 226, 184, 339], auteur:[217, 452, 385, 169], geants:[134, 38, 251, 414], pilote:[1053, 329, 268, 235], prepa:[1187, 226, 368, 198], webmaster:[1438, 386, 234, 235], conf:[970, 19, 201, 226]}
   };
   var PAYSAGE = {
-    img:'images/atelier/fond-paysage.webp', W:1774, H:887,
+    img:'images/atelier/fond-paysage.webp?v=2', W:1774, H:887,
+    luc:'images/atelier/luc-paysage-', poses:{'046':[647,130,1128,550], '049':[647,131,1161,550], '051':[647,140,1128,550], '053':[647,141,1128,550], '055':[647,123,1128,550], '056':[647,132,1128,550]},
     tiroirs: (function(){
       var cols=[[48,377],[395,708],[726,1043],[1061,1385],[1402,1727]], rows=[[612,722],[738,845]], lx=[216,550,885,1224,1561], ly=[649,774];
       var ordre=[['webmaster','geants','auteur','pilote','prepa'],['conf','medieval','benevolat','musicien','explo']], t=[];
@@ -1531,6 +1554,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
   sc.style.setProperty('--ar', D.W / D.H);
   at.appendChild(sc);
   var h = '<img class="at-fond" src="' + D.img + '" alt="">';
+  /* entrée sur ordinateur : le même décor sans tiroirs (on ne cherche pas à cliquer dessus avant d'entrer) */
+  if (!TEL) h += '<img class="at-fond at-fond-entree" src="images/atelier/fond-ordi-entree.webp?v=2" alt="">';
+  /* phare de la moto : s'allume au survol du tiroir Préparateur ou de la moto */
+  /* Luc, en calque séparé : une pose différente à chaque retour dans l'atelier */
+  if (D.poses) h += '<img class="at-luc" id="atLuc" alt="Luc Bénart">';
+  if (D.phare) h += '<div class="at-phare" style="left:' + pc(D.phare[0],D.W) + ';top:' + pc(D.phare[1],D.H) + '"></div>';
   h += '<div class="at-flamme" style="left:' + pc(D.lanterne[0],D.W) + ';top:' + pc(D.lanterne[1],D.H) + ';width:' + pc(D.lanterne[2],D.W) + ';height:' + pc(D.lanterne[3],D.H) + '"></div>';
   for (var k in D.objets){ var o = D.objets[k];
     h += '<div class="at-lueur' + (k==='webmaster'?' bleue':'') + '" data-l="' + k + '" style="left:' + pc(o[0],D.W) + ';top:' + pc(o[1],D.H) + ';width:' + pc(o[2],D.W) + ';height:' + pc(o[3],D.H) + '"></div>'; }
@@ -1564,6 +1593,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
   Array.prototype.forEach.call(at.querySelectorAll('[data-entrer]'), function(b){
     b.addEventListener('click', function(e){ e.stopPropagation(); document.getElementById('boutonEntrer').click(); });
   });
+  /* à l'entrée, un clic n'importe où sur la page fait entrer (plein écran et bascule) */
+  app.addEventListener('click', function(e){
+    if (!app.classList.contains('mode-entree')) return;
+    if (e.target.closest && e.target.closest('[data-entrer], #boutonEntrer')) return;
+    document.getElementById('boutonEntrer').click();
+  });
 
   /* ---------- Survol : le tiroir s'entrouvre et son objet s'éclaire ---------- */
   var actif = null;
@@ -1572,6 +1607,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     Array.prototype.forEach.call(sc.querySelectorAll('.at-tiroir'), function(t){ t.classList.toggle('on', t.dataset.v === v); });
     Array.prototype.forEach.call(sc.querySelectorAll('.at-lueur'), function(l){ l.classList.toggle('on', l.dataset.l === v); });
     sc.classList.toggle('v-webmaster', v === 'webmaster');
+    var ph = sc.querySelector('.at-phare'); if (ph) ph.classList.toggle('on', v === 'prepa');
     phrase(v);
   }
 
@@ -1605,10 +1641,6 @@ input,textarea{-webkit-user-select:text;user-select:text}
   }
   window.addEventListener('resize', function(){ if (elPhrase && !TEL) ajusterPhrase(); });
 
-  /* ---------- Bruit de tiroir au clic (enregistrement d'ultradust, freesound.org, licence CC BY 3.0) ---------- */
-  var sonTiroir = null;
-  try { sonTiroir = new Audio('sons/tiroir.mp3'); sonTiroir.preload = 'auto'; sonTiroir.volume = .8; } catch (e) {}
-  function bruitTiroir(){ if (!sonTiroir) return; try { sonTiroir.currentTime = 0; var p = sonTiroir.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
   Array.prototype.forEach.call(sc.querySelectorAll('[data-v]'), function(e){
     e.addEventListener('mouseenter', function(){ allumer(e.dataset.v); });
     e.addEventListener('mouseleave', function(){ allumer(null); });
@@ -1620,17 +1652,33 @@ input,textarea{-webkit-user-select:text;user-select:text}
   function plonger(v){
     if (enCours || !app.classList.contains('mode-accueil')) return;
     var c = carteDe(v); if (!c) return;
-    enCours = true; allumer(v); bruitTiroir();
+    enCours = true; allumer(v);
     var p = D.cibles[v];
     if (!p){ var t = D.tiroirs.filter(function(x){ return x.v === v; })[0]; p = [t.lx, t.ly]; }
     sc.style.transformOrigin = pc(p[0], D.W) + ' ' + pc(p[1], D.H);
     at.classList.add('plonge'); app.classList.add('at-plonge');
     setTimeout(function(){
-      c.click();
+      c.click(); poseSuivante();
       setTimeout(function(){ at.classList.add('sans-transition'); at.classList.remove('plonge'); app.classList.remove('at-plonge'); allumer(null);
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ at.classList.remove('sans-transition'); enCours = false; }); }); }, 450);
     }, 950);
   }
+
+  /* ---------- Les six poses de Luc ---------- */
+  var ORDRE = ['051','046','053','049','056','055'], poseI = 0, elLuc = document.getElementById('atLuc');
+  function mettrePose(k){
+    if (!elLuc) return; var b = D.poses[k];
+    elLuc.src = D.luc + k + '.webp';
+    elLuc.style.left = pc(b[0], D.W); elLuc.style.top = pc(b[1], D.H);
+    elLuc.style.width = pc(b[2] - b[0], D.W); elLuc.style.height = pc(b[3] - b[1], D.H);
+  }
+  function poseSuivante(){ poseI = (poseI + 1) % ORDRE.length; mettrePose(ORDRE[poseI]); }
+  mettrePose(ORDRE[0]);
+  /* les autres poses se chargent en douce une fois entré */
+  var poseCharge = false;
+  function prechargerPoses(){ if (poseCharge || !D.poses) return; poseCharge = true;
+    ORDRE.slice(1).forEach(function(k, i){ setTimeout(function(){ var im = new Image(); im.src = D.luc + k + '.webp'; }, 400 * i); }); }
+  new MutationObserver(function(){ if (!app.classList.contains('mode-entree')) setTimeout(prechargerPoses, 2500); }).observe(app, {attributes:true, attributeFilter:['class']});
 
   /* ---------- Écran de l'ordinateur posé en perspective ---------- */
   var L = ['<b>const</b> atelier = <i>"lucbenart.fr"</i>;','<b>function</b> <u>fabriquer</u>(idee) {','  <b>const</b> geste = comprendre(idee);','  <b>return</b> transmettre(geste);','}','',
@@ -1698,8 +1746,43 @@ input,textarea{-webkit-user-select:text;user-select:text}
   }
   raf = requestAnimationFrame(boucle);
   document.addEventListener('visibilitychange', function(){ if (document.hidden) cancelAnimationFrame(raf); else { avant = performance.now(); raf = requestAnimationFrame(boucle); } });
-})();
 
+  /* ---------- Paillettes dorées qui suivent la souris (ordinateur) ---------- */
+  if (!TEL && window.matchMedia && matchMedia('(pointer:fine)').matches){
+    var pc2 = document.createElement('canvas'); pc2.id = 'atPaillettes'; document.body.appendChild(pc2);
+    var px = pc2.getContext('2d'), P = [], rafP = 0, dpr = Math.min(2, window.devicePixelRatio || 1), lx = null, ly = null;
+    function tailleP(){ pc2.width = innerWidth * dpr; pc2.height = innerHeight * dpr; }
+    tailleP(); window.addEventListener('resize', tailleP);
+    var COUL = ['255,226,150','247,205,110','255,240,200','226,178,84'];
+    document.addEventListener('mousemove', function(e){
+      if (app.classList.contains('mode-visite')) return;
+      var dx = lx === null ? 0 : e.clientX - lx, dy = ly === null ? 0 : e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      var n = Math.min(4, 1 + Math.floor(Math.hypot(dx, dy) / 10));
+      for (var i = 0; i < n; i++) P.push({ x:e.clientX + (Math.random()-.5)*6, y:e.clientY + (Math.random()-.5)*6,
+        vx:(Math.random()-.5)*.9 - dx*.02, vy:(Math.random()-.5)*.9 - dy*.02 + .25, v:0, d:700 + Math.random()*700,
+        r:1.3 + Math.random()*2, c:COUL[(Math.random()*4)|0], etoile:Math.random() < .3 });
+      if (P.length > 160) P.splice(0, P.length - 160);
+      if (!rafP) rafP = requestAnimationFrame(dessinP);
+    });
+    var t0 = 0;
+    function dessinP(t){
+      var dt = t0 ? Math.min(50, t - t0) : 16; t0 = t;
+      px.setTransform(dpr,0,0,dpr,0,0); px.clearRect(0, 0, innerWidth, innerHeight);
+      px.globalCompositeOperation = 'lighter';
+      for (var i = P.length - 1; i >= 0; i--){
+        var p = P[i]; p.v += dt; if (p.v > p.d){ P.splice(i, 1); continue; }
+        p.vy += .0018 * dt; p.x += p.vx * dt / 16; p.y += p.vy * dt / 16;
+        var a = 1 - p.v / p.d, sc2 = p.r * (0.6 + a * .6), sc3 = .5 + .5 * Math.sin(p.v / 60 + i);
+        px.fillStyle = 'rgba(' + p.c + ',' + (a * (.55 + .45 * sc3)).toFixed(3) + ')';
+        if (p.etoile){ px.save(); px.translate(p.x, p.y); px.rotate(p.v / 300);
+          px.beginPath(); for (var k = 0; k < 8; k++){ var rr = k % 2 ? sc2 * .35 : sc2 * 2.2, an = k * Math.PI / 4; px.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } px.fill(); px.restore(); }
+        else { px.beginPath(); px.arc(p.x, p.y, sc2, 0, 6.283); px.fill(); }
+        px.fillStyle = 'rgba(' + p.c + ',' + (a * .18).toFixed(3) + ')'; px.beginPath(); px.arc(p.x, p.y, sc2 * 3.2, 0, 6.283); px.fill();
+      }
+      rafP = P.length ? requestAnimationFrame(dessinP) : 0; if (!rafP){ t0 = 0; px.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+  }
+})();
 </script>
 </body>
 </html>
