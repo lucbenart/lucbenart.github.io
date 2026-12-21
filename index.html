@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V51 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V52 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -511,12 +511,12 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <style>
-/* ================= V51 — L'ATELIER ================= */
+/* ================= V52 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
 #atelier{position:absolute;inset:0;overflow:hidden;background:#120b06;z-index:0}
-.at-scene{position:absolute;left:50%;top:calc((100cqh - max(min(100cqw / var(--ar), 108cqh), 100cqh)) * .75);width:max(min(100cqw,calc(100cqh * var(--ar) * 1.08)),calc(100cqh * var(--ar)));transform:translateX(-50%);transform-origin:50% 50%;container-type:inline-size}
+.at-scene{position:absolute;left:50%;top:calc((100cqh - max(min(100cqw / var(--ar), 105cqh), 100cqh)) * .3);width:max(min(100cqw,calc(100cqh * var(--ar) * 1.05)),calc(100cqh * var(--ar)));transform:translateX(-50%);transform-origin:50% 50%;container-type:inline-size}
 .at-fond{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .at-calque{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #atNuage{mix-blend-mode:screen}
@@ -524,8 +524,8 @@ a{color:inherit;text-decoration:none}
 .at-flamme{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,#ffcf7a55,#ff9a3a1c 60%,transparent);animation:atVacille 3.2s infinite}
 @keyframes atVacille{0%,100%{opacity:.75;transform:scale(1)}18%{opacity:.95;transform:scale(1.04)}22%{opacity:.6}40%{opacity:.9}55%{opacity:.7;transform:scale(.97)}70%{opacity:1;transform:scale(1.03)}85%{opacity:.8}}
 /* lueur discrète sur l'objet de l'activité survolée */
-.at-lueur{position:absolute;border-radius:50%;opacity:0;pointer-events:none;mix-blend-mode:screen;transition:opacity 1.1s;background:radial-gradient(closest-side,#ffd58a3d,#ffb34614 55%,transparent)}
-.at-lueur.bleue{background:radial-gradient(closest-side,#7fb6ff33,#3d7bff12 55%,transparent)}
+.at-lueur{position:absolute;border-radius:50%;opacity:0;pointer-events:none;mix-blend-mode:screen;transition:opacity 1.1s;background:radial-gradient(closest-side,#ffd58a6e,#ffb34630 55%,transparent)}
+.at-lueur.bleue{background:radial-gradient(closest-side,#7fb6ff5c,#3d7bff22 55%,transparent)}
 .at-lueur.on{opacity:1}
 .at-zone{position:absolute;cursor:pointer}
 /* écran de l'ordinateur : code qui défile, « WEBMASTER » au survol */
@@ -541,7 +541,7 @@ a{color:inherit;text-decoration:none}
 .at-tiroir{position:absolute;cursor:pointer}
 .at-tiroir::before{content:"";position:absolute;inset:0;background:linear-gradient(#000,#1a0e06);opacity:0;transition:opacity .35s}
 .at-facade{position:absolute;inset:0;overflow:hidden;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,.7,.3,1.2),box-shadow .45s}
-.at-facade img{position:absolute;max-width:none;height:auto;user-select:none;-webkit-user-drag:none}
+.at-facade{background-repeat:no-repeat}
 .at-tiroir.on::before{opacity:1}
 .at-tiroir.on .at-facade,.at-tiroir.on .at-etiq{transform:translateY(18%) scale(1.05)}
 .at-tiroir.on .at-facade{box-shadow:0 -.25cqi .5cqi #000c,0 .3cqi .6cqi #0009}
@@ -562,8 +562,9 @@ a{color:inherit;text-decoration:none}
 .mode-entree .at-entrer{display:inline-block}
 .mode-entree .at-tiroir,.mode-entree .at-zone{pointer-events:none}
 /* plongée vers l'objet : zoom puis noir */
-#atNoir{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .9s ease-in;z-index:3}
-.at-scene{transition:transform 1s cubic-bezier(.55,0,.85,.4)}
+#atNoir{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .75s ease-in;z-index:3}
+.plonge #atNoir{transition-delay:1.1s}
+.at-scene{transition:transform 1.9s cubic-bezier(.5,0,.75,.55)}
 .plonge .at-scene{transform:translateX(-50%) scale(5)}
 .plonge #atNoir{opacity:1}
 .sans-transition .at-scene,.sans-transition #atNoir{transition:none!important}
@@ -669,6 +670,17 @@ input,textarea{-webkit-user-select:text;user-select:text}
 /* main beige vieillie sur tout ce qui est cliquable (ordinateur) */
 .atelier-ordi :is(a,button,label,select,.at-tiroir,.at-tiroir *,.at-zone,.coin,.coin *,.fermer,.carte,.lien,.vignette-blog,.vignette-blog *,[data-entrer],[data-explo],[role=button]),
 .atelier-ordi .mode-entree,.atelier-ordi .mode-entree *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2e2bd'/%3E%3Cstop offset='.55' stop-color='%23d4ba86'/%3E%3Cstop offset='1' stop-color='%23a8865a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M9.6 3.2a2.1 2.1 0 0 1 4.2 0V13h.4v-1.6a2 2 0 0 1 4 0v2.4h.3a2 2 0 0 1 3.9.3v1.6a1.9 1.9 0 0 1 3.7.5v6.2c0 4.6-3.1 8.1-7.8 8.1h-3c-3.1 0-4.8-1.4-6.4-3.8L3.3 19.6c-1-1.6.7-3.4 2.3-2.3l4 3z' fill='url(%23g)' stroke='%233a2412' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M14.2 13.6v4.2M18.5 14v3.8M22.4 15.6v2.6' stroke='%236b4a26' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M11 4.5v8' stroke='%23fff6dc' stroke-opacity='.55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 11 2,pointer!important}
+
+/* ===== V52 ===== */
+/* les vraies couvertures sur les pages du livre */
+.at-couv{position:absolute;left:0;top:0;width:300px;height:400px;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .7s ease}
+.at-couv img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.18) saturate(.95) brightness(.93) contrast(.97)}
+.at-couv::after{content:"";position:absolute;inset:0}
+.at-couv.g::after{background:linear-gradient(90deg,#3a200a10,#00000000 55%,#2a160840 92%,#1a0c0470)}
+.at-couv.d::after{background:linear-gradient(90deg,#1a0c0470,#2a160830 10%,#00000000 45%,#ffe3a814)}
+.v-auteur .at-couv{opacity:1}
+/* le phare existe aussi sur téléphone */
+.atelier-tel .at-phare{width:1.05%;height:3.4%}
 
 </style>
 </head>
@@ -1495,7 +1507,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V51 — L'ATELIER (accueil) =================
+/* ================= V52 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1531,11 +1543,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
     objets:{musicien:[385, 188, 251, 395], auteur:[167, 414, 502, 263], geants:[67, 0, 401, 489], pilote:[1020, 292, 334, 320], prepa:[1154, 179, 451, 339], webmaster:[1388, 339, 318, 339]},
     cibles:{musicien:[500,380], auteur:[400,540], geants:[270,150], pilote:[1190,450], prepa:[1360,320], webmaster:[1545,490], conf:[1065,118]},
     ecran:[[1474,403],[1660,393],[1614,593],[1422,590]],
+    livres:[[[265,468],[385,483],[443,595],[323,593]],[[402,487],[510,500],[575,603],[463,603]]],
     nuage:[1065,118,135], lanterne:[1430,20,180,190],
     zones:{musicien:[418, 226, 184, 339], auteur:[217, 452, 385, 169], geants:[134, 38, 251, 414], pilote:[1053, 329, 268, 235], prepa:[1187, 226, 368, 198], webmaster:[1438, 386, 234, 235], conf:[970, 19, 201, 226]}
   };
   var PAYSAGE = {
-    img:'images/atelier/atelier-paysage.webp', W:1774, H:887,
+    img:'images/atelier/atelier-tel.webp', W:1774, H:887, phare:[1336,257],
     luc:'images/atelier/pose-paysage-', poses:{'046':[561,77,1215,550], '049':[561,78,1215,550], '051':[561,88,1215,550], '053':[561,90,1215,550], '055':[561,68,1215,550], '056':[561,78,1215,550]},
     tiroirs: (function(){
       var cols=[[48,377],[395,708],[726,1043],[1061,1385],[1402,1727]], rows=[[612,722],[738,845]], lx=[216,550,885,1224,1561], ly=[649,774];
@@ -1543,7 +1556,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
       for (var r=0;r<2;r++) for (var c=0;c<5;c++) t.push({v:ordre[r][c],x0:cols[c][0],x1:cols[c][1],y0:rows[r][0],y1:rows[r][1],lx:lx[c],ly:ly[r],lw:128});
       return t;
     })(),
-    objets:{}, zones:{},
+    objets:{geants:[40,0,340,520], musicien:[330,180,200,250], auteur:[240,360,420,220], pilote:[1220,340,250,200], prepa:[1170,190,560,280], webmaster:[1400,380,340,210]}, zones:{},
+    livres:[[[322,398],[430,409],[482,508],[378,513]],[[445,417],[537,423],[605,525],[508,523]]],
     cibles:{musicien:[430,300], auteur:[440,470], geants:[220,180], pilote:[1342,430], prepa:[1450,320], webmaster:[1625,470], conf:[1150,215]},
     ecran:[[1547,409],[1707,408],[1678,538],[1512,530]],
     nuage:[1150,215,120], lanterne:[1590,0,160,230]
@@ -1566,6 +1580,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
   h += '<div class="at-flamme" style="left:' + pc(D.lanterne[0],D.W) + ';top:' + pc(D.lanterne[1],D.H) + ';width:' + pc(D.lanterne[2],D.W) + ';height:' + pc(D.lanterne[3],D.H) + '"></div>';
   for (var k in D.objets){ var o = D.objets[k];
     h += '<div class="at-lueur' + (k==='webmaster'?' bleue':'') + '" data-l="' + k + '" style="left:' + pc(o[0],D.W) + ';top:' + pc(o[1],D.H) + ';width:' + pc(o[2],D.W) + ';height:' + pc(o[3],D.H) + '"></div>'; }
+  /* les vrais livres apparaissent sur les pages au survol (ou au toucher) d'Auteur */
+  if (D.livres) h += '<div class="at-couv g"><img src="images/atelier/livre-tonnerre.webp" alt=""></div><div class="at-couv d"><img src="images/atelier/livre-vintus.webp" alt=""></div>';
   h += '<div class="at-ecran" id="atEcran"><div class="at-code" id="atCode"></div><div class="at-site"><div><b>WEBMASTER</b><i>des sites pensés, dessinés et codés à la main</i></div></div></div>';
   h += '<canvas class="at-calque" id="atNuage"></canvas><canvas class="at-calque" id="atPoussiere"></canvas>';
   for (var z in D.zones){ var q = D.zones[z];
@@ -1573,7 +1589,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   D.tiroirs.forEach(function(t){
     var w = t.x1 - t.x0, hh = t.y1 - t.y0;
     h += '<div class="at-tiroir" data-v="' + t.v + '" style="left:' + pc(t.x0,D.W) + ';top:' + pc(t.y0,D.H) + ';width:' + pc(w,D.W) + ';height:' + pc(hh,D.H) + '">' +
-      '<span class="at-facade"><img src="' + D.img + '" alt="" style="left:' + (-t.x0/w*100) + '%;top:' + (-t.y0/hh*100) + '%;width:' + (D.W/w*100) + '%"></span>' +
+      '<span class="at-facade" style="background-image:url(' + D.img + ');background-size:100cqi auto;background-position:calc(' + (-t.x0/D.W*100) + 'cqi) calc(' + (-t.y0/D.W*100) + 'cqi)"></span>' +
       '<span class="at-etiq" data-max="' + (t.lw / D.W) + '" style="left:' + ((t.lx-t.x0)/w*100) + '%;top:' + ((t.ly-t.y0)/hh*100) + '%">' + NOMS[t.v] + '</span></div>';
   });
   if (TEL) h += '<div class="at-nom-tableau"><b>Luc Bénart</b></div>';
@@ -1610,6 +1626,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     Array.prototype.forEach.call(sc.querySelectorAll('.at-tiroir'), function(t){ t.classList.toggle('on', t.dataset.v === v); });
     Array.prototype.forEach.call(sc.querySelectorAll('.at-lueur'), function(l){ l.classList.toggle('on', l.dataset.l === v); });
     sc.classList.toggle('v-webmaster', v === 'webmaster');
+    sc.classList.toggle('v-auteur', v === 'auteur');
     var ph = sc.querySelector('.at-phare'); if (ph) ph.classList.toggle('on', v === 'prepa');
     phrase(v);
   }
@@ -1656,6 +1673,10 @@ input,textarea{-webkit-user-select:text;user-select:text}
     if (enCours || !app.classList.contains('mode-accueil')) return;
     var c = carteDe(v); if (!c) return;
     enCours = true; allumer(v);
+    /* sur téléphone (pas de survol), on laisse d'abord briller l'objet un instant */
+    setTimeout(function(){ zoomer(v, c); }, TEL ? 750 : 0);
+  }
+  function zoomer(v, c){
     var p = D.cibles[v];
     if (!p){ var t = D.tiroirs.filter(function(x){ return x.v === v; })[0]; p = [t.lx, t.ly]; }
     sc.style.transformOrigin = pc(p[0], D.W) + ' ' + pc(p[1], D.H);
@@ -1664,7 +1685,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       c.click(); poseSuivante();
       setTimeout(function(){ at.classList.add('sans-transition'); at.classList.remove('plonge'); app.classList.remove('at-plonge'); allumer(null);
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ at.classList.remove('sans-transition'); enCours = false; }); }); }, 450);
-    }, 950);
+    }, 1900);
   }
 
   /* ---------- Les six poses de Luc ---------- */
@@ -1698,6 +1719,10 @@ input,textarea{-webkit-user-select:text;user-select:text}
   function placer(){
     var k = sc.clientWidth / D.W, Q = D.ecran.map(function(p){ return [p[0]*k, p[1]*k]; });
     ecran.style.transform = 'matrix3d(' + homo([0,0,400,0,400,250,0,250],[Q[0][0],Q[0][1],Q[1][0],Q[1][1],Q[2][0],Q[2][1],Q[3][0],Q[3][1]]).join(',') + ')';
+    Array.prototype.forEach.call(sc.querySelectorAll('.at-couv'), function(el, i){
+      var q = D.livres[i].map(function(p){ return [p[0]*k, p[1]*k]; });
+      el.style.transform = 'matrix3d(' + homo([0,0,300,0,300,400,0,400],[q[0][0],q[0][1],q[1][0],q[1][1],q[2][0],q[2][1],q[3][0],q[3][1]]).join(',') + ')';
+    });
     [cvN, cvP].forEach(function(c){ c.width = sc.clientWidth; c.height = sc.clientHeight; });
     /* chaque nom tient dans sa carte de laiton */
     Array.prototype.forEach.call(sc.querySelectorAll('.at-etiq'), function(e){
@@ -1729,17 +1754,17 @@ input,textarea{-webkit-user-select:text;user-select:text}
     var dt = Math.min(.05,(t-avant)/1000); avant = t;
     if (!app.classList.contains('mode-visite')){
       var k = cvN.width / D.W;
-      var cible = actif==='conf'?1.55:1, cibleE = actif==='conf'?.95:.55; ech += (cible-ech)*Math.min(1,dt*2.2); eclat += (cibleE-eclat)*Math.min(1,dt*2.2);
+      var cible = actif==='conf'?1.55:1, cibleE = actif==='conf'?.95:(TEL?.9:.55); ech += (cible-ech)*Math.min(1,dt*2.2); eclat += (cibleE-eclat)*Math.min(1,dt*2.2);
       minuteur += dt; if (minuteur > 5){ minuteur = 0; ko = (ko+1)%ordre.length; pts.forEach(function(p){ var q=tirer(ordre[ko]); p.tx=q.x; p.ty=q.y; p.tz=q.z; p.s=q.s; }); }
       rot += dt*.3; var cr=Math.cos(rot), sr=Math.sin(rot), cx=D.nuage[0]*k, cy=D.nuage[1]*k, R=D.nuage[2]*k*ech;
       nx.clearRect(0,0,cvN.width,cvN.height); nx.globalCompositeOperation='lighter';
       pts.forEach(function(p){
         p.vie+=dt; if (p.vie>p.max && minuteur>1.5){ var q=tirer(ordre[ko]); p.x=p.tx=q.x; p.y=p.ty=q.y; p.z=p.tz=q.z; p.s=q.s; p.vie=0; p.max=.5+Math.random()*.9; }
         var f=Math.min(1,dt*2.5); p.x+=(p.tx-p.x)*f; p.y+=(p.ty-p.y)*f; p.z+=(p.tz-p.z)*f;
-        var X=p.x*cr-p.z*sr, Z=p.x*sr+p.z*cr, Y=p.y*.98+Z*.18, al=(Math.sin(Math.min(1,p.vie/p.max)*Math.PI)*.8+.15)*eclat*.55, d=(6+Z*1.8)*k*ech;
+        var X=p.x*cr-p.z*sr, Z=p.x*sr+p.z*cr, Y=p.y*.98+Z*.18, al=(Math.sin(Math.min(1,p.vie/p.max)*Math.PI)*.8+.15)*eclat*.55, d=(6+Z*1.8)*k*ech*(TEL?1.7:1);
         nx.globalAlpha=al; nx.drawImage(p.s>0?spP:spN, cx+X*R-d/2, cy-Y*R-d/2, d, d);
       });
-      nx.globalAlpha=.85*eclat; var dn=26*k*(1+.08*Math.sin(t/300)); nx.drawImage(spC,cx-dn/2,cy-dn/2,dn,dn); nx.globalAlpha=1;
+      nx.globalAlpha=.85*eclat; var dn=26*k*(TEL?1.6:1)*(1+.08*Math.sin(t/300)); nx.drawImage(spC,cx-dn/2,cy-dn/2,dn,dn); nx.globalAlpha=1;
       px.clearRect(0,0,cvP.width,cvP.height);
       P.forEach(function(q){ q.y-=q.v; q.p+=.01; if(q.y<0){q.y=.7;q.x=Math.random()}
         var x=(q.x+Math.sin(q.p)*.004)*cvP.width, y=q.y*cvP.height, a=.18+.22*Math.pow(Math.sin(q.p*1.7),2);
