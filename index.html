@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V52 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V53 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -511,7 +511,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <style>
-/* ================= V52 — L'ATELIER ================= */
+/* ================= V53 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -681,6 +681,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .v-auteur .at-couv{opacity:1}
 /* le phare existe aussi sur téléphone */
 .atelier-tel .at-phare{width:1.05%;height:3.4%}
+
+/* avatar 3D sur l'établi */
+.at-avatar{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.at-avatar:has(canvas){opacity:1}
+.at-avatar > div{background:transparent!important}
+.at-avatar canvas{display:block;width:100%!important;height:100%!important}
 
 </style>
 </head>
@@ -1507,7 +1513,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V52 — L'ATELIER (accueil) =================
+/* ================= V53 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1532,7 +1538,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
   /* ---------- Les décors (coordonnées en pixels de l'image) ---------- */
   var ORDI = {
-    img:'images/atelier/atelier-ordi.webp', W:1672, H:941, phare:[1209,281],
+    img:'images/atelier/atelier-ordi.webp', W:1672, H:941, phare:[1209,281], avatar:[955,473,153,178],
     luc:'images/atelier/pose-ordi-', poses:{'046':[446,37,1227,642], '049':[446,38,1227,642], '051':[446,51,1227,642], '053':[446,53,1227,642], '055':[446,25,1227,642], '056':[446,38,1227,642]},
     tiroirs: (function(){
       var rows=[[661,696],[698,733],[735,772],[775,823],[828,883]], g=['webmaster','geants','auteur','pilote','prepa'], d=['conf','medieval','benevolat','musicien','explo'];
@@ -1576,6 +1582,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
   /* phare de la moto : s'allume au survol du tiroir Préparateur ou de la moto */
   /* Luc, en calque séparé : une pose différente à chaque retour dans l'atelier */
   if (D.poses) h += '<img class="at-luc" id="atLuc" alt="Luc Bénart">';
+  /* l'avatar 3D posé sur l'établi, devant Luc */
+  if (D.avatar) h += '<div class="at-avatar" id="atAvatar" style="left:' + pc(D.avatar[0],D.W) + ';top:' + pc(D.avatar[1],D.H) + ';width:' + pc(D.avatar[2],D.W) + ';height:' + pc(D.avatar[3],D.H) + '"></div>';
   if (D.phare) h += '<div class="at-phare" style="left:' + pc(D.phare[0],D.W) + ';top:' + pc(D.phare[1],D.H) + '"></div>';
   h += '<div class="at-flamme" style="left:' + pc(D.lanterne[0],D.W) + ';top:' + pc(D.lanterne[1],D.H) + ';width:' + pc(D.lanterne[2],D.W) + ';height:' + pc(D.lanterne[3],D.H) + '"></div>';
   for (var k in D.objets){ var o = D.objets[k];
@@ -1627,6 +1635,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     Array.prototype.forEach.call(sc.querySelectorAll('.at-lueur'), function(l){ l.classList.toggle('on', l.dataset.l === v); });
     sc.classList.toggle('v-webmaster', v === 'webmaster');
     sc.classList.toggle('v-auteur', v === 'auteur');
+    if (window.avatarEmotion) window.avatarEmotion(EMO[v] || 'calm');
     var ph = sc.querySelector('.at-phare'); if (ph) ph.classList.toggle('on', v === 'prepa');
     phrase(v);
   }
@@ -1687,6 +1696,17 @@ input,textarea{-webkit-user-select:text;user-select:text}
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ at.classList.remove('sans-transition'); enCours = false; }); }); }, 450);
     }, 1900);
   }
+
+  /* ---------- L'avatar : une émotion par tiroir ---------- */
+  var EMO = { webmaster:'listening', geants:'startled', auteur:'warm', pilote:'delighted', prepa:'curious',
+              conf:'curious', medieval:'angry', benevolat:'warm', musicien:'delighted', explo:'curious' };
+  var avatarCharge = false;
+  function chargerAvatar(){ if (avatarCharge || !document.getElementById('atAvatar')) return; avatarCharge = true;
+    var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js'; document.body.appendChild(s); }
+  new MutationObserver(function(){
+    window.__avatarPause = app.classList.contains('mode-visite');
+    if (!app.classList.contains('mode-entree')) setTimeout(chargerAvatar, 600);
+  }).observe(app, {attributes:true, attributeFilter:['class']});
 
   /* ---------- Les six poses de Luc ---------- */
   var ORDRE = ['051','046','053','049','056','055'], poseI = 0, elLuc = document.getElementById('atLuc');
