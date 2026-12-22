@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V53 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V55 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -511,7 +511,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <style>
-/* ================= V53 — L'ATELIER ================= */
+/* ================= V55 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -1513,7 +1513,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V53 — L'ATELIER (accueil) =================
+/* ================= V55 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1538,7 +1538,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
   /* ---------- Les décors (coordonnées en pixels de l'image) ---------- */
   var ORDI = {
-    img:'images/atelier/atelier-ordi.webp', W:1672, H:941, phare:[1209,281], avatar:[955,473,153,178],
+    img:'images/atelier/atelier-ordi-trou.webp', W:1672, H:941, phare:[1209,281], avatar:[887,496,147,171],
     luc:'images/atelier/pose-ordi-', poses:{'046':[446,37,1227,642], '049':[446,38,1227,642], '051':[446,51,1227,642], '053':[446,53,1227,642], '055':[446,25,1227,642], '056':[446,38,1227,642]},
     tiroirs: (function(){
       var rows=[[661,696],[698,733],[735,772],[775,823],[828,883]], g=['webmaster','geants','auteur','pilote','prepa'], d=['conf','medieval','benevolat','musicien','explo'];
@@ -1578,7 +1578,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   at.appendChild(sc);
   var h = '<img class="at-fond" src="' + D.img + '" alt="">';
   /* entrée sur ordinateur : le même décor sans tiroirs (on ne cherche pas à cliquer dessus avant d'entrer) */
-  if (!TEL) h += '<img class="at-fond at-fond-entree" src="images/atelier/atelier-ordi-entree.webp" alt="">';
+  if (!TEL) h += '<img class="at-fond at-fond-entree" src="images/atelier/atelier-ordi-entree-trou.webp" alt="">';
   /* phare de la moto : s'allume au survol du tiroir Préparateur ou de la moto */
   /* Luc, en calque séparé : une pose différente à chaque retour dans l'atelier */
   if (D.poses) h += '<img class="at-luc" id="atLuc" alt="Luc Bénart">';
@@ -1700,6 +1700,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
   /* ---------- L'avatar : une émotion par tiroir ---------- */
   var EMO = { webmaster:'listening', geants:'startled', auteur:'warm', pilote:'delighted', prepa:'curious',
               conf:'curious', medieval:'angry', benevolat:'warm', musicien:'delighted', explo:'curious' };
+  /* « Quitter le plein écran » : l'avatar se dégonfle */
+  (function(){ var bq = document.getElementById('coinPleinEcran'); if (!bq) return;
+    bq.addEventListener('mouseenter', function(){ if (document.fullscreenElement && window.avatarEmotion) window.avatarEmotion('deflated'); });
+    bq.addEventListener('mouseleave', function(){ if (window.avatarEmotion) window.avatarEmotion('calm'); });
+  })();
   var avatarCharge = false;
   function chargerAvatar(){ if (avatarCharge || !document.getElementById('atAvatar')) return; avatarCharge = true;
     var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js'; document.body.appendChild(s); }
