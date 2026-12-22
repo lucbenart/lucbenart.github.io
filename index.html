@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V58 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V59 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -511,7 +511,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <style>
-/* ================= V58 — L'ATELIER ================= */
+/* ================= V59 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -1532,7 +1532,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V58 — L'ATELIER (accueil) =================
+/* ================= V59 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1755,7 +1755,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   })();
   var avatarCharge = false;
   function chargerAvatar(){ if (avatarCharge || !document.getElementById('atAvatar')) return; avatarCharge = true;
-    var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js'; document.body.appendChild(s); }
+    var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js?v=cee03e77'; document.body.appendChild(s); }
   new MutationObserver(function(){
     window.__avatarPause = app.classList.contains('mode-visite');
     if (!app.classList.contains('mode-entree')) setTimeout(chargerAvatar, 600);
