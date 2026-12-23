@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V59 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V60 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -510,13 +510,14 @@ a{color:inherit;text-decoration:none}
 </style>
 <link rel="stylesheet" href="commun/polices/cinzel/cinzel.css">
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
+<link rel="stylesheet" href="commun/polices/comic-neue/comic-neue.css">
 <style>
-/* ================= V59 — L'ATELIER ================= */
+/* ================= V60 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
 #atelier{position:absolute;inset:0;overflow:hidden;background:#120b06;z-index:0}
-.at-scene{position:absolute;left:50%;top:calc((100cqh - max(min(100cqw / var(--ar), 105cqh), 100cqh)) * .3);width:max(min(100cqw,calc(100cqh * var(--ar) * 1.05)),calc(100cqh * var(--ar)));transform:translateX(-50%);transform-origin:50% 50%;container-type:inline-size}
+.at-scene{position:absolute;left:50%;top:max(calc((100cqh - min(100cqw, 100cqh * var(--ar) * 1.05) / var(--ar)) * .3), calc(100cqh - min(100cqw, 100cqh * var(--ar) * 1.05) / var(--ar)));width:min(100cqw,calc(100cqh * var(--ar) * 1.05));transform:translateX(-50%);transform-origin:50% 50%;container-type:inline-size}
 .at-fond{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .at-calque{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #atNuage{mix-blend-mode:screen}
@@ -639,7 +640,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .detail-boutons{border-top-color:#6e512666}
 .resultat.ok{color:#cfe6a0}
 /* téléphone couché : le décor se cale plus haut pour garder le nom à la craie entier */
-.atelier-tel .at-scene{top:calc((100cqh - max(min(100cqw / var(--ar), 108cqh), 100cqh)) * .3)}
+.atelier-tel .at-scene{width:min(100cqw,calc(100cqh * var(--ar) * 1.08));top:max(calc((100cqh - min(100cqw, 100cqh * var(--ar) * 1.08) / var(--ar)) * .3), calc(100cqh - min(100cqw, 100cqh * var(--ar) * 1.08) / var(--ar)))}
 .atelier-tel .at-nom-tableau{top:5.4%}
 
 /* phrase du panneau : fondu quand elle change au survol d'un tiroir */
@@ -706,6 +707,36 @@ input,textarea{-webkit-user-select:text;user-select:text}
 /* coins arrondis comme la dalle de l'ordinateur (rayon elliptique : l'écran est écrasé par la perspective) */
 .at-ecran{border-radius:16px / 9px}
 .at-fiche-in{border-radius:9px}
+
+/* fond flou derrière le décor : comble les bandes sur les écrans qui ne sont pas en 16:9 */
+#atelier::before{content:"";position:absolute;inset:-60px;background:var(--fond) center/cover no-repeat;filter:blur(28px) brightness(.5) saturate(.9);pointer-events:none}
+
+/* ===== Pico répond : bulles de bande dessinée ===== */
+.at-bulle{position:absolute;z-index:6;left:55.5%;bottom:39%;width:31%;opacity:0;transform:translateY(.6cqi) scale(.96);transform-origin:12% 100%;
+  transition:opacity .25s,transform .25s;pointer-events:none;font-family:'Comic Neue','Comic Sans MS',sans-serif;color:#1b1b1b}
+.at-bulle.on{opacity:1;transform:none;pointer-events:auto}
+.at-bulle-in{position:relative;background:#fffdf6;border:.18cqi solid #1b1b1b;border-radius:2.2cqi;padding:1.1cqi 1.4cqi;box-shadow:.35cqi .45cqi 0 #00000055}
+/* la queue de la bulle pointe vers Pico, en bas à gauche */
+.at-bulle-in::after{content:"";position:absolute;left:6%;bottom:-2.05cqi;width:2.6cqi;height:2.2cqi;background:#fffdf6;border-right:.18cqi solid #1b1b1b;border-bottom:.18cqi solid #1b1b1b;
+  clip-path:polygon(0 0,100% 0,100% 100%);transform:skewX(-30deg) rotate(8deg);transform-origin:0 0}
+.at-bulle h4{margin:0 0 .5cqi;font:700 1.25cqi/1.1 'Comic Neue',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#a03a1c}
+.at-bulle ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.25cqi .9cqi}
+.at-bulle li{font:700 1.05cqi/1.2 'Comic Neue',sans-serif;white-space:nowrap;padding:.22cqi .3cqi;border-radius:.4cqi;cursor:pointer}
+.at-bulle li:hover{background:#ffe7a6}
+.at-bulle li::before{content:"› ";color:#a03a1c}
+.at-bulle .rep{font:700 1.35cqi/1.3 'Comic Neue',sans-serif;min-height:4cqi}
+.at-bulle .rep .cur{display:inline-block;width:.5cqi;animation:clign .7s steps(1) infinite}
+@keyframes clign{50%{opacity:0}}
+.at-bulle .bas{display:flex;justify-content:space-between;margin-top:.6cqi;font:700 .95cqi 'Comic Neue',sans-serif;color:#a03a1c}
+.at-bulle .bas span{cursor:pointer}
+.at-bulle .bas span:hover{text-decoration:underline}
+.at-bulle.teaser{width:auto;left:59%}
+.at-bulle.teaser .at-bulle-in{padding:.7cqi 1.2cqi;cursor:pointer;animation:hop 1.6s ease-in-out infinite}
+.at-bulle.teaser h4{margin:0;font-size:1.3cqi}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-.3cqi)}}
+
+/* écran pas en 16:9 : le haut du décor se fond dans le flou */
+.at-bande .at-scene{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%)}
 
 </style>
 </head>
@@ -1532,7 +1563,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V59 — L'ATELIER (accueil) =================
+/* ================= V60 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1604,6 +1635,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   /* l'avatar 3D posé sur l'établi, devant Luc */
   if (D.avatar) h += '<div class="at-avatar" id="atAvatar" style="left:' + pc(D.avatar[0],D.W) + ';top:' + pc(D.avatar[1],D.H) + ';width:' + pc(D.avatar[2],D.W) + ';height:' + pc(D.avatar[3],D.H) + '"></div>';
   if (D.avatar) h += '<div class="at-pico-zone" id="atPicoZone" style="left:' + pc(D.avatar[0] + D.avatar[2]*0.3, D.W) + ';top:' + pc(D.avatar[1], D.H) + ';width:' + pc(D.avatar[2]*0.4, D.W) + ';height:' + pc(D.avatar[3]*0.8, D.H) + '"></div>';
+  if (D.avatar) h += '<div class="at-bulle" id="atBulle"><div class="at-bulle-in"></div></div>';
   if (D.phare) h += '<div class="at-phare" style="left:' + pc(D.phare[0],D.W) + ';top:' + pc(D.phare[1],D.H) + '"></div>';
   h += '<div class="at-flamme" style="left:' + pc(D.lanterne[0],D.W) + ';top:' + pc(D.lanterne[1],D.H) + ';width:' + pc(D.lanterne[2],D.W) + ';height:' + pc(D.lanterne[3],D.H) + '"></div>';
   for (var k in D.objets){ var o = D.objets[k];
@@ -1638,6 +1670,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   }
   var noir = document.createElement('div'); noir.id = 'atNoir'; at.appendChild(noir);
   app.insertBefore(at, app.firstChild);
+  at.style.setProperty('--fond', 'url(' + D.img + ')');
   if (!TEL){ var bc = document.createElement('div'); bc.className = 'at-coins'; sc.querySelector('.at-panneau').appendChild(bc);
     ['coinContact','coinPleinEcran'].forEach(function(id){ var b = document.getElementById(id); if (b) bc.appendChild(b); }); }
 
@@ -1749,10 +1782,55 @@ input,textarea{-webkit-user-select:text;user-select:text}
       if (!raf) raf = requestAnimationFrame(portrait);
     });
     z.addEventListener('mouseleave', function(){
-      sc.classList.remove('v-pico'); if (window.avatarEmotion) window.avatarEmotion('calm'); phrase(null);
+      sc.classList.remove('v-pico'); if (window.avatarEmotion && !(bulle && (bEtat === 'liste' || bEtat === 'rep'))) window.avatarEmotion('calm'); phrase(null);
       cancelAnimationFrame(raf); raf = 0;
     });
   })();
+  /* ---------- Pico répond aux questions fréquentes (bulles de BD) ---------- */
+  var FAQ = [
+    ['Qui est Luc ?', 'Mon patron ! Un touche-à-tout : géants, moto, musique, livres, sites web… Ouvre les tiroirs, tout y est rangé.', 'warm'],
+    ['Et toi, Pico ?', 'Le gardien de l\'atelier ! J\'habite dans le trou de l\'établi. Un peu timide… mais très curieux.', 'delighted'],
+    ['C\'est quoi, les géants ?', 'Des géants de légende que la Manufacture VINTUS Légendarium fait marcher dans les fêtes. Tiroir Géants !', 'startled'],
+    ['Il fait des sites web ?', 'Oui, dessinés et codés à la main… comme celui-ci. Et moi avec ! Tiroir Webmaster.', 'listening'],
+    ['Des conférences ?', 'Des mini-conférences qui racontent la physique quantique à l\'échelle de votre métier. Tiroir Conférence.', 'curious'],
+    ['Il écrit des livres ?', 'Deux : « Une histoire du tonnerre » et « La légende de Vintus ». Ils sont ouverts sur l\'établi !', 'warm'],
+    ['Il fait de la moto ?', 'Sur piste, à Alès, avec le n° 8 de Lucky Luc Racing. Et il prépare des café racers. Tiroirs Pilote et Préparateur.', 'delighted'],
+    ['Il joue de la musique ?', 'Vingt ans de bars et de piano-bars, au saxo, au chant et aux claviers. The Sound Never Stops !', 'delighted'],
+    ['Et le Moyen Âge ?', 'Il fait de la reconstitution avec la Compagnie de Saint-Hippolyte-du-Fort. En garde ! Tiroir Médiévale.', 'angry'],
+    ['C\'est quoi, Handiane ?', 'Une fédération qui prête des selles adaptées aux enfants en situation de handicap. Tiroir Bénévole.', 'warm'],
+    ['Comment le contacter ?', 'Le bouton « M\'écrire », juste sous son nom. C\'est le plus simple !', 'listening']
+  ];
+  var bulle = document.getElementById('atBulle'), bIn = bulle && bulle.querySelector('.at-bulle-in'), bEtat = '', bTimer = 0, tape = 0;
+  function bulleTeaser(){ if (!bulle || bEtat === 'liste' || bEtat === 'rep') return; bEtat = 'teaser';
+    bulle.className = 'at-bulle teaser on'; bIn.innerHTML = '<h4>Questions fréquentes ?</h4>'; }
+  function bulleListe(){ if (!bulle) return; bEtat = 'liste'; clearInterval(tape); bulle.className = 'at-bulle on';
+    bIn.innerHTML = '<h4>Questions fréquentes</h4><ul>' + FAQ.map(function(q, i){ return '<li data-q="' + i + '">' + q[0] + '</li>'; }).join('') + '</ul><div class="bas"><span></span><span data-fermer>Fermer ×</span></div>';
+    if (window.avatarEmotion) window.avatarEmotion('curious'); }
+  function bulleRep(i){ bEtat = 'rep'; var q = FAQ[i]; clearInterval(tape);
+    bIn.innerHTML = '<h4>' + q[0] + '</h4><div class="rep"><span class="t"></span><span class="cur">▌</span></div><div class="bas"><span data-liste>‹ Autres questions</span><span data-fermer>Fermer ×</span></div>';
+    if (window.avatarEmotion) window.avatarEmotion(q[2]);
+    var t = bIn.querySelector('.t'), n = 0;
+    tape = setInterval(function(){ n += 1; t.textContent = q[1].slice(0, n); if (n >= q[1].length){ clearInterval(tape); var c = bIn.querySelector('.cur'); if (c) c.remove(); } }, 28); }
+  function bulleFermer(){ if (!bulle) return; bEtat = ''; clearInterval(tape); bulle.className = 'at-bulle'; if (window.avatarEmotion) window.avatarEmotion('calm'); }
+  if (bulle){
+    bulle.addEventListener('click', function(e){
+      e.stopPropagation();
+      var li = e.target.closest('[data-q]'); if (li) return bulleRep(+li.dataset.q);
+      if (e.target.closest('[data-fermer]')) return bulleFermer();
+      if (e.target.closest('[data-liste]') || bEtat === 'teaser') return bulleListe();
+    });
+    bulle.addEventListener('mouseenter', function(){ clearTimeout(bTimer); });
+    bulle.addEventListener('mouseleave', function(){ if (bEtat === 'teaser') bTimer = setTimeout(bulleFermer, 700); });
+    var zp = document.getElementById('atPicoZone');
+    if (zp){
+      zp.addEventListener('mouseenter', function(){ clearTimeout(bTimer); if (window.avatarEmotion) bulleTeaser(); });
+      zp.addEventListener('mouseleave', function(){ if (bEtat === 'teaser') bTimer = setTimeout(bulleFermer, 700); });
+      zp.addEventListener('click', function(e){ e.stopPropagation(); if (window.avatarEmotion) bulleListe(); });
+    }
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bEtat) bulleFermer(); });
+    sc.addEventListener('click', function(e){ if (bEtat && !e.target.closest('.at-bulle') && !e.target.closest('#atPicoZone')) bulleFermer(); }, true);
+    new MutationObserver(function(){ if (app.classList.contains('mode-visite') && bEtat) bulleFermer(); }).observe(app, {attributes:true, attributeFilter:['class']});
+  }
   var avatarCharge = false;
   function chargerAvatar(){ if (avatarCharge || !document.getElementById('atAvatar')) return; avatarCharge = true;
     var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js?v=cee03e77'; document.body.appendChild(s); }
@@ -1790,6 +1868,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   function homo(s,d){var t=mul(base(d),adj(base(s)));for(var i=0;i<9;i++)t[i]/=t[8];return[t[0],t[3],0,t[6],t[1],t[4],0,t[7],0,0,1,0,t[2],t[5],0,t[8]]}
   var ecran = document.getElementById('atEcran'), cvN = document.getElementById('atNuage'), cvP = document.getElementById('atPoussiere');
   function placer(){
+    at.classList.toggle('at-bande', sc.offsetTop > 2);
     var k = sc.clientWidth / D.W, Q = D.ecran.map(function(p){ return [p[0]*k, p[1]*k]; });
     ecran.style.transform = 'matrix3d(' + homo([0,0,400,0,400,250,0,250],[Q[0][0],Q[0][1],Q[1][0],Q[1][1],Q[2][0],Q[2][1],Q[3][0],Q[3][1]]).join(',') + ')';
     Array.prototype.forEach.call(sc.querySelectorAll('.at-couv'), function(el, i){
