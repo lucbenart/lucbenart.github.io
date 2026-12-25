@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V64 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V65 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -512,7 +512,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <link rel="stylesheet" href="commun/polices/comic-neue/comic-neue.css">
 <style>
-/* ================= V64 — L'ATELIER ================= */
+/* ================= V65 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -713,13 +713,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #atelier::before{content:"";position:absolute;inset:-60px;background:var(--fond) center/cover no-repeat;filter:blur(28px) brightness(.5) saturate(.9);pointer-events:none}
 
 /* ===== Pico répond : bulles de bande dessinée ===== */
-.at-bulle{position:absolute;z-index:6;right:46.6%;bottom:31%;width:27%;opacity:0;transform:translateX(-.6cqi) scale(.96);transform-origin:100% 80%;
+.at-bulle{position:absolute;z-index:6;--bt:1.6cqi;right:46.4cqi;bottom:calc(22.7cqi - var(--bt));width:27%;opacity:0;transform:translateX(-.6cqi) scale(.96);transform-origin:calc(100% + 1.6cqi) calc(100% - var(--bt));
   transition:opacity .25s,transform .25s;pointer-events:none;font-family:'Comic Neue','Comic Sans MS',sans-serif;color:#1b1b1b}
 .at-bulle.on{opacity:1;transform:none;pointer-events:auto}
 .at-bulle-in{position:relative;background:#fffdf6;border:.18cqi solid #1b1b1b;border-radius:1.8cqi;padding:.9cqi 1.2cqi;box-shadow:.35cqi .45cqi 0 #00000055}
 /* la queue de la bulle pointe vers Pico, en bas à gauche */
-.at-bulle-in::after{content:"";position:absolute;right:-2.3cqi;bottom:5.6cqi;width:2.5cqi;height:2cqi;background:#fffdf6;border-top:.18cqi solid #1b1b1b;border-right:.18cqi solid #1b1b1b;
-  clip-path:polygon(0 0,100% 100%,0 100%,0 0);transform:skewY(18deg)}
 .at-bulle h4{margin:0 0 .45cqi;font:700 .98cqi/1.1 'Comic Neue',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#a03a1c}
 .at-bulle ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.25cqi .9cqi}
 .at-bulle li{font:700 .84cqi/1.2 'Comic Neue',sans-serif;white-space:nowrap;padding:.22cqi .3cqi;border-radius:.4cqi;cursor:pointer}
@@ -731,15 +729,25 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .at-bulle .bas{display:flex;justify-content:space-between;margin-top:.5cqi;font:700 .78cqi 'Comic Neue',sans-serif;color:#a03a1c}
 .at-bulle .bas span{cursor:pointer}
 .at-bulle .bas span:hover{text-decoration:underline}
-.at-bulle.teaser{width:auto;right:46.8%;bottom:38.6%}
-.at-bulle.teaser .at-bulle-in::after{bottom:auto;top:30%;width:2cqi;height:1.4cqi;right:-1.85cqi}
-.at-bulle.teaser .at-bulle-in{padding:.45cqi .8cqi;border-radius:1.2cqi;cursor:pointer;animation:hop 1.6s ease-in-out infinite}
+.at-bulle.teaser{width:auto;--bt:.95cqi}
+.at-bulle.teaser .at-bulle-in{padding:.45cqi .8cqi;border-radius:1.2cqi;cursor:pointer;animation:hop 1.8s ease-in-out infinite;transform-origin:calc(100% + 1.6cqi) calc(100% - var(--bt))}
 .at-bulle.teaser h4{margin:0;font-size:.76cqi;text-transform:none;letter-spacing:0;line-height:1.25;white-space:nowrap}
 .at-bulle.teaser h4 b{color:#a03a1c}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-.3cqi)}}
+@keyframes hop{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 
 /* écran pas en 16:9 : le haut du décor se fond dans le flou */
 .at-bande .at-scene{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%)}
+
+/* la queue de la bulle : soudée au bord droit, petite, pointée vers la bouche de Pico */
+.at-queue{position:absolute;right:-1.6cqi;bottom:calc(var(--bt) - .52cqi);width:1.8cqi;height:1.4cqi;overflow:visible;pointer-events:none}
+/* visite guidée : Pico prête son point d'interrogation */
+.at-bulle.guide{width:17cqi;--bt:.95cqi}
+.at-bulle.guide .at-bulle-in{padding:.55cqi .85cqi;border-radius:1.2cqi}
+.at-bulle.guide h4{margin:0;font:700 .8cqi/1.3 'Comic Neue',sans-serif;text-transform:none;letter-spacing:0;color:#1b1b1b;min-height:2.1cqi}
+.at-bulle.guide h4 b{color:#a03a1c}
+.at-bulle .pq{display:inline-flex;align-items:center;justify-content:center;width:1.5cqi;height:1.5cqi;margin-left:.35cqi;vertical-align:middle;border-radius:50%;background:#a03a1c;color:#fff6dc;font:700 1.05cqi/1 'Cinzel',serif;box-shadow:0 0 0 .12cqi #1b1b1b;animation:pq 1.2s ease-in-out infinite;cursor:pointer}
+@keyframes pq{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.12)}}
+.atelier-ordi body.at-guide,.atelier-ordi body.at-guide *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='38' viewBox='0 0 30 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2e2bd'/%3E%3Cstop offset='.55' stop-color='%23d4ba86'/%3E%3Cstop offset='1' stop-color='%23a8865a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 11.5C4 5.6 8.8 2 15 2s11 3.6 11 9.2c0 4.6-3 6.6-5.6 8.2-2 1.2-2.6 2-2.6 3.8v1.6h-6.4v-2.2c0-3.6 1.6-5.2 4.2-6.8 2-1.2 3.4-2 3.4-4.2 0-2.2-1.7-3.6-4-3.6-2.6 0-4.2 1.6-4.4 4.4z' fill='url(%23g)' stroke='%233a2412' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='14.6' cy='32' r='3.8' fill='url(%23g)' stroke='%233a2412' stroke-width='1.6'/%3E%3C/svg%3E") 15 3,help!important}
 
 </style>
 </head>
@@ -1566,7 +1574,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V64 — L'ATELIER (accueil) =================
+/* ================= V65 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1638,7 +1646,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   /* l'avatar 3D posé sur l'établi, devant Luc */
   if (D.avatar) h += '<div class="at-avatar" id="atAvatar" style="left:' + pc(D.avatar[0],D.W) + ';top:' + pc(D.avatar[1],D.H) + ';width:' + pc(D.avatar[2],D.W) + ';height:' + pc(D.avatar[3],D.H) + '"></div>';
   if (D.avatar) h += '<div class="at-pico-zone" id="atPicoZone" style="left:' + pc(D.avatar[0] + D.avatar[2]*0.3, D.W) + ';top:' + pc(D.avatar[1], D.H) + ';width:' + pc(D.avatar[2]*0.4, D.W) + ';height:' + pc(D.avatar[3]*0.8, D.H) + '"></div>';
-  if (D.avatar) h += '<div class="at-bulle" id="atBulle"><div class="at-bulle-in"></div></div>';
+  if (D.avatar) h += '<div class="at-bulle" id="atBulle"><div class="at-bulle-in"></div><svg class="at-queue" viewBox="-2 0 18 14" preserveAspectRatio="none"><path d="M-2,5 L16,1 L-2,14.6Z" fill="#fffdf6"/><path d="M-.9,4.8 L16,1 L-.9,13.9" fill="none" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="miter" stroke-miterlimit="10"/></svg></div>';
   if (D.phare) h += '<div class="at-phare" style="left:' + pc(D.phare[0],D.W) + ';top:' + pc(D.phare[1],D.H) + '"></div>';
   h += '<div class="at-flamme" style="left:' + pc(D.lanterne[0],D.W) + ';top:' + pc(D.lanterne[1],D.H) + ';width:' + pc(D.lanterne[2],D.W) + ';height:' + pc(D.lanterne[3],D.H) + '"></div>';
   for (var k in D.objets){ var o = D.objets[k];
@@ -1698,6 +1706,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     if (window.avatarEmotion) window.avatarEmotion(EMO[v] || 'calm');
     var ph = sc.querySelector('.at-phare'); if (ph) ph.classList.toggle('on', v === 'prepa');
     phrase(v);
+    if (v && bEtat === 'guide') guideDire(v);
   }
 
   /* ---------- La phrase du panneau change selon le tiroir survolé ---------- */
@@ -1785,7 +1794,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       if (!raf) raf = requestAnimationFrame(portrait);
     });
     z.addEventListener('mouseleave', function(){
-      sc.classList.remove('v-pico'); if (window.avatarEmotion && !(bulle && (bEtat === 'liste' || bEtat === 'rep'))) window.avatarEmotion('calm'); phrase(null);
+      sc.classList.remove('v-pico'); if (window.avatarEmotion && !(bulle && (bEtat === 'liste' || bEtat === 'rep' || bEtat === 'guide'))) window.avatarEmotion('calm'); phrase(null);
       cancelAnimationFrame(raf); raf = 0;
     });
   })();
@@ -1804,23 +1813,89 @@ input,textarea{-webkit-user-select:text;user-select:text}
     ['Comment le contacter ?', 'Le bouton « M\'écrire », juste sous son nom. C\'est le plus simple !', 'listening']
   ];
   var bulle = document.getElementById('atBulle'), bIn = bulle && bulle.querySelector('.at-bulle-in'), bEtat = '', bTimer = 0, tape = 0;
-  function bulleTeaser(){ if (!bulle || bEtat === 'liste' || bEtat === 'rep') return; bEtat = 'teaser';
-    bulle.className = 'at-bulle teaser on'; bIn.innerHTML = '<h4>Bonjour, je m\'appelle <b>Pico</b>,<br>une question ?</h4>'; }
-  function bulleListe(){ if (!bulle) return; bEtat = 'liste'; clearInterval(tape); bulle.className = 'at-bulle on';
-    bIn.innerHTML = '<h4>Questions fréquentes</h4><ul>' + FAQ.map(function(q, i){ return '<li data-q="' + i + '">' + q[0] + '</li>'; }).join('') + '</ul><div class="bas"><span></span><span data-fermer>Fermer ×</span></div>';
-    if (window.avatarEmotion) window.avatarEmotion('curious'); }
-  function bulleRep(i){ bEtat = 'rep'; var q = FAQ[i]; clearInterval(tape);
-    bIn.innerHTML = '<h4>' + q[0] + '</h4><div class="rep"><span class="t"></span><span class="cur">▌</span></div><div class="bas"><span data-liste>‹ Autres questions</span><span data-son>' + (sonOn ? 'Son : oui' : 'Son : non') + '</span><span data-fermer>Fermer ×</span></div>';
-    if (window.avatarEmotion) window.avatarEmotion(q[2]);
-    var t = bIn.querySelector('.t'), n = 0, lettres = 0, pas = (VOIX[q[2]] || VOIX.calm)[5], pause = 0;
-    audio();
+  /* ce que Pico dit quand on s'approche : il ne se présente qu'une fois par visite, puis il varie */
+  var REPLIQUES = [
+    'Bonjour, je m\'appelle <b>Pico</b>,<br>une question ?',
+    'Oui ? Une question ?',
+    'Encore toi ! Je t\'écoute…',
+    'Tu veux de l\'aide ? Prends mon<br>point d\'interrogation ! <span class="pq" data-guide>?</span>',
+    'Psst… chaque tiroir cache<br>une passion de Luc.',
+    'Je suis toujours là, moi.<br>Une question ?',
+    'Clique-moi dessus,<br>je connais toutes les réponses !',
+    'Perdu ? Prends mon <b>?</b>, je te guide.<span class="pq" data-guide>?</span>'
+  ];
+  var vu = 0; try { vu = +sessionStorage.getItem('picoVu') || 0; } catch (e) {}
+  function penser(on, net){ if (window.avatarPenser) window.avatarPenser(on, net); }
+  var tok = 0;
+  function taper(el, txt, emo, ms, fin){
+    clearInterval(tape);
+    var n = 0, lettres = 0, pas = (VOIX[emo] || VOIX.calm)[5], pause = 0; audio();
     tape = setInterval(function(){
       if (pause > 0){ pause -= 1; return; }
-      n += 1; var c = q[1].charAt(n - 1); t.textContent = q[1].slice(0, n);
-      if (/[A-Za-zÀ-ÿ]/.test(c)){ lettres += 1; if (lettres % pas === 0){ blip(q[2], c); if (window.avatarParler) window.avatarParler(1); } }
+      n += 1; var c = txt.charAt(n - 1); el.textContent = txt.slice(0, n);
+      if (/[A-Za-zÀ-ÿ]/.test(c)){ lettres += 1; if (lettres % pas === 0){ blip(emo, c); if (window.avatarParler) window.avatarParler(1); } }
       else if (/[.!?…]/.test(c)) pause = 7; else if (/[,;:]/.test(c)) pause = 4;
-      if (n >= q[1].length){ clearInterval(tape); var cu = bIn.querySelector('.cur'); if (cu) cu.remove(); }
-    }, 30); }
+      if (n >= txt.length){ clearInterval(tape); if (fin) fin(); }
+    }, ms);
+  }
+  function bulleTeaser(){ if (!bulle || bEtat === 'liste' || bEtat === 'rep' || bEtat === 'guide') return;
+    if (bEtat !== 'teaser'){
+      var k = vu === 0 ? 0 : 1 + ((vu - 1) % (REPLIQUES.length - 1));
+      vu += 1; try { sessionStorage.setItem('picoVu', vu); } catch (e) {}
+      bIn.innerHTML = '<h4>' + REPLIQUES[k] + '</h4>';
+    }
+    bEtat = 'teaser'; bulle.className = 'at-bulle teaser on'; }
+  function bulleListe(){ if (!bulle) return; tok++; penser(false); bEtat = 'liste'; clearInterval(tape); document.body.classList.remove('at-guide'); bulle.className = 'at-bulle on';
+    bIn.innerHTML = '<h4>Questions fréquentes</h4><ul>' + FAQ.map(function(q, i){ return '<li data-q="' + i + '">' + q[0] + '</li>'; }).join('') + '</ul><div class="bas"><span data-guide>? Visite guidée</span><span data-fermer>Fermer ×</span></div>';
+    if (window.avatarEmotion) window.avatarEmotion('curious'); }
+  /* on clique une question : Pico se dématérialise pour réfléchir, revient, puis tape sa réponse */
+  function bulleRep(i){ bEtat = 'rep'; var q = FAQ[i]; clearInterval(tape); var mon = ++tok;
+    bIn.innerHTML = '<h4>' + q[0] + '</h4><div class="rep"><span class="t">…</span><span class="cur">▌</span></div><div class="bas"><span data-liste>‹ Autres questions</span><span data-son>' + (sonOn ? 'Son : oui' : 'Son : non') + '</span><span data-fermer>Fermer ×</span></div>';
+    var t = bIn.querySelector('.t');
+    if (window.avatarEmotion) window.avatarEmotion('listening');
+    penser(true);
+    setTimeout(function(){ if (mon !== tok) return; penser(false);
+      setTimeout(function(){ if (mon !== tok) return;
+        if (window.avatarEmotion) window.avatarEmotion(q[2]);
+        taper(t, q[1], q[2], 30, function(){ var cu = bIn.querySelector('.cur'); if (cu) cu.remove(); });
+      }, 900);
+    }, 1400); }
+
+  /* ---------- Visite guidée : Pico prête son point d'interrogation ---------- */
+  var GUIDE = {
+    webmaster:'L\'ordinateur ! Luc y dessine et code ses sites à la main… celui-ci aussi. Tiroir Webmaster.',
+    geants:'Les géants de la Manufacture VINTUS Légendarium. Ils marchent dans les fêtes ! Tiroir Géants.',
+    auteur:'Ses deux livres, ouverts sur l\'établi : « Une histoire du tonnerre » et « La légende de Vintus ». Tiroir Auteur.',
+    pilote:'Sa moto de piste, le n° 8 de Lucky Luc Racing, au circuit d\'Alès. Tiroir Pilote.',
+    prepa:'Le phare d\'un café racer : Luc restaure les motos anciennes. Tiroir Préparateur.',
+    conf:'Ce nuage, c\'est un atome ! La physique quantique racontée à l\'échelle de ton métier. Tiroir Conférencier.',
+    medieval:'Le Moyen Âge, avec la Compagnie de Saint-Hippolyte-du-Fort. En garde ! Tiroir Médiéviste.',
+    benevolat:'Handiane France prête des selles aux enfants en situation de handicap. Tiroir Bénévole.',
+    musicien:'Le saxo de Luc Roadman : vingt ans de bars et de piano-bars ! Tiroir Musicien.',
+    explo:'Ses explorations et ses curiosités : le tiroir où l\'on range tout le reste.',
+    luc:'Lui, c\'est Luc, mon patron ! Il change de pose chaque fois que tu reviens dans l\'atelier.',
+    lanterne:'La vieille lanterne de l\'atelier. Elle ne sert à rien… sauf à faire joli.',
+    nom:'Son nom ! Et juste en dessous, le bouton pour lui écrire.',
+    pico:'Ça, c\'est moi ! Clique sur moi pour me rendre mon point d\'interrogation.'
+  };
+  var EXTRAS = [['lanterne', D.lanterne], ['luc', [660, 40, 430, 450]]];
+  var gCle = '';
+  function guideDire(k){ if (bEtat !== 'guide' || !k || k === gCle || !GUIDE[k]) return; gCle = k; tok++;
+    var h = bIn.querySelector('h4'); var emo = k === 'pico' ? 'delighted' : (EMO[k] || 'curious');
+    if (window.avatarEmotion) window.avatarEmotion(emo);
+    taper(h, GUIDE[k], emo, 20); }
+  function guideDebut(){ if (!bulle) return; tok++; penser(false); clearInterval(tape); bEtat = 'guide'; gCle = '';
+    document.body.classList.add('at-guide'); bulle.className = 'at-bulle guide on'; bIn.innerHTML = '<h4></h4>';
+    if (window.avatarEmotion) window.avatarEmotion('delighted');
+    taper(bIn.querySelector('h4'), 'Tiens, mon point d\'interrogation ! Promène-le sur l\'atelier, je te dis ce que c\'est.', 'delighted', 26); }
+  function guideRendre(){ tok++; document.body.classList.remove('at-guide'); bEtat = 'teaser'; bulle.className = 'at-bulle teaser on';
+    bIn.innerHTML = '<h4>Merci ! Je le range.<br>Une question ?</h4>'; if (window.avatarEmotion) window.avatarEmotion('warm'); }
+  sc.addEventListener('mousemove', function(e){
+    if (bEtat !== 'guide' || actif || e.target.closest('.at-bulle, #atPicoZone')) return;
+    var r = sc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * D.W, y = (e.clientY - r.top) / r.height * D.H;
+    if (e.target.closest('.at-panneau')) return guideDire('nom');
+    for (var i = 0; i < EXTRAS.length; i++){ var b = EXTRAS[i][1]; if (x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]) return guideDire(EXTRAS[i][0]); }
+  });
   /* ---------- Le babillage de Pico (synthétisé par le navigateur, aucun fichier) ---------- */
   var AC = null, sonOn = true;
   try { sonOn = localStorage.getItem('picoSon') !== '0'; } catch (e) {}
@@ -1839,22 +1914,23 @@ input,textarea{-webkit-user-select:text;user-select:text}
       og.gain.value = h[1]; o.connect(og); og.connect(g); o.start(t); o.stop(t + d + .02);
     });
   }
-  function bulleFermer(){ if (!bulle) return; bEtat = ''; clearInterval(tape); bulle.className = 'at-bulle'; if (window.avatarEmotion) window.avatarEmotion('calm'); }
+  function bulleFermer(){ if (!bulle) return; tok++; penser(false); document.body.classList.remove('at-guide'); bEtat = ''; clearInterval(tape); bulle.className = 'at-bulle'; if (window.avatarEmotion) window.avatarEmotion('calm'); }
   if (bulle){
     bulle.addEventListener('click', function(e){
       e.stopPropagation();
       var li = e.target.closest('[data-q]'); if (li) return bulleRep(+li.dataset.q);
       if (e.target.closest('[data-fermer]')) return bulleFermer();
       var bs = e.target.closest('[data-son]'); if (bs){ sonOn = !sonOn; try { localStorage.setItem('picoSon', sonOn ? '1' : '0'); } catch (er) {} bs.textContent = sonOn ? 'Son : oui' : 'Son : non'; return; }
+      if (e.target.closest('[data-guide]')) return guideDebut();
       if (e.target.closest('[data-liste]') || bEtat === 'teaser') return bulleListe();
     });
     bulle.addEventListener('mouseenter', function(){ clearTimeout(bTimer); });
     bulle.addEventListener('mouseleave', function(){ if (bEtat === 'teaser') bTimer = setTimeout(bulleFermer, 700); });
     var zp = document.getElementById('atPicoZone');
     if (zp){
-      zp.addEventListener('mouseenter', function(){ clearTimeout(bTimer); if (window.avatarEmotion) bulleTeaser(); });
+      zp.addEventListener('mouseenter', function(){ clearTimeout(bTimer); if (bEtat === 'guide') return guideDire('pico'); if (window.avatarEmotion) bulleTeaser(); });
       zp.addEventListener('mouseleave', function(){ if (bEtat === 'teaser') bTimer = setTimeout(bulleFermer, 700); });
-      zp.addEventListener('click', function(e){ e.stopPropagation(); if (window.avatarEmotion) bulleListe(); });
+      zp.addEventListener('click', function(e){ e.stopPropagation(); if (bEtat === 'guide') return guideRendre(); if (window.avatarEmotion) bulleListe(); });
     }
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bEtat) bulleFermer(); });
     sc.addEventListener('click', function(e){ if (bEtat && !e.target.closest('.at-bulle') && !e.target.closest('#atPicoZone')) bulleFermer(); }, true);
@@ -1862,9 +1938,13 @@ input,textarea{-webkit-user-select:text;user-select:text}
   }
   var avatarCharge = false;
   function chargerAvatar(){ if (avatarCharge || !document.getElementById('atAvatar')) return; avatarCharge = true;
-    var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js?v=b7859dc1'; document.body.appendChild(s); }
+    var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js?v=83a05011'; document.body.appendChild(s); }
+  var enVisite = false;
   new MutationObserver(function(){
-    window.__avatarPause = app.classList.contains('mode-visite');
+    var v = app.classList.contains('mode-visite');
+    if (v && !enVisite){ enVisite = true; penser(true, true); }
+    else if (!v && enVisite){ enVisite = false; setTimeout(function(){ if (!bEtat || bEtat === 'teaser') penser(false); }, 700); }
+    window.__avatarPause = v;
     if (!app.classList.contains('mode-entree')) setTimeout(chargerAvatar, 600);
   }).observe(app, {attributes:true, attributeFilter:['class']});
 
