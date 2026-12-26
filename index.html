@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V69 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V74 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -512,7 +512,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <link rel="stylesheet" href="commun/polices/comic-neue/comic-neue.css">
 <style>
-/* ================= V69 — L'ATELIER ================= */
+/* ================= V74 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -667,6 +667,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
 /* calque de Luc (six poses) */
 .at-luc{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.at-luc2{opacity:0}
 
 /* main beige vieillie sur tout ce qui est cliquable (ordinateur) */
 .atelier-ordi :is(a,button,label,select,.at-tiroir,.at-tiroir *,.at-zone,.coin,.coin *,.fermer,.carte,.lien,.vignette-blog,.vignette-blog *,[data-entrer],[data-explo],[role=button]),
@@ -744,6 +745,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .at-bulle.guide .bc{display:flex;align-items:center;gap:.6cqi;width:15cqi}
 .at-bulle.guide .ico{width:2.2cqi;height:2.2cqi}
 .at-bulle.guide p{margin:0;font:700 .8cqi/1.3 'Comic Neue',sans-serif}
+
+/* filigrane : une image de la page de l'activité, très pâle, au fond de la bulle */
+.at-bulle-in{position:relative;overflow:hidden}
+.at-bulle-in .bc{position:relative;z-index:1}
+.at-bulle-in.fili::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--fili) center/cover no-repeat;opacity:.24;filter:sepia(.35) saturate(.8);pointer-events:none}
 
 </style>
 </head>
@@ -1570,7 +1576,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V69 — L'ATELIER (accueil) =================
+/* ================= V74 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1638,7 +1644,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   if (!TEL) h += '<img class="at-fond at-fond-entree" src="images/atelier/atelier-ordi-entree-trou.webp" alt="">';
   /* phare de la moto : s'allume au survol du tiroir Préparateur ou de la moto */
   /* Luc, en calque séparé : une pose différente à chaque retour dans l'atelier */
-  if (D.poses) h += '<img class="at-luc" id="atLuc" alt="Luc Bénart">';
+  if (D.poses) h += '<img class="at-luc" id="atLuc" alt="Luc Bénart"><img class="at-luc at-luc2" id="atLuc2" alt="">';
   /* l'avatar 3D posé sur l'établi, devant Luc */
   if (D.avatar) h += '<div class="at-avatar" id="atAvatar" style="left:' + pc(D.avatar[0],D.W) + ';top:' + pc(D.avatar[1],D.H) + ';width:' + pc(D.avatar[2],D.W) + ';height:' + pc(D.avatar[3],D.H) + '"></div>';
   if (D.avatar) h += '<div class="at-pico-zone" id="atPicoZone" style="left:' + pc(D.avatar[0] + D.avatar[2]*0.3, D.W) + ';top:' + pc(D.avatar[1], D.H) + ';width:' + pc(D.avatar[2]*0.4, D.W) + ';height:' + pc(D.avatar[3]*0.8, D.H) + '"></div>';
@@ -1791,23 +1797,23 @@ input,textarea{-webkit-user-select:text;user-select:text}
       if (!raf) raf = requestAnimationFrame(portrait);
     });
     z.addEventListener('mouseleave', function(){
-      sc.classList.remove('v-pico'); if (window.avatarEmotion && !(bulle && (bEtat === 'liste' || bEtat === 'rep' || bEtat === 'guide'))) window.avatarEmotion('calm'); phrase(null);
+      sc.classList.remove('v-pico'); if (window.avatarEmotion && !(bulle && (bEtat === 'liste' || bEtat === 'rep' || bEtat === 'guide' || bEtat === 'moi'))) window.avatarEmotion('calm'); phrase(null);
       cancelAnimationFrame(raf); raf = 0;
     });
   })();
   /* ---------- Pico répond aux questions fréquentes (bulles de BD) ---------- */
   var FAQ = [
-    ['Qui est Luc ?', 'Mon patron ! Un touche-à-tout : géants, moto, musique, livres, sites web… Ouvre les tiroirs, tout y est rangé.', 'warm', 'luc'],
-    ['Et toi, Pico ?', 'Le gardien de l\'atelier ! J\'habite dans le trou de l\'établi. Un peu timide… mais très curieux.', 'delighted', 'pico'],
-    ['C\'est quoi, les géants ?', 'Des géants de légende que la Manufacture VINTUS Légendarium fait marcher dans les fêtes. Tiroir Géants !', 'startled', 'geants'],
-    ['Il fait des sites web ?', 'Oui, dessinés et codés à la main… comme celui-ci. Et moi avec ! Tiroir Webmaster.', 'listening', 'webmaster'],
-    ['Des conférences ?', 'Des mini-conférences qui racontent la physique quantique à l\'échelle de votre métier. Tiroir Conférencier.', 'curious', 'conf'],
-    ['Il écrit des livres ?', 'Deux : « Une histoire du tonnerre » et « La légende de Vintus ». Ils sont ouverts sur l\'établi !', 'warm', 'auteur'],
-    ['Il fait de la moto ?', 'Sur piste, à Alès, avec le n° 8 de Lucky Luc Racing. Et il prépare des café racers. Tiroirs Pilote et Préparateur.', 'delighted', 'pilote'],
-    ['Il joue de la musique ?', 'Vingt ans de bars et de piano-bars, au saxo, au chant et aux claviers. The Sound Never Stops !', 'delighted', 'musicien'],
-    ['Et le Moyen Âge ?', 'Il fait de la reconstitution avec la Compagnie de Saint-Hippolyte-du-Fort. En garde ! Tiroir Médiéviste.', 'angry', 'medieval'],
-    ['C\'est quoi, Handiane ?', 'Une fédération qui prête des selles adaptées aux enfants en situation de handicap. Tiroir Bénévole.', 'warm', 'benevolat'],
-    ['Comment le contacter ?', 'Le bouton « M\'écrire », juste sous son nom. C\'est le plus simple !', 'listening', 'nom']
+    ['Qui est Luc ?', 'Mon patron ! Un vrai touche-à-tout : géants, moto, musique, livres, sites web… Il a plus d\'un tour dans son atelier. Ouvre les tiroirs, tu découvriras tout !', 'warm', 'luc'],
+    ['Et toi, Pico ?', 'Moi ? Je suis le gardien de l\'atelier ! J\'habite dans le trou de l\'établi. Un peu timide, mais terriblement curieux !', 'delighted', 'pico'],
+    ['Que sont les géants ?', 'De grands personnages de légende que la Manufacture VINTUS Légendarium crée et fait défiler dans les fêtes. C\'est magique ! Tiroir Géants.', 'startled', 'geants'],
+    ['Il crée des sites web ?', 'Bien sûr ! Il dessine et code ses sites à la main, comme celui-ci. Et devine quoi ? Il m\'a même donné vie ici ! Tiroir Webmaster.', 'listening', 'webmaster'],
+    ['Il donne des conférences ?', 'Oui ! Des mini-conférences qui font découvrir la physique quantique en racontant votre métier à l\'échelle de l\'atome. Tiroir Conférencier.', 'curious', 'conf'],
+    ['Il écrit des livres ?', 'Deux livres sont déjà sortis de son imagination : « Une histoire du tonnerre » et « La légende de Vintus ». Ils sont sur l\'établi !', 'warm', 'auteur'],
+    ['Il fait de la moto ?', 'Et pas qu\'un peu ! Il roule sur circuit à Alès avec le numéro 8 de Lucky Luc Racing et prépare aussi des café racers. Tiroirs Pilote et Préparateur.', 'delighted', 'pilote'],
+    ['Il fait aussi de la musique ?', 'Pendant vingt ans, il a fait vibrer les bars et les piano-bars : saxophone, chant et claviers. The Sound Never Stops !', 'delighted', 'musicien'],
+    ['Et le Moyen Âge ?', 'Il pratique la reconstitution historique avec la Compagnie de Saint-Hippolyte-du-Fort. Alors, attention… En garde ! Tiroir Médiéviste.', 'angry', 'medieval'],
+    ['Qu\'est-ce que Handiane ?', 'L\'Association Fédérale Handiane France prête des selles adaptées aux enfants en situation de handicap, pour qu\'ils puissent eux aussi partir en balade à dos d\'âne. Tiroir Bénévole.', 'warm', 'benevolat'],
+    ['Comment le contacter ?', 'Rien de plus simple ! Clique sur le bouton « M\'écrire », juste sous son nom. Luc sera ravi de te répondre !', 'listening', 'nom']
   ];
   /* les icônes des activités (traits simples, couleur de la bulle) */
   var ICO = {
@@ -1859,13 +1865,24 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
   /* ce que Pico dit quand on s'approche : il ne se présente qu'une fois par visite, puis il varie */
   var REPLIQUES = [
-    'Bonjour, je m\'appelle <b>Pico</b>,<br>une question ?',
-    'Oui ? Une question ?',
-    'Encore toi ! Je t\'écoute…',
-    'Psst… chaque tiroir cache<br>une passion de Luc.',
-    'Je suis toujours là, moi.<br>Une question ?',
-    'Clique-moi dessus,<br>je connais toutes les réponses !'
+    'Bonjour ! Moi, c\'est <b>Pico</b>.<br>On fait connaissance ?',
+    'Oh ! De la visite !<br>Tu cherches quelque chose ?',
+    'Psst… approche, j\'ai des secrets<br>à te raconter !',
+    'Alors, curieux de découvrir<br>l\'atelier ?',
+    'Tu veux connaître les passions<br>de mon patron ?',
+    'Je suis tout ouïe !<br>Enfin… presque !',
+    'Un petit renseignement ?<br>Je suis incollable !',
+    'Bienvenue dans l\'atelier !<br>Tu peux fouiller, c\'est permis !',
+    'Tu as vu les tiroirs ?<br>Chacun cache une surprise !',
+    'Hé ! Ne passe pas sans<br>me dire bonjour !',
+    'Une question ? J\'ai réponse<br>à presque tout !',
+    'Entre nous, cet atelier<br>est plein de surprises…'
   ];
+  /* ses phrases sur lui-même se mélangent à ses répliques d'accueil (une sur deux) */
+  var MOI = ['Eh oui, c\'est moi ! Pico,<br>gardien officiel de cet atelier.', 'Tu voulais me voir de plus près ?<br>Attention, je suis très photogénique !', 'Petit, discret, mais toujours<br>dans les bons coups !', 'Je vis dans le trou de l\'établi.<br>C\'est petit, mais c\'est chez moi !', 'Je connais tous les secrets de Luc.<br>Enfin… presque tous !', 'On m\'a confié les clés de l\'atelier.<br>Enfin, façon de parler !', 'Je suis peut-être minuscule, mais j\'ai<br>de grandes oreilles… pour écouter !', 'Ne cherche pas à me déplacer,<br>je suis très bien installé ici !'];
+  (function(){ var r = [REPLIQUES[0]], a = REPLIQUES.slice(1), i = 0;
+    while (i < a.length || i < MOI.length){ if (a[i]) r.push(a[i]); if (MOI[i]) r.push(MOI[i]); i++; }
+    REPLIQUES = r; })();
   var vu = 0; try { vu = +sessionStorage.getItem('picoVu') || 0; } catch (e) {}
   function penser(on, net){ if (window.avatarPenser) window.avatarPenser(on, net); }
   var tok = 0;
@@ -1883,7 +1900,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       if (n >= txt.length){ clearInterval(tape); finParole = setTimeout(function(){ penser(false); }, 450); if (fin) fin(); }
     }, ms);
   }
-  function montrer(cls, html){ bulle.className = 'at-bulle ' + cls; bIn.innerHTML = '<div class="bc">' + html + '</div>'; caler(); bulle.className = 'at-bulle ' + cls + ' on'; }
+  function montrer(cls, html){ bIn.classList.remove('fili'); bulle.className = 'at-bulle ' + cls; bIn.innerHTML = '<div class="bc">' + html + '</div>'; caler(); bulle.className = 'at-bulle ' + cls + ' on'; }
   /* la mémoire de Pico : les activités que le visiteur a touchées avec le point d'interrogation */
   var ACTS = ['webmaster','geants','auteur','pilote','prepa','conf','medieval','benevolat','musicien','explo'], vus = [];
   try { vus = JSON.parse(sessionStorage.getItem('picoVus') || '[]'); } catch (e) {}
@@ -1900,7 +1917,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     if (m.length <= 3) return 'Il te reste ' + noms.slice(0, -1).join(', ') + '<br>et ' + noms[m.length - 1] + ' à découvrir !' + PQ;
     return 'Il te reste <b>' + m.length + ' activités</b><br>à découvrir. Prends mon ?' + PQ;
   }
-  function bulleTeaser(){ if (!bulle || bEtat === 'liste' || bEtat === 'rep' || bEtat === 'guide') return;
+  function bulleTeaser(){ if (!bulle || bEtat === 'liste' || bEtat === 'rep' || bEtat === 'guide' || bEtat === 'moi') return;
     if (bEtat === 'auto'){ tok++; clearInterval(tape); clearTimeout(autoT); penser(false); bEtat = ''; }
     if (bEtat !== 'teaser'){
       var txt = null;
@@ -1919,10 +1936,16 @@ input,textarea{-webkit-user-select:text;user-select:text}
   function bulleListe(){ if (!bulle) return; if (montreT) finMontre(); tok++; penser(false); bEtat = 'liste'; clearInterval(tape); document.body.classList.remove('at-guide');
     montrer('liste', '<h4>' + icone('pico') + 'Questions fréquentes</h4><ul>' + FAQ.map(function(q, i){ return '<li data-q="' + i + '">' + q[0] + '</li>'; }).join('') + '</ul><div class="bas"><span></span><span data-fermer>Fermer ×</span></div>');
     if (window.avatarEmotion) window.avatarEmotion('curious'); }
+  var moiI = Math.floor(Math.random() * 8);
+  function bulleMoi(){ bEtat = 'moi'; clearInterval(tape); var mon = ++tok; var txt = AUTRES.pico[moiI++ % AUTRES.pico.length];
+    montrer('rep', '<h4>' + icone('pico') + 'Pico</h4><div class="rep"><span class="t">' + txt + '</span></div><div class="bas"><span data-liste>‹ Questions</span><span data-fermer>Fermer ×</span></div>');
+    var t = bIn.querySelector('.t'); t.textContent = '';
+    if (window.avatarEmotion) window.avatarEmotion('delighted');
+    setTimeout(function(){ if (mon === tok) taper(t, txt, 'delighted', 30); }, 200); }
   /* on clique une question : Pico se dématérialise pour réfléchir, revient, puis tape sa réponse */
   function bulleRep(i){ bEtat = 'rep'; var q = FAQ[i]; clearInterval(tape); var mon = ++tok;
     montrer('rep', '<h4>' + icone(q[3]) + q[0] + '</h4><div class="rep"><span class="t">' + q[1] + '</span><span class="cur">▌</span></div><div class="bas"><span data-liste>‹ Autres questions</span><span data-son>' + (sonOn ? 'Son : oui' : 'Son : non') + '</span><span data-fermer>Fermer ×</span></div>');
-    var t = bIn.querySelector('.t'); t.textContent = '';
+    var t = bIn.querySelector('.t'); t.textContent = ''; filigrane(q[3]);
     if (window.avatarEmotion) window.avatarEmotion(q[2]);
     setTimeout(function(){ if (mon !== tok) return;
       taper(t, q[1], q[2], 30, function(){ var cu = bIn.querySelector('.cur'); if (cu) cu.remove(); });
@@ -1932,31 +1955,31 @@ input,textarea{-webkit-user-select:text;user-select:text}
      Sur un objet de l'établi, il parle de l'objet ; sur un tiroir, il présente l'activité.
      Plusieurs façons de dire la même chose : il ne se répète pas d'un passage à l'autre. */
   var OBJ = {
-    webmaster:['Cet ordinateur, c\'est là que Luc dessine et code ses sites, ligne par ligne.', 'Regarde l\'écran : du vrai code ! C\'est avec ça qu\'il a fabriqué cet atelier… et moi.', 'Son ordinateur de webmaster. Pas de modèle tout fait : tout est cousu main.'],
-    geants:['Ce colosse, c\'est un des géants de la Manufacture VINTUS Légendarium.', 'Impressionnant, hein ? Les géants de Luc défilent pour de vrai dans les fêtes.', 'Un géant de légende ! Luc les imagine, les construit et les fait marcher.'],
-    auteur:['Le livre ouvert sur le comptoir : « Une histoire du tonnerre », texte et dessins de Luc.', 'Deux livres sur l\'établi : « Une histoire du tonnerre » et « La légende de Vintus ».', 'Ces pages ouvertes, c\'est Luc qui les a écrites… et dessinées !'],
-    pilote:['Ce n° 8, c\'est le sien : Lucky Luc Racing !', 'Ça sent l\'essence ! Le pilote de l\'atelier roule sur le circuit d\'Alès.', 'Un souvenir de piste : Luc court sous le n° 8.'],
-    prepa:['Ce phare vient d\'un café racer. Regarde, il s\'allume !', 'Un phare de moto ancienne : Luc les restaure pièce par pièce.', 'La lumière de la Café Racer Factory !'],
-    musicien:['Le saxophone de Luc Roadman. Vingt ans de bars et de piano-bars !', 'Un saxo doré… Luc joue aussi du ténor, des claviers et de la guitare.', 'Chut… on entendrait presque « The Sound Never Stops ».'],
-    conf:['Ce nuage qui tourne, c\'est un atome ! Ses électrons ne tiennent jamais en place.', 'Un nuage d\'électrons : la physique quantique que Luc raconte en conférence.', 'Ça a l\'air flou ? C\'est normal, c\'est quantique !']
+    webmaster:['C\'est ici que Luc dessine et code ses sites web, ligne après ligne.', 'Pas de site tout prêt ici ! Luc fabrique tout lui-même, jusqu\'à la dernière ligne de code.', 'Regarde cet écran ! C\'est avec cet ordinateur qu\'il a construit son atelier… et moi aussi !', 'Le poste de commande du webmaster ! Un peu comme mon terrier, mais avec plus de câbles.', 'Ici, Luc transforme ses idées en sites web. Du dessin, du code et beaucoup d\'imagination !', 'Tu crois que les sites se fabriquent tout seuls ? Pas dans cet atelier !'],
+    geants:['Impressionnant, hein ? C\'est un géant de la Manufacture VINTUS Légendarium !', 'Celui-là ne tient pas dans une boîte à chaussures ! Luc imagine et construit ces géants de légende.', 'Attention, grand personnage en vue ! Ces géants défilent vraiment dans les fêtes !', 'Luc leur donne vie : il les imagine, les construit et les fait marcher.', 'Un géant, c\'est une légende qui prend de la hauteur !', 'Moi, je suis petit, lui beaucoup moins ! C\'est l\'un des géants de Luc.'],
+    auteur:['Deux livres signés Luc : « Une histoire du tonnerre » et « La légende de Vintus ».', 'Regarde ces pages ! Luc les a écrites et illustrées lui-même.', 'Ici, les histoires prennent vie avec des mots et des dessins.', 'Luc a plus d\'une histoire dans sa tête… Deux sont déjà devenues des livres !', 'Tu aimes les histoires ? Alors, tu es au bon endroit !', 'Ces livres sont sortis tout droit de l\'imagination de mon patron.'],
+    pilote:['Le numéro 8, c\'est celui de Luc sur les circuits avec Lucky Luc Racing !', 'Vroum ! Ici, ça sent la gomme chaude et l\'essence ! Luc roule sur le circuit d\'Alès.', 'Un numéro qui lui porte bonheur ? Le 8, bien sûr !', 'Derrière ce numéro, il y a un pilote et quelques belles histoires de circuit.', 'Luc aime la vitesse… mais moi, je préfère rester bien au chaud dans mon trou !', 'C\'est le numéro de course de mon patron. Pas question de le confondre avec un numéro de maison !'],
+    prepa:['Un phare de café racer ! Luc restaure et transforme de vieilles motos.', 'Regarde, il s\'allume ! Même les vieilles motos ont droit à leur coup d\'éclat.', 'Une pièce de moto ancienne, restaurée avec soin par Luc.', 'À la Café Racer Factory, les vieilles motos retrouvent une nouvelle jeunesse.', 'Ce phare a connu bien des kilomètres… et il n\'a pas dit son dernier mot !', 'Quand Luc se met à la mécanique, mieux vaut ne pas perdre ses boulons !'],
+    musicien:['Le saxophone de Luc Roadman ! Vingt ans de bars et de piano-bars au compteur.', 'Un saxo doré pour un musicien qui a plus d\'une corde à son arc !', 'Luc joue du saxophone, chante et s\'accompagne aux claviers et à la guitare.', 'Chut… Si tu tends l\'oreille, tu entendras peut-être « The Sound Never Stops ».', 'Jazz, blues, bossa-nova… Luc a plus d\'un air dans ses partitions !', 'Attention, objet sonore ! Il ne manque plus que Luc pour mettre l\'ambiance.'],
+    conf:['Un atome ! Tout petit, mais à l\'intérieur, ça bouge énormément.', 'Ce nuage représente les électrons autour du noyau. Bienvenue dans le monde quantique !', 'La physique quantique, c\'est le monde de l\'infiniment petit que Luc raconte en conférence.', 'Ça te paraît flou ? C\'est normal, les électrons ne sont pas de petites billes !', 'Invisible à l\'œil nu, mais indispensable à tout ce qui nous entoure !', 'Luc raconte ce qui se passe à l\'échelle de l\'atome. Même les pompiers et les cuisiniers y trouvent leur compte !']
   };
   var TIR = {
-    webmaster:['Tiroir Webmaster : des sites pensés, dessinés et codés à la main.', 'Ici, les sites web que Luc fabrique pour les associations et les artistes.', 'Besoin d\'un site ? C\'est ce tiroir-là, Webmaster.'],
-    geants:['Tiroir Géants : la Manufacture VINTUS Légendarium, des géants au service de votre légende.', 'Les géants de légende qui animent les fêtes et les spectacles. C\'est par là !', 'Tout sur les géants de Luc : leur histoire et leurs sorties.'],
-    auteur:['Tiroir Auteur : les livres que Luc a écrits et illustrés.', 'Ici, l\'écrivain : un album jeunesse et une légende cévenole.', 'Les histoires de Luc, à lire et à feuilleter.'],
-    pilote:['Tiroir Pilote : Lucky Luc Racing, la moto sur circuit.', 'Ici, la piste ! Les roulages de Luc à Alès, sous le n° 8.', 'Casque, combinaison et chrono : c\'est le tiroir du pilote.'],
-    prepa:['Tiroir Préparateur : la Café Racer Factory, des motos anciennes restaurées.', 'Ici, Luc transforme de vieilles motos en café racers.', 'L\'atelier mécanique de Luc : restauration et préparation.'],
-    conf:['Tiroir Conférencier : la physique quantique racontée à l\'échelle de votre métier.', 'Des mini-conférences pour comprendre l\'atome… sans équations !', 'Ici, Luc vulgarise la science, pour les pompiers comme pour les cuisiniers.'],
-    medieval:['Tiroir Médiéviste : la Compagnie de Saint-Hippolyte-du-Fort.', 'Ici, le Moyen Âge : les gestes et les métiers d\'autrefois, refaits pour de vrai.', 'Reconstitution médiévale, blasons et campements. En garde !'],
-    benevolat:['Tiroir Bénévole : Handiane France, la selle des enfants en situation de handicap.', 'Ici, l\'engagement de Luc : une fédération et dix antennes en France.', 'Des selles adaptées, pour que tous les enfants puissent monter.'],
-    musicien:['Tiroir Musicien : Luc Roadman, The Sound Never Stops.', 'Ici, vingt ans de musique : saxo, chant, claviers et guitare.', 'Jazz, blues, bossa-nova… tout ce que Luc a appris à New York.'],
-    explo:['Tiroir Et le reste : ses explorations et ses curiosités.', 'Le tiroir fourre-tout ! Tout ce qui ne rentre pas ailleurs.', 'Ici, les petites aventures et les idées de Luc.']
+    webmaster:['Tiroir Webmaster ! Des sites web imaginés, dessinés et codés à la main.', 'Par ici les sites internet ! Luc les crée pour les associations, les artistes et les passionnés.', 'Besoin d\'un site web ? Tu frappes à la bonne porte !', 'Ici, pas de modèles tout faits : chaque site est une création sur mesure.', 'Le numérique, c\'est aussi de l\'artisanat ! Luc en fait la démonstration ici.', 'Ouvre ce tiroir et découvre les coulisses de la création web.'],
+    geants:['Tiroir Géants ! Bienvenue dans l\'univers de la Manufacture VINTUS Légendarium.', 'Des géants de légende qui prennent vie dans les fêtes et les spectacles !', 'Ici, les personnages sortent des livres pour défiler dans les rues.', 'Luc imagine, fabrique et fait marcher ces impressionnants personnages.', 'Des histoires, des légendes et de grands personnages à découvrir !', 'Attention à la tête en ouvrant ce tiroir… Les géants sont de sortie !'],
+    auteur:['Tiroir Auteur ! Les livres que Luc écrit et illustre.', 'Deux livres, deux univers : une histoire du tonnerre et une légende cévenole.', 'Ici, les mots rencontrent les dessins. C\'est le coin des histoires !', 'Envie de lire ? Luc t\'ouvre les portes de son imaginaire.', 'Des pages à découvrir, des images à regarder et des histoires à partager !', 'Même les petits personnages comme moi ont leur place dans les livres !'],
+    pilote:['Tiroir Pilote ! Bienvenue chez Lucky Luc Racing.', 'Ici, on parle circuit, pilotage et numéro 8 !', 'Casque, combinaison et chrono : Luc prend la piste à Alès.', 'Les aventures de Luc au guidon de sa moto, c\'est par ici !', 'Ça va vite, ça penche et ça tourne ! C\'est le monde du pilotage.', 'Moi, je préfère les virages sur papier… Luc, lui, les prend sur circuit !'],
+    prepa:['Tiroir Préparateur ! Bienvenue à la Café Racer Factory.', 'Ici, les motos anciennes retrouvent une seconde jeunesse.', 'Luc démonte, restaure, transforme… et redonne du caractère aux vieilles motos.', 'Des café racers, de la mécanique et beaucoup d\'huile de coude !', 'Tu aimes les belles mécaniques ? Ce tiroir est fait pour toi !', 'Ici, les vieilles motos ne prennent pas la poussière : elles reprennent la route !'],
+    conf:['Tiroir Conférencier ! La physique quantique racontée à l\'échelle de votre métier.', 'Des mini-conférences pour découvrir l\'infiniment petit sans se perdre dans les équations.', 'Pompiers, soignants, cuisiniers… Luc raconte votre métier à l\'échelle de l\'atome !', 'Ici, la science devient une histoire à écouter et à comprendre.', 'Et si l\'on regardait votre métier depuis le monde des atomes ?', 'Attention, ce tiroir risque de chambouler quelques idées reçues !'],
+    medieval:['Tiroir Médiéviste ! En route pour le Moyen Âge avec la Compagnie de Saint-Hippolyte-du-Fort.', 'Ici, on fait revivre les gestes, les métiers et les traditions d\'autrefois.', 'Blasons, campements, costumes et reconstitution historique : tout un autre monde !', 'Luc remonte le temps avec sa compagnie médiévale. En garde !', 'Chevaliers, artisans et vie de camp : bienvenue au Moyen Âge !', 'Sus aux idées reçues ! Le Moyen Âge, c\'est bien plus que des châteaux forts !'],
+    benevolat:['Tiroir Bénévole ! L\'engagement de Luc auprès de l\'Association Fédérale Handiane France.', 'Ici, on agit pour que les enfants en situation de handicap puissent aussi partir en balade à dos d\'âne.', 'Handiane développe et prête des selles adaptées aux enfants qui en ont besoin.', 'Des selles spécialement conçues pour rendre les balades accessibles aux enfants en situation de handicap.', 'Parce que le plaisir de partir en balade devrait être partagé par tous les enfants !', 'Un tiroir où l\'on ne fabrique pas seulement du matériel : on ouvre aussi des chemins vers l\'inclusion.'],
+    musicien:['Tiroir Musicien ! Luc Roadman et son univers : The Sound Never Stops.', 'Vingt ans de musique, des bars, des piano-bars et beaucoup de rencontres !', 'Saxophone, chant, claviers et guitare : Luc a plusieurs cordes à son instrument !', 'Du jazz au blues, en passant par la bossa-nova, il y a de quoi écouter !', 'Ici, les souvenirs ont un rythme et les histoires une mélodie.', 'Luc a même rapporté quelques notes de ses aventures musicales à New York !'],
+    explo:['Tiroir Autre ! Tout ce qui ne rentre pas dans les autres tiroirs.', 'Et le reste ? C\'est ici que ça se passe !', 'Les curiosités, les expériences et les petites aventures de Luc.', 'Un tiroir à surprises ! On ne sait jamais ce qu\'on va y trouver.', 'Les idées qui débordent, les projets inattendus… tout est là !', 'Le tiroir des inclassables ! Comme moi, finalement…', 'Parce qu\'il y a toujours quelque chose de nouveau à explorer !', 'C\'est le bazar ? Pas du tout ! C\'est un classement très personnel !']
   };
   var AUTRES = {
-    luc:['Lui, c\'est Luc, mon patron ! Il change de pose chaque fois que tu reviens.', 'Le maître des lieux ! Tout ce qu\'il y a dans l\'atelier, c\'est lui.', 'Luc Bénart, en personne. Il a l\'air sage, hein ?'],
-    lanterne:['La vieille lanterne de l\'atelier. Elle ne sert à rien… sauf à faire joli.', 'Une lanterne d\'autrefois : c\'est elle qui donne cette lumière dorée.'],
+    luc:['Lui, c\'est Luc, mon patron ! Il change de pose toutes les dix secondes. Regarde bien !', 'Le maître des lieux ! C\'est lui qui a imaginé tout cet atelier.', 'Luc Bénart, en personne ! Il a l\'air sérieux, mais ne t\'y fie pas trop.', 'C\'est mon patron. Un drôle de personnage, toujours en train d\'inventer quelque chose !', 'Sans lui, pas d\'atelier, pas de tiroirs… et pas de Pico !', 'Il paraît qu\'il sait tout faire. Moi, je crois surtout qu\'il ne tient pas en place !', 'Voilà Luc ! Entre deux idées, il trouve encore le temps de s\'occuper de moi.', 'Mon patron préféré ! Bon… je n\'en ai qu\'un, mais quand même !'],
+    lanterne:['La vieille lanterne de l\'atelier. Elle éclaire les idées, enfin… surtout le décor !', 'Une lanterne d\'autrefois. C\'est elle qui donne à l\'atelier sa lumière dorée.', 'Elle ne fait pas grand-chose, mais sans elle, l\'ambiance ne serait pas la même !', 'Elle a connu bien des histoires, cette lanterne… si seulement elle pouvait parler !', 'Ma voisine lumineuse ! Elle veille sur l\'atelier pendant que je surveille les visiteurs.', 'Pas d\'électricité sophistiquée ici : juste le charme d\'une vieille lanterne !', 'Elle éclaire l\'atelier, moi je renseigne les visiteurs. Chacun son métier !'],
     nom:['Son nom ! Et juste en dessous, le bouton pour lui écrire.', 'Pour lui écrire, c\'est le bouton « M\'écrire », juste là.'],
-    pico:['Ça, c\'est moi ! Clique sur moi pour me rendre mon point d\'interrogation.', 'Hé, c\'est moi ! Un clic et je reprends mon point d\'interrogation.']
+    pico:['Eh oui, c\'est moi ! Pico, gardien officiel de cet atelier.', 'Tu voulais me voir de plus près ? Attention, je suis très photogénique !', 'Petit, discret, mais toujours dans les bons coups !', 'Je vis dans le trou de l\'établi. C\'est petit, mais c\'est chez moi !', 'Je connais tous les secrets de Luc. Enfin… presque tous !', 'On m\'a confié les clés de l\'atelier. Enfin, façon de parler !', 'Je suis peut-être minuscule, mais j\'ai de grandes oreilles… pour écouter !', 'Ne cherche pas à me déplacer, je suis très bien installé ici !']
   };
   var survol = 'o', rang = {};
   function phraseDe(k, type){
@@ -2008,6 +2031,23 @@ input,textarea{-webkit-user-select:text;user-select:text}
      ensuite il ne fait plus que répondre aux questions qu'on lui pose */
   var dits = [], autoT = 0;
   try { dits = JSON.parse(sessionStorage.getItem('picoDits') || '[]'); } catch (e) {}
+  /* de temps en temps, une réaction spontanée ou une de ses expressions avant (ou après) la présentation */
+  var AVANT = ['Oh ! Tu as trouvé !', 'Ah, celui-là, je l\'aime bien !', 'Chut… c\'est mon coin préféré !', 'Hé hé, tu ne t\'attendais pas à ça !', 'Entre nous…', 'Tu sais quoi ?', 'Hé hé…', 'Attention, secret d\'atelier !'];
+  var APRES = ['Moi, je dis ça, je dis rien…', 'Et ce n\'est pas fini !', 'Bon, je ne vais pas tout te dévoiler…', 'Ça, c\'est une autre histoire !'];
+  var epiceN = 0, avI = Math.floor(Math.random() * AVANT.length), apI = Math.floor(Math.random() * APRES.length);
+  function epicer(txt){
+    epiceN += 1; var r = Math.random();
+    if (epiceN === 1 || r < 0.55) return txt;                      /* la plupart du temps, rien */
+    if (r < 0.85){ var a = AVANT[avI++ % AVANT.length]; if (a.slice(0, 4) === txt.slice(0, 4)) a = AVANT[avI++ % AVANT.length]; return a + ' ' + txt; }
+    return txt + ' ' + APRES[apI++ % APRES.length];
+  }
+  /* l'image en filigrane de la bulle vient de la page de l'activité */
+  var FILI = { auteur:'auteur/images/accueil-paysage.webp', conf:'conferences/images/couverture-pupitre-leger-2027.webp',
+    medieval:'medieval/images/accueil-affrontement-vidourle.webp', pilote:'pilote/images/virage-solo.webp',
+    musicien:'musicien/images/bar-avenir-saxophone.webp', prepa:'cafe-racer/images/cafe-racer-factory-moto.webp',
+    webmaster:'images/atelier/filigranes/filigrane-webmaster.webp', geants:'images/atelier/filigranes/filigrane-geants.webp',
+    benevolat:'images/atelier/filigranes/filigrane-benevolat.webp', explo:'images/atelier/filigranes/filigrane-explo.webp' };
+  function filigrane(k){ if (FILI[k]){ bIn.style.setProperty('--fili', 'url("' + FILI[k] + '")'); bIn.classList.add('fili'); } else bIn.classList.remove('fili'); }
   function autoDire(k, type){
     if (!bulle || !window.avatarEmotion || !window.__picoDehors || enVisite) return;
     if (bEtat === 'liste' || bEtat === 'rep' || bEtat === 'guide' || bEtat === 'montre') return;
@@ -2015,8 +2055,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
     var L = AUTRES[k] || (type === 't' ? TIR[k] : OBJ[k]); if (!L) return;
     dits.push(id); try { sessionStorage.setItem('picoDits', JSON.stringify(dits)); } catch (e) {}
     var txt = L[Math.floor(Math.random() * L.length)], mon = ++tok, emo = EMO[k] || 'curious';
+    txt = epicer(txt);
     clearTimeout(autoT); bEtat = 'auto';
-    montrer('guide', icone(k) + '<p>' + txt + '</p>');
+    montrer('guide', icone(k) + '<p>' + txt + '</p>'); filigrane(k);
     var el = bIn.querySelector('p'); el.textContent = '';
     if (window.avatarEmotion) window.avatarEmotion(emo);
     taper(el, txt, emo, 24, function(){
@@ -2066,7 +2107,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     if (zp){
       zp.addEventListener('mouseenter', function(){ clearTimeout(bTimer); survolPico = true; if (bEtat === 'montre') return; if (bEtat === 'guide') return guideDire('pico'); if (window.avatarEmotion) bulleTeaser(); });
       zp.addEventListener('mouseleave', function(){ survolPico = false; if (bEtat === 'teaser') bTimer = setTimeout(bulleFermer, 700); });
-      zp.addEventListener('click', function(e){ e.stopPropagation(); if (bEtat === 'guide') return guideRendre(); if (window.avatarEmotion) bulleListe(); });
+      zp.addEventListener('click', function(e){ e.stopPropagation(); if (bEtat === 'guide') return guideRendre(); if (bEtat === 'liste' || bEtat === 'rep' || bEtat === 'moi') return bulleMoi(); if (window.avatarEmotion) bulleListe(); });
     }
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bEtat) bulleFermer(); });
     sc.addEventListener('click', function(e){ if (bEtat && !e.target.closest('.at-bulle') && !e.target.closest('#atPicoZone')) bulleFermer(); }, true);
@@ -2085,14 +2126,35 @@ input,textarea{-webkit-user-select:text;user-select:text}
 
   /* ---------- Les six poses de Luc ---------- */
   var ORDRE = ['051','046','053','049','056','055'], poseI = 0, elLuc = document.getElementById('atLuc');
-  function mettrePose(k){
-    if (!elLuc) return; var b = D.poses[k];
-    elLuc.src = D.luc + k + '.webp';
-    elLuc.style.left = pc(b[0], D.W); elLuc.style.top = pc(b[1], D.H);
-    elLuc.style.width = pc(b[2] - b[0], D.W); elLuc.style.height = pc(b[3] - b[1], D.H);
-  }
-  function poseSuivante(){ poseI = (poseI + 1) % ORDRE.length; mettrePose(ORDRE[poseI]); }
+  var elLuc2 = document.getElementById('atLuc2');
+  function placerPose(el, k){ var b = D.poses[k];
+    el.style.left = pc(b[0], D.W); el.style.top = pc(b[1], D.H);
+    el.style.width = pc(b[2] - b[0], D.W); el.style.height = pc(b[3] - b[1], D.H); }
+  function mettrePose(k){ if (!elLuc) return; elLuc.src = D.luc + k + '.webp'; placerPose(elLuc, k); }
+  function poseSuivante(){ poseI = (poseI + 1) % ORDRE.length; mettrePose(ORDRE[poseI]); relancerDefile(); }
   mettrePose(ORDRE[0]);
+  /* défilement : une nouvelle pose toutes les 10 secondes, en fondu enchaîné */
+  var defT = 0, FONDU = 1600;
+  function fondu(){
+    if (!elLuc2 || app.classList.contains('mode-visite') || app.classList.contains('mode-entree') || document.hidden) return relancerDefile();
+    var k = ORDRE[(poseI + 1) % ORDRE.length], im = new Image();
+    im.onload = function(){
+      elLuc2.src = im.src; placerPose(elLuc2, k); elLuc2.style.transition = 'none'; elLuc2.style.opacity = 0;
+      void elLuc2.offsetWidth;
+      elLuc2.style.transition = 'opacity ' + FONDU + 'ms ease-in-out'; elLuc2.style.opacity = 1;
+      elLuc.style.transition = 'opacity ' + FONDU + 'ms ease-in-out'; elLuc.style.opacity = 0;
+      setTimeout(function(){
+        poseI = (poseI + 1) % ORDRE.length;
+        elLuc.style.transition = 'none'; elLuc.src = elLuc2.src; placerPose(elLuc, k);
+        var fini = function(){ elLuc.style.opacity = 1; elLuc2.style.transition = 'none'; elLuc2.style.opacity = 0; };
+        if (elLuc.decode) elLuc.decode().then(fini, fini); else fini();
+        relancerDefile();
+      }, FONDU + 60);
+    };
+    im.src = D.luc + k + '.webp';
+  }
+  function relancerDefile(){ clearTimeout(defT); if (D.poses) defT = setTimeout(fondu, 10000); }
+  relancerDefile();
   /* les autres poses se chargent en douce une fois entré */
   var poseCharge = false;
   function prechargerPoses(){ if (poseCharge || !D.poses) return; poseCharge = true;
