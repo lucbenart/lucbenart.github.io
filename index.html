@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V75 (images hébergées dans GitHub, dossier images/)
+<!-- GITHUB - lucbenart.fr - page d'accueil « l'atelier » - V77 (images hébergées dans GitHub, dossier images/)
      Fichier index.html du dépôt lucbenart.github.io, à côté du dossier images/ -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -512,7 +512,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="commun/polices/cormorant-garamond/cormorant-garamond.css">
 <link rel="stylesheet" href="commun/polices/comic-neue/comic-neue.css">
 <style>
-/* ================= V75 — L'ATELIER ================= */
+/* ================= V77 — L'ATELIER ================= */
 /* l'ancien décor (galaxies, cartes, fiche) est remplacé par l'atelier ; les cartes restent dans la page, cachées, pour leurs liens */
 #fondA,#fondB,.fondu-bas,#etoiles,.voile,#entree,#cartes,#invitation,#fiche,#accroche,#boutonAccueil,#tournez,#astuceIphone{display:none!important}
 #app{container-type:size;background:#120b06}
@@ -750,6 +750,10 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .at-bulle-in{position:relative;overflow:hidden}
 .at-bulle-in .bc{position:relative;z-index:1}
 .at-bulle-in.fili::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--fili) center/cover no-repeat;opacity:.9;filter:grayscale(1) contrast(1.25);mix-blend-mode:soft-light;pointer-events:none}
+
+/* grande ombre noire derrière Pico, pour accentuer sa présence */
+.at-pico-ombre{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,rgba(0,0,0,.55) 0%,rgba(0,0,0,.42) 28%,rgba(0,0,0,.2) 52%,rgba(0,0,0,0) 72%);opacity:0;transition:opacity 1.6s ease}
+.at-pico-ombre.on{opacity:1}
 
 </style>
 </head>
@@ -1576,7 +1580,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 })();
 </script>
 <script>
-/* ================= V75 — L'ATELIER (accueil) =================
+/* ================= V77 — L'ATELIER (accueil) =================
    Trois mises en scène : ordinateur (16:9), téléphone couché (2:1), affiche d'entrée sur téléphone tenu droit.
    Les tiroirs ouvrent les pages en reprenant les cartes d'origine (cachées) : même historique, même cadre de visite. */
 (function(){
@@ -1646,6 +1650,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   /* Luc, en calque séparé : une pose différente à chaque retour dans l'atelier */
   if (D.poses) h += '<img class="at-luc" id="atLuc" alt="Luc Bénart"><img class="at-luc at-luc2" id="atLuc2" alt="">';
   /* l'avatar 3D posé sur l'établi, devant Luc */
+  if (D.avatar) h += '<div class="at-pico-ombre" id="atOmbre" style="left:' + pc(960 - 300, D.W) + ';top:' + pc(560 - 210, D.H) + ';width:' + pc(600, D.W) + ';height:' + pc(420, D.H) + '"></div>';
   if (D.avatar) h += '<div class="at-avatar" id="atAvatar" style="left:' + pc(D.avatar[0],D.W) + ';top:' + pc(D.avatar[1],D.H) + ';width:' + pc(D.avatar[2],D.W) + ';height:' + pc(D.avatar[3],D.H) + '"></div>';
   if (D.avatar) h += '<div class="at-pico-zone" id="atPicoZone" style="left:' + pc(D.avatar[0] + D.avatar[2]*0.3, D.W) + ';top:' + pc(D.avatar[1], D.H) + ';width:' + pc(D.avatar[2]*0.4, D.W) + ';height:' + pc(D.avatar[3]*0.8, D.H) + '"></div>';
   if (D.avatar) h += '<div class="at-bulle" id="atBulle"><div class="at-bulle-in"></div><svg class="at-queue"></svg></div>';
@@ -2114,6 +2119,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
     new MutationObserver(function(){ if (app.classList.contains('mode-visite') && bEtat) bulleFermer(); }).observe(app, {attributes:true, attributeFilter:['class']});
   }
   var avatarCharge = false;
+  /* l'ombre noire derrière Pico apparaît quand il est sorti de son trou */
+  (function(){ var o = document.getElementById('atOmbre'); if (!o) return;
+    var t = setInterval(function(){ if (window.__picoDehors){ o.classList.add('on'); clearInterval(t); } }, 300); })();
   function chargerAvatar(){ if (avatarCharge || !document.getElementById('atAvatar')) return; avatarCharge = true;
     var s = document.createElement('script'); s.src = 'commun/avatar-atelier.js?v=94c30d98'; document.body.appendChild(s); }
   var enVisite = false;
